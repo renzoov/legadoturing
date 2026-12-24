@@ -1,0 +1,13 @@
+---
+const muestras = ['K', 'ñ', 'Ω', 'ж', 'ع', 'अ', '字', '한', '♞'];
+---
+<div class="utf"><label>Escribe una letra de cualquier idioma <input type="text" value="ñ" maxlength="8" autocomplete="off" spellcheck="false" /></label><div class="mu">{muestras.map((m) => <button type="button">{m}</button>)}</div><p class="by" role="status"></p><p class="ex"></p><p class="av">El premio fue por Unix. UTF-8 y Go llegaron después.</p></div>
+<script>
+  document.querySelectorAll<HTMLElement>('.utf').forEach((c) => { const i = c.querySelector('input')!, num = ['', 'una casilla, la misma de siempre: los textos antiguos en inglés no cambian', 'dos casillas', 'tres casillas', 'cuatro casillas'];
+    const p = () => { const ch = [...i.value].at(-1); if (!ch) return; const b = [...new TextEncoder().encode(ch)]; c.querySelector('.by')!.innerHTML = `<b>${ch === '<' ? '&lt;' : ch === '&' ? '&amp;' : ch}</b>` + b.map((x) => { const s = x.toString(2).padStart(8, '0'), n = b.length === 1 ? 1 : s.indexOf('0') + 1; return `<code><i>${s.slice(0, n)}</i>${s.slice(n)}</code>`; }).join(''); c.querySelector('.ex')!.textContent = `Ocupa ${num[b.length]}.${b.length > 1 ? ' Lo marcado dice cuántas casillas hay y cuál es la primera; el resto es la letra.' : ''}`; };
+    i.addEventListener('input', p); i.addEventListener('focus', () => i.select()); c.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { i.value = b.textContent!; p(); })); p(); });
+</script>
+<style is:global>
+  .utf { border-block: 1px solid var(--s-tinta); padding: 18px 0; } .utf label { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-weight: 700; } .utf input { font: inherit; font-size: 1.4em; width: 3em; text-align: center; border: 1px solid var(--s-tinta); background: none; color: inherit; min-height: 44px; } .mu { display: flex; flex-wrap: wrap; gap: 4px; margin: 10px 0; } .mu button { font: inherit; font-size: 1.15em; min-width: 44px; min-height: 44px; border: 1px solid var(--s-guia); background: none; color: inherit; cursor: pointer; } .mu button:hover { background: var(--s-tinta); color: var(--s-papel); }
+  .by { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 3.6em; } .by b { font-size: 2.4em; line-height: 1; min-width: 1.2em; text-align: center; } .by code { border: 1px solid var(--s-tinta); padding: 5px 9px; font-size: 1.1em; } .by i { font-style: normal; color: var(--s-punto); font-weight: 700; } .av { font-size: max(16px, .92em); font-style: italic; margin-top: 10px; }
+</style>
