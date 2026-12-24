@@ -1,0 +1,37 @@
+---
+// Une la foto pulsada con el retrato del perfil al entrar, y el retrato con su tarjeta al volver (View Transitions entre páginas).
+// Cada perfil marca su retrato con data-persona. Va en la cabeza y sin módulo: tiene que estar listo antes del primer dibujado.
+---
+<!-- En línea a propósito: desde un CSS externo el navegador no llega a tiempo de activarla en la página nueva -->
+<style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<script is:inline>
+  (() => {
+    if (!('onpagereveal' in window) || !window.navigation) return;
+    const de = () => { const u = navigation.activation?.from?.url; return u ? new URL(u).pathname.replace(/\.html$/, '') : ''; }, portada = location.pathname === '/';
+    // La página espera a tener su contenido antes de mostrarse, para que haya a qué unir la foto
+    if (de()) { const l = document.createElement('link'); l.rel = 'expect'; l.href = '#contenido'; l.setAttribute('blocking', 'render'); document.head.append(l); if (portada && de() !== '/') document.documentElement.dataset.vuelve = ''; }
+
+    let pulsado = null, puestas = [], guardada = false;
+    const limpiar = () => { puestas.forEach((x) => (x.style.viewTransitionName = '')); puestas = []; };
+    const nombrar = (x) => { limpiar(); const propio = document.querySelector('[data-persona]'); if (propio) { propio.style.viewTransitionName = 'none'; puestas.push(propio); } x.style.viewTransitionName = 'persona'; puestas.push(x); };
+    const foto = (a) => a?.querySelector('.lam, .dib, .mini, .cara');
+    const seVe = (x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+
+    addEventListener('click', (e) => { pulsado = e.target.closest?.('a') ?? null; }, true);
+    addEventListener('pageswap', (e) => {
+      if (portada) sessionStorage.setItem('altura', String(scrollY));
+      const va = e.activation?.entry?.url, x = foto(pulsado);
+      if (e.viewTransition && va && x && new URL(va).pathname === pulsado.pathname && seVe(x)) nombrar(x);
+    });
+    addEventListener('pageshow', (e) => { guardada = e.persisted; });
+    addEventListener('pagereveal', (e) => {
+      limpiar(); if (!e.viewTransition || !portada) return;
+      const p = de(), tipo = navigation.activation.navigationType, fotos = [...document.querySelectorAll('a[href]')].filter((a) => a.getAttribute('href') === p).map(foto).filter(Boolean);
+      if (tipo === 'traverse' && !guardada) scrollTo({ top: Number(sessionStorage.getItem('altura')) || 0, behavior: 'instant' });
+      let x = fotos.find((f) => f.closest('dialog[open]') && seVe(f)) ?? fotos.find(seVe);
+      // El enlace Volver sin historial previo: lleva hasta la tarjeta de esa persona
+      if (!x && tipo !== 'traverse' && location.hash === '#ganadores') { x = fotos.find((f) => f.closest('.hoja')); if (x) { history.replaceState(history.state, '', '/'); x.scrollIntoView({ block: 'center', behavior: 'instant' }); } }
+      if (x) { nombrar(x); e.viewTransition.finished.finally(limpiar); }
+    });
+  })();
+</script>

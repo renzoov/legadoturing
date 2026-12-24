@@ -30,12 +30,12 @@ img { display: block; max-width: 100%; }
   -webkit-mask: var(--m); mask: var(--m);
 }
 
-/* La tarjeta de la portada se convierte en el retrato del perfil al cambiar de página */
-@view-transition { navigation: auto; }
-::view-transition-group(persona) { animation-duration: .45s; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+/* La foto pulsada se convierte en el retrato del perfil, y al revés al volver (components/Transicion.astro) */
+[data-persona] { view-transition-name: persona; }
+::view-transition-group(persona) { animation-duration: .5s; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+::view-transition-old(persona), ::view-transition-new(persona) { height: 100%; object-fit: cover; object-position: top; animation-duration: .5s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  @view-transition { navigation: none; }
 }

@@ -4,7 +4,7 @@ interface Props { g: Ganador; pronto?: boolean }
 const { g, pronto } = Astro.props;
 ---
 {g.cara
-  ? <img class="cara" src={g.cara.src} alt="" width={g.cara.width} height={g.cara.height} loading={pronto ? 'eager' : 'lazy'} decoding="async" />
+  ? <img class="cara" src={g.cara.src} alt="" width={g.cara.width} height={g.cara.height} loading={pronto ? 'eager' : 'lazy'} decoding={pronto ? 'sync' : 'async'} />
   : <span class="cara sin-foto" aria-hidden="true"><svg viewBox="0 0 100 100"><text x="50" y="64" text-anchor="middle">{g.iniciales}</text></svg></span>}
 <style is:global>
   .cara { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; }

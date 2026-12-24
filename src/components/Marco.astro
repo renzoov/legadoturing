@@ -1,6 +1,6 @@
 ---
 // Marco común de los perfiles: volver, las partes como paradas de un viaje, fuentes, avisar de un error y vecinos.
-// Los colores salen de --p-fondo, --p-texto, --p-acento, --p-sobre-acento y --p-suave, que define cada perfil.
+// Los colores salen de --p-fondo, --p-texto, --p-acento, --p-sobre-acento y --p-suave, que define cada perfil. El retrato principal lleva data-persona para la transición.
 import Logo from './Logo.astro'; import Cara from './Cara.astro'; import { ganadores, type Ganador } from '../data/ganadores'; import { reportarPerfil } from '../data/sitio';
 interface Props { g: Ganador; partes?: { id: string; titulo: string }[] }
 const { g, partes = [] } = Astro.props, ant = ganadores[g.i - 1], sig = ganadores[g.i + 1];
