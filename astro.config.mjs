@@ -28,6 +28,9 @@ const bocetos = {
       injectRoute({ pattern: '/bocetos/404/ver', entrypoint: './src/bocetos/404-ver.astro' });
       injectRoute({ pattern: '/bocetos/fondo', entrypoint: './src/bocetos/fondo.astro' });
       injectRoute({ pattern: '/bocetos/fondo/ver', entrypoint: './src/bocetos/fondo-ver.astro' });
+      // Bocetos de perfiles: /bocetos/knuth y /bocetos/knuth/1 a 10
+      injectRoute({ pattern: '/bocetos/knuth', entrypoint: './src/bocetos/knuth/indice.astro' });
+      for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/knuth/${n}`, entrypoint: `./src/bocetos/knuth/${String(n).padStart(2, '0')}.astro` });
       for (const f of readdirSync('./src/bocetos/portada')) {
         const n = f.replace('.astro', '');
         injectRoute({ pattern: `/bocetos/portada/${n}`, entrypoint: `./src/bocetos/portada/${f}` });
@@ -48,6 +51,9 @@ export default defineConfig({
     { provider: fontProviders.google(), name: 'Chakra Petch', cssVariable: '--letra-titulo', weights: [700], styles: ['normal'], subsets: ['latin'] },
     { provider: fontProviders.google(), name: 'IBM Plex Sans', cssVariable: '--letra-texto', weights: ['400 700'], styles: ['normal'], subsets: ['latin'] },
     { provider: fontProviders.google(), name: 'Reenie Beanie', cssVariable: '--letra-mano', weights: [400], styles: ['normal'], subsets: ['latin'] },
+    // Perfil de Donald Knuth
+    { provider: fontProviders.google(), name: 'Cormorant Infant', cssVariable: '--letra-knuth-titulo', weights: [500], styles: ['normal', 'italic'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Crimson Pro', cssVariable: '--letra-knuth-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
   ],
   devToolbar: { enabled: false },
   integrations: [bocetos],

@@ -1,0 +1,8 @@
+---
+// Una foto de la historia. Cada parte tiene dos: la principal (orden 0) y otra (orden 1).
+import fotos from './fotos.json';
+const { i, n = 0 } = Astro.props as { i: number; n?: number };
+const archivos = import.meta.glob<{ default: ImageMetadata }>('../../assets/knuth/fotos/*.webp', { eager: true });
+const f = fotos.find((x) => x.parte === i && x.orden === n)!, img = archivos[`../../assets/knuth/fotos/${f.archivo}.webp`].default;
+---
+<figure class:list={['fk', `f-${f.archivo}`, n ? 'otra-f' : 'prin', img.height > img.width && 'alta']}><div class="marco-f"><img src={img.src} width={img.width} height={img.height} alt={f.alt} loading="lazy" /></div><figcaption>{f.pie}</figcaption></figure>

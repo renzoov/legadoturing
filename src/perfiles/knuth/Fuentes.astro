@@ -1,0 +1,19 @@
+---
+// De dónde sale cada parte. El detalle, dato por dato, está en investigacion/donald-knuth.md
+const w = 'https://www-cs-faculty.stanford.edu/~knuth/';
+const fuentes = [
+  ['Entrevista del Computer History Museum, 2007', 'https://archive.computerhistory.org/resources/access/text/2013/05/102658053-05-01-acc.pdf', 'infancia, estudios, carrera, el aporte y TeX, contados por él'],
+  ['Su currículum', `${w}vita.pdf`, 'fechas, cargos, premios y publicaciones'],
+  ['Su discurso del Premio Turing, 1974', 'https://www.cs.tufts.edu/~nr/cs257/archive/don-knuth/as-an-art.pdf', 'el motivo del premio'],
+  ['«The Letter S», 1980', 'https://www.gwern.net/doc/design/typography/1980-knuth.pdf', 'los tres días y tres noches de la S'],
+  ['Su web: los libros', `${w}taocp.html`, 'tomos publicados y cheques'],
+  ['Su web: el correo', `${w}email.html`, 'por qué no lo usa'],
+  ['Su web: el órgano', `${w}organ.html`, 'los 812 tubos'],
+  ['Su web: preguntas frecuentes', `${w}faq.html`, 'el aviso sobre el código y los cheques'],
+  ['MacTutor, Universidad de St Andrews', 'https://mathshistory.st-andrews.ac.uk/Biographies/Knuth/', 'fechas de los tomos'],
+  ['Documento técnico de Chrome, 2023', 'https://www.gwern.net/doc/cs/css/2024-ishii.pdf', 'el reparto de líneas en el navegador'],
+  ['arXiv', 'https://info.arxiv.org/help/faq/whytex.html', 'por qué recomienda TeX'],
+];
+---
+<details class="cred"><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map(([t, u, q]) => <li><a href={u} target="_blank" rel="noopener">{t}</a>: {q}.</li>)}</ul></details>
+<style>.cred { max-width: 60em; } summary { min-height: 44px; font-weight: 700; cursor: pointer; } ul { display: grid; gap: 6px; font-size: .9em; margin-bottom: 16px; } a { text-decoration: underline; }</style>

@@ -1,0 +1,29 @@
+---
+// 2. El taller de letras: ocho partes, ocho letras (D O N K N U T H), con los puntos reales de su tipografía.
+import Base from '../../../layouts/Base.astro'; import Marco from '../../../components/Marco.astro'; import Pie from '../../../components/Pie.astro'; import LetraS from '../../../perfiles/knuth/LetraS.astro'; import Busqueda from '../../../perfiles/knuth/Busqueda.astro'; import { LEMA, SECCIONES } from '../../../perfiles/knuth/texto'; import { por } from '../../../data/ganadores'; import joven from '../../../assets/knuth/knuth-1965.webp'; import mayor from '../../../assets/knuth/knuth-2011.webp'; import '../letras.css';
+const g = por('Donald Knuth');
+import letras from '../../../assets/knuth/letras.json';
+const ocho = [...'DONKNUTH'] as (keyof typeof letras)[];
+---
+<Base titulo="Donald Knuth" noindex><div class="taller">
+  <Marco g={g}>
+    <section class="mesa" data-entrada><div class="quien"><p class="ano">Premio Turing 1974</p><h1>Donald Knuth</h1><p class="lema" set:html={LEMA} /></div><div class="grande"><LetraS /></div><img class="cara1" data-persona src={joven.src} width={joven.width} height={joven.height} alt="Donald Knuth escribiendo en una pizarra en 1965" /></section>
+    {SECCIONES.map((s, i) => { const L = letras[ocho[i]]; return <section id={s.id} class="parte-l">
+      <div class="plano" aria-hidden="true"><svg viewBox={`-60 -770 ${L.w + 120} 880`}><g transform="scale(1 -1)"><path class="rg" d={`M-60 0H${L.w + 60}M-60 686H${L.w + 60}M${L.caja[0]} -100V760M${L.caja[2]} -100V760`} /><path class="tinta" d={L.d} /><path class="borde" d={L.d} pathLength="1" />{L.fuera.map(([x, y]) => <circle cx={x} cy={y} r="7" />)}{L.en.map(([x, y]) => <rect x={x - 7} y={y - 7} width="14" height="14" />)}</g><text x="-52" y="-698">686</text><text x="-52" y="-12">0</text><text x={L.caja[2] + 6} y="84">{L.caja[2]}</text></svg></div>
+      <div class="tx"><h2>{s.titulo}</h2>{s.bloques.map((b, j) => <Fragment><div class="b" set:html={b} />{i === 3 && j === 0 && <div class="caja"><Busqueda /></div>}{i === 4 && j === 2 && <div class="caja"><LetraS /></div>}</Fragment>)}</div></section>; })}
+  </Marco></div><div class="zona-pie"><Pie /></div></Base>
+<script>
+  import { gsap, quieto } from '../../../lib/movimiento';
+  if (!quieto) document.querySelectorAll('.parte-l').forEach((s) => { const t = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top 75%', end: 'top 5%', scrub: 0.4 } }); t.fromTo(s.querySelector('.borde'), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1 }).from(s.querySelectorAll('rect, circle'), { scale: 0, transformOrigin: 'center', stagger: 0.01, duration: 0.3 }, 0.3).from(s.querySelector('.tinta'), { opacity: 0, duration: 0.5 }, 0.8); });
+</script>
+<style is:global>
+  .taller { --am: #ffc81f; --p-fondo: #ffc81f; --p-texto: #101010; --p-acento: #1438d6; --p-sobre-acento: #fff; --p-suave: #fff; --p-titulo: 'CMU Sans', sans-serif; --s-tinta: #101010; --s-papel: #ffc81f; --s-punto: #1438d6; --s-guia: rgb(16 16 16 / .45); background: var(--am); color: #101010; }
+  .taller main { font: 400 clamp(18px, 1.3vw, 24px)/1.45 'CMU Sans', sans-serif; } .taller h1, .taller h2 { font-family: 'CMU Sans', sans-serif; letter-spacing: -.03em; }
+  .mesa { min-height: calc(100vh - 74px); display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); grid-template-rows: 1fr auto; gap: 0 3vw; padding: 20px clamp(16px, 3.4vw, 64px) 24px; } .quien { align-self: center; } .mesa h1 { font-size: clamp(52px, 7.4vw, 150px); line-height: .86; } .mesa .ano { font-weight: 700; } .mesa .lema { max-width: 27em; margin-top: 18px; } .grande { grid-row: 1 / 3; grid-column: 2; align-self: center; } .grande .letra-s svg { max-height: min(calc(100vh - 330px), 640px); } .grande .mandos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; } .grande .modelos, .grande .aviso { grid-column: 1 / -1; }
+  .cara1 { width: min(100%, 340px); height: 190px; object-fit: cover; object-position: 20% 20%; filter: contrast(1.3); mix-blend-mode: multiply; }
+  .parte-l { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); border-top: 3px solid #101010; } .plano { position: sticky; top: var(--alto); height: calc(100vh - var(--alto)); display: grid; place-items: center; padding: 14px; border-right: 3px solid #101010; } .plano svg { width: 100%; height: 100%; } .plano .tinta { fill: #101010; } .plano .borde { fill: none; stroke: #1438d6; stroke-width: 4; } .plano .rg { stroke: rgb(16 16 16 / .45); stroke-width: 1.6; stroke-dasharray: 8 7; fill: none; } .plano rect { fill: #1438d6; stroke: var(--am); stroke-width: 2.5; } .plano circle { fill: var(--am); stroke: #1438d6; stroke-width: 3.5; } .plano text { font: 700 21px 'CMU Sans'; fill: #1438d6; }
+  .parte-l:nth-of-type(odd) { background: #fff; --am: #fff; --s-papel: #fff; }
+  .tx { padding: clamp(34px, 6vh, 80px) clamp(18px, 3.6vw, 70px); max-width: 45em; } .tx h2 { font-size: clamp(32px, 3.3vw, 62px); line-height: 1; margin-bottom: .6em; } .tx p + p, .tx .b + .b { margin-top: .95em; } .tx ul { margin-top: .6em; } .tx li { padding-left: 1.2em; position: relative; margin-bottom: .6em; } .tx li::before { content: ''; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; background: #1438d6; } .tx a { text-decoration: underline; } .caja { border: 3px solid #101010; padding: 18px; margin: 1.3em 0; }
+  .taller .final { background: #ffc81f; } .taller + .zona-pie { background: var(--fondo); color: #fff; overflow: hidden; }
+  @media (max-width: 860px) { .mesa { display: flex; flex-direction: column; gap: 14px; } .quien { align-self: start; } .grande { width: 100%; } .grande .mandos { grid-template-columns: 1fr; } .grande .letra-s svg { max-height: 40vh; } .cara1 { width: 100%; height: 220px; } .parte-l { grid-template-columns: 1fr; } .plano { position: static; height: 46vh; border-right: 0; } .tx { padding-top: 6px; } }
+</style>

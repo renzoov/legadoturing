@@ -1,0 +1,9 @@
+<div class="busq"><label>Nombres en la lista <b class="n">1.000.000</b><input type="range" min="1" max="9" step="0.01" value="6" aria-label="Nombres en la lista" /></label>
+  <dl><div><dt>Uno por uno, como mucho</dt><dd class="uno">1.000.000 pasos</dd><dd class="tira"><i></i></dd></div><div><dt>Partiendo por la mitad</dt><dd class="dos">20 pasos</dd><dd class="tira"><i class="m"></i></dd></div></dl></div>
+<script>
+  document.querySelectorAll<HTMLElement>('.busq').forEach((c) => { const $ = (s: string) => c.querySelector<HTMLElement>(s)!, i = c.querySelector('input')!, f = (x: number) => x.toLocaleString('es', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+    const p = () => { const e = 10 ** Math.floor(+i.value), n = Math.max(10, Math.round(10 ** +i.value / e) * e), k = Math.ceil(Math.log2(n + 1)); $('.n').textContent = f(n); $('.uno').textContent = `${f(n)} pasos`; $('.dos').textContent = `${k} pasos`; $('.m').style.width = `max(2px, ${(k / n) * 100}%)`; i.setAttribute('aria-valuetext', f(n)); }; i.addEventListener('input', p); p(); });
+</script>
+<style is:global>
+  .busq label { display: block; } .busq input { display: block; width: 100%; min-height: 34px; accent-color: var(--s-punto); } .busq dl { margin: 8px 0 0; display: grid; gap: 12px; } .busq dd { margin: 0; font-weight: 700; font-size: 1.35em; line-height: 1.2; font-variant-numeric: tabular-nums; } .busq .tira { height: 12px; } .busq i { display: block; height: 100%; background: var(--s-tinta); } .busq i.m { background: var(--s-punto); }
+</style>

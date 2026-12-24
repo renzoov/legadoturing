@@ -1,0 +1,28 @@
+---
+import { MODELOS, letraS } from './letra';
+const L = letraS(MODELOS.Libro), mandos = [['grosor', 'Grosor', 30, 260, 1], ['fino', 'Trazo fino', 10, 130, 1], ['ancho', 'Anchura', 300, 700, 1], ['curva', 'Curva', 0.4, 1, 0.01], ['inclina', 'Inclinación', -14, 22, 1], ['remate', 'Remate', 0, 1.2, 0.01]] as const;
+---
+<div class="letra-s"><svg viewBox="60 60 880 880" role="img" aria-label="Letra S que cambia con los controles"><path class="guia" d="M60 130H940M60 488H940M60 870H940" /><path class="forma" d={L.d} /><path class="forma rem" d={L.remates} /><path class="eje" d={L.eje} /><g class="tir"></g><g class="pts"></g></svg>
+  <div class="mandos">{mandos.map(([k, t, a, b, p]) => <label><span>{t}</span><input type="range" name={k} min={a} max={b} step={p} value={MODELOS.Libro[k]} /><output>{MODELOS.Libro[k]}</output></label>)}
+    <div class="modelos" role="group" aria-label="Modelos">{Object.keys(MODELOS).map((m) => <button type="button" data-m={m}>{m}</button>)}</div>
+    <p class="aviso">METAFONT llegó después del premio. No se lo dieron por esto.</p></div></div>
+<script>
+  import { gsap, quieto } from '../../lib/movimiento'; import { letraS, MODELOS, type Medidas } from './letra';
+  document.querySelectorAll<HTMLElement>('.letra-s').forEach((c) => {
+    const $ = (s: string) => c.querySelector(s)!, ins = [...c.querySelectorAll('input')], m: Medidas = { ...MODELOS.Libro };
+    const pinta = () => { const L = letraS(m); $('.forma').setAttribute('d', L.d); $('.rem').setAttribute('d', L.remates); $('.eje').setAttribute('d', L.eje);
+      $('.pts').innerHTML = L.puntos.map(([x, y]) => `<rect x="${x - 9}" y="${y - 9}" width="18" height="18"/>`).join(''); $('.tir').innerHTML = L.tiradores.map(([a, b]) => `<path d="M${a}L${b}"/><circle cx="${b[0]}" cy="${b[1]}" r="8"/>`).join('');
+      ins.forEach((i) => { const v = m[i.name as keyof Medidas]; i.value = String(v); i.nextElementSibling!.textContent = Number(v.toFixed(2)).toLocaleString('es'); }); };
+    ins.forEach((i) => i.addEventListener('input', () => { gsap.killTweensOf(m); m[i.name as keyof Medidas] = +i.value; pinta(); }));
+    const ir = (d: Medidas, t = 0.8) => { gsap.killTweensOf(m); if (quieto) { Object.assign(m, d); pinta(); } else gsap.to(m, { ...d, duration: t, ease: 'power3.inOut', onUpdate: pinta }); };
+    c.querySelectorAll<HTMLElement>('[data-m]').forEach((b) => b.addEventListener('click', () => ir(MODELOS[b.dataset.m!])));
+    pinta(); if (!quieto && c.closest('[data-entrada]')) { Object.assign(m, MODELOS.Pantalla); pinta(); ir(MODELOS.Titular, 1.6); }
+  });
+</script>
+<style is:global>
+  .letra-s { container-type: inline-size; } .letra-s svg { display: block; width: 100%; max-height: min(48vh, 560px); } .letra-s .forma { fill: var(--s-tinta); } .letra-s .guia { stroke: var(--s-guia); stroke-width: 2; stroke-dasharray: 10 8; }
+  .letra-s .eje { fill: none; stroke: var(--s-punto); stroke-width: 3; } .letra-s .tir path { stroke: var(--s-punto); stroke-width: 2; } .letra-s .tir circle { fill: var(--s-papel); stroke: var(--s-punto); stroke-width: 3; } .letra-s .pts rect { fill: var(--s-punto); }
+  .letra-s label { display: grid; grid-template-columns: 96px minmax(0, 1fr) 44px; align-items: center; gap: 10px; min-height: 34px; } .letra-s input { width: 100%; accent-color: var(--s-punto); min-height: 30px; } .letra-s output { text-align: right; font-variant-numeric: tabular-nums; }
+  @container (min-width: 460px) { .letra-s .mandos { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; } .letra-s label { grid-template-columns: max(84px, 5em) minmax(0, 1fr) max(38px, 2em); gap: 8px; } .letra-s .modelos, .letra-s .aviso { grid-column: 1 / -1; } }
+  .modelos { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; } .modelos button { background: none; border: 1.5px solid currentColor; padding: 6px 11px; min-height: 38px; } .modelos button:hover { background: var(--s-tinta); color: var(--s-papel); } .letra-s .aviso { font-size: .88em; margin: 0; text-indent: 0 !important; }
+</style>
