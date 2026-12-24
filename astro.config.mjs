@@ -35,6 +35,8 @@ const bocetos = {
       for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/knuth/${n}`, entrypoint: `./src/bocetos/knuth/${String(n).padStart(2, '0')}.astro` });
       injectRoute({ pattern: '/bocetos/ken', entrypoint: './src/bocetos/ken/indice.astro' });
       for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/ken/${n}`, entrypoint: `./src/bocetos/ken/${String(n).padStart(2, '0')}.astro` });
+      injectRoute({ pattern: '/bocetos/ritchie', entrypoint: './src/bocetos/ritchie/indice.astro' });
+      for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/ritchie/${n}`, entrypoint: `./src/bocetos/ritchie/${String(n).padStart(2, '0')}.astro` });
       for (const f of readdirSync('./src/bocetos/portada')) {
         const n = f.replace('.astro', '');
         injectRoute({ pattern: `/bocetos/portada/${n}`, entrypoint: `./src/bocetos/portada/${f}` });
@@ -62,6 +64,9 @@ export default defineConfig({
     { provider: fontProviders.google(), name: 'Yeseva One', cssVariable: '--letra-ken-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
     { provider: fontProviders.google(), name: 'Lora', cssVariable: '--letra-ken-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
     { provider: fontProviders.google(), name: 'Courier Prime', cssVariable: '--letra-ken-codigo', weights: [400, 700], styles: ['normal'], subsets: ['latin'] },
+    // Perfil de Dennis Ritchie (el código usa la misma letra que Ken)
+    { provider: fontProviders.google(), name: 'Gloock', cssVariable: '--letra-ritchie-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Literata', cssVariable: '--letra-ritchie-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
   ],
   devToolbar: { enabled: false },
   integrations: [bocetos],

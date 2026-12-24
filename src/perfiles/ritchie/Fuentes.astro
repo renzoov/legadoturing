@@ -1,0 +1,22 @@
+---
+// De dónde sale cada parte. El detalle, dato por dato, está en investigacion/dennis-ritchie.md
+const fuentes = [
+  ["Su biografía en Bell Labs", "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/bigbio1st.html", "su vida y su trabajo, escritos por él"],
+  ["«The Development of the C Language»", "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html", "cómo B se convirtió en C"],
+  ["«Labscam»", "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/labscam.html", "la broma con Penn y Teller, contada por él"],
+  ["«The Evolution of the Unix Time-sharing System»", "https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html", "los comienzos de Unix"],
+  ["Entrevista con Michael Mahoney, Princeton", "https://ftp.math.utah.edu/pub/mirrors/minnie.tuhs.org/UA_Documentation/OralHistory/transcripts/ritchie.htm", "sus años en Bell"],
+  ["La web de sus hermanos: Harvard", "https://dmrthesis.net/college-years/", "la universidad, las tarjetas y los discos"],
+  ["La web de sus hermanos: el posgrado", "https://dmrthesis.net/grad-school-years/", "la tesis y Spacewar"],
+  ["La web de sus hermanos: la vuelta a casa", "https://dmrthesis.net/moving-home-starting-work/", "el ático, el sótano y su horario"],
+  ["Computer History Museum, 2020", "https://computerhistory.org/blog/discovering-dennis-ritchies-lost-dissertation/", "la tesis perdida"],
+  ["Homenaje de Brian Kernighan", "https://www.cs.princeton.edu/~bwk/dmr.html", "el libro, los premios y cómo era"],
+  ["Discurso de Doug McIlroy, 2011", "http://www.cs.dartmouth.edu/~doug/dmr.pdf", "el manual de Unix y su apartado de fallos"],
+  ["The New York Times, 2011", "https://cse.sc.edu/~mgv/csce330f16/ritchieObitNYT20111013.pdf", "su muerte y la cita sobre las bombas"],
+  ["The Harvard Crimson, 2013", "https://www.thecrimson.com/article/2013/5/27/the_dennis_ritchie_1963", "los congresos, la corbata y las ratas topo"],
+  ["Linux: el lenguaje del núcleo", "https://docs.kernel.org/process/programming-language.html", "Linux está escrito en C"],
+  ["Wikipedia: asteroide 294727", "https://en.wikipedia.org/wiki/294727_Dennisritchie", "el asteroide con su nombre"],
+];
+---
+<details class="cred"><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map(([t, u, q]) => <li><a href={u} target="_blank" rel="noopener">{t}</a>: {q}.</li>)}</ul></details>
+<style>.cred { max-width: 60em; } summary { min-height: 44px; font-weight: 700; cursor: pointer; } ul { display: grid; gap: 6px; font-size: .9em; margin-bottom: 16px; } a { text-decoration: underline; }</style>

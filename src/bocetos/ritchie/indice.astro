@@ -1,0 +1,16 @@
+---
+import Visor from '../comun/Visor.astro';
+const items = [
+  ['La tesis encuadernada', 'El libro que Harvard le pidió y que nunca mandó hacer. Elige la tela y cambian los lomos de toda la página.'],
+  ['El libro de horas', 'Su día empezaba a la una de la tarde y acababa a las cuatro de la madrugada. Mueve el reloj y cambia el cielo.'],
+  ['De B a C', 'Una muestra de tipos antigua: la B se abre y se convierte en C, el paso que dio Dennis.'],
+  ['Los circuitos de su padre', 'Los dibujos a tinta de los libros de circuitos. Cierra los interruptores y enciende la lámpara.'],
+  ['Las tarjetas perforadas', 'Las que llevaba a montones a la residencia. Escribe tu nombre y se perfora con el código real.'],
+  ['El cartel de magia', 'La broma al premio Nobel, como un cartel de teatro. Abre el telón y verás el truco.'],
+  ['El muestrario de corbatas', 'Le pidieron una foto con corbata y no quiso. Prueba telas y quítasela.'],
+  ['El diccionario', 'C está a medio camino entre las personas y la máquina. Elige una frase y mira cómo se traduce.'],
+  ['Los cimientos', 'Un corte del terreno: arriba, lo que usas; debajo, C sosteniéndolo.'],
+  ['La colonia', 'Una lámina de historia natural con su animal favorito para contar. Cada cámara es una parte de su vida.'],
+].map(([nombre, idea], i) => ({ nombre, idea, url: `/bocetos/ritchie/${i + 1}` }));
+---
+<Visor titulo="Dennis Ritchie" nota="Los diez llevan el texto completo aprobado, fotos con su color real en cada parte y dos piezas para tocar: los tipos de C y la traducción a la máquina." items={items} />

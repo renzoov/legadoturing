@@ -1,0 +1,16 @@
+---
+// Los tipos de C: los mismos ocho bits son una letra o un número según lo que digas que son. En B todo era igual.
+const tipos = [['b', 'En B', 'nada'], ['char', 'En C: char', 'una letra'], ['int', 'En C: int', 'un número']];
+---
+<div class="tipos"><p><b>Los mismos ocho bits, según lo que digas que son.</b> Enciende y apaga los bits.</p>
+  <div class="bits" role="group" aria-label="Bits">{[...'01000011'].map((b, k) => <button type="button" data-v={2 ** (7 - k)} aria-pressed={b === '1' ? 'true' : 'false'}>{b}</button>)}</div>
+  <dl role="status">{tipos.map(([k, t]) => <div><dt>{t}</dt><dd data-t={k}></dd></div>)}</dl></div>
+<script>
+  document.querySelectorAll<HTMLElement>('.tipos').forEach((c) => { const bs = [...c.querySelectorAll<HTMLButtonElement>('.bits button')], pon = (t: string, x: string) => { c.querySelector(`[data-t=${t}]`)!.textContent = x; };
+    const p = () => { const n = bs.reduce((s, b) => s + (b.getAttribute('aria-pressed') === 'true' ? +b.dataset.v! : 0), 0); pon('b', 'Solo bits: tú debes recordar qué significan'); pon('char', n > 32 && n < 127 ? `La letra o signo «${String.fromCharCode(n)}»` : n === 32 ? 'Un espacio' : 'Ninguna letra que se vea'); pon('int', `El número ${n}`); };
+    bs.forEach((b) => b.addEventListener('click', () => { const s = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(s)); b.textContent = s ? '1' : '0'; p(); })); p(); });
+</script>
+<style is:global>
+  .tipos, .tradu { border-block: 1px solid var(--s-tinta); padding: 18px 0; } .bits { display: grid; grid-template-columns: repeat(8, minmax(0, 56px)); gap: 5px; margin: 12px 0; } .bits button { font: 700 1.2em var(--letra-ken-codigo, 'Courier Prime'), monospace; min-height: 48px; padding: 0; border: 1px solid var(--s-tinta); background: none; color: inherit; cursor: pointer; } .bits [aria-pressed='true'] { background: var(--s-punto); color: #fff; border-color: var(--s-punto); }
+  .tipos dl { margin: 0; } .tipos dl div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 6px 0; border-top: 1px solid var(--s-guia); } .tipos dt { font-weight: 700; } .tipos dd { margin: 0; }
+</style>

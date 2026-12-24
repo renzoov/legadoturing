@@ -1,0 +1,12 @@
+---
+// La misma línea de C, traducida a dos máquinas. Las instrucciones son reales: PDP-11 (r2 = a, r3 = b) y ARM de 64 bits, la de casi todos los teléfonos.
+const lineas = [['a = a + b;', 'Suma b a lo que hay en a', 'add r3,r2', 'add w0, w0, w1'], ['a = b;', 'Copia b en a', 'mov r3,r2', 'mov w0, w1'], ['a = a - b;', 'Resta b a lo que hay en a', 'sub r3,r2', 'sub w0, w0, w1'], ['a = 0;', 'Pon a en cero', 'clr r2', 'mov w0, wzr']];
+---
+<div class="tradu"><p><b>Una línea de C, dos máquinas distintas.</b> Elige una.</p><div class="lins">{lineas.map((l, k) => <button type="button" aria-pressed={k ? 'false' : 'true'} data-l={l.join('|')}><code>{l[0]}</code></button>)}</div>
+  <p class="dice" role="status">{lineas[0][1]}.</p><div class="maqs"><p>Ordenador PDP-11, 1970<code>{lineas[0][2]}</code></p><p>Un teléfono de hoy<code>{lineas[0][3]}</code></p></div><p class="av">El premio fue por Unix. C fue la herramienta que lo hizo posible.</p></div>
+<script>
+  document.querySelectorAll<HTMLElement>('.tradu').forEach((c) => { const bs = [...c.querySelectorAll<HTMLButtonElement>('button')], ms = c.querySelectorAll('.maqs code'); bs.forEach((b) => b.addEventListener('click', () => { const [, d, p, a] = b.dataset.l!.split('|'); bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); c.querySelector('.dice')!.textContent = d + '.'; ms[0].textContent = p; ms[1].textContent = a; })); });
+</script>
+<style is:global>
+  main code { font-family: var(--letra-ken-codigo, 'Courier Prime'), monospace; } .lins { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .lins button { min-height: 46px; padding: 6px 14px; border: 1px solid var(--s-guia); background: none; color: inherit; cursor: pointer; font-size: 1.05em; } .lins button:hover { border-color: var(--s-tinta); } .lins [aria-pressed='true'] { background: var(--s-tinta); color: var(--s-papel); } .maqs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; } .maqs p { border-top: 2px solid var(--s-punto); padding-top: 8px; } .maqs code { display: block; font-size: 1.2em; font-weight: 700; } .av { font-style: italic; margin-top: 14px; font-size: max(16px, .92em); }
+</style>
