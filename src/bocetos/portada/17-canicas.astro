@@ -1,0 +1,64 @@
+---
+import Base from '../comun/Base.astro'; import Cara from '../comun/Cara.astro'; import { ganadores, decadas, temas, ESPECIES, QUE_ES } from '../comun/datos';
+const C = ['#ffd23f', '#ff7a5c', '#7be0ff', '#c4f06b', '#ff9fd0', '#c9adff', '#ffffff', '#ffb35c', '#5cf0b8', '#ffc2b0', '#9fb4ff', '#f6ef9a', '#ff6f91'];
+---
+<Base titulo="Las canicas" fuentes="family=Baloo+2:wght@500;600;700;800">
+  <section class="caja" id="ganadores">
+    <div class="intro"><h1>Un puñado de personas cambió tu mundo</h1><p>{QUE_ES}</p></div>
+    <div class="orden" role="group" aria-label="Ordenar"><button data-o="" aria-pressed="true">Mezcladas</button><button data-o="d" aria-pressed="false">Por década</button><button data-o="t" aria-pressed="false">Por tema</button></div>
+    <div class="cols" aria-hidden="true"></div>
+    {ganadores.map((g) => <a class="bola" draggable="false" href="#" data-g={g.slug} data-d={decadas.findIndex((d) => d.decada === g.decada)} data-t={ESPECIES.get(g.tema)} style={`--c:${C[ESPECIES.get(g.tema)!]}`}><Cara g={g} /><span class="oculto">{g.nombre}, {g.ano}</span></a>)}
+    <p class="dato" id="dato" hidden></p>
+    <script type="application/json" id="info" set:html={JSON.stringify({ n: ganadores.map((g) => `${g.nombre}, ${g.ano}`), d: decadas.map((d) => String(d.decada)), t: temas.map((t) => t.tema) })} />
+  </section>
+</Base>
+<script>
+  import { quieto } from '../comun/recorrido';
+  const caja = document.querySelector<HTMLElement>('.caja')!, els = [...document.querySelectorAll<HTMLElement>('.bola')], info = JSON.parse(document.getElementById('info')!.textContent!), cols = document.querySelector('.cols')!, dato = document.getElementById('dato')!;
+  let W = 0, H = 0, orden = '', mano: any = null, movida = false;
+  const b = els.map((e, i) => ({ e, i, x: 0, y: 0, px: 0, py: 0, r: 30, gx: 0, gy: 0, x0: 0, x1: 0, y0: 0, y1: 0 }));
+  function medir() { W = caja.clientWidth; H = caja.clientHeight; metas(); }
+  function metas() {
+    const k = orden ? (info[orden] as string[]) : [], filas = W < 760 ? (orden === 't' ? 4 : 3) : orden === 't' ? 2 : 1, porF = Math.ceil(k.length / filas) || 1, top = W < 760 ? H * 0.36 : H * 0.36;
+    cols.innerHTML = ''; const cx = (i: number) => ((i % porF) + 0.5) * (W / porF), cy = (i: number) => top + (Math.floor(i / porF) + 0.5) * ((H - top) / filas);
+    k.forEach((t, i) => { const s = document.createElement('span'); s.textContent = t; s.style.left = `${cx(i)}px`; s.style.top = `${cy(i) - ((H - top) / filas) / 2}px`; s.style.width = `${W / porF - 8}px`; cols.append(s); });
+    const an = W / porF, al = (H - top) / filas, mezcla = Math.sqrt((W * H * 0.41) / (b.length * 3.6)), base = orden ? Math.min(mezcla, Math.sqrt((an * (al - 34) * 0.62) / (16 * 3.3))) : mezcla;
+    b.forEach((o) => {
+      o.r = base * (0.84 + ((o.i * 37) % 10) / 30); o.e.style.width = o.e.style.height = `${o.r * 2}px`;
+      const i = +(orden === 'd' ? o.e.dataset.d! : o.e.dataset.t!); o.gx = cx(i); o.gy = cy(i) + 14;
+      o.x0 = o.gx - an / 2 + 4 + o.r; o.x1 = o.gx + an / 2 - 4 - o.r; o.y0 = o.gy - 14 - al / 2 + 32 + o.r; o.y1 = o.gy - 14 + al / 2 - 4 - o.r;
+    });
+  }
+  medir(); b.forEach((o) => { o.x = o.px = 40 + ((o.i * 397) % 1000) / 1000 * (W - 80); o.y = o.py = -60 - o.i * 26; });
+  function paso() {
+    for (const o of b) { if (mano?.o === o) continue; let vx = (o.x - o.px) * 0.985, vy = (o.y - o.py) * 0.985; const m = o.r * 0.7; vx = Math.max(-m, Math.min(m, vx)); vy = Math.max(-m, Math.min(m, vy)); o.px = o.x; o.py = o.y; if (orden) { vx = vx * 0.86 + (o.gx - o.x) * 0.006; vy = vy * 0.86 + (o.gy - o.y) * 0.006; } else vy += 0.42; o.x += vx; o.y += vy; }
+    for (let k = 0; k < 5; k++) {
+      for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++) { const p = b[i], q = b[j], dx = q.x - p.x, dy = q.y - p.y, s = p.r + q.r + 1, d2 = dx * dx + dy * dy; if (d2 >= s * s || !d2) continue; const d = Math.sqrt(d2), f = ((s - d) / d) * 0.48; if (mano?.o !== p) { p.x -= dx * f; p.y -= dy * f; } if (mano?.o !== q) { q.x += dx * f; q.y += dy * f; } }
+      if (orden) for (const o of b) if (mano?.o !== o) { o.x += (Math.max(o.x0, Math.min(o.x1, o.x)) - o.x) * 0.2; o.y += (Math.max(o.y0, Math.min(o.y1, o.y)) - o.y) * 0.2; }
+      for (const o of b) { if (o.x < o.r) o.x = o.r; if (o.x > W - o.r) o.x = W - o.r; if (o.y > H - o.r) { o.y = H - o.r; o.px += (o.x - o.px) * 0.12; } }
+    }
+  }
+  const pintar = () => b.forEach((o) => { o.e.style.transform = `translate3d(${o.x - o.r}px,${o.y - o.r}px,0)`; });
+  let visible = true, ant = 0, acu = 0; new IntersectionObserver((e) => (visible = e[0].isIntersecting)).observe(caja);
+  const asentar = () => { for (let i = 0; i < 900; i++) paso(); pintar(); };
+  if (quieto) asentar(); else requestAnimationFrame(function f(t) { acu = Math.min(50, acu + t - (ant || t)); ant = t; if (visible) { while (acu >= 16) { paso(); acu -= 16; } pintar(); } requestAnimationFrame(f); });
+  addEventListener('resize', () => { medir(); if (quieto) asentar(); });
+  const os = [...document.querySelectorAll<HTMLElement>('[data-o]')]; os.forEach((x) => x.addEventListener('click', () => { orden = x.dataset.o!; os.forEach((y) => y.setAttribute('aria-pressed', String(y === x))); metas(); if (!orden && !quieto) b.forEach((o) => { o.py = o.y + 6 + (o.i % 5) * 3; o.px = o.x + ((o.i % 7) - 3) * 3; }); if (quieto) asentar(); }));
+  const pos = (e: PointerEvent) => { const r = caja.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  b.forEach((o) => {
+    o.e.addEventListener('pointerdown', (e) => { if (quieto || e.pointerType === 'touch') { movida = false; return; } const [x, y] = pos(e); mano = { o, x, y }; movida = false; o.e.setPointerCapture(e.pointerId); });
+    o.e.addEventListener('pointermove', (e) => { if (mano?.o !== o) return; const [x, y] = pos(e); if (Math.hypot(x - mano.x, y - mano.y) > 6) movida = true; o.px = o.x; o.py = o.y; o.x = x; o.y = Math.min(y, H - o.r); });
+    const soltar = () => { if (mano?.o === o) mano = null; }; o.e.addEventListener('pointerup', soltar); o.e.addEventListener('pointercancel', soltar);
+    o.e.addEventListener('click', (e) => { if (movida) { e.preventDefault(); e.stopPropagation(); movida = false; } });
+    ['pointerenter', 'focus'].forEach((t) => o.e.addEventListener(t, () => { dato.hidden = false; dato.textContent = info.n[o.i]; }));
+  });
+</script>
+<style is:global>
+  body { background: #00655f; color: #fff; font: 500 18px/1.4 'Baloo 2', sans-serif; } .menu { position: absolute; inset: 0 0 auto; }
+  .caja { position: relative; height: 100vh; min-height: 600px; overflow: hidden; padding: 60px clamp(16px,3vw,48px); } .intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 10px 48px; align-items: center; } h1 { font-size: clamp(34px,min(4.2vw,8.6vh),88px); line-height: .98; font-weight: 800; letter-spacing: -.025em; } .intro p { line-height: 1.35; }
+  .orden { display: flex; gap: 6px; margin-top: 12px; position: relative; z-index: 6; width: fit-content; } .orden button { border: 2px solid #fff; background: #00655f; border-radius: 99px; padding: 5px 16px 3px; font-weight: 600; } .orden [aria-pressed='true'] { background: #fff; color: #00453f; }
+  .bola { position: absolute; left: 0; top: 0; border-radius: 50%; border: clamp(4px,.4vw,8px) solid var(--c); background: var(--c); color: #00352f; touch-action: pan-y; user-select: none; cursor: grab; will-change: transform; } .bola .cara { height: 100%; border-radius: 50%; pointer-events: none; } .bola:is(:hover,:focus-visible) { z-index: 4; border-color: #fff; outline: 4px solid #fff; } .bola:active { cursor: grabbing; }
+  .cols span { position: absolute; translate: -50%; text-align: center; font-weight: 800; font-size: clamp(15px,1.5vw,28px); line-height: 1; } .dato { position: absolute; right: clamp(16px,3vw,48px); top: 152px; z-index: 6; background: #fff; color: #00352f; padding: 7px 16px 4px; border-radius: 99px; font-weight: 700; pointer-events: none; }
+  .aviso { background: #00403c; }
+  @media (max-width: 760px) { .intro { grid-template-columns: 1fr; } .intro p { font-size: 16px; } .orden button { font-size: 15px; padding-inline: 12px; } .dato { top: auto; bottom: 10px; } }
+</style>

@@ -1,0 +1,38 @@
+---
+interface Props { titulo: string; nota?: string; items: { nombre: string; idea: string; url: string }[] }
+const { titulo, nota, items } = Astro.props;
+---
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Bocetos · {titulo}</title></head>
+<body>
+  <aside><h1>{titulo}</h1><ol>{items.map((b, i) => <li><button data-u={b.url} data-idea={b.idea}><b>{i + 1}</b> {b.nombre}</button></li>)}</ol><p id="idea"></p>{nota && <p class="nota">{nota}</p>}
+    <p class="nota">Tandas: <a href="/bocetos">1. Portada</a>, <a href="/bocetos/logo">2. Logo</a>, <a href="/bocetos/letras">3. Tipografías</a>, <a href="/bocetos/colores">4. Colores</a>, <a href="/bocetos/pie">5. Pie y firma</a>, <a href="/bocetos/redes">6. Imagen en redes</a>, <a href="/bocetos/tarjeta">7. Tarjeta</a>, <a href="/bocetos/paso">8. Paso al perfil</a>, <a href="/bocetos/perfil">9. Perfil base</a>, <a href="/bocetos/buscador">10. Buscador</a>, <a href="/bocetos/404">11. Página 404</a></p></aside>
+  <section>
+    <div class="barra" role="group" aria-label="Pantalla"><button data-w="1366" data-h="640">Laptop pequeña</button><button data-w="1536" data-h="730">Laptop común</button><button data-w="1920" data-h="950">Monitor</button><button data-w="390" data-h="740">Móvil</button><a id="abrir" target="_blank">Abrir a tamaño real</a></div>
+    <div id="marco"><iframe id="vista" title="Boceto"></iframe></div>
+  </section>
+</body></html>
+<script>
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!, marco = $('#marco');
+  let vista = $<HTMLIFrameElement>('#vista');
+  const bs = [...document.querySelectorAll<HTMLElement>('[data-u]')], ws = [...document.querySelectorAll<HTMLElement>('[data-w]')];
+  const [h1, h2] = location.hash.slice(1).split('/'); let i = bs[+h1 - 1] ? +h1 - 1 : 0, k = Math.max(0, ws.findIndex((x) => x.dataset.w === h2)), puesto = '';
+  function pintar() {
+    const W = +ws[k].dataset.w!, H = +ws[k].dataset.h!, e = Math.min(1, marco.clientWidth / W, marco.clientHeight / H), url = bs[i].dataset.u!;
+    if (puesto !== url + k) { const n = vista.cloneNode() as HTMLIFrameElement; n.src = url; vista.replaceWith(n); vista = n; puesto = url + k; }
+    Object.assign(vista.style, { width: `${W}px`, height: `${H}px`, transform: `translateX(-50%) scale(${e})` });
+    bs.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i))); ws.forEach((x, j) => x.setAttribute('aria-pressed', String(j === k)));
+    $('#idea').textContent = bs[i].dataset.idea!; $<HTMLAnchorElement>('#abrir').href = url; history.replaceState(null, '', `#${i + 1}/${W}`);
+  }
+  bs.forEach((x, j) => x.addEventListener('click', () => { if (i === j) puesto = ''; i = j; pintar(); })); ws.forEach((x, j) => x.addEventListener('click', () => { k = j; pintar(); }));
+  addEventListener('resize', pintar); pintar();
+</script>
+<style is:global>
+  * { box-sizing: border-box; } body { margin: 0; height: 100vh; display: grid; grid-template-columns: 270px minmax(0,1fr); font: 15px/1.4 system-ui, sans-serif; background: #d5d8dc; color: #15181c; }
+  aside { background: #fff; padding: 20px 14px; overflow: auto; } h1 { font-size: 18px; margin: 0 8px 12px; } ol { list-style: none; margin: 0 0 14px; padding: 0; } a { color: inherit; }
+  button { font: inherit; border: 0; background: none; cursor: pointer; padding: 7px 8px; text-align: left; border-radius: 4px; color: inherit; } aside button { width: 100%; display: flex; } aside b { width: 26px; flex: none; }
+  button:hover { background: #e8ebee; } button[aria-pressed='true'] { background: #15181c; color: #fff; } aside p { margin: 0 8px 12px; } .nota { font-size: 13px; color: #555; }
+  section { display: grid; grid-template-rows: auto 1fr; padding: 10px 16px 16px; gap: 10px; min-width: 0; } .barra { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; } #abrir { margin-left: auto; }
+  #marco { position: relative; overflow: hidden; } iframe { position: absolute; left: 50%; top: 0; transform-origin: top center; border: 0; background: #fff; }
+  @media (max-width: 760px) { body { display: block; height: auto; } #marco { height: 80vh; } }
+</style>

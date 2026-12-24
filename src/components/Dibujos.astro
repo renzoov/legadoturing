@@ -1,0 +1,4 @@
+---
+import { DIBUJOS } from '../lib/dibujos';
+---
+<svg width="0" height="0" class="oculto" aria-hidden="true"><defs>{DIBUJOS.map((d, i) => <pattern id={`p${i}`} width="20" height="20" patternUnits="userSpaceOnUse"><path d={d} fill="none" stroke="#1a1f5e" stroke-width="1.6" /></pattern>)}</defs></svg>

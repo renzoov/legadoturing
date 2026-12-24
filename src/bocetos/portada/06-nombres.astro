@@ -1,0 +1,27 @@
+---
+import Base from '../comun/Base.astro'; import { ediciones, QUE_ES } from '../comun/datos';
+---
+<Base titulo="Los nombres" fuentes="family=Hanken+Grotesk:wght@400;500;600">
+  <section class="intro"><h1>Premio Turing</h1><p>{QUE_ES}</p></section>
+  <section class="parrafo" id="ganadores">
+    {ediciones.map(({ ano, gente }) => <span class="ed"><sup>{ano}</sup>{gente.map((g, i) => <><a href="#" data-g={g.slug} data-p={`${g.nombre}. ${g.aporte}`}>{g.cara && <img src={g.cara} alt="" loading="lazy" width="320" height="320" />}{g.apellido}</a>{i < gente.length - 1 ? ', ' : ' '}</>)}</span>)}
+  </section>
+  <p class="pie" id="pie" aria-live="polite">Pasa por un nombre para saber qué hizo.</p>
+</Base>
+<script>
+  import { gsap, ScrollTrigger, quieto } from '../comun/recorrido';
+  const pie = document.getElementById('pie')!, base = pie.textContent!, par = document.querySelector('.parrafo')!;
+  const ver = (e: Event) => { const a = (e.target as Element).closest<HTMLElement>('a'); par.classList.toggle('mirando', !!a); pie.textContent = a?.dataset.p ?? base; };
+  par.addEventListener('pointerover', ver); par.addEventListener('focusin', ver); par.addEventListener('pointerleave', () => { par.classList.remove('mirando'); pie.textContent = base; });
+  if (!quieto) { const im = gsap.utils.toArray<HTMLElement>('.parrafo img'); gsap.set(im, { width: 0 }); ScrollTrigger.batch(im, { start: 'top 96%', once: true, onEnter: (b) => gsap.to(b, { width: '1.25em', duration: 0.7, ease: 'power3.inOut', stagger: 0.06 }) }); }
+</script>
+<style is:global>
+  body { background: #fff; color: #0c0c0c; font: 400 17px/1.45 'Hanken Grotesk', sans-serif; }
+  .intro { display: flex; justify-content: space-between; align-items: end; gap: 16px 40px; padding: 10px clamp(16px,3vw,48px) 22px; } h1 { font-size: clamp(18px,1.4vw,26px); font-weight: 600; } .intro p { max-width: 62ch; font-size: clamp(17px,1.4vw,26px); line-height: 1.35; }
+  .parrafo { padding: 0 clamp(16px,3vw,48px) 90px; font-size: clamp(42px,6.9vw,150px); line-height: 1.02; letter-spacing: -.045em; font-weight: 500; } .parrafo a { transition: color .15s; white-space: nowrap; }
+  sup { font-size: 15px; letter-spacing: 0; font-weight: 600; vertical-align: baseline; position: relative; top: -2.6em; margin-right: 5px; color: #1b2bff; } @media (min-width: 1700px) { sup { font-size: 19px; top: -3em; } }
+  .parrafo img { display: inline-block; width: 1.25em; height: .7em; object-fit: cover; object-position: 50% 30%; border-radius: .35em; vertical-align: -.03em; margin-right: .09em; }
+  .mirando a { color: #c9c9c9; } .mirando a:is(:hover,:focus-visible) { color: #1b2bff; } .mirando sup { color: #bbb; }
+  .pie { position: sticky; bottom: 0; background: #1b2bff; color: #fff; padding: 13px clamp(16px,3vw,48px); font-size: 18px; font-weight: 500; }
+  @media (max-width: 760px) { .intro { display: grid; } sup { font-size: 12px; top: -1.8em; } }
+</style>

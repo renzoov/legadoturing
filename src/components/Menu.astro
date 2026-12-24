@@ -1,0 +1,19 @@
+---
+import Logo from './Logo.astro'; import { NAV } from '../data/sitio';
+const aqui = Astro.url.pathname.replace(/\.html$/, '');
+---
+<header class="menu"><a href="/" aria-label="Legado Turing, portada"><Logo /></a>
+  <nav class="ancho" aria-label="Principal">{NAV.map((n) => <a href={n.url} aria-current={n.url === aqui ? 'page' : undefined}>{n.texto}</a>)}</nav>
+  <details class="movil"><summary>Menú</summary><nav aria-label="Principal">{NAV.map((n) => <a href={n.url} aria-current={n.url === aqui ? 'page' : undefined}>{n.texto}</a>)}</nav></details>
+</header>
+<script>
+  const d = document.querySelector<HTMLDetailsElement>('.menu .movil')!;
+  d.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) d.open = false; });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary')!.focus(); } });
+</script>
+<style>
+  .menu { display: flex; justify-content: space-between; align-items: center; height: 56px; padding: 0 var(--borde); position: relative; z-index: 20; }
+  .ancho { display: flex; gap: 28px; } a:hover, [aria-current] { text-decoration: underline; text-underline-offset: 5px; } .ancho a { padding: 10px 0; }
+  .movil { display: none; } summary { padding: 10px 0; font-weight: 600; cursor: pointer; } .movil nav { position: absolute; right: 0; left: 0; top: 56px; background: var(--papel); color: var(--tinta); padding: 8px 0; } .movil nav a { display: block; padding: 12px var(--borde); font-size: 19px; }
+  @media (max-width: 720px) { .ancho { display: none; } .movil { display: block; } }
+</style>

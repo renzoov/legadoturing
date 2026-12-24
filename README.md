@@ -1,46 +1,24 @@
-# Astro Starter Kit: Basics
+# Legado Turing
+
+Las personas detrás de la tecnología que usas: una web sobre todos los ganadores del Premio Turing, con un perfil de diseño propio para cada una.
+
+Web independiente, sin relación con la ACM. Hecha con [Astro](https://astro.build) y [GSAP](https://gsap.com).
+
+## Trabajar en local
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # genera dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Los bocetos de diseño están en `/bocetos` y solo existen con `npm run dev`.
 
-## 🚀 Project Structure
+## Dónde está cada cosa
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/data/ganadores.json`: nombre, año, aporte, tema y foto (con autor, licencia y enlace) de cada persona.
+- `src/data/paises.json`: lugar de nacimiento, según Wikidata.
+- `src/data/sitio.ts`: dirección de la web y del repositorio.
+- `src/pages/`: portada, 404 y perfiles. `[slug].astro` es la página provisional de quien aún no tiene la suya.
+- `src/components/Marco.astro`: menú, fuentes y vecinos comunes a todos los perfiles.
+- `herramientas/`: scripts que traen los datos y las fotos.

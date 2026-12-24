@@ -1,0 +1,1064 @@
+[
+ {
+  "slug": "alan-perlis",
+  "nombre": "Alan Perlis",
+  "ano": 1966,
+  "aporte": "Técnicas de programación y compiladores",
+  "tema": "Lenguajes",
+  "foto": null
+ },
+ {
+  "slug": "maurice-wilkes",
+  "nombre": "Maurice Wilkes",
+  "ano": 1967,
+  "aporte": "EDSAC y las bibliotecas de programas",
+  "tema": "Hardware",
+  "foto": {
+   "archivo": "Maurice_Vincent_Wilkes_1980_(3,_cropped).jpg",
+   "autor": "Unknown authorUnknown author",
+   "licencia": "CC BY 2.0 uk",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Maurice_Vincent_Wilkes_1980_(3,_cropped).jpg",
+   "local": "maurice-wilkes.jpg"
+  }
+ },
+ {
+  "slug": "richard-hamming",
+  "nombre": "Richard Hamming",
+  "ano": 1968,
+  "aporte": "Códigos que detectan y corrigen errores",
+  "tema": "Teoría",
+  "foto": null
+ },
+ {
+  "slug": "marvin-minsky",
+  "nombre": "Marvin Minsky",
+  "ano": 1969,
+  "aporte": "Impulsar la inteligencia artificial",
+  "tema": "IA",
+  "foto": {
+   "archivo": "Marvin_Minsky_at_OLPCb_(3x4_cropped).jpg",
+   "autor": "The original uploader was Sethwoodworth at English Wikipedia.",
+   "licencia": "CC BY 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Marvin_Minsky_at_OLPCb_(3x4_cropped).jpg",
+   "local": "marvin-minsky.jpg"
+  }
+ },
+ {
+  "slug": "james-h-wilkinson",
+  "nombre": "James H. Wilkinson",
+  "ano": 1970,
+  "aporte": "Análisis numérico y errores de cálculo",
+  "tema": "Cálculo numérico",
+  "foto": null
+ },
+ {
+  "slug": "john-mccarthy",
+  "nombre": "John McCarthy",
+  "ano": 1971,
+  "aporte": "Inteligencia artificial",
+  "tema": "IA",
+  "foto": {
+   "archivo": "John_McCarthy_Stanford.jpg",
+   "autor": "\"null0\"",
+   "licencia": "CC BY-SA 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg",
+   "local": "john-mccarthy.jpg"
+  }
+ },
+ {
+  "slug": "edsger-w-dijkstra",
+  "nombre": "Edsger W. Dijkstra",
+  "ano": 1972,
+  "aporte": "Programar de forma correcta y rigurosa",
+  "tema": "Lenguajes",
+  "foto": {
+   "archivo": "Edsger_Wybe_Dijkstra.jpg",
+   "autor": "Hamilton Richards",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg",
+   "local": "edsger-w-dijkstra.jpg"
+  }
+ },
+ {
+  "slug": "charles-bachman",
+  "nombre": "Charles Bachman",
+  "ano": 1973,
+  "aporte": "Tecnología de bases de datos",
+  "tema": "Bases de datos",
+  "foto": {
+   "archivo": "Charles_Bachman_2012.jpg",
+   "autor": "Hamilton_and_Bachman_at_ACM_Turing_Centenary_Celebration.jpg: Dennis Hamilton derivative work: YMS",
+   "licencia": "CC BY 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Charles_Bachman_2012.jpg",
+   "local": "charles-bachman.jpg"
+  }
+ },
+ {
+  "slug": "donald-knuth",
+  "nombre": "Donald Knuth",
+  "ano": 1974,
+  "aporte": "Análisis de algoritmos y sus libros",
+  "tema": "Algoritmos",
+  "foto": {
+   "archivo": "Donald_Ervin_Knuth_(cropped).jpg",
+   "autor": "Alex Handy",
+   "licencia": "CC BY-SA 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Donald_Ervin_Knuth_(cropped).jpg",
+   "local": "donald-knuth.jpg"
+  }
+ },
+ {
+  "slug": "allen-newell",
+  "nombre": "Allen Newell",
+  "ano": 1975,
+  "aporte": "IA y psicología del pensamiento",
+  "tema": "IA",
+  "foto": null
+ },
+ {
+  "slug": "herbert-a-simon",
+  "nombre": "Herbert A. Simon",
+  "ano": 1975,
+  "aporte": "IA y psicología del pensamiento",
+  "tema": "IA",
+  "foto": {
+   "archivo": "Herbert_Simon,_RIT_NandE_Vol13Num11_1981_Mar19_Complete.jpg",
+   "autor": "Rochester Institute of Technology",
+   "licencia": "Public domain",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Herbert_Simon,_RIT_NandE_Vol13Num11_1981_Mar19_Complete.jpg",
+   "local": "herbert-a-simon.jpg"
+  }
+ },
+ {
+  "slug": "michael-o-rabin",
+  "nombre": "Michael O. Rabin",
+  "ano": 1976,
+  "aporte": "Máquinas no deterministas",
+  "tema": "Teoría",
+  "foto": {
+   "archivo": "M_O_Rabin.jpg",
+   "autor": "Konrad Jacobs, Erlangen, Copyright is MFO",
+   "licencia": "CC BY-SA 2.0 de",
+   "enlace": "https://commons.wikimedia.org/wiki/File:M_O_Rabin.jpg",
+   "local": "michael-o-rabin.jpg"
+  }
+ },
+ {
+  "slug": "dana-scott",
+  "nombre": "Dana Scott",
+  "ano": 1976,
+  "aporte": "Máquinas no deterministas",
+  "tema": "Teoría",
+  "foto": {
+   "archivo": "Dana_Scott_in_2026.jpg",
+   "autor": "Logos Semantikos",
+   "licencia": "CC0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Dana_Scott_in_2026.jpg",
+   "local": "dana-scott.jpg"
+  }
+ },
+ {
+  "slug": "john-backus",
+  "nombre": "John Backus",
+  "ano": 1977,
+  "aporte": "FORTRAN y cómo describir lenguajes",
+  "tema": "Lenguajes",
+  "foto": {
+   "archivo": "John_Backus_2.jpg",
+   "autor": "PIerre.Lescanne",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:John_Backus_2.jpg",
+   "local": "john-backus.jpg"
+  }
+ },
+ {
+  "slug": "robert-w-floyd",
+  "nombre": "Robert W. Floyd",
+  "ano": 1978,
+  "aporte": "Software fiable y verificación",
+  "tema": "Lenguajes",
+  "foto": null
+ },
+ {
+  "slug": "kenneth-e-iverson",
+  "nombre": "Kenneth E. Iverson",
+  "ano": 1979,
+  "aporte": "APL y su notación matemática",
+  "tema": "Lenguajes",
+  "foto": {
+   "archivo": "KEI_with_ATW_NY_Aug_1989_(cropped)_-_Ken_Iverson.png",
+   "autor": "Rob Hodgkinson",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:KEI_with_ATW_NY_Aug_1989_(cropped)_-_Ken_Iverson.png",
+   "local": "kenneth-e-iverson.png"
+  }
+ },
+ {
+  "slug": "tony-hoare",
+  "nombre": "Tony Hoare",
+  "ano": 1980,
+  "aporte": "Definición y diseño de lenguajes",
+  "tema": "Lenguajes",
+  "foto": {
+   "archivo": "Sir_Tony_Hoare_IMG_5125.jpg",
+   "autor": "Rama",
+   "licencia": "CC BY-SA 2.0 fr",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Sir_Tony_Hoare_IMG_5125.jpg",
+   "local": "tony-hoare.jpg"
+  }
+ },
+ {
+  "slug": "edgar-f-codd",
+  "nombre": "Edgar F. Codd",
+  "ano": 1981,
+  "aporte": "Teoría y práctica de las bases de datos",
+  "tema": "Bases de datos",
+  "foto": null
+ },
+ {
+  "slug": "stephen-cook",
+  "nombre": "Stephen Cook",
+  "ano": 1982,
+  "aporte": "Complejidad y NP-completitud",
+  "tema": "Teoría",
+  "foto": {
+   "archivo": "Prof.Cook.jpg",
+   "autor": "Jiří Janíček Pokud hodláte některou z mých fotografií použít mimo Wikipedii, budu rád, když mi o tom dáte vědět, a to např. prostřednictvím tohoto e-mailu. Děkuji. If you are going to use a photograph of mine outside of Wikipedia, I would appreciate, if you let me know about that, e.g. using this e-mail. Thank you.",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Prof.Cook.jpg",
+   "local": "stephen-cook.jpg"
+  }
+ },
+ {
+  "slug": "dennis-ritchie",
+  "nombre": "Dennis Ritchie",
+  "ano": 1983,
+  "aporte": "UNIX",
+  "tema": "Sistemas",
+  "foto": {
+   "archivo": "Dennis_Ritchie_2011.jpg",
+   "autor": "Denise Panyik-Dale",
+   "licencia": "CC BY 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_2011.jpg",
+   "local": "dennis-ritchie.jpg"
+  }
+ },
+ {
+  "slug": "ken-thompson",
+  "nombre": "Ken Thompson",
+  "ano": 1983,
+  "aporte": "UNIX",
+  "tema": "Sistemas",
+  "foto": {
+   "archivo": "Ken_Thompson,_2019.jpg",
+   "autor": "A.C.Diller",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg",
+   "local": "ken-thompson.jpg"
+  }
+ },
+ {
+  "slug": "niklaus-wirth",
+  "nombre": "Niklaus Wirth",
+  "ano": 1984,
+  "aporte": "Pascal, Modula y otros lenguajes",
+  "tema": "Lenguajes",
+  "foto": {
+   "archivo": "Niklaus_Wirth,_UrGU.jpg",
+   "autor": "Tyomitch",
+   "licencia": "Copyrighted free use",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Niklaus_Wirth,_UrGU.jpg",
+   "local": "niklaus-wirth.jpg"
+  }
+ },
+ {
+  "slug": "richard-m-karp",
+  "nombre": "Richard M. Karp",
+  "ano": 1985,
+  "aporte": "Algoritmos eficientes y NP-completitud",
+  "tema": "Algoritmos",
+  "foto": {
+   "archivo": "Karp_mg_7725-b.cr2.jpg",
+   "autor": "Rama",
+   "licencia": "CC BY-SA 2.0 fr",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Karp_mg_7725-b.cr2.jpg",
+   "local": "richard-m-karp.jpg"
+  }
+ },
+ {
+  "slug": "john-hopcroft",
+  "nombre": "John Hopcroft",
+  "ano": 1986,
+  "aporte": "Algoritmos y estructuras de datos",
+  "tema": "Algoritmos",
+  "foto": {
+   "archivo": "Hopcrofg_(cropped2).jpg",
+   "autor": "Pavel.mavrin",
+   "licencia": "Public domain",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Hopcrofg_(cropped2).jpg",
+   "local": "john-hopcroft.jpg"
+  }
+ },
+ {
+  "slug": "robert-tarjan",
+  "nombre": "Robert Tarjan",
+  "ano": 1986,
+  "aporte": "Algoritmos y estructuras de datos",
+  "tema": "Algoritmos",
+  "foto": {
+   "archivo": "Bob_Tarjan.jpg",
+   "autor": "Renatokeshet",
+   "licencia": "GFDL",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Bob_Tarjan.jpg",
+   "local": "robert-tarjan.jpg"
+  }
+ },
+ {
+  "slug": "john-cocke",
+  "nombre": "John Cocke",
+  "ano": 1987,
+  "aporte": "Compiladores y arquitectura RISC",
+  "tema": "Hardware",
+  "foto": null
+ },
+ {
+  "slug": "ivan-sutherland",
+  "nombre": "Ivan Sutherland",
+  "ano": 1988,
+  "aporte": "Gráficos por computadora: Sketchpad",
+  "tema": "Gráficos e interacción",
+  "foto": {
+   "archivo": "Ivan_Sutherland_at_CHM.jpg",
+   "autor": "Dick Lyon",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Ivan_Sutherland_at_CHM.jpg",
+   "local": "ivan-sutherland.jpg"
+  }
+ },
+ {
+  "slug": "william-kahan",
+  "nombre": "William Kahan",
+  "ano": 1989,
+  "aporte": "Cálculo con coma flotante",
+  "tema": "Cálculo numérico",
+  "foto": {
+   "archivo": "William_Kahan_2008.jpg",
+   "autor": "George Bergman",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:William_Kahan_2008.jpg",
+   "local": "william-kahan.jpg"
+  }
+ },
+ {
+  "slug": "fernando-j-corbato",
+  "nombre": "Fernando J. Corbató",
+  "ano": 1990,
+  "aporte": "Sistemas de tiempo compartido: CTSS y Multics",
+  "tema": "Sistemas",
+  "foto": {
+   "archivo": "Fernando_Corbato.jpg",
+   "autor": "Jason Dorfman, MIT CSAIL photographer",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Fernando_Corbato.jpg",
+   "local": "fernando-j-corbato.jpg"
+  }
+ },
+ {
+  "slug": "robin-milner",
+  "nombre": "Robin Milner",
+  "ano": 1991,
+  "aporte": "LCF, el lenguaje ML y procesos concurrentes",
+  "tema": "Lenguajes",
+  "foto": null
+ },
+ {
+  "slug": "butler-lampson",
+  "nombre": "Butler Lampson",
+  "ano": 1992,
+  "aporte": "Computación personal distribuida",
+  "tema": "Sistemas",
+  "foto": {
+   "archivo": "Butler_Lampson_Royal_Society_(cropped).jpg",
+   "autor": "Duncan.Hull",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Butler_Lampson_Royal_Society_(cropped).jpg",
+   "local": "butler-lampson.jpg"
+  }
+ },
+ {
+  "slug": "juris-hartmanis",
+  "nombre": "Juris Hartmanis",
+  "ano": 1993,
+  "aporte": "Bases de la complejidad computacional",
+  "tema": "Teoría",
+  "foto": {
+   "archivo": "Juris_Hartmanis(2002).jpg",
+   "autor": "Wolfgang Hunscher, Dortmund",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Juris_Hartmanis(2002).jpg",
+   "local": "juris-hartmanis.jpg"
+  }
+ },
+ {
+  "slug": "richard-e-stearns",
+  "nombre": "Richard E. Stearns",
+  "ano": 1993,
+  "aporte": "Bases de la complejidad computacional",
+  "tema": "Teoría",
+  "foto": {
+   "archivo": "Dick_Stearns.jpg",
+   "autor": "Richard Edwin Stearns",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Dick_Stearns.jpg",
+   "local": "richard-e-stearns.jpg"
+  }
+ },
+ {
+  "slug": "edward-feigenbaum",
+  "nombre": "Edward Feigenbaum",
+  "ano": 1994,
+  "aporte": "Sistemas de IA a gran escala",
+  "tema": "IA",
+  "foto": {
+   "archivo": "27._Dr._Edward_A._Feigenbaum_1994-1997.jpg",
+   "autor": "United States Air Force",
+   "licencia": "Public domain",
+   "enlace": "https://commons.wikimedia.org/wiki/File:27._Dr._Edward_A._Feigenbaum_1994-1997.jpg",
+   "local": "edward-feigenbaum.jpg"
+  }
+ },
+ {
+  "slug": "raj-reddy",
+  "nombre": "Raj Reddy",
+  "ano": 1994,
+  "aporte": "Sistemas de IA a gran escala",
+  "tema": "IA",
+  "foto": {
+   "archivo": "AAAI_2026_-_Raj_Reddy_01_(cropped).jpg",
+   "autor": "Xuthoria",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:AAAI_2026_-_Raj_Reddy_01_(cropped).jpg",
+   "local": "raj-reddy.jpg"
+  }
+ },
+ {
+  "slug": "manuel-blum",
+  "nombre": "Manuel Blum",
+  "ano": 1995,
+  "aporte": "Complejidad aplicada a la criptografía",
+  "tema": "Teoría",
+  "foto": {
+   "archivo": "Blum_manuel_lenore_avrim.jpg",
+   "autor": "George Bergman",
+   "licencia": "GFDL 1.2",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Blum_manuel_lenore_avrim.jpg",
+   "local": "manuel-blum.jpg"
+  }
+ },
+ {
+  "slug": "amir-pnueli",
+  "nombre": "Amir Pnueli",
+  "ano": 1996,
+  "aporte": "Lógica temporal para verificar programas",
+  "tema": "Verificación",
+  "foto": {
+   "archivo": "Amir_Pnueli.jpg",
+   "autor": "David Monniaux",
+   "licencia": "CC BY-SA 1.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Amir_Pnueli.jpg",
+   "local": "amir-pnueli.jpg"
+  }
+ },
+ {
+  "slug": "douglas-engelbart",
+  "nombre": "Douglas Engelbart",
+  "ano": 1997,
+  "aporte": "Computación interactiva",
+  "tema": "Gráficos e interacción",
+  "foto": {
+   "archivo": "SRI_Douglas_Engelbart_1968_(cropped).jpg",
+   "autor": "SRI International",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:SRI_Douglas_Engelbart_1968_(cropped).jpg",
+   "local": "douglas-engelbart.jpg"
+  }
+ },
+ {
+  "slug": "jim-gray",
+  "nombre": "Jim Gray",
+  "ano": 1998,
+  "aporte": "Bases de datos y transacciones",
+  "tema": "Bases de datos",
+  "foto": {
+   "archivo": "Jim_Gray_Computing_in_the_21st_Century_2006.jpg",
+   "autor": "Microsoft Research",
+   "licencia": "CC BY-SA 3.0 us",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Jim_Gray_Computing_in_the_21st_Century_2006.jpg",
+   "local": "jim-gray.jpg"
+  }
+ },
+ {
+  "slug": "fred-brooks",
+  "nombre": "Fred Brooks",
+  "ano": 1999,
+  "aporte": "Arquitectura, sistemas e ingeniería de software",
+  "tema": "Sistemas",
+  "foto": {
+   "archivo": "Fred_Brooks_(cropped_square).jpg",
+   "autor": "Copyright owned by SD&amp;M (www.sdm.de)",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Fred_Brooks_(cropped_square).jpg",
+   "local": "fred-brooks.jpg"
+  }
+ },
+ {
+  "slug": "andrew-yao",
+  "nombre": "Andrew Yao",
+  "ano": 2000,
+  "aporte": "Teoría de la computación y números pseudoaleatorios",
+  "tema": "Teoría",
+  "foto": {
+   "archivo": "Andrew_Yao_P1130016_(cropped).jpg",
+   "autor": "David.Monniaux",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Andrew_Yao_P1130016_(cropped).jpg",
+   "local": "andrew-yao.jpg"
+  }
+ },
+ {
+  "slug": "ole-johan-dahl",
+  "nombre": "Ole-Johan Dahl",
+  "ano": 2001,
+  "aporte": "Programación orientada a objetos: Simula",
+  "tema": "Lenguajes",
+  "foto": null
+ },
+ {
+  "slug": "kristen-nygaard",
+  "nombre": "Kristen Nygaard",
+  "ano": 2001,
+  "aporte": "Programación orientada a objetos: Simula",
+  "tema": "Lenguajes",
+  "foto": {
+   "archivo": "Kristen-Nygaard-SBLP-1997-head.png",
+   "autor": "Jorge Stolfi",
+   "licencia": "Public domain",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Kristen-Nygaard-SBLP-1997-head.png",
+   "local": "kristen-nygaard.png"
+  }
+ },
+ {
+  "slug": "leonard-adleman",
+  "nombre": "Leonard Adleman",
+  "ano": 2002,
+  "aporte": "Criptografía de clave pública en la práctica",
+  "tema": "Criptografía",
+  "foto": {
+   "archivo": "Len-mankin-pic.jpg",
+   "autor": "len adlmen",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Len-mankin-pic.jpg",
+   "local": "leonard-adleman.jpg"
+  }
+ },
+ {
+  "slug": "ron-rivest",
+  "nombre": "Ron Rivest",
+  "ano": 2002,
+  "aporte": "Criptografía de clave pública en la práctica",
+  "tema": "Criptografía",
+  "foto": {
+   "archivo": "Ronald_L_Rivest_photo.jpg",
+   "autor": "Ronald L. Rivest",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Ronald_L_Rivest_photo.jpg",
+   "local": "ron-rivest.jpg"
+  }
+ },
+ {
+  "slug": "adi-shamir",
+  "nombre": "Adi Shamir",
+  "ano": 2002,
+  "aporte": "Criptografía de clave pública en la práctica",
+  "tema": "Criptografía",
+  "foto": {
+   "archivo": "Adi_Shamir_Royal_Society.jpg",
+   "autor": "Duncan.Hull",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Adi_Shamir_Royal_Society.jpg",
+   "local": "adi-shamir.jpg"
+  }
+ },
+ {
+  "slug": "alan-kay",
+  "nombre": "Alan Kay",
+  "ano": 2003,
+  "aporte": "Smalltalk y la computación personal",
+  "tema": "Lenguajes",
+  "foto": {
+   "archivo": "Alan_Kay_and_the_prototype_of_the_Dynabook_(3009206205).jpg",
+   "autor": "Marcin Wichary from San Francisco, U.S.A.",
+   "licencia": "CC BY 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Alan_Kay_and_the_prototype_of_the_Dynabook_(3009206205).jpg",
+   "local": "alan-kay.jpg"
+  }
+ },
+ {
+  "slug": "vint-cerf",
+  "nombre": "Vint Cerf",
+  "ano": 2004,
+  "aporte": "TCP/IP, la base de Internet",
+  "tema": "Redes",
+  "foto": {
+   "archivo": "Dr_Vint_Cerf_ForMemRS_(cropped).jpg",
+   "autor": "Duncan.Hull",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Dr_Vint_Cerf_ForMemRS_(cropped).jpg",
+   "local": "vint-cerf.jpg"
+  }
+ },
+ {
+  "slug": "robert-kahn",
+  "nombre": "Robert Kahn",
+  "ano": 2004,
+  "aporte": "TCP/IP, la base de Internet",
+  "tema": "Redes",
+  "foto": {
+   "archivo": "Bob_Kahn.jpg",
+   "autor": "Вени Марковски | Veni Markovski",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Bob_Kahn.jpg",
+   "local": "robert-kahn.jpg"
+  }
+ },
+ {
+  "slug": "peter-naur",
+  "nombre": "Peter Naur",
+  "ano": 2005,
+  "aporte": "ALGOL 60 y compiladores",
+  "tema": "Lenguajes",
+  "foto": {
+   "archivo": "Peternaur.JPG",
+   "autor": "The original uploader was Eriktj at English Wikipedia.",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Peternaur.JPG",
+   "local": "peter-naur.jpg"
+  }
+ },
+ {
+  "slug": "frances-allen",
+  "nombre": "Frances Allen",
+  "ano": 2006,
+  "aporte": "Compiladores que optimizan",
+  "tema": "Lenguajes",
+  "foto": {
+   "archivo": "Allen_mg_2528-3750K-b.jpg",
+   "autor": "Rama",
+   "licencia": "CC BY-SA 2.0 fr",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Allen_mg_2528-3750K-b.jpg",
+   "local": "frances-allen.jpg"
+  }
+ },
+ {
+  "slug": "edmund-m-clarke",
+  "nombre": "Edmund M. Clarke",
+  "ano": 2007,
+  "aporte": "Verificación automática: model checking",
+  "tema": "Verificación",
+  "foto": {
+   "archivo": "Edmund_Clarke_FLoC_2006.jpg",
+   "autor": "Dennis Hamilton",
+   "licencia": "CC BY 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Edmund_Clarke_FLoC_2006.jpg",
+   "local": "edmund-m-clarke.jpg"
+  }
+ },
+ {
+  "slug": "e-allen-emerson",
+  "nombre": "E. Allen Emerson",
+  "ano": 2007,
+  "aporte": "Verificación automática: model checking",
+  "tema": "Verificación",
+  "foto": {
+   "archivo": "E-allen-emerson_(3x4_cropped).jpg",
+   "autor": "Copyright E. Allen Emerson (the subject)",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:E-allen-emerson_(3x4_cropped).jpg",
+   "local": "e-allen-emerson.jpg"
+  }
+ },
+ {
+  "slug": "joseph-sifakis",
+  "nombre": "Joseph Sifakis",
+  "ano": 2007,
+  "aporte": "Verificación automática: model checking",
+  "tema": "Verificación",
+  "foto": {
+   "archivo": "Joseph_Sifakis_2018.jpg",
+   "autor": "Joseph Sifakis",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Joseph_Sifakis_2018.jpg",
+   "local": "joseph-sifakis.jpg"
+  }
+ },
+ {
+  "slug": "barbara-liskov",
+  "nombre": "Barbara Liskov",
+  "ano": 2008,
+  "aporte": "Abstracción de datos y sistemas distribuidos",
+  "tema": "Lenguajes",
+  "foto": {
+   "archivo": "Barbara_Liskov_MIT_computer_scientist_2010.jpg",
+   "autor": "Kenneth C. Zirkel",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Barbara_Liskov_MIT_computer_scientist_2010.jpg",
+   "local": "barbara-liskov.jpg"
+  }
+ },
+ {
+  "slug": "charles-p-thacker",
+  "nombre": "Charles P. Thacker",
+  "ano": 2009,
+  "aporte": "Alto, la primera computadora personal moderna, y Ethernet",
+  "tema": "Hardware",
+  "foto": {
+   "archivo": "Chuckthacker_(cropped).jpg",
+   "autor": "Marcin Wichary from San Francisco, U.S.A.",
+   "licencia": "CC BY 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Chuckthacker_(cropped).jpg",
+   "local": "charles-p-thacker.jpg"
+  }
+ },
+ {
+  "slug": "leslie-valiant",
+  "nombre": "Leslie Valiant",
+  "ano": 2010,
+  "aporte": "Teoría del aprendizaje automático (PAC)",
+  "tema": "Teoría",
+  "foto": {
+   "archivo": "Leslie_Valiant_(34913684313).jpg",
+   "autor": "Dennis Hamilton",
+   "licencia": "CC BY 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Leslie_Valiant_(34913684313).jpg",
+   "local": "leslie-valiant.jpg"
+  }
+ },
+ {
+  "slug": "judea-pearl",
+  "nombre": "Judea Pearl",
+  "ano": 2011,
+  "aporte": "Razonamiento probabilístico y causal",
+  "tema": "IA",
+  "foto": {
+   "archivo": "Judea_Pearl_at_NIPS_2013_(11781981594).jpg",
+   "autor": "Better Than Bacon",
+   "licencia": "CC BY 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Judea_Pearl_at_NIPS_2013_(11781981594).jpg",
+   "local": "judea-pearl.jpg"
+  }
+ },
+ {
+  "slug": "shafi-goldwasser",
+  "nombre": "Shafi Goldwasser",
+  "ano": 2012,
+  "aporte": "Bases matemáticas de la criptografía",
+  "tema": "Criptografía",
+  "foto": {
+   "archivo": "Shafi_Goldwasser.JPG",
+   "autor": "Weizmann Institute of Science",
+   "licencia": "Public domain",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Shafi_Goldwasser.JPG",
+   "local": "shafi-goldwasser.jpg"
+  }
+ },
+ {
+  "slug": "silvio-micali",
+  "nombre": "Silvio Micali",
+  "ano": 2012,
+  "aporte": "Bases matemáticas de la criptografía",
+  "tema": "Criptografía",
+  "foto": {
+   "archivo": "Silvio_Micali.jpg",
+   "autor": "Rguillou228",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Silvio_Micali.jpg",
+   "local": "silvio-micali.jpg"
+  }
+ },
+ {
+  "slug": "leslie-lamport",
+  "nombre": "Leslie Lamport",
+  "ano": 2013,
+  "aporte": "Sistemas distribuidos y concurrentes",
+  "tema": "Sistemas",
+  "foto": {
+   "archivo": "Leslie_Lamport.jpg",
+   "autor": "Leslie Lamport",
+   "licencia": "Copyrighted free use",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Leslie_Lamport.jpg",
+   "local": "leslie-lamport.jpg"
+  }
+ },
+ {
+  "slug": "michael-stonebraker",
+  "nombre": "Michael Stonebraker",
+  "ano": 2014,
+  "aporte": "Bases de datos modernas",
+  "tema": "Bases de datos",
+  "foto": {
+   "archivo": "Michael_Stonebraker_P1120062.jpg",
+   "autor": "David.Monniaux",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Michael_Stonebraker_P1120062.jpg",
+   "local": "michael-stonebraker.jpg"
+  }
+ },
+ {
+  "slug": "whitfield-diffie",
+  "nombre": "Whitfield Diffie",
+  "ano": 2015,
+  "aporte": "Clave pública y firmas digitales",
+  "tema": "Criptografía",
+  "foto": {
+   "archivo": "Whitfield_Diffie_Royal_Society.jpg",
+   "autor": "Duncan.Hull",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Whitfield_Diffie_Royal_Society.jpg",
+   "local": "whitfield-diffie.jpg"
+  }
+ },
+ {
+  "slug": "martin-hellman",
+  "nombre": "Martin Hellman",
+  "ano": 2015,
+  "aporte": "Clave pública y firmas digitales",
+  "tema": "Criptografía",
+  "foto": {
+   "archivo": "Martin-Hellman.jpg",
+   "autor": "User .:Ajvol:. on en.wikipedia",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Martin-Hellman.jpg",
+   "local": "martin-hellman.jpg"
+  }
+ },
+ {
+  "slug": "tim-berners-lee",
+  "nombre": "Tim Berners-Lee",
+  "ano": 2016,
+  "aporte": "La Web y el primer navegador",
+  "tema": "Redes",
+  "foto": {
+   "archivo": "Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg",
+   "autor": "Summit",
+   "licencia": "CC BY 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg",
+   "local": "tim-berners-lee.jpg"
+  }
+ },
+ {
+  "slug": "john-l-hennessy",
+  "nombre": "John L. Hennessy",
+  "ano": 2017,
+  "aporte": "Diseño medible de procesadores",
+  "tema": "Hardware",
+  "foto": {
+   "archivo": "John_L._Hennessy_by_Christopher_Michel_in_2024_01.jpg",
+   "autor": "Christopher Michel",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:John_L._Hennessy_by_Christopher_Michel_in_2024_01.jpg",
+   "local": "john-l-hennessy.jpg"
+  }
+ },
+ {
+  "slug": "david-patterson",
+  "nombre": "David Patterson",
+  "ano": 2017,
+  "aporte": "Diseño medible de procesadores",
+  "tema": "Hardware",
+  "foto": {
+   "archivo": "David_A_Patterson_(cropped).jpg",
+   "autor": "Peg Skorpinski",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:David_A_Patterson_(cropped).jpg",
+   "local": "david-patterson.jpg"
+  }
+ },
+ {
+  "slug": "yoshua-bengio",
+  "nombre": "Yoshua Bengio",
+  "ano": 2018,
+  "aporte": "Redes neuronales profundas",
+  "tema": "IA",
+  "foto": {
+   "archivo": "ICLR_2025_-_Yoshua_Bengio_02.jpg",
+   "autor": "Xuthoria",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:ICLR_2025_-_Yoshua_Bengio_02.jpg",
+   "local": "yoshua-bengio.jpg"
+  }
+ },
+ {
+  "slug": "geoffrey-hinton",
+  "nombre": "Geoffrey Hinton",
+  "ano": 2018,
+  "aporte": "Redes neuronales profundas",
+  "tema": "IA",
+  "foto": {
+   "archivo": "Geoffrey_Hinton_in_2026.jpg",
+   "autor": "Cmichel67",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg",
+   "local": "geoffrey-hinton.jpg"
+  }
+ },
+ {
+  "slug": "yann-lecun",
+  "nombre": "Yann LeCun",
+  "ano": 2018,
+  "aporte": "Redes neuronales profundas",
+  "tema": "IA",
+  "foto": {
+   "archivo": "Laura_Chaubard_&_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg",
+   "autor": "Jérémy Barande",
+   "licencia": "CC BY-SA 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Laura_Chaubard_%26_Yann_Le_Cun_-_2024_(53814052697)_(cropped).jpg",
+   "local": "yann-lecun.jpg"
+  }
+ },
+ {
+  "slug": "edwin-catmull",
+  "nombre": "Edwin Catmull",
+  "ano": 2019,
+  "aporte": "Gráficos 3D para cine y más",
+  "tema": "Gráficos e interacción",
+  "foto": {
+   "archivo": "Ed_Catmull_at_Web_Summit_2015_(cropped).jpg",
+   "autor": "Web Summit",
+   "licencia": "CC BY 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Ed_Catmull_at_Web_Summit_2015_(cropped).jpg",
+   "local": "edwin-catmull.jpg"
+  }
+ },
+ {
+  "slug": "pat-hanrahan",
+  "nombre": "Pat Hanrahan",
+  "ano": 2019,
+  "aporte": "Gráficos 3D para cine y más",
+  "tema": "Gráficos e interacción",
+  "foto": {
+   "archivo": "Pat_Hanrahan_Tableau_Customer_Conference_2009.jpg",
+   "autor": "Francois Lamotte from Belgium",
+   "licencia": "CC BY 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Pat_Hanrahan_Tableau_Customer_Conference_2009.jpg",
+   "local": "pat-hanrahan.jpg"
+  }
+ },
+ {
+  "slug": "alfred-aho",
+  "nombre": "Alfred Aho",
+  "ano": 2020,
+  "aporte": "Teoría de los lenguajes y sus libros",
+  "tema": "Lenguajes",
+  "foto": null
+ },
+ {
+  "slug": "jeffrey-ullman",
+  "nombre": "Jeffrey Ullman",
+  "ano": 2020,
+  "aporte": "Teoría de los lenguajes y sus libros",
+  "tema": "Lenguajes",
+  "foto": null
+ },
+ {
+  "slug": "jack-dongarra",
+  "nombre": "Jack Dongarra",
+  "ano": 2021,
+  "aporte": "Bibliotecas de cálculo para supercomputadoras",
+  "tema": "Cálculo numérico",
+  "foto": {
+   "archivo": "Jack-dongarra-2022.jpg",
+   "autor": "ICLTSG",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Jack-dongarra-2022.jpg",
+   "local": "jack-dongarra.jpg"
+  }
+ },
+ {
+  "slug": "robert-metcalfe",
+  "nombre": "Robert Metcalfe",
+  "ano": 2022,
+  "aporte": "Ethernet",
+  "tema": "Redes",
+  "foto": {
+   "archivo": "With_Bob_Metcalfe_(cropped).jpg",
+   "autor": "Andreu Veà, WiWiW.org",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:With_Bob_Metcalfe_(cropped).jpg",
+   "local": "robert-metcalfe.jpg"
+  }
+ },
+ {
+  "slug": "avi-wigderson",
+  "nombre": "Avi Wigderson",
+  "ano": 2023,
+  "aporte": "El papel del azar en la computación",
+  "tema": "Teoría",
+  "foto": {
+   "archivo": "Avi_Wigderson_(London_2012)_Cropped.jpg",
+   "autor": "Ednawig",
+   "licencia": "CC BY-SA 3.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Avi_Wigderson_(London_2012)_Cropped.jpg",
+   "local": "avi-wigderson.jpg"
+  }
+ },
+ {
+  "slug": "andrew-barto",
+  "nombre": "Andrew Barto",
+  "ano": 2024,
+  "aporte": "Aprendizaje por refuerzo",
+  "tema": "IA",
+  "foto": null
+ },
+ {
+  "slug": "richard-s-sutton",
+  "nombre": "Richard S. Sutton",
+  "ano": 2024,
+  "aporte": "Aprendizaje por refuerzo",
+  "tema": "IA",
+  "foto": {
+   "archivo": "SD_2025_-_Richard_Sutton_01_(cropped).jpg",
+   "autor": "Xuthoria",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:SD_2025_-_Richard_Sutton_01_(cropped).jpg",
+   "local": "richard-s-sutton.jpg"
+  }
+ },
+ {
+  "slug": "charles-h-bennett",
+  "nombre": "Charles H. Bennett",
+  "ano": 2025,
+  "aporte": "Información y computación cuántica",
+  "tema": "Cuántica",
+  "foto": {
+   "archivo": "Dr._Charles_Bennett_IBM_Fellow.jpg",
+   "autor": "IBM Research",
+   "licencia": "CC BY-SA 2.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Dr._Charles_Bennett_IBM_Fellow.jpg",
+   "local": "charles-h-bennett.jpg"
+  }
+ },
+ {
+  "slug": "gilles-brassard",
+  "nombre": "Gilles Brassard",
+  "ano": 2025,
+  "aporte": "Información y computación cuántica",
+  "tema": "Cuántica",
+  "foto": {
+   "archivo": "Gilles_Brassard_(2019).jpg",
+   "autor": "Lëa-Kim Châteauneuf",
+   "licencia": "CC BY-SA 4.0",
+   "enlace": "https://commons.wikimedia.org/wiki/File:Gilles_Brassard_(2019).jpg",
+   "local": "gilles-brassard.jpg"
+  }
+ }
+]

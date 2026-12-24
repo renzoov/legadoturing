@@ -1,0 +1,51 @@
+---
+import Base from '../comun/Base.astro'; import Cara from '../comun/Cara.astro'; import { decadas, por, QUE_ES } from '../comun/datos';
+const M = [
+  { h: '7:00', acc: 'Enciendes el móvil', por: 'Android y iPhone heredan ideas de UNIX, y su procesador, de RISC.', q: ['Ken Thompson', 'Dennis Ritchie', 'John Cocke', 'John L. Hennessy', 'David Patterson'], c: '#ffb74a', ic: 'M35 22h30v56H35z M46 71h8' },
+  { h: '8:15', acc: 'Abres una página web', por: 'La Web la inventó uno; el Internet por el que viaja, otros dos.', q: ['Tim Berners-Lee', 'Vint Cerf', 'Robert Kahn'], c: '#7fd1ff', ic: 'M50 20a30 30 0 1 0 .1 0z M20 50h60 M50 20c-20 18-20 42 0 60 M50 20c20 18 20 42 0 60' },
+  { h: '11:30', acc: 'Compras en línea', por: 'Tus datos viajan cifrados gracias a la clave pública.', q: ['Whitfield Diffie', 'Martin Hellman', 'Ron Rivest', 'Adi Shamir', 'Leonard Adleman'], c: '#a5e58b', ic: 'M28 46h44v32H28z M36 46V34a14 14 0 0 1 28 0v12 M50 58v9' },
+  { h: '14:00', acc: 'Miras tu saldo', por: 'Cada movimiento vive en una base de datos que no puede equivocarse.', q: ['Edgar F. Codd', 'Jim Gray', 'Charles Bachman', 'Michael Stonebraker'], c: '#ffe066', ic: 'M22 30c0-14 56-14 56 0v40c0 14-56 14-56 0z M22 30c0 14 56 14 56 0 M22 50c0 14 56 14 56 0' },
+  { h: '18:40', acc: 'Buscas una foto por lo que sale en ella', por: 'Las redes neuronales aprendieron a reconocer imágenes.', q: ['Geoffrey Hinton', 'Yann LeCun', 'Yoshua Bengio'], c: '#ff9fb5', ic: 'M22 26h56v48H22z M22 64l18-18 14 14 8-8 16 14 M62 38a4 4 0 1 0 .1 0' },
+  { h: '21:00', acc: 'Ves una película animada', por: 'El 3D del cine empezó con quienes enseñaron a dibujar a las máquinas.', q: ['Edwin Catmull', 'Pat Hanrahan', 'Ivan Sutherland'], c: '#c3aaff', ic: 'M22 28h56v44H22z M43 39l18 11-18 11z' },
+];
+---
+<Base titulo="Tu día" fuentes="family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800">
+  <section class="dia">
+    <div class="intro"><h1>Tu día empieza gracias a ellos</h1><p>{QUE_ES}</p>
+      <ol class="horas">{M.map((m, i) => <li><button data-m={i} aria-pressed={String(i === 0)}><b>{m.h}</b>{m.acc}</button></li>)}</ol></div>
+    <div class="escena">
+      <div class="movil"><div class="pant">{M.map((m, i) => <div class="vista" data-v={i} style={`background:${m.c}`}><time>{m.h}</time><svg viewBox="0 0 100 100" aria-hidden="true"><path d={m.ic} /></svg><p>{m.por}</p></div>)}</div></div>
+      {M.map((m, i) => <ul class="gente" data-e={i}>{m.q.map((n) => { const g = por(n); return <li><a href="#" data-g={g.slug}><Cara g={g} /><span><b>{g.nombre}</b>{g.ano}</span></a></li>; })}</ul>)}
+    </div>
+  </section>
+  <section class="todos" id="ganadores"><h2>Y todos los demás, desde 1966</h2>
+    {decadas.map(({ decada, gente }) => <div class="fila"><h3>{decada}</h3><ul>{gente.map((g) => <li><a href="#" data-g={g.slug}><Cara g={g} /><b>{g.nombre}</b><span>{g.aporte}</span></a></li>)}</ul></div>)}
+  </section>
+</Base>
+<script>
+  import { gsap, quieto } from '../comun/recorrido';
+  const q = (s: string) => [...document.querySelectorAll<HTMLElement>(s)], bs = q('[data-m]'), vs = q('[data-v]'), es = q('[data-e]'), dia = document.querySelector<HTMLElement>('.dia')!;
+  const COL = vs.map((v) => v.style.backgroundColor); let act = -1, auto = 0;
+  function ver(i: number) {
+    if (i === act) return; act = i;
+    bs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i))); vs.forEach((v, k) => (v.style.visibility = k === i ? 'visible' : 'hidden')); es.forEach((v, k) => (v.style.visibility = k === i ? 'visible' : 'hidden'));
+    dia.style.setProperty('--c', COL[i]); if (quieto) return;
+    gsap.fromTo(es[i].children, { scale: 0.3, x: (k) => (k % 2 ? -120 : 120), opacity: 0 }, { scale: 1, x: 0, opacity: 1, duration: 0.6, stagger: 0.06, ease: 'back.out(1.6)' });
+    const p = vs[i].querySelector('path')!, l = p.getTotalLength(); gsap.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut' });
+  }
+  const parar = () => clearInterval(auto);
+  bs.forEach((b, i) => b.addEventListener('click', () => { parar(); ver(i); })); ver(0);
+  if (!quieto) { auto = window.setInterval(() => ver((act + 1) % bs.length), 5000); dia.addEventListener('pointerenter', parar); dia.addEventListener('focusin', parar); }
+</script>
+<style is:global>
+  body { background: #fff; color: #20164a; font: 400 17px/1.45 'Bricolage Grotesque', sans-serif; } .menu { position: absolute; inset: 0 0 auto; }
+  .dia { --c: #ffb74a; min-height: max(100vh,560px); padding: 60px clamp(16px,3vw,48px) 20px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; background: color-mix(in srgb, var(--c) 38%, #fff); transition: background .6s; }
+  .intro { display: grid; gap: 16px; } h1 { font-size: clamp(38px,min(4.7vw,9.5vh),96px); line-height: .96; font-weight: 800; letter-spacing: -.04em; } .intro p { max-width: 48ch; }
+  .horas button { width: 100%; max-width: 480px; display: flex; gap: 16px; text-align: left; border: 0; background: none; padding: 6px 14px; border-radius: 99px; font-size: clamp(16px,1.2vw,21px); line-height: 1.3; } .horas b { width: 3.2em; } .horas [aria-pressed='true'] { background: #20164a; color: #fff; }
+  .escena { position: relative; height: min(80vh,860px); min-height: 480px; } .movil { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: .5; transform: translateX(-50%); background: #20164a; border-radius: 40px; padding: 11px; } .pant { position: relative; height: 100%; border-radius: 30px; overflow: hidden; }
+  .vista { position: absolute; inset: 0; padding: 26px 18px; display: flex; flex-direction: column; justify-content: space-between; visibility: hidden; } .vista time { font-size: clamp(48px,9vh,92px); line-height: 1; font-weight: 600; letter-spacing: -.05em; text-align: center; } .vista path { fill: none; stroke: #20164a; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; } .vista svg { min-height: 0; flex: 1; } .vista p { font-weight: 600; font-size: clamp(16px,1.2vw,21px); line-height: 1.25; }
+  .gente { position: absolute; inset: 0; pointer-events: none; visibility: hidden; } .gente li { position: absolute; width: clamp(104px,min(9.5vw,19vh),190px); } .gente a { pointer-events: auto; display: block; text-align: center; font-size: 15px; line-height: 1.2; } .gente .cara { border-radius: 50%; border: 5px solid #fff; background-color: #e9e4ff; } .gente a:hover .cara { border-color: #20164a; } .gente b { display: block; }
+  .gente li:nth-child(1) { left: 0; top: 4%; } .gente li:nth-child(2) { right: 0; top: 14%; } .gente li:nth-child(3) { left: 1%; top: 38%; } .gente li:nth-child(4) { right: 1%; top: 52%; } .gente li:nth-child(5) { left: 0; top: 71%; }
+  .todos { padding: clamp(48px,6vw,110px) clamp(16px,3vw,48px) 30px; } h2 { font-size: clamp(32px,4vw,72px); line-height: 1; letter-spacing: -.035em; margin-bottom: 40px; } .fila { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 26px 0; border-top: 2px solid #20164a; } h3 { font-size: 30px; line-height: 1; margin: 0; } .fila ul { display: grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap: 26px 18px; } .fila a { display: block; font-size: 15px; line-height: 1.3; } .fila .cara { border-radius: 22px; margin-bottom: 9px; } .fila b { display: block; font-size: 17px; line-height: 1.15; }
+  @media (max-width: 860px) { .dia { grid-template-columns: 1fr; gap: 20px; } .intro { gap: 12px; } .horas { display: flex; overflow-x: auto; margin: 0 -16px; padding: 0 10px; } .horas button { flex-direction: column; gap: 0; width: 150px; border-radius: 18px; padding: 8px 12px; font-size: 14px; } .escena { height: 470px; min-height: 0; } .gente li { width: 88px; } .gente a { font-size: 13px; } .movil { border-radius: 30px; aspect-ratio: auto; width: calc(100% - 196px); max-width: 230px; } .pant { border-radius: 21px; } .vista { padding: 18px 12px; } .vista p { font-size: 14px; } .fila { grid-template-columns: 1fr; } .fila ul { grid-template-columns: repeat(2,1fr); } }
+</style>

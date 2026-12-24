@@ -1,0 +1,6 @@
+---
+import Cara from './Cara.astro'; import { ESPECIES, type Ganador } from './datos';
+interface Props { g: Ganador; w: number; solo?: boolean }
+const { g, w, solo } = Astro.props, k = ESPECIES.get(g.tema)!;
+---
+<span class="sr" style={`--k:var(--c${k});--w:${w}px`}><span class="dr"><svg aria-hidden="true"><rect width="100%" height="100%" fill={`url(#p${k})`} /></svg><Cara g={g} /><i>{g.ano}</i></span>{!solo && <b>{g.nombre}</b>}</span>

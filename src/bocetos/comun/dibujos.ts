@@ -1,0 +1,5 @@
+// Un dibujo por tema, en el orden de `temas`. Casilla de 20 × 20.
+export const DIBUJOS = [
+  'M0 10H20M10 0V20', 'M0 20L20 0', 'M10 3a7 7 0 1 0 .1 0z', 'M0 0H20V20H0z', 'M0 10Q5 0 10 10T20 10', 'M10 2L18 18H2z', 'M4 0V20M10 0V20M16 0V20',
+  'M10 0L20 10L10 20L0 10z', 'M0 5H20M0 15H20', 'M0 20A20 20 0 0 1 20 0', 'M5 5h10v10H5z', 'M10 0V10H20M0 10H4M10 14V20', 'M0 0L20 20M20 0L0 20',
+];

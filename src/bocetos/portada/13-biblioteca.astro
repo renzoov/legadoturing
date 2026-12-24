@@ -1,0 +1,29 @@
+---
+import Base from '../comun/Base.astro'; import Cara from '../comun/Cara.astro'; import { ganadores, decadas, QUE_ES } from '../comun/datos';
+const C = [['#f04e37', '#fff'], ['#16345c', '#fff'], ['#f7b52c', '#221a33'], ['#0c7d69', '#fff'], ['#fff8ea', '#221a33'], ['#7b2d5b', '#fff'], ['#f29bb0', '#221a33'], ['#3b6fd8', '#fff'], ['#221a33', '#fff']];
+const p = ganadores[0];
+---
+<Base titulo="La biblioteca" fuentes="family=Alegreya+Sans:wght@400;500;700;800&family=Alegreya:wght@500;700;800">
+  <section class="sala" id="ganadores">
+    <div class="lado"><h1>Cada vida, un libro por abrir</h1><p class="que">{QUE_ES}</p>
+      <div class="libro" aria-live="polite"><div id="l-c">{p.cara && <img src={p.cara} alt="" />}</div><div><p id="l-a">{p.ano}</p><p id="l-n">{p.nombre}</p><p id="l-p">{p.aporte}</p></div></div></div>
+    <div class="estantes">{decadas.map(({ decada, gente }) => <div class="est"><h2>{decada}</h2>{gente.map((g) => { const k = (g.i * 5 + (g.i >> 2)) % C.length; return <a class={`lomo f${g.i % 4}`} href="#" data-g={g.slug} data-n={g.nombre} data-p={g.aporte} data-a={g.ano} data-c={g.cara} data-i={g.iniciales} style={`--b:${C[k][0]};--t:${C[k][1]};--w:${38 + (g.i * 23) % 7}px`}><span>{g.nombre}</span><small>{String(g.ano).slice(2)}</small></a>; })}</div>)}</div>
+  </section>
+</Base>
+<script>
+  import { gsap, quieto } from '../comun/recorrido';
+  const $ = (i: string) => document.getElementById(i)!, libro = document.querySelector<HTMLElement>('.libro')!; let act = '';
+  const ver = (a: HTMLElement) => { const d = a.dataset; if (d.g === act) return; act = d.g!; $('l-a').textContent = d.a!; $('l-n').textContent = d.n!; $('l-p').textContent = d.p!; $('l-c').innerHTML = ''; if (d.c) { const i = new Image(); i.src = d.c; i.alt = ''; $('l-c').append(i); } else $('l-c').textContent = d.i!;
+    const e = getComputedStyle(a); libro.style.setProperty('--b', e.getPropertyValue('--b')); libro.style.setProperty('--t', e.getPropertyValue('--t')); if (!quieto) gsap.fromTo('#l-c', { rotateY: -80 }, { rotateY: 0, duration: 0.5, ease: 'power3.out' }); };
+  const as = [...document.querySelectorAll<HTMLElement>('.lomo')]; as.forEach((a) => ['pointerenter', 'focus'].forEach((t) => a.addEventListener(t, () => ver(a)))); ver(as[6]);
+  if (!quieto) document.querySelectorAll('.est').forEach((e) => gsap.from(e.querySelectorAll('.lomo'), { y: -60, rotation: 7, opacity: 0, duration: 0.45, stagger: 0.035, ease: 'bounce.out', clearProps: 'transform,opacity,translate,rotate,scale', scrollTrigger: { trigger: e, start: 'top 90%' } }));
+</script>
+<style is:global>
+  body { background: #d9d0f3; color: #221a33; font: 500 18px/1.4 'Alegreya Sans', sans-serif; }
+  .sala { display: grid; grid-template-columns: minmax(0,37%) minmax(0,1fr); gap: clamp(24px,4vw,80px); padding: 0 clamp(16px,3vw,48px) 50px; } .lado { position: sticky; top: 12px; align-self: start; height: calc(100vh - 80px); min-height: 500px; display: grid; align-content: center; gap: 16px; } h1 { font: 800 clamp(38px,min(4.3vw,9vh),88px)/.95 Alegreya, serif; letter-spacing: -.02em; }
+  .libro { --b: #f04e37; --t: #fff; display: grid; grid-template-columns: 44% 1fr; background: #fff; perspective: 900px; min-height: min(34vh,320px); box-shadow: 0 14px 28px rgb(50 30 90 / .28); } .libro > div:last-child { padding: 18px; align-self: center; } #l-c { background: var(--b); color: var(--t); display: grid; place-items: center; transform-origin: right; font: 800 70px/1 Alegreya, serif; } #l-c img { width: 100%; height: 100%; object-fit: cover; border: 12px solid var(--b); } #l-n { font: 800 clamp(24px,2vw,38px)/1.02 Alegreya, serif; margin: 2px 0 8px; } #l-p { line-height: 1.25; }
+  .est { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 3px; --f: clamp(190px,30vh,270px); background: repeating-linear-gradient(transparent 0 calc(var(--f) - 16px), #a86a3d calc(var(--f) - 16px) calc(var(--f) - 5px), #7c4a27 calc(var(--f) - 5px) var(--f)); } h2 { height: var(--f); padding: 0 14px 22px 10px; display: flex; align-items: flex-end; font: 800 clamp(34px,3vw,58px)/1 Alegreya, serif; }
+  .lomo { flex: none; width: var(--w); --k: .92; --alto: calc((var(--f) - 30px) * var(--k)); height: var(--alto); margin: calc(var(--f) - 16px - var(--alto)) 0 16px; background: var(--b); color: var(--t); display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 12px 0 9px; border-radius: 3px 3px 0 0; box-shadow: inset 5px 0 0 rgb(255 255 255 / .16), inset -5px 0 0 rgb(0 0 0 / .16); transition: translate .2s; } .f1 { --k: 1; } .f2 { --k: .87; } .f3 { --k: .96; }
+  .lomo span { writing-mode: vertical-rl; font-weight: 700; font-size: 16px; line-height: 1; flex: 1; min-height: 0; } .lomo small { font: 700 16px/1 Alegreya, serif; border-top: 2px solid; padding-top: 6px; } .lomo:is(:hover,:focus-visible) { translate: 0 -16px; }
+  @media (max-width: 860px) { .sala { grid-template-columns: minmax(0,1fr); } .lado { position: static; height: auto; min-height: 0; padding-top: 8px; } .libro { min-height: 170px; } }
+</style>

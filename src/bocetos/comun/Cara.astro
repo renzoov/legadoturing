@@ -1,0 +1,8 @@
+---
+import type { Ganador } from './datos';
+interface Props { g: Ganador; class?: string }
+const { g, class: c = '' } = Astro.props;
+---
+{g.cara
+  ? <img class={`cara ${c}`} src={g.cara} alt="" width="320" height="320" loading="lazy" decoding="async" />
+  : <span class={`cara sin-foto ${c}`} aria-hidden="true"><svg viewBox="0 0 100 100"><text x="50" y="64" text-anchor="middle">{g.iniciales}</text></svg></span>}

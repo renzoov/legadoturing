@@ -1,0 +1,36 @@
+---
+import Base from '../comun/Base.astro'; import Cara from '../comun/Cara.astro'; import { decadas, QUE_ES } from '../comun/datos';
+const PARED: Record<number, string> = { 1960: '#24493f', 1970: '#7a2e2a', 1980: '#2c4467', 1990: '#6b5a2a', 2000: '#573455', 2010: '#1f5560', 2020: '#3b3f45' };
+---
+<Base titulo="La galería" fuentes="family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400">
+  <section class="galeria" id="ganadores">
+    <div class="tira">
+      {decadas.map(({ decada, gente }, k) => (
+        <div class="sala" style={`--p:${PARED[decada]}`}>
+          {k === 0 && <div class="vinilo"><h1>Una galería de mentes que cambiaron el mundo</h1><p>{QUE_ES}</p></div>}
+          <h2><span>Sala {k + 1}</span>{decada}</h2>
+          {gente.map((g, i) => <a class={`obra t${(i * 7 + k) % 4}`} href="#" data-g={g.slug}><span class="marco"><Cara g={g} /></span><span class="cartela"><b>{g.nombre}</b><span>{g.ano}. {g.aporte}</span></span></a>)}
+        </div>))}
+    </div>
+  </section>
+</Base>
+<script>
+  import { gsap, quieto } from '../comun/recorrido';
+  const g = document.querySelector<HTMLElement>('.galeria')!, t = document.querySelector<HTMLElement>('.tira')!;
+  const largo = () => t.scrollWidth - innerWidth;
+  const tw = gsap.to(t, { x: () => -largo(), ease: 'none', scrollTrigger: { trigger: g, start: 'top top', end: () => `+=${largo() * 0.6}`, pin: true, scrub: quieto ? true : 0.5, invalidateOnRefresh: true } });
+  t.addEventListener('focusin', (e) => { const a = e.target as HTMLElement; if (!a.matches(':focus-visible')) return; g.scrollLeft = 0; const x = a.getBoundingClientRect().left - t.getBoundingClientRect().left - innerWidth / 3; scrollTo({ top: tw.scrollTrigger!.start + Math.max(0, x) * 0.6 }); });
+</script>
+<style is:global>
+  body { background: #24493f; color: #fbf7ec; font: 16px/1.45 'Libre Caslon Text', serif; }
+  .menu { position: fixed; inset: 0 0 auto; }
+  .galeria { height: 100vh; min-height: 560px; overflow: hidden; } .tira { display: flex; height: 100%; width: max-content; }
+  .sala { position: relative; display: flex; align-items: center; gap: clamp(36px,4vw,80px); padding: 40px clamp(40px,5vw,110px) 12vh; background: linear-gradient(rgb(255 255 255 / .1), transparent 40%) , var(--p); border-right: 14px solid #efe6d2; }
+  .sala::after { content: ''; position: absolute; inset: auto 0 0; height: 11vh; background: linear-gradient(#8a5a33, #5f3b20); border-top: 12px solid #efe6d2; }
+  .vinilo { width: min(46vw, 860px); } h1 { font: 400 clamp(40px, min(5.2vw,11vh), 104px)/1.02 'Libre Caslon Display', serif; margin-bottom: 22px; } .vinilo p { max-width: 50ch; font-size: clamp(16px,1.25vw,21px); }
+  h2 { font: 400 clamp(70px, 17vh, 190px)/.9 'Libre Caslon Display', serif; } h2 span { display: block; font: 400 18px/2 'Libre Caslon Text', serif; }
+  .obra { width: calc(var(--s) + 0px); flex: none; transform: translateY(var(--y)); } .t0 { --s: 34vh; --y: 0; } .t1 { --s: 25vh; --y: -5vh; } .t2 { --s: 29vh; --y: 4vh; } .t3 { --s: 22vh; --y: 2vh; }
+  .marco { display: block; padding: 7%; background: #f6f1e4; border: 1.5vh solid #b98d3e; outline: 2px solid #6d4e17; box-shadow: 0 2.4vh 3.4vh rgb(0 0 0 / .45); color: #3a3326; transition: transform .35s; } .t1 .marco { border-color: #2a1c12; } .t3 .marco { border-color: #d9d2c0; } .obra:hover .marco { transform: scale(1.04); }
+  .cartela { display: block; margin-top: 20px; font-size: 14px; line-height: 1.35; background: #fbf7ec; color: #221d14; padding: 9px 11px; width: max(170px, 80%); } .cartela b { display: block; font-size: 15px; } .aviso { background: #3b2615; position: relative; }
+  @media (max-width: 760px) { .sala { gap: 28px; padding-inline: 24px; } .vinilo { width: calc(100vw - 90px); } }
+</style>

@@ -1,0 +1,43 @@
+name: Error en un perfil
+description: Un dato, una fecha, una foto o una explicación que no es correcta.
+title: "[Perfil] "
+labels: ["contenido"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ¡Gracias por avisar! Cada reporte ayuda a que la historia de estas personas esté bien contada.
+        Si llegaste desde el enlace al final de un perfil, la página ya viene completada.
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+      description: La dirección del perfil donde viste el problema.
+      placeholder: https://legadoturing.pages.dev/donald-knuth
+    validations:
+      required: true
+  - type: dropdown
+    id: donde
+    attributes:
+      label: ¿Dónde está el problema?
+      options:
+        - En un dato o una fecha
+        - En una explicación
+        - En una foto o en su autor
+        - En la pieza interactiva
+        - En una fuente o un enlace
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: ¿Qué está mal?
+      description: Copia la frase o di en qué parte está.
+    validations:
+      required: true
+  - type: textarea
+    id: fuente
+    attributes:
+      label: ¿Cuál sería lo correcto y dónde se puede comprobar?
+      description: Opcional, pero ayuda mucho. Un enlace, un libro o una entrevista.

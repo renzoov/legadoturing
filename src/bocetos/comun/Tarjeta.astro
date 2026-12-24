@@ -1,0 +1,13 @@
+---
+// Tarjeta elegida (la 4, «A sangre»): la foto llena el sello, teñida con el color de su tema.
+import Cara from './Cara.astro'; import { ESPECIES, type Ganador } from './datos';
+interface Props { g: Ganador }
+const { g } = Astro.props;
+---
+<a class="tarjeta" href="#" data-g={g.slug} style={`--k:var(--c${ESPECIES.get(g.tema)})`}><span class="papel"><span class="lam"><Cara g={g} /><i>{g.ano}</i><span class="tx"><b>{g.nombre}</b><small>{g.aporte}</small></span></span></span></a>
+<style is:global>
+  .tarjeta { display: block; height: 100%; color: var(--t); } .tarjeta .papel { --d: 14px; display: block; height: 100%; background: #fff; padding: 13px 13px 14px; -webkit-mask: radial-gradient(circle, transparent 4px, #000 4.6px) -7px -7px/var(--d) var(--d) round, linear-gradient(#000 0 0) center/calc(100% - 13px) calc(100% - 13px) no-repeat; mask: radial-gradient(circle, transparent 4px, #000 4.6px) -7px -7px/var(--d) var(--d) round, linear-gradient(#000 0 0) center/calc(100% - 13px) calc(100% - 13px) no-repeat; }
+  .lam { position: relative; display: flex; height: 100%; min-height: 310px; background: var(--k); overflow: hidden; } .lam .cara { position: absolute; inset: 0 0 auto; width: 100%; height: calc(100% - 88px); object-fit: cover; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.25) brightness(1.15); transition: filter .28s; } .lam .sin-foto { background: none; filter: none; } .tarjeta:is(:hover,:focus-visible) .cara { mix-blend-mode: normal; filter: none; }
+  .lam i { position: absolute; z-index: 1; right: 0; top: 0; font: 700 22px/1 var(--ft), sans-serif; background: var(--k); padding: 5px 7px 3px; } .lam .tx { position: relative; margin-top: auto; width: 100%; min-height: 92px; background: var(--k); padding: 8px 12px 12px; } .lam b { display: block; font-size: 17px; line-height: 1.12; } .lam small { display: block; font-size: 14.5px; line-height: 1.25; margin-top: 3px; }
+  @media (max-width: 860px) { .lam { min-height: 270px; } .lam b { font-size: 16px; } }
+</style>

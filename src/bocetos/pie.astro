@@ -1,0 +1,4 @@
+---
+import Visor from './comun/Visor.astro'; import { PIES } from './comun/pies';
+---
+<Visor titulo="Tanda 5: pie y firma" nota="Se muestra solo el final de la página. Pulsa otra vez el boceto para repetir su animación." items={PIES.map((l, i) => ({ nombre: l.nombre, idea: l.idea, url: `/bocetos/portada/09-sellos?pie=${i + 1}` }))} />

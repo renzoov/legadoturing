@@ -1,0 +1,38 @@
+---
+// Marco común de los perfiles: volver, las partes como paradas de un viaje, fuentes, avisar de un error y vecinos.
+// Los colores salen de --p-fondo, --p-texto, --p-acento, --p-sobre-acento y --p-suave, que define cada perfil.
+import Logo from './Logo.astro'; import Cara from './Cara.astro'; import { ganadores, type Ganador } from '../data/ganadores'; import { reportarPerfil } from '../data/sitio';
+interface Props { g: Ganador; partes?: { id: string; titulo: string }[] }
+const { g, partes = [] } = Astro.props, ant = ganadores[g.i - 1], sig = ganadores[g.i + 1];
+---
+<header class="viaje"><a class="volver" href="/#ganadores">Volver</a>
+  {partes.length > 1 && <nav aria-label="Partes" style={`--n:${partes.length}`}>{partes.map((p) => <a href={`#${p.id}`} aria-label={p.titulo}><span>{p.titulo}</span></a>)}<svg class="carta" viewBox="0 0 34 24" aria-hidden="true"><path class="s" d="M1 1H33V23H1z" /><path class="d" d="M1 1L17 13L33 1" /></svg></nav>}
+  {partes.length > 1 && <b class="parte" aria-hidden="true"></b>}
+  <a class="marca" href="/" aria-label="Legado Turing, portada"><Logo solo /></a></header>
+<main id="contenido"><slot /></main>
+<div class="final"><div class="extra"><slot name="fuentes" /><a href={reportarPerfil(g.url, g.nombre)} target="_blank" rel="noopener">¿Viste un error? Avísame</a></div>
+  <nav class="vecinos" aria-label="Otros ganadores">{ant && <a href={ant.url} rel="prev"><Cara g={ant} /><span><small>Anterior, {ant.ano}</small><b>{ant.nombre}</b></span></a>}{sig && <a class="sig" href={sig.url} rel="next"><Cara g={sig} /><span><small>Siguiente, {sig.ano}</small><b>{sig.nombre}</b></span></a>}</nav></div>
+<script>
+  import { quieto } from '../lib/movimiento';
+  const as = [...document.querySelectorAll<HTMLAnchorElement>('.viaje nav a')], secs = as.map((a) => document.getElementById(a.hash.slice(1))!), carta = document.querySelector<SVGElement>('.carta'), parte = document.querySelector('.parte');
+  if (as.length) { let act = -1; const al = () => {
+    const eje = innerHeight * 0.45; let i = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top <= eje) i = k; });
+    const r = secs[i].getBoundingClientRect(), p = Math.min(1, Math.max(0, (eje - r.top) / r.height)); carta!.style.left = `${((i + (i < as.length - 1 ? p : 0)) / (as.length - 1)) * 100}%`;
+    if (i !== act) { act = i; as.forEach((a, k) => { a.classList.toggle('pasada', k < i); if (k === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); }); parte!.textContent = as[i].textContent; } };
+    addEventListener('scroll', al, { passive: true }); addEventListener('resize', al); al(); }
+  // Si vienes de la portada, Volver te deja donde estabas y con tus filtros
+  document.querySelector('.volver')!.addEventListener('click', (e) => { if (document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname === '/' && history.length > 1) { e.preventDefault(); history.back(); } });
+  void quieto;
+</script>
+<style>
+  :global(body) { --alto: 74px; padding-top: var(--alto); background: var(--p-fondo); color: var(--p-texto); } :global(main section) { scroll-margin-top: var(--alto); }
+  .viaje { position: fixed; z-index: 30; inset: 0 0 auto; height: var(--alto); background: var(--p-fondo); border-bottom: 2px solid var(--p-texto); display: flex; align-items: center; justify-content: space-between; gap: 48px; padding: 0 clamp(14px, 3vw, 44px); }
+  .volver { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; } .volver::before { content: '←'; margin-right: 8px; } .marca { --logo-papel: var(--p-texto); --logo-acento: var(--p-acento); --logo-tinta: var(--p-fondo); line-height: 0; }
+  .viaje nav { position: relative; flex: 1; display: flex; justify-content: space-between; margin: 0 26px 20px 20px; height: 24px; } nav::before { content: none; } .viaje nav::before { content: ''; position: absolute; left: 0; right: 0; top: 11px; border-top: 3px dotted var(--p-texto); }
+  .viaje nav a { position: relative; width: 36px; margin: 0 -18px; display: grid; justify-items: center; align-items: center; } .viaje nav a::before { content: ''; width: 13px; height: 13px; border-radius: 50%; background: var(--p-fondo); border: 3px solid var(--p-texto); } .viaje nav a::after { content: ''; position: absolute; left: 0; top: -10px; width: 36px; height: 44px; } .viaje nav .pasada::before { background: var(--p-texto); }
+  .viaje nav span { position: absolute; top: 25px; white-space: nowrap; font-size: 15px; } .viaje nav a:hover span { text-decoration: underline; } .viaje [aria-current] span { font-weight: 700; color: var(--p-acento); }
+  .carta { position: absolute; top: 0; width: 34px; height: 24px; margin-left: -17px; pointer-events: none; } .carta .s { fill: var(--p-acento); stroke: var(--p-fondo); stroke-width: 2; } .carta .d { fill: none; stroke: var(--p-sobre-acento); stroke-width: 2.4; } .parte { display: none; }
+  .extra { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px 40px; padding: 34px clamp(18px, 5vw, 90px); } .extra > a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; margin-left: auto; }
+  .vecinos { display: grid; grid-template-columns: 1fr 1fr; } .vecinos a { background: var(--p-suave); display: flex; align-items: center; gap: 22px; } .vecinos .sig { grid-column: 2; flex-direction: row-reverse; text-align: right; background: var(--p-acento); color: var(--p-sobre-acento); } .vecinos :global(.cara) { width: 150px; flex: none; filter: grayscale(1) contrast(1.1); } .vecinos b { display: block; font: 700 clamp(24px, 2.7vw, 44px)/1.04 var(--p-titulo, var(--titulo)); } .vecinos a:hover b { text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 860px) { .viaje:has(nav) { height: 92px; flex-wrap: wrap; align-content: center; gap: 0 10px; padding-inline: 14px; } :global(body:has(.viaje nav)) { --alto: 92px; } .viaje .volver { min-height: 34px; } .viaje nav { order: 5; flex: 0 0 calc(100% - 36px); margin: 6px 18px 4px; } .viaje nav span { display: none; } .parte { display: block; margin-left: auto; } .viaje:has(nav) .marca :global(svg) { width: 32px; height: 32px; } .vecinos { grid-template-columns: 1fr; } .vecinos .sig { grid-column: 1; } .vecinos :global(.cara) { width: 104px; } .extra > a { margin: 0; } }
+</style>

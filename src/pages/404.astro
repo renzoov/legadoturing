@@ -1,0 +1,22 @@
+---
+// El hueco del álbum: una hoja llena de sellos y un sitio vacío donde debería estar esta página.
+import Base from '../layouts/Base.astro'; import Menu from '../components/Menu.astro'; import Cara from '../components/Cara.astro'; import { ganadores, color } from '../data/ganadores';
+const hoja = ganadores.filter((g) => g.cara).slice(0, 27);
+---
+<Base titulo="Página no encontrada" noindex><Menu />
+  <main id="contenido"><div class="hoja" aria-hidden="true">{hoja.map((g, i) => i === 13 ? <span class="hueco"><b>404</b></span> : <span class="papel" style={`--k:var(--c${color(g.tema)})`}><span class="lam"><Cara g={g} pronto /></span></span>)}</div>
+    <div class="msj"><h1>Falta este sello</h1><p>La página que buscas no está en la colección.</p><div class="bts"><a href="/">Volver a la portada</a><button type="button" data-azar={ganadores.map((g) => g.slug).join()}>Conocer a alguien al azar</button></div></div></main>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  const b = document.querySelector<HTMLElement>('[data-azar]')!; b.addEventListener('click', () => { const s = b.dataset.azar!.split(','); location.href = `/${s[Math.floor(Math.random() * s.length)]}`; });
+  if (!quieto) gsap.from('.hoja .papel', { opacity: 0, y: -60, rotation: () => gsap.utils.random(-30, 30), duration: 0.4, stagger: { amount: 0.5, from: 'random' }, ease: 'power3.out' });
+</script>
+<style>
+  main { position: relative; min-height: calc(100vh - 56px); display: grid; align-items: end; padding: 10px var(--borde) 34px; overflow: hidden; }
+  .hoja { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(9, clamp(150px, 12vw, 230px)); gap: 6px; place-content: center; } .hoja .papel { padding: 10px; } .lam { display: block; background: var(--k); } .lam :global(.cara) { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.25) brightness(1.15); }
+  .hueco { border: 4px dashed #fff; margin: 8px; display: grid; place-items: center; } .hueco b { font: 700 clamp(40px, 4vw, 80px)/1 var(--titulo); }
+  .msj { position: relative; justify-self: start; max-width: 560px; background: var(--fondo); border: 2px dashed #fff; padding: 26px 30px 30px; } h1 { font-size: clamp(36px, 3.6vw, 64px); line-height: 1; } .msj p { font-size: clamp(19px, 1.6vw, 26px); margin: 12px 0 24px; }
+  .bts { display: flex; flex-wrap: wrap; gap: 12px; } .bts > * { min-height: 52px; padding: 0 22px; border: 2px solid #fff; background: none; font-weight: 600; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; } .bts a { background: #fff; color: var(--tinta); } .bts > :hover { text-decoration: underline; text-underline-offset: 5px; }
+  @media (max-width: 860px) { .hoja { transform: translateY(-120px); } .msj { padding: 20px; } .bts > * { width: 100%; } }
+</style>

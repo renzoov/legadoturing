@@ -1,5 +1,52 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { readdirSync } from 'node:fs';
+import { defineConfig, fontProviders } from 'astro/config';
+import { SITIO } from './src/data/sitio.ts';
+
+/** Los bocetos solo existen en `astro dev`: nunca entran en la web publicada. */
+const bocetos = {
+  name: 'bocetos-locales',
+  hooks: {
+    /** @param {any} o */
+    'astro:config:setup': ({ command, injectRoute }) => {
+      if (command !== 'dev') return;
+      injectRoute({ pattern: '/bocetos', entrypoint: './src/bocetos/indice.astro' });
+      injectRoute({ pattern: '/bocetos/logo', entrypoint: './src/bocetos/logo.astro' });
+      injectRoute({ pattern: '/bocetos/letras', entrypoint: './src/bocetos/letras.astro' });
+      injectRoute({ pattern: '/bocetos/colores', entrypoint: './src/bocetos/colores.astro' });
+      injectRoute({ pattern: '/bocetos/pie', entrypoint: './src/bocetos/pie.astro' });
+      injectRoute({ pattern: '/bocetos/redes', entrypoint: './src/bocetos/redes.astro' });
+      injectRoute({ pattern: '/bocetos/tarjeta', entrypoint: './src/bocetos/tarjeta.astro' });
+      injectRoute({ pattern: '/bocetos/tarjeta/ver', entrypoint: './src/bocetos/tarjeta-ver.astro' });
+      injectRoute({ pattern: '/bocetos/paso', entrypoint: './src/bocetos/paso.astro' });
+      injectRoute({ pattern: '/bocetos/paso/ver', entrypoint: './src/bocetos/paso-ver.astro' });
+      injectRoute({ pattern: '/bocetos/perfil', entrypoint: './src/bocetos/perfil.astro' });
+      injectRoute({ pattern: '/bocetos/perfil/ver', entrypoint: './src/bocetos/perfil-ver.astro' });
+      injectRoute({ pattern: '/bocetos/buscador', entrypoint: './src/bocetos/buscador.astro' });
+      injectRoute({ pattern: '/bocetos/buscador/ver', entrypoint: './src/bocetos/buscador-ver.astro' });
+      injectRoute({ pattern: '/bocetos/404', entrypoint: './src/bocetos/404.astro' });
+      injectRoute({ pattern: '/bocetos/404/ver', entrypoint: './src/bocetos/404-ver.astro' });
+      for (const f of readdirSync('./src/bocetos/portada')) {
+        const n = f.replace('.astro', '');
+        injectRoute({ pattern: `/bocetos/portada/${n}`, entrypoint: `./src/bocetos/portada/${f}` });
+      }
+    },
+  },
+};
 
 // https://astro.build/config
-export default defineConfig({});
+export default defineConfig({
+  site: SITIO,
+  // Cada página es un archivo (donald-knuth.html): Cloudflare Pages la sirve sin redirigir
+  build: { format: 'file' },
+  trailingSlash: 'never',
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
+  // Las tipografías se descargan al compilar y se sirven desde la propia web
+  fonts: [
+    { provider: fontProviders.google(), name: 'Chakra Petch', cssVariable: '--letra-titulo', weights: [700], styles: ['normal'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'IBM Plex Sans', cssVariable: '--letra-texto', weights: ['400 700'], styles: ['normal'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Reenie Beanie', cssVariable: '--letra-mano', weights: [400], styles: ['normal'], subsets: ['latin'] },
+  ],
+  devToolbar: { enabled: false },
+  integrations: [bocetos],
+});

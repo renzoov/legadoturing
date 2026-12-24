@@ -1,0 +1,104 @@
+---
+import Base from './comun/Base.astro'; import Tarjeta from './comun/Tarjeta.astro'; import { PALETAS } from './comun/paletas'; import { decadas } from './comun/datos';
+const ds = decadas.filter((d) => [1970, 2010].includes(d.decada)), pa = PALETAS[0];
+const vars = `:root{${Object.entries({ f: pa.f, t: pa.t, m: pa.m, ...Object.fromEntries(pa.s.map((c, i) => [`c${i}`, c])) }).map(([a, b]) => `--${a}:${b}`).join(';')}}`;
+---
+<Base titulo="Paso al perfil" fuentes="family=Chakra+Petch:wght@700&family=IBM+Plex+Sans:wght@400;500;600">
+  <style is:inline set:html={vars} />
+  <div id="lista">{ds.map(({ decada, gente }) => <section class="hoja"><h2>{decada}</h2><ul>{gente.map((g) => <li><Tarjeta g={g} /></li>)}</ul></section>)}</div>
+  <article id="perfil" aria-labelledby="pn" hidden><div class="ptx"><button id="volver">Volver</button><p class="pa"></p><h1 id="pn"></h1><p class="pp"></p><p class="pq">Aquí empieza su historia.</p></div><div class="pf"></div></article>
+  <div id="capa" aria-hidden="true"></div>
+</Base>
+<script>
+  import { gsap, quieto } from './comun/recorrido'; import { LOGOS, bloque } from './comun/logos';
+  document.querySelector('.marca')!.innerHTML = bloque(LOGOS[0], 'oscuro');
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!, perfil = $('#perfil'), capa = $('#capa'), lista = $('#lista');
+  const n = Math.min(10, Math.max(1, Number(new URLSearchParams(location.search).get('p')) || 1)), datos = JSON.parse($('#fichas').textContent!);
+  type TL = gsap.core.Timeline; let tl: TL | null = null, abierta: HTMLElement | null = null;
+  const textos = '.ptx > *', centro = (r: DOMRect) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  const poner = (html: string, clase: string, r?: { left: number; top: number; width: number; height: number }) => { const d = document.createElement('div'); d.className = clase; d.innerHTML = html; if (r) Object.assign(d.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` }); capa.append(d); return d; };
+  /** Copia de la tarjeta fijada sobre la original */
+  const copia = (c: HTMLElement, r: DOMRect) => { const d = poner('', 'cop', r); d.append(c.cloneNode(true)); return d; };
+  /** Copia de lo que se ve de la portada, para partirla */
+  const hoja = () => { const d = poner('', 'media'), q = lista.cloneNode(true) as HTMLElement, r = lista.getBoundingClientRect(); q.id = ''; Object.assign(q.style, { position: 'absolute', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px` }); d.append(q); return d; };
+  const mostrar = (t: TL, cuando?: string | number) => t.set(perfil, { autoAlpha: 1 }, cuando);
+  const entrar = (t: TL, cuando?: string | number, foto = true) => { t.from(textos, { y: 30, opacity: 0, duration: 0.4, stagger: 0.05, ease: 'power3.out' }, cuando); if (foto) t.from('.pf', { yPercent: 12, opacity: 0, duration: 0.45, ease: 'power3.out' }, '<'); return t; };
+  const sello = '<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="70"/><path d="M20 92h160M20 112h160" /></svg>';
+
+  const PASO: ((t: TL, c: HTMLElement, r: DOMRect) => void)[] = [
+    (t, c, r) => { // La máscara y la foto salen de la tarjeta a la vez
+      const W = innerWidth, H = innerHeight, f = c.querySelector('.cara')!.getBoundingClientRect(), d = $('.pf').getBoundingClientRect(), a = centro(f), b = centro(d);
+      mostrar(t, 0); t.fromTo(perfil, { clipPath: `inset(${r.top + 13}px ${W - r.right + 13}px ${H - r.bottom + 14}px ${r.left + 13}px)` }, { clipPath: 'inset(0px 0px 0px 0px)', duration: 0.75, ease: 'expo.inOut' }, 0)
+        .from('.pf', { x: a.x - b.x, y: a.y - b.y, scale: f.width / d.width, duration: 0.75, ease: 'expo.inOut' }, 0); entrar(t, 0.5, false);
+    },
+    (t, c, r) => {
+      const d = copia(c, r), e = Math.max(innerWidth / r.width, innerHeight / r.height) * 1.12, a = centro(r); d.classList.add('dos'); const rev = document.createElement('span'); rev.className = 'rev'; d.style.setProperty('--k', getComputedStyle(c).getPropertyValue('--k')); d.append(rev);
+      t.set(c, { opacity: 0 }, 0).to(d, { x: (innerWidth / 2 - a.x) * 0.5, y: (innerHeight / 2 - a.y) * 0.5 - 30, rotationY: 90, rotationZ: -8, scale: 1.35, duration: 0.34, ease: 'power2.in' }, 0).to(d, { x: innerWidth / 2 - a.x, y: innerHeight / 2 - a.y, rotationY: 180, rotationZ: 0, scale: e, duration: 0.55, ease: 'power3.inOut' });
+      mostrar(t).set(capa, { autoAlpha: 0 }); entrar(t);
+    },
+    (t, _c, r) => {
+      const a = centro(r), s = 240, d = poner(sello, 'golpe', { left: a.x - s / 2, top: a.y - s / 2, width: s, height: s }), R = Math.hypot(Math.max(a.x, innerWidth - a.x), Math.max(a.y, innerHeight - a.y));
+      t.fromTo(d, { scale: 3, opacity: 0, rotation: -30 }, { scale: 1, opacity: 1, rotation: -16, duration: 0.24, ease: 'power4.in' }).to(lista, { keyframes: { y: [0, 9, -5, 2, 0] }, duration: 0.22, ease: 'none' });
+      mostrar(t, 0.34); t.fromTo(perfil, { clipPath: `circle(0px at ${a.x}px ${a.y}px)` }, { clipPath: `circle(${R + 10}px at ${a.x}px ${a.y}px)`, duration: 0.6, ease: 'power3.in' }, 0.34).to(d, { scale: (R * 2.2) / s, opacity: 0, duration: 0.6, ease: 'power3.in' }, 0.34); entrar(t, '-=0.12');
+    },
+    (t, c, r) => {
+      const W = innerWidth, H = innerHeight, w = Math.min(640, W * 0.86), h = w * 0.58, x = (W - w) / 2, y = H * 0.56 - h / 2, velo = poner('', 'velo'), carta = poner('', 'hojita', { left: x + 16, top: y + 12, width: w - 32, height: h - 24 }), sobre = poner('<i></i><i></i><i></i>', 'sobre', { left: x, top: y, width: w, height: h }), d = copia(c, r), sw = h * 0.42, e = sw / r.width, a = centro(r);
+      carta.style.background = sobre.style.borderColor = getComputedStyle(c).getPropertyValue('--k');
+      t.set(c, { opacity: 0 }, 0).from(velo, { opacity: 0, duration: 0.3 }, 0).from([sobre, carta], { y: H, duration: 0.5, ease: 'power3.out' }, 0).to(d, { x: x + w - sw / 2 - 24 - a.x, y: y + (r.height * e) / 2 + 20 - a.y, scale: e, rotation: 4, duration: 0.5, ease: 'power3.inOut' }, 0.08)
+        .to(carta, { y: -h * 0.62, duration: 0.3, ease: 'power2.out' }, 0.64).to([sobre, d], { y: `+=${H}`, duration: 0.45, ease: 'power2.in' }, 0.86).to(carta, { left: 0, top: 0, width: W, height: H, y: 0, duration: 0.45, ease: 'power3.inOut' }, 0.86);
+      mostrar(t).set(capa, { autoAlpha: 0 }); entrar(t);
+    },
+    (t, _c, r) => {
+      const W = innerWidth, H = innerHeight, x = centro(r).x, P = 24, borde = Array.from({ length: P + 1 }, (_, i) => `${x + (i % 2 ? 7 : -7)}px ${(H * i) / P}px`), [i, d] = [hoja(), hoja()];
+      i.style.clipPath = `polygon(0 0, ${borde.join(',')}, 0 100%)`; d.style.clipPath = `polygon(100% 0, ${borde.join(',')}, 100% 100%)`; gsap.set(i, { transformOrigin: '0% 100%' }); gsap.set(d, { transformOrigin: '100% 100%' });
+      mostrar(t, 0); t.to(i, { x: -7, duration: 0.18, ease: 'power2.out' }, 0).to(d, { x: 7, duration: 0.18, ease: 'power2.out' }, 0).to(i, { x: -W * 1.05, rotation: -9, duration: 0.75, ease: 'power3.in' }, 0.2).to(d, { x: W * 1.05, rotation: 9, duration: 0.75, ease: 'power3.in' }, 0.2); entrar(t, 0.66);
+    },
+    (t, c, r) => {
+      const l = lista.getBoundingClientRect(), b = c.querySelector('.tx')!.getBoundingClientRect(), x = b.right - 9, y = b.bottom - 7;
+      gsap.set(lista, { transformOrigin: `${x - l.left}px ${y - l.top}px` });
+      t.to(lista, { scale: Math.max(innerWidth, innerHeight) / 5, x: innerWidth / 2 - x, y: innerHeight / 2 - y, duration: 0.85, ease: 'expo.in' }, 0); mostrar(t); entrar(t);
+    },
+    (t, c, r) => {
+      const W = innerWidth, H = innerHeight, C = W > 860 ? 8 : 4, w = W / C, F = Math.ceil(H / w), a = centro(r), k = getComputedStyle(c).getPropertyValue('--k');
+      const ps = Array.from({ length: C * F }, (_, i) => { const x = (i % C) * w, y = Math.floor(i / C) * w, d = poner('<span></span>', 'pz', { left: x - 9, top: y - 9, width: w + 18, height: w + 18 }); d.style.setProperty('--k', k); return { d, l: Math.hypot(x + w / 2 - a.x, y + w / 2 - a.y) }; }).sort((p, q) => p.l - q.l).map((p) => p.d);
+      t.from(ps, { scale: 0, rotation: () => gsap.utils.random(-60, 60), duration: 0.32, stagger: { amount: 0.4 }, ease: 'back.out(1.4)' }, 0); mostrar(t); t.to(ps, { scale: 0, rotation: () => gsap.utils.random(-60, 60), duration: 0.3, stagger: { amount: 0.35 }, ease: 'power2.in' }); entrar(t, '-=0.35');
+    },
+    (t, c, r) => {
+      const otros = [...document.querySelectorAll<HTMLElement>('#lista li, #lista h2')].filter((e) => { const q = e.getBoundingClientRect(); return !e.contains(c) && q.bottom > 0 && q.top < innerHeight; }), d = copia(c, r), a = centro(r), f = $('.pf').getBoundingClientRect(), b = centro(f), e = Math.min(f.width / r.width, f.height / r.height);
+      t.set(c, { opacity: 0 }, 0).to(otros, { y: innerHeight * 1.2, rotation: () => gsap.utils.random(-70, 70), duration: 0.75, stagger: { amount: 0.22, from: 'random' }, ease: 'power2.in' }, 0).to(d, { x: b.x - a.x, y: b.y - a.y, scale: e, duration: 0.6, ease: 'power3.inOut' }, 0.4);
+      t.set(perfil, { visibility: 'inherit' }, 0.95).fromTo(perfil, { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.95).to(d, { opacity: 0, duration: 0.25 }, 0.95); entrar(t, 1, false);
+    },
+    (t) => { perfil.classList.add('rollo'); mostrar(t, 0); t.fromTo(lista, { x: 0 }, { x: () => -innerWidth, duration: 0.8, ease: 'power4.inOut' }, 0).fromTo(perfil, { x: innerWidth }, { x: 0, duration: 0.8, ease: 'power4.inOut' }, 0); entrar(t, 0.5, false); },
+    (t) => {
+      const o = { p: 0 }, pintar = () => { const y = 100 - o.p * 124, A = 9 * Math.sin(Math.PI * Math.min(1, o.p * 1.05)) + 1; perfil.style.clipPath = `polygon(${Array.from({ length: 41 }, (_, i) => `${i * 2.5}% ${y + 12 + A * Math.sin(i / 4.2 + o.p * 7)}%`).join(',')},100% 100%,0 100%)`; };
+      pintar(); mostrar(t, 0); t.to(o, { p: 1, duration: 0.95, ease: 'power2.inOut', onUpdate: pintar }, 0); entrar(t, 0.6);
+    },
+  ];
+  function abrir(c: HTMLElement) {
+    if (tl) return; abierta = c; const f = datos[c.dataset.g!], q = (s: string) => perfil.querySelector(s)!;
+    q('.pa').textContent = f.a; q('h1').textContent = f.n; q('.pp').textContent = f.p; q('.pf').replaceChildren(c.querySelector('.cara')!.cloneNode(true)); perfil.style.setProperty('--k', getComputedStyle(c).getPropertyValue('--k'));
+    perfil.hidden = false; gsap.set(perfil, { autoAlpha: 0 }); const r = c.getBoundingClientRect();
+    tl = gsap.timeline({ onComplete: () => $('#volver').focus({ preventScroll: true }), onReverseComplete: () => { tl!.kill(); tl = null; capa.replaceChildren(); gsap.set([perfil, capa, lista, c, '.pf', ...document.querySelectorAll('.ptx > *, #lista li, #lista h2')], { clearProps: 'transform,transformOrigin,opacity,visibility,clipPath' }); perfil.hidden = true; abierta!.focus({ preventScroll: true }); abierta = null; } });
+    if (quieto) { tl.fromTo(perfil, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }); } else PASO[n - 1](tl, c, r);
+    (window as any).anim = tl; // para revisar la animación en un punto exacto
+  }
+  const volver = () => tl && tl.timeScale(1.35).reverse();
+  // Antes que el aviso de ficha de los bocetos
+  addEventListener('click', (e) => { const c = (e.target as Element).closest<HTMLElement>('#lista .tarjeta'); if (c) { e.preventDefault(); e.stopPropagation(); clearTimeout(demo); abrir(c); } }, true);
+  $('#volver').addEventListener('click', volver); addEventListener('keydown', (e) => { if (e.key === 'Escape') volver(); });
+  ['wheel', 'touchmove'].forEach((v) => addEventListener(v, (e) => { if (tl) e.preventDefault(); }, { passive: false }));
+  const demo = setTimeout(() => document.fonts.ready.then(() => abrir($(`[data-g="${innerWidth > 860 ? 'edsger-w-dijkstra' : 'john-mccarthy'}"]`))), 900);
+</script>
+<style is:global>
+  [hidden] { display: none !important; } :root { --ft: 'Chakra Petch'; } body { background: var(--f); color: #fff; font: 500 17px/1.4 'IBM Plex Sans', sans-serif; }
+  .marca .logo { display: flex; align-items: center; gap: 10px; font: 700 17px/.95 var(--ft); letter-spacing: -.02em; } .marca .logo svg { width: 42px; height: 42px; } .marca .pila span { display: block; } .menu { z-index: 1 !important; } #lista { position: relative; z-index: 2; background: var(--f); }
+  .hoja { padding: 34px clamp(16px,3vw,48px) 50px; border-top: 2px dashed rgb(255 255 255/.45); display: grid; grid-template-columns: clamp(110px,13vw,240px) minmax(0,1fr); gap: 24px; } h2 { font: 700 clamp(48px,5.1vw,99px)/.85 var(--ft); } .hoja ul { display: grid; grid-template-columns: repeat(auto-fill,minmax(210px,1fr)); gap: 16px; }
+  #perfil { position: fixed; inset: 0; z-index: 50; background: var(--k); color: var(--t); display: grid; grid-template-columns: 1fr min(46vw, 92vh); overflow: hidden; } #perfil.rollo { border-left: 0; } #perfil.rollo::before { content: ''; position: absolute; left: -6px; top: 0; bottom: 0; border-left: 12px dotted var(--f); }
+  .ptx { padding: 28px clamp(16px,4vw,70px) 40px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; } #volver { position: absolute; left: clamp(16px,4vw,70px); top: 24px; background: var(--t); color: #fff; border: 0; padding: 11px 20px; font-weight: 600; } .pa { font: 700 clamp(34px,3.6vw,64px)/1 var(--ft); } .ptx h1 { font: 700 clamp(46px,6.2vw,118px)/.94 var(--ft); letter-spacing: -.03em; } .pp { font-size: clamp(20px,1.9vw,32px); line-height: 1.2; max-width: 24ch; }
+  .pf { align-self: end; aspect-ratio: 1; background: var(--k); } .pf .cara { width: 100%; height: 100%; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.25) brightness(1.15); } .pf .sin-foto { background: none; filter: none; }
+  #capa { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; } #capa > * { position: absolute; } .cop.dos { transform-style: preserve-3d; } #capa { perspective: 1400px; } .cop .tarjeta { -webkit-backface-visibility: hidden; backface-visibility: hidden; } .rev { position: absolute; inset: 7px; background: var(--k); transform: rotateY(180deg); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .golpe svg { display: block; } .golpe circle, .golpe path { fill: none; stroke: var(--m); stroke-width: 8; } .media { inset: 0; background: var(--f); overflow: hidden; } .media h2 { margin: 0; }
+  .velo { inset: 0; background: var(--f); } .sobre { background: #fff; border: 12px solid; } .sobre i { display: block; width: 46%; height: 3px; background: var(--t); position: absolute; left: 7%; bottom: 16%; } .sobre i:nth-child(2) { bottom: 28%; width: 38%; } .sobre i:nth-child(3) { bottom: 40%; width: 42%; }
+  .pz span { display: block; width: 100%; height: 100%; background: linear-gradient(var(--k) 0 0) center/calc(100% - 38px) calc(100% - 38px) no-repeat #fff; -webkit-mask: radial-gradient(circle, transparent 5px, #000 5.6px) -9px -9px/18px 18px round, linear-gradient(#000 0 0) center/calc(100% - 17px) calc(100% - 17px) no-repeat; mask: radial-gradient(circle, transparent 5px, #000 5.6px) -9px -9px/18px 18px round, linear-gradient(#000 0 0) center/calc(100% - 17px) calc(100% - 17px) no-repeat; }
+  @media (max-width: 860px) { .hoja { grid-template-columns: minmax(0,1fr); } .hoja ul { grid-template-columns: 1fr 1fr; gap: 14px 12px; } #perfil { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } .ptx { justify-content: flex-start; padding-top: 88px; gap: 10px; } .pf { width: min(100%, 50vh); justify-self: center; } }
+</style>

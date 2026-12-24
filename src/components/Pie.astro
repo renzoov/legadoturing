@@ -1,0 +1,21 @@
+---
+// La postal: mensaje a mano y firma a un lado, enlaces como líneas de dirección al otro.
+import { total, ultimaEdicion } from '../data/ganadores'; import { NAV, PERFIL, REPORTAR } from '../data/sitio';
+---
+<footer class="pie"><div class="postal"><div class="msj"><p class="mano">Ojalá alguna de estas {total} historias te acompañe la próxima vez que enciendas una pantalla.</p><a class="mano firma" href={PERFIL} target="_blank" rel="noopener">@renzoov</a></div>
+  <div class="dir"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M2 2H62V62H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" /><text x="32" y="38" text-anchor="middle">{ultimaEdicion}</text></svg><ul>{NAV.map((n) => <li><a href={n.url}>{n.texto}</a></li>)}<li><a href="/creditos">Créditos</a></li><li><a href={REPORTAR} target="_blank" rel="noopener">Reportar un problema</a></li></ul></div></div>
+  <p>Creado por <a href={PERFIL} target="_blank" rel="noopener">@renzoov</a>. Web independiente, sin relación con la ACM.</p></footer>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  if (!quieto) gsap.from('.pie .firma', { clipPath: 'inset(-20% 100% -20% 0)', duration: 1.1, delay: 0.3, ease: 'power1.inOut', scrollTrigger: { trigger: '.pie', start: 'top 70%' } });
+</script>
+<style>
+  .pie { padding: 48px var(--borde); font-size: 16px; }
+  .postal { background: var(--papel); color: var(--tinta); max-width: 1000px; margin: 0 auto 20px; display: grid; grid-template-columns: 1fr 1fr; padding: 34px; transform: rotate(-1deg); }
+  .pie > p { text-align: center; } .pie > p a { text-decoration: underline; text-underline-offset: 4px; }
+  .msj { padding-right: 34px; border-right: 2px solid; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .firma { font-size: 60px; align-self: flex-end; color: #b8301a; }
+  .dir { padding-left: 34px; } svg { width: 76px; display: block; margin: 0 0 12px auto; } text { font: 700 17px var(--titulo); fill: currentColor; }
+  li { border-bottom: 1px solid; } li a { display: block; padding: 7px 0 5px; } li a:hover { background: var(--c1); padding-left: 8px; }
+  @media (max-width: 860px) { .postal { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 22px; } .msj { border-right: 0; border-bottom: 2px solid; padding: 0 0 18px; } .dir { padding: 0; } li a { padding: 10px 0 8px; } }
+</style>

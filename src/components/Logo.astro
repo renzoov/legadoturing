@@ -1,0 +1,15 @@
+---
+// El sello con las iniciales. Los colores se pueden cambiar en cada perfil; la forma, nunca.
+interface Props { solo?: boolean }
+const { solo } = Astro.props;
+const n = 6, r = 2.7, w = 58, l = w / n / 2 - r;
+const lado = (dx: number, dy: number) => `l${l * dx} ${l * dy}a${r} ${r} 0 0 0 ${2 * r * dx} ${2 * r * dy}l${l * dx} ${l * dy}`.repeat(n);
+const borde = `M3 3${lado(1, 0)}${lado(0, 1)}${lado(-1, 0)}${lado(0, -1)}z`;
+---
+<span class="logo"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="l-p" d={borde} /><path class="l-a" d="M11 11H53V53H11z" /><path class="l-t" d="M15 18h7v21h10v7H15zM29 18h20v7h-6.5v21h-7V25H29z" /></svg>{!solo && <span><span>Legado</span><span>Turing</span></span>}</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; font: 700 17px/.95 var(--titulo); letter-spacing: -.02em; }
+  .logo span span { display: block; }
+  svg { width: 42px; height: 42px; flex: none; }
+  .l-p { fill: var(--logo-papel, #fff); } .l-a { fill: var(--logo-acento, #ff6b4a); } .l-t { fill: var(--logo-tinta, #1a1f5e); }
+</style>

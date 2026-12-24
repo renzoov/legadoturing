@@ -1,0 +1,54 @@
+---
+import { BOCETOS, ELEGIDA } from './comun/datos';
+const grupos = [
+  { t: 'Elegido', l: BOCETOS.filter((b) => b.n === ELEGIDA) },
+  { t: 'Archivados', l: BOCETOS.filter((b) => b.n !== ELEGIDA) },
+];
+---
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Bocetos · Tanda 1: portada</title></head>
+<body>
+  <aside>
+    <p><a href="/bocetos/logo">Tanda 2: logo</a><br /><a href="/bocetos/letras">Tanda 3: tipografías</a><br /><a href="/bocetos/colores">Tanda 4: colores</a><br /><a href="/bocetos/pie">Tanda 5: pie y firma</a><br /><a href="/bocetos/redes">Tanda 6: imagen en redes</a><br /><a href="/bocetos/tarjeta">Tarjeta del ganador</a><br /><a href="/bocetos/paso">Paso al perfil</a><br /><a href="/bocetos/perfil">Perfil base</a><br /><a href="/bocetos/buscador">Buscador y filtros</a><br /><a href="/bocetos/404">Página 404</a></p><h1>Tanda 1: portada</h1>
+    {grupos.map((g) => <details open={g.t !== 'Archivados'}><summary>{g.t}</summary><ol>{g.l.map((b) => <li><button data-b={`${b.n}-${b.id}`} data-idea={b.idea}><b>{+b.n}</b> {b.nombre}</button></li>)}</ol></details>)}
+    <p id="idea"></p>
+    <p class="nota">Letra y colores son provisionales: se eligen en las tandas 3 y 4.</p>
+  </aside>
+  <section>
+    <div class="barra" role="group" aria-label="Pantalla">
+      <button data-w="1366" data-h="640">Laptop pequeña</button><button data-w="1536" data-h="730">Laptop común</button><button data-w="1920" data-h="950">Monitor</button><button data-w="390" data-h="740">Móvil</button>
+      <a id="abrir" target="_blank">Abrir a tamaño real</a>
+    </div>
+    <div id="marco"><iframe id="vista" title="Boceto"></iframe></div>
+  </section>
+</body></html>
+<script>
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const vista = $<HTMLIFrameElement>('#vista'), marco = $('#marco');
+  const bs = [...document.querySelectorAll<HTMLElement>('[data-b]')], ws = [...document.querySelectorAll<HTMLElement>('[data-w]')];
+  let [b, w] = location.hash.slice(1).split('/');
+  if (!bs.some((x) => x.dataset.b === b)) b = bs[0].dataset.b!;
+  if (!ws.some((x) => x.dataset.w === w)) w = '1366';
+  let cargado = '';
+  function pintar() {
+    const p = ws.find((x) => x.dataset.w === w)!, W = +w, H = +p.dataset.h!;
+    const e = Math.min(1, marco.clientWidth / W, marco.clientHeight / H);
+    Object.assign(vista.style, { width: `${W}px`, height: `${H}px`, transform: `translateX(-50%) scale(${e})` });
+    bs.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.b === b))); ws.forEach((x) => x.setAttribute('aria-pressed', String(x === p)));
+    $('#idea').textContent = bs.find((x) => x.dataset.b === b)!.dataset.idea!;
+    const url = `/bocetos/portada/${b}`; $<HTMLAnchorElement>('#abrir').href = url;
+    if (cargado !== `${b}${w}`) { vista.src = url; cargado = `${b}${w}`; }
+    history.replaceState(null, '', `#${b}/${w}`);
+  }
+  bs.forEach((x) => x.addEventListener('click', () => { b = x.dataset.b!; pintar(); })); ws.forEach((x) => x.addEventListener('click', () => { w = x.dataset.w!; pintar(); }));
+  addEventListener('resize', pintar); pintar();
+</script>
+<style is:global>
+  * { box-sizing: border-box; } body { margin: 0; height: 100vh; display: grid; grid-template-columns: 250px 1fr; font: 15px/1.4 system-ui, sans-serif; background: #d5d8dc; color: #15181c; }
+  aside { background: #fff; padding: 20px 14px; overflow: auto; } h1 { font-size: 18px; margin: 0 8px 12px; } ol { list-style: none; margin: 0 0 16px; padding: 0; }
+  button { font: inherit; border: 0; background: none; cursor: pointer; padding: 8px; text-align: left; border-radius: 4px; color: inherit; } aside button { width: 100%; } aside b { display: inline-block; width: 24px; }
+  button:hover { background: #e8ebee; } button[aria-pressed='true'] { background: #15181c; color: #fff; } aside p { margin: 0 8px 12px; } summary { font-weight: 600; padding: 6px 8px; cursor: pointer; } aside ol { margin-bottom: 8px; } aside button { padding: 6px 8px; } .nota { font-size: 13px; color: #555; }
+  section { display: grid; grid-template-rows: auto 1fr; padding: 10px 16px 16px; gap: 10px; min-width: 0; } .barra { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; } #abrir { margin-left: auto; color: inherit; }
+  #marco { position: relative; overflow: hidden; } iframe { position: absolute; left: 50%; top: 0; transform-origin: top center; border: 0; background: #fff; }
+  @media (max-width: 760px) { body { display: block; height: auto; } #marco { height: 80vh; } }
+</style>

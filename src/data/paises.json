@@ -1,0 +1,407 @@
+{
+ "alan-perlis": {
+  "lugar": "Pittsburgh",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q62861"
+ },
+ "maurice-wilkes": {
+  "lugar": "Dudley",
+  "pais": "Reino Unido",
+  "enlace": "http://www.wikidata.org/entity/Q62857"
+ },
+ "richard-hamming": {
+  "lugar": "Chicago",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92619"
+ },
+ "marvin-minsky": {
+  "lugar": "Nueva York",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q204815"
+ },
+ "james-h-wilkinson": {
+  "lugar": "Strood",
+  "pais": "Reino Unido",
+  "enlace": "http://www.wikidata.org/entity/Q62877"
+ },
+ "john-mccarthy": {
+  "lugar": "Boston",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92739"
+ },
+ "edsger-w-dijkstra": {
+  "lugar": "Róterdam",
+  "pais": "Países Bajos",
+  "enlace": "http://www.wikidata.org/entity/Q8556"
+ },
+ "charles-bachman": {
+  "lugar": "Manhattan",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q62894"
+ },
+ "donald-knuth": {
+  "lugar": "Milwaukee",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q17457"
+ },
+ "allen-newell": {
+  "lugar": "San Francisco",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q439245"
+ },
+ "herbert-a-simon": {
+  "lugar": "Milwaukee",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q181529"
+ },
+ "michael-o-rabin": {
+  "lugar": "Breslavia",
+  "pais": "Polonia",
+  "enlace": "http://www.wikidata.org/entity/Q357965"
+ },
+ "dana-scott": {
+  "lugar": "Berkeley",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q49823"
+ },
+ "john-backus": {
+  "lugar": "Filadelfia",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92746"
+ },
+ "robert-w-floyd": {
+  "lugar": "Nueva York",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92641"
+ },
+ "kenneth-e-iverson": {
+  "lugar": "Camrose",
+  "pais": "Canadá",
+  "enlace": "http://www.wikidata.org/entity/Q92629"
+ },
+ "tony-hoare": {
+  "lugar": "Colombo",
+  "pais": "Sri Lanka",
+  "enlace": "http://www.wikidata.org/entity/Q92602"
+ },
+ "edgar-f-codd": {
+  "lugar": "isla de Pórtland",
+  "pais": "Reino Unido",
+  "enlace": "http://www.wikidata.org/entity/Q92596"
+ },
+ "stephen-cook": {
+  "lugar": "Búfalo",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q62870"
+ },
+ "dennis-ritchie": {
+  "lugar": "Bronxville",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q45575"
+ },
+ "ken-thompson": {
+  "lugar": "Nueva Orleans",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q1107006"
+ },
+ "niklaus-wirth": {
+  "lugar": "Winterthur",
+  "pais": "Suiza",
+  "enlace": "http://www.wikidata.org/entity/Q92604"
+ },
+ "richard-m-karp": {
+  "lugar": "Boston",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92612"
+ },
+ "john-hopcroft": {
+  "lugar": "Seattle",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q62874"
+ },
+ "robert-tarjan": {
+  "lugar": "Pomona",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92638"
+ },
+ "john-cocke": {
+  "lugar": "Charlotte",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92632"
+ },
+ "ivan-sutherland": {
+  "lugar": "Hastings",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q62866"
+ },
+ "william-kahan": {
+  "lugar": "Toronto",
+  "pais": "Canadá",
+  "enlace": "http://www.wikidata.org/entity/Q92782"
+ },
+ "fernando-j-corbato": {
+  "lugar": "Oakland",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92625"
+ },
+ "robin-milner": {
+  "lugar": "Plymouth",
+  "pais": "Reino Unido",
+  "enlace": "http://www.wikidata.org/entity/Q92643"
+ },
+ "butler-lampson": {
+  "lugar": "Washington D. C.",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92644"
+ },
+ "juris-hartmanis": {
+  "lugar": "Riga",
+  "pais": "Letonia",
+  "enlace": "http://www.wikidata.org/entity/Q92628"
+ },
+ "richard-e-stearns": {
+  "lugar": "Caldwell",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92822"
+ },
+ "edward-feigenbaum": {
+  "lugar": "Weehawken",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92823"
+ },
+ "raj-reddy": {
+  "lugar": "Katur",
+  "pais": "India",
+  "enlace": "http://www.wikidata.org/entity/Q92820"
+ },
+ "manuel-blum": {
+  "lugar": "Caracas",
+  "pais": "Venezuela",
+  "enlace": "http://www.wikidata.org/entity/Q92626"
+ },
+ "amir-pnueli": {
+  "lugar": "Nahalal",
+  "pais": "Israel",
+  "enlace": "http://www.wikidata.org/entity/Q92649"
+ },
+ "douglas-engelbart": {
+  "lugar": "Portland",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92614"
+ },
+ "jim-gray": {
+  "lugar": "San Francisco",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92606"
+ },
+ "fred-brooks": {
+  "lugar": "Durham",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92609"
+ },
+ "andrew-yao": {
+  "lugar": "Shanghái",
+  "pais": "China",
+  "enlace": "http://www.wikidata.org/entity/Q62888"
+ },
+ "ole-johan-dahl": {
+  "lugar": "Mandal",
+  "pais": "Noruega",
+  "enlace": "http://www.wikidata.org/entity/Q92745"
+ },
+ "kristen-nygaard": {
+  "lugar": "Oslo",
+  "pais": "Noruega",
+  "enlace": "http://www.wikidata.org/entity/Q92744"
+ },
+ "leonard-adleman": {
+  "lugar": "San Francisco",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q918650"
+ },
+ "ron-rivest": {
+  "lugar": "Schenectady",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q578036"
+ },
+ "adi-shamir": {
+  "lugar": "Tel Aviv",
+  "pais": "Israel",
+  "enlace": "http://www.wikidata.org/entity/Q320624"
+ },
+ "alan-kay": {
+  "lugar": "Springfield",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92742"
+ },
+ "vint-cerf": {
+  "lugar": "New Haven",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92743"
+ },
+ "robert-kahn": {
+  "lugar": "Brooklyn",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q62843"
+ },
+ "peter-naur": {
+  "lugar": "Frederiksberg",
+  "pais": "Dinamarca",
+  "enlace": "http://www.wikidata.org/entity/Q92618"
+ },
+ "frances-allen": {
+  "lugar": "Peru",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q9602"
+ },
+ "edmund-m-clarke": {
+  "lugar": "Newport News",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92819"
+ },
+ "e-allen-emerson": {
+  "lugar": "Dallas",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92821"
+ },
+ "joseph-sifakis": {
+  "lugar": "Heraclión",
+  "pais": "Grecia",
+  "enlace": "http://www.wikidata.org/entity/Q92781"
+ },
+ "barbara-liskov": {
+  "lugar": "Los Ángeles",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q16080922"
+ },
+ "charles-p-thacker": {
+  "lugar": "Pasadena",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92828"
+ },
+ "leslie-valiant": {
+  "lugar": "Budapest",
+  "pais": "Hungría",
+  "enlace": "http://www.wikidata.org/entity/Q93154"
+ },
+ "judea-pearl": {
+  "lugar": "Tel Aviv",
+  "pais": "Israel",
+  "enlace": "http://www.wikidata.org/entity/Q92824"
+ },
+ "shafi-goldwasser": {
+  "lugar": "Nueva York",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q11609"
+ },
+ "silvio-micali": {
+  "lugar": "Palermo",
+  "pais": "Italia",
+  "enlace": "http://www.wikidata.org/entity/Q93080"
+ },
+ "leslie-lamport": {
+  "lugar": "Nueva York",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92613"
+ },
+ "michael-stonebraker": {
+  "lugar": "Milton",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92758"
+ },
+ "whitfield-diffie": {
+  "lugar": "Nueva York",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q462089"
+ },
+ "martin-hellman": {
+  "lugar": "Nueva York",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q476466"
+ },
+ "tim-berners-lee": {
+  "lugar": "Londres",
+  "pais": "Reino Unido",
+  "enlace": "http://www.wikidata.org/entity/Q80"
+ },
+ "john-l-hennessy": {
+  "lugar": "Huntington",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92854"
+ },
+ "david-patterson": {
+  "lugar": "Evergreen Park",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92851"
+ },
+ "yoshua-bengio": {
+  "lugar": "París",
+  "pais": "Francia",
+  "enlace": "http://www.wikidata.org/entity/Q3572699"
+ },
+ "geoffrey-hinton": {
+  "lugar": "Wimbledon",
+  "pais": "Reino Unido",
+  "enlace": "http://www.wikidata.org/entity/Q92894"
+ },
+ "yann-lecun": {
+  "lugar": "Soisy-sous-Montmorency",
+  "pais": "Francia",
+  "enlace": "http://www.wikidata.org/entity/Q3571662"
+ },
+ "edwin-catmull": {
+  "lugar": "Parkersburg",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q93161"
+ },
+ "pat-hanrahan": {
+  "lugar": "Milwaukee",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q7143512"
+ },
+ "alfred-aho": {
+  "lugar": "Timmins",
+  "pais": "Canadá",
+  "enlace": "http://www.wikidata.org/entity/Q62898"
+ },
+ "jeffrey-ullman": {
+  "lugar": "Nueva York",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92794"
+ },
+ "jack-dongarra": {
+  "lugar": "Chicago",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92670"
+ },
+ "robert-metcalfe": {
+  "lugar": "Brooklyn",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92766"
+ },
+ "avi-wigderson": {
+  "lugar": "Haifa",
+  "pais": "Israel",
+  "enlace": "http://www.wikidata.org/entity/Q92957"
+ },
+ "richard-s-sutton": {
+  "lugar": "Toledo",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q7328833"
+ },
+ "gilles-brassard": {
+  "lugar": "Montreal",
+  "pais": "Canadá",
+  "enlace": "http://www.wikidata.org/entity/Q92938"
+ },
+ "charles-h-bennett": {
+  "lugar": "Nueva York",
+  "pais": "Estados Unidos",
+  "enlace": "http://www.wikidata.org/entity/Q92931"
+ },
+ "andrew-barto": {
+  "lugar": null,
+  "pais": null,
+  "enlace": "http://www.wikidata.org/entity/Q4756294"
+ }
+}
