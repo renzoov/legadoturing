@@ -1,0 +1,40 @@
+---
+// Buscador: un icono en el menú que abre una ventana para encontrar a alguien por nombre, tema o año.
+import Cara from './Cara.astro'; import { ganadores, total, color } from '../data/ganadores';
+---
+<button type="button" class="lupa" aria-label="Buscar ganadores" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="M15 15L21 21" /></svg></button>
+<dialog class="buscador" aria-label="Buscar ganadores">
+  <form role="search"><input type="search" aria-label="Nombre, tema o año" placeholder="Nombre, tema o año" autocomplete="off" autofocus /><button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" /></svg></button></form>
+  <p class="cuenta" role="status">{total} ganadores</p>
+  <ul>{ganadores.map((g) => <li data-t={`${g.nombre} ${g.tema} ${g.ano}`}><a href={g.url} style={`--k:var(--c${color(g.tema)})`}><span class="mini"><Cara g={g} /></span><span class="tx"><b>{g.nombre}</b><small>{g.tema}</small></span><i>{g.ano}</i></a></li>)}</ul>
+  <p class="nadie" hidden>Nadie coincide. Prueba con un apellido, un tema o un año.</p>
+</dialog>
+<script>
+  const palabras = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const abrir = document.querySelector<HTMLButtonElement>('.lupa')!, d = document.querySelector<HTMLDialogElement>('.buscador')!, q = d.querySelector('input')!, lista = d.querySelector('ul')!, cuenta = d.querySelector('.cuenta')!, nadie = d.querySelector<HTMLElement>('.nadie')!;
+  const gente = [...lista.querySelectorAll('li')].map((el) => ({ el, p: palabras(el.dataset.t!) }));
+  // Cada palabra escrita debe ser el comienzo de alguna del nombre, el tema o el año: así «IA» no encuentra a «William»
+  const buscar = () => {
+    const b = palabras(q.value); let n = 0;
+    gente.forEach(({ el, p }) => { el.hidden = !b.every((x) => p.some((y) => y.startsWith(x))); if (!el.hidden) n++; });
+    cuenta.textContent = b.length ? `${n} de ${gente.length} ganadores` : `${gente.length} ganadores`; nadie.hidden = n > 0; lista.scrollTop = 0;
+  };
+  abrir.addEventListener('click', () => { d.showModal(); q.select(); });
+  q.addEventListener('input', buscar);
+  d.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); if (q.value.trim()) lista.querySelector<HTMLAnchorElement>('li:not([hidden]) a')?.click(); });
+  d.querySelector('.cerrar')!.addEventListener('click', () => d.close());
+  d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+</script>
+<style>
+  svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; }
+  .lupa, .cerrar { background: none; border: 0; padding: 0; width: 44px; height: 44px; display: grid; place-items: center; flex: none; } .lupa { margin-right: -9px; } .lupa:hover { color: var(--c1); }
+  .buscador { width: min(640px, calc(100vw - 24px)); height: min(720px, calc(100dvh - 24px)); max-width: none; max-height: none; margin: 12px auto auto; padding: 0; border: 0; background: var(--papel); color: var(--tinta); overflow: hidden; } .buscador[open] { display: flex; flex-direction: column; } .buscador::backdrop { background: rgb(11 15 58 / .72); }
+  .buscador :focus-visible { outline-color: var(--fondo); outline-offset: -3px; }
+  form { display: flex; align-items: center; gap: 8px; padding: 8px 10px 8px 0; border-bottom: 2px dashed var(--tinta); } input { flex: 1; min-width: 0; height: 52px; border: 0; background: none; padding: 0 20px; font-size: 20px; } input::placeholder { color: #565b8c; opacity: 1; } input::-webkit-search-cancel-button { display: none; }
+  .cuenta { padding: 10px 20px; font-size: 15px; }
+  ul { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; } a { display: flex; align-items: center; gap: 14px; padding: 7px 20px; } a:is(:hover, :focus-visible) { background: var(--k); }
+  .mini { width: 52px; flex: none; background: var(--k); } .mini :global(img) { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.25) brightness(1.15); }
+  .tx { flex: 1; min-width: 0; } b { display: block; font-weight: 600; line-height: 1.2; } small { font-size: 15px; } i { font: 700 20px/1 var(--titulo); }
+  .nadie { flex: 1000; padding: 14px 20px; font-size: 19px; }
+  @media (scripting: none) { .lupa { display: none; } }
+</style>

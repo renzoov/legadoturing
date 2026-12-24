@@ -2,11 +2,12 @@
   --titulo: var(--letra-titulo), sans-serif; --texto: var(--letra-texto), system-ui, sans-serif; --mano: var(--letra-mano), cursive;
   --fondo: #1f2a9c; --claro: #fff; --papel: #fff; --tinta: #1a1f5e; --noche: #0b0f3a; --acento: #ff6b4a;
   --c0: #ff6b4a; --c1: #ffc53d; --c2: #3ecf8e; --c3: #58b6ff; --c4: #ff8fc0; --c5: #b69cff; --c6: #f2f0e6; --c7: #8fd6d0; --c8: #ff9d5c; --c9: #d6e264; --c10: #f08a8a; --c11: #8fb0ff; --c12: #ffe3b0;
-  --borde: clamp(16px, 3vw, 48px);
+  --borde: clamp(16px, 3vw, 48px); --menu: 84px;
 }
+@media (max-width: 720px) { :root { --menu: 72px; } }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; }
-body { margin: 0; min-height: 100vh; overflow-x: clip; background: var(--fondo); color: var(--claro); font: 500 17px/1.4 var(--texto); }
+body { margin: 0; min-height: 100vh; overflow-x: clip; background: url('../assets/fondo-aviones.svg') center top / 1400px 880px var(--fondo); color: var(--claro); font: 500 17px/1.4 var(--texto); }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h1, h2, h3 { font-family: var(--titulo); font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
@@ -17,6 +18,7 @@ img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--c1); outline-offset: 3px; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 860px) { body { background-size: 1120px 704px; } }
 .saltar { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--c1); color: var(--tinta); padding: 12px 18px; font-weight: 600; }
 .saltar:focus { top: 8px; }
 .mano { font: 400 39px/.95 var(--mano); }

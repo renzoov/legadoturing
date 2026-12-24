@@ -20,7 +20,7 @@ const { g, partes = [] } = Astro.props, ant = ganadores[g.i - 1], sig = ganadore
     const r = secs[i].getBoundingClientRect(), p = Math.min(1, Math.max(0, (eje - r.top) / r.height)); carta!.style.left = `${((i + (i < as.length - 1 ? p : 0)) / (as.length - 1)) * 100}%`;
     if (i !== act) { act = i; as.forEach((a, k) => { a.classList.toggle('pasada', k < i); if (k === i) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); }); parte!.textContent = as[i].textContent; } };
     addEventListener('scroll', al, { passive: true }); addEventListener('resize', al); al(); }
-  // Si vienes de la portada, Volver te deja donde estabas y con tus filtros
+  // Si vienes de la portada, Volver te deja donde estabas
   document.querySelector('.volver')!.addEventListener('click', (e) => { if (document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname === '/' && history.length > 1) { e.preventDefault(); history.back(); } });
   void quieto;
 </script>

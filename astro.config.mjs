@@ -26,6 +26,8 @@ const bocetos = {
       injectRoute({ pattern: '/bocetos/buscador/ver', entrypoint: './src/bocetos/buscador-ver.astro' });
       injectRoute({ pattern: '/bocetos/404', entrypoint: './src/bocetos/404.astro' });
       injectRoute({ pattern: '/bocetos/404/ver', entrypoint: './src/bocetos/404-ver.astro' });
+      injectRoute({ pattern: '/bocetos/fondo', entrypoint: './src/bocetos/fondo.astro' });
+      injectRoute({ pattern: '/bocetos/fondo/ver', entrypoint: './src/bocetos/fondo-ver.astro' });
       for (const f of readdirSync('./src/bocetos/portada')) {
         const n = f.replace('.astro', '');
         injectRoute({ pattern: `/bocetos/portada/${n}`, entrypoint: `./src/bocetos/portada/${f}` });

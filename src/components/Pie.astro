@@ -11,11 +11,11 @@ import { total, ultimaEdicion } from '../data/ganadores'; import { NAV, PERFIL, 
 </script>
 <style>
   .pie { padding: 48px var(--borde); font-size: 16px; }
-  .postal { background: var(--papel); color: var(--tinta); max-width: 1000px; margin: 0 auto 20px; display: grid; grid-template-columns: 1fr 1fr; padding: 34px; transform: rotate(-1deg); }
+  .postal { background: var(--papel); color: var(--tinta); max-width: 780px; margin: 0 auto 20px; display: grid; grid-template-columns: 1fr 1fr; padding: 26px; transform: rotate(-1deg); }
   .pie > p { text-align: center; } .pie > p a { text-decoration: underline; text-underline-offset: 4px; }
-  .msj { padding-right: 34px; border-right: 2px solid; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
-  .firma { font-size: 60px; align-self: flex-end; color: #b8301a; }
-  .dir { padding-left: 34px; } svg { width: 76px; display: block; margin: 0 0 12px auto; } text { font: 700 17px var(--titulo); fill: currentColor; }
-  li { border-bottom: 1px solid; } li a { display: block; padding: 7px 0 5px; } li a:hover { background: var(--c1); padding-left: 8px; }
+  .msj .mano { font-size: 31px; } .msj { padding-right: 26px; border-right: 2px solid; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .msj .firma { font-size: 47px; align-self: flex-end; color: #b8301a; }
+  .dir { padding-left: 26px; font-size: 15px; } svg { width: 60px; display: block; margin: 0 0 12px auto; } text { font: 700 17px var(--titulo); fill: currentColor; }
+  li { border-bottom: 1px solid; } li a { display: block; padding: 5px 0 3px; } li a:hover { background: var(--c1); padding-left: 8px; }
   @media (max-width: 860px) { .postal { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 22px; } .msj { border-right: 0; border-bottom: 2px solid; padding: 0 0 18px; } .dir { padding: 0; } li a { padding: 10px 0 8px; } }
 </style>

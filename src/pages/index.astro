@@ -1,10 +1,9 @@
 ---
-import Base from '../layouts/Base.astro'; import Menu from '../components/Menu.astro'; import Pie from '../components/Pie.astro'; import Dibujos from '../components/Dibujos.astro'; import Sello from '../components/Sello.astro'; import Tarjeta from '../components/Tarjeta.astro'; import Casillero from '../components/Casillero.astro';
+import Base from '../layouts/Base.astro'; import Menu from '../components/Menu.astro'; import Pie from '../components/Pie.astro'; import Dibujos from '../components/Dibujos.astro'; import Sello from '../components/Sello.astro'; import Tarjeta from '../components/Tarjeta.astro';
 import { decadas, por } from '../data/ganadores'; import { QUE_ES } from '../data/sitio';
 const seis = ['Donald Knuth', 'Frances Allen', 'Tim Berners-Lee', 'Alan Kay', 'Barbara Liskov', 'Dennis Ritchie'].map(por);
 ---
 <Base>
-  <noscript slot="cabeza"><style>.casillero { display: none; }</style></noscript>
   <Dibujos />
   <Menu />
   <main id="contenido">
@@ -12,22 +11,19 @@ const seis = ['Donald Knuth', 'Frances Allen', 'Tim Berners-Lee', 'Alan Kay', 'B
       <div class="sobre">{seis.map((g) => <Sello g={g} />)}
         <svg class="mata" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="aro" d="M100 100m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0" /></defs><circle cx="100" cy="100" r="94" /><circle cx="100" cy="100" r="58" /><text><textPath href="#aro" textLength="434" lengthAdjust="spacingAndGlyphs">PREMIO TURING · DESDE 1966 · LEGADO TURING ·</textPath></text><text class="gr" x="100" y="116" text-anchor="middle">1966</text></svg></div></section>
     <div id="ganadores">
-      <Casillero />
-      {decadas.map(({ decada, gente }) => <section class="hoja"><h2>{decada}</h2><ul>{gente.map((g) => <li data-tema={g.tema} data-decada={g.decada} data-pais={g.pais} data-t={[g.nombre, g.aporte, g.tema, g.ano, g.pais].join(' ')}><Tarjeta g={g} /></li>)}</ul></section>)}
-      <div class="nadie" hidden><p>Nadie coincide con esa búsqueda.</p><p>Prueba con un apellido, un tema o un año.</p><button type="button" data-quitar>Quitar filtros</button></div>
+      {decadas.map(({ decada, gente }) => <section class="hoja"><h2>{decada}</h2><ul>{gente.map((g) => <li><Tarjeta g={g} /></li>)}</ul></section>)}
     </div>
   </main>
   <Pie />
 </Base>
 <script>import '../lib/portada';</script>
 <style>
-  .intro { min-height: calc(100vh - 56px); display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; padding: 0 var(--borde) 24px; }
+  .intro { min-height: calc(100vh - var(--menu)); display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; padding: 0 var(--borde) 24px; }
   h1 { font-size: calc(clamp(44px, min(5vw, 11vh), 104px) * .8); line-height: 1; margin-bottom: 18px; } .intro p { font-size: clamp(18px, 1.4vw, 26px); max-width: 44ch; }
   .sobre { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: min(100%, 112vh); justify-self: end; } .sobre > :global(.sello:nth-child(odd)) { transform: rotate(-3deg); } .sobre > :global(.sello:nth-child(even)) { transform: rotate(2.5deg) translateY(8px); }
   .mata { position: absolute; width: 25%; left: -9%; top: -8%; transform: rotate(-18deg); pointer-events: none; } .mata circle { fill: none; stroke: var(--noche); stroke-width: 4; } .mata text { font: 700 15.6px var(--titulo); fill: var(--noche); } .mata .gr { font-size: 37px; }
   #ganadores { scroll-margin-top: 0; }
   .hoja { padding: 34px var(--borde) 50px; border-top: 2px dashed rgb(255 255 255 / .45); display: grid; grid-template-columns: clamp(110px, 13vw, 240px) minmax(0, 1fr); gap: 24px; } h2 { font-size: clamp(48px, 5.1vw, 99px); line-height: .85; letter-spacing: 0; }
   ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
-  .nadie { padding: 50px var(--borde) 70px; font-size: 20px; } .nadie p:first-child { font: 700 clamp(30px, 4vw, 60px)/1.05 var(--titulo); margin-bottom: 8px; } .nadie button { background: none; border: 2px solid #fff; padding: 12px 20px; margin-top: 18px; }
   @media (max-width: 860px) { .intro { grid-template-columns: 1fr; gap: 22px; padding-top: 8px; } .hoja { grid-template-columns: minmax(0, 1fr); } ul { grid-template-columns: 1fr 1fr; gap: 14px 12px; } }
 </style>

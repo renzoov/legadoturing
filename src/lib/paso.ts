@@ -10,7 +10,7 @@ export function pasoAlPerfil() {
     if (quieto) return;
     e.preventDefault(); if (saliendo) return;
     elegida = a; a.style.viewTransitionName = 'persona';
-    cosas = [...document.querySelectorAll<HTMLElement>('.hoja li, .hoja h2, .sobre > *, .intro > div:first-child, .casillero > *, .menu, .pie')].filter((x) => { const r = x.getBoundingClientRect(); return !x.contains(a) && r.bottom > 0 && r.top < innerHeight; });
+    cosas = [...document.querySelectorAll<HTMLElement>('.hoja li, .hoja h2, .sobre > *, .intro > div:first-child, .menu, .pie')].filter((x) => { const r = x.getBoundingClientRect(); return !x.contains(a) && r.bottom > 0 && r.top < innerHeight; });
     saliendo = gsap.to(cosas, { y: `+=${innerHeight * 1.25}`, rotation: () => gsap.utils.random(-70, 70), duration: 0.6, stagger: { amount: 0.18, from: 'random' }, ease: 'power2.in', onComplete: () => { location.href = a.href; } });
   });
   // Al volver con el botón del navegador, la portada sigue en memoria con todo caído

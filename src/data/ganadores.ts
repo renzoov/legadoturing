@@ -20,7 +20,6 @@ const agrupar = <K,>(f: (g: Ganador) => K) => [...ganadores.reduce((m, g) => m.s
 export const ediciones = agrupar((g) => g.ano).map(([ano, gente]) => ({ ano, gente }));
 export const decadas = agrupar((g) => g.decada).map(([decada, gente]) => ({ decada, gente }));
 export const temas = agrupar((g) => g.tema).map(([tema, gente]) => ({ tema, gente })).sort((a, b) => b.gente.length - a.gente.length);
-export const paisesConGente = agrupar((g) => g.pais).flatMap(([pais, gente]) => (pais ? [{ pais, gente }] : [])).sort((a, b) => b.gente.length - a.gente.length || a.pais.localeCompare(b.pais, 'es'));
 export const total = ganadores.length;
 export const ultimaEdicion = ediciones.at(-1)!.ano;
 export const por = (nombre: string) => { const g = ganadores.find((x) => x.nombre === nombre); if (!g) throw new Error(`No hay ganador llamado ${nombre}`); return g; };
