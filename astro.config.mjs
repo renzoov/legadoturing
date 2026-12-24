@@ -28,6 +28,8 @@ const bocetos = {
       injectRoute({ pattern: '/bocetos/404/ver', entrypoint: './src/bocetos/404-ver.astro' });
       injectRoute({ pattern: '/bocetos/fondo', entrypoint: './src/bocetos/fondo.astro' });
       injectRoute({ pattern: '/bocetos/fondo/ver', entrypoint: './src/bocetos/fondo-ver.astro' });
+      injectRoute({ pattern: '/bocetos/barra', entrypoint: './src/bocetos/barra.astro' });
+      injectRoute({ pattern: '/bocetos/barra/[n]', entrypoint: './src/bocetos/barra-ver.astro' });
       // Bocetos de perfiles: /bocetos/knuth y /bocetos/knuth/1 a 10
       injectRoute({ pattern: '/bocetos/knuth', entrypoint: './src/bocetos/knuth/indice.astro' });
       for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/knuth/${n}`, entrypoint: `./src/bocetos/knuth/${String(n).padStart(2, '0')}.astro` });

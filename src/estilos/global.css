@@ -32,8 +32,19 @@ img { display: block; max-width: 100%; }
 
 /* La foto pulsada se convierte en el retrato del perfil, y al revés al volver (components/Transicion.astro) */
 [data-persona] { view-transition-name: persona; }
-::view-transition-group(persona) { animation-duration: .5s; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
-::view-transition-old(persona), ::view-transition-new(persona) { height: 100%; object-fit: cover; object-position: top; animation-duration: .5s; }
+::view-transition-group(persona) { z-index: 2; animation-duration: .5s; animation-timing-function: cubic-bezier(.25, .7, .2, 1); }
+/* La página nueva aparece encima de la vieja, sin mezclar colores ni recortar: esas dos cosas frenaban el arranque unos 150 ms */
+::view-transition-image-pair(*) { isolation: auto; } ::view-transition-old(*), ::view-transition-new(*) { mix-blend-mode: normal; }
+@keyframes vt-entra { from { opacity: 0; } } @keyframes vt-sale { to { opacity: 0; } }
+::view-transition-old(root) { animation: none; } ::view-transition-new(root) { animation: vt-entra .25s both; }
+/* Las tarjetas que no se han pulsado se caen */
+::view-transition-group(.cae) { animation: none; } ::view-transition-old(.cae) { animation: cae .55s cubic-bezier(.45, 0, .9, .55) both; }
+::view-transition-old(.cae1) { --giro: 38deg; animation-delay: .04s; } ::view-transition-old(.cae2) { --giro: -24deg; animation-delay: .08s; } ::view-transition-old(.cae3) { --giro: 55deg; animation-delay: .02s; }
+@keyframes cae { to { translate: 0 125vh; rotate: var(--giro, -45deg); } }
+::view-transition-old(persona), ::view-transition-new(persona) { height: 100%; object-fit: cover; object-position: center; }
+/* Al entrar, el retrato aparece sobre la foto pulsada; al volver, o si aún no ha cargado, se cambian al final */
+::view-transition-old(persona) { animation: none; } ::view-transition-new(persona) { animation: vt-entra .2s both; } [data-vuelve]::view-transition-old(persona) { animation: vt-sale .15s .35s both; }
+:is([data-vuelve], [data-tarda])::view-transition-new(persona) { animation-duration: .15s; animation-delay: .35s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

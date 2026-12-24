@@ -1,5 +1,4 @@
 import { gsap, ScrollTrigger, quieto } from './movimiento';
-import { pasoAlPerfil } from './paso';
 
 const lis = [...document.querySelectorAll<HTMLElement>('.hoja li')];
 // Al volver de un perfil todo está ya en su sitio: sin animación de entrada
@@ -12,4 +11,3 @@ if (!quieto && !('vuelve' in document.documentElement.dataset)) {
   // Con el teclado se puede llegar a una tarjeta que aún no ha aparecido
   document.querySelector('#ganadores')!.addEventListener('focusin', (e) => { const l = (e.target as Element).closest('li'); if (l) gsap.set(l, { opacity: 1, y: 0 }); });
 }
-pasoAlPerfil();

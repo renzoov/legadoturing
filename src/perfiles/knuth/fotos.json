@@ -190,5 +190,17 @@
   "licencia": "CC BY 2.0",
   "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
   "url": "https://commons.wikimedia.org/wiki/File:2012-06-16_Don_Knuth_on_An_Algorithmic_View_of_the_Universe.jpg"
+ },
+ {
+  "parte": 2,
+  "orden": 2,
+  "tras": 1,
+  "archivo": "caltech",
+  "alt": "Donald Knuth escribiendo en una pizarra en 1965",
+  "pie": "Knuth en Caltech, 1965, en plena escritura del libro.",
+  "autor": "anuario de Caltech, autor desconocido",
+  "licencia": "Dominio público, según Commons",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Donald_Knuth_1965.png"
  }
 ]

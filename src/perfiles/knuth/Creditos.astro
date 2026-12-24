@@ -1,5 +1,5 @@
 ---
 import fotos from './fotos.json';
 ---
-<details class="cred"><summary>Fotos: autores y licencias</summary><ul><li>Portada: Donald Knuth en 1965, anuario de Caltech, dominio público según <a href="https://commons.wikimedia.org/wiki/File:Donald_Knuth_1965.png">Wikimedia Commons</a>.</li>{fotos.map((f) => <li><a href={f.url} target="_blank" rel="noopener">{f.pie.split('.')[0]}</a>: {f.autor}, {f.urlLicencia ? <a href={f.urlLicencia} target="_blank" rel="noopener">{f.licencia}</a> : 'dominio público'}.</li>)}</ul></details>
+<details class="cred"><summary>Fotos: autores y licencias</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Donald_Ervin_Knuth_(cropped).jpg" target="_blank" rel="noopener">Retrato de la entrada, 2011</a>: Alex Handy, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>, recortada.</li>{fotos.map((f) => <li><a href={f.url} target="_blank" rel="noopener">{f.pie.split('.')[0]}</a>: {f.autor}, {f.urlLicencia ? <a href={f.urlLicencia} target="_blank" rel="noopener">{f.licencia}</a> : 'dominio público'}.</li>)}</ul></details>
 <style>.cred { max-width: 60em; } summary { min-height: 44px; font-weight: 700; cursor: pointer; } ul { display: grid; gap: 6px; font-size: .9em; } a { text-decoration: underline; }</style>
