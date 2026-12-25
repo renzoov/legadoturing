@@ -1,0 +1,7 @@
+---
+// Una foto recortada con la forma de un punto o de una coma
+import { COMA, PUNTO, trazo } from './signos';
+interface Props { img: ImageMetadata; alt: string; forma: 'punto' | 'coma'; id: string; foco?: string }
+const { img, alt, forma, id, foco = 'xMidYMid' } = Astro.props, h = forma === 'punto' ? 100 : 150;
+---
+<svg class={`signo ${forma}`} viewBox={`0 0 100 ${h}`} role="img" aria-label={alt}><clipPath id={id}><path d={trazo(forma === 'punto' ? PUNTO : COMA)} /></clipPath><image href={img.src} width="100" height={h} preserveAspectRatio={`${foco} slice`} clip-path={`url(#${id})`} /></svg>

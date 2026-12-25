@@ -1,0 +1,133 @@
+---
+// Signos de puntuación: la vida de Alan Perlis contada con carteles de letra antigua. Cada parte gira alrededor de un signo y tiene su propia composición.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import Signo from '../perfiles/per/Signo.astro'; import Pasillo from '../perfiles/per/Pasillo.astro'; import { COMA, FRASES, trazo } from '../perfiles/per/signos'; import '../perfiles/per/per.css'; import creditos from '../assets/per/creditos.json';
+import consola from '../assets/per/consola.webp'; import datatron from '../assets/per/datatron.webp'; import pittsburgh from '../assets/per/pittsburgh.webp'; import carnegie from '../assets/per/carnegie.webp'; import ibm from '../assets/per/ibm650.webp'; import azucar from '../assets/per/azucar.webp'; import yale from '../assets/per/yale.webp'; import emma from '../assets/per/emma.webp'; import clase from '../assets/per/clase.webp'; import connecticut from '../assets/per/connecticut.webp'; import rueda from '../assets/per/margarita.webp'; import zurich from '../assets/per/zurich.webp'; import aetna from '../assets/per/primero.webp';
+const { lema, secciones: S, fuentes } = leer('alan-perlis', ['Origen', 'Coche', 'Turing', 'Algol', 'Pasillo', 'Sitio', 'Frases', 'Hoy', 'Seguir']);
+const lista = (i: number) => [...S[i].bloques[0].matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2].replace(/^./, (c) => c.toUpperCase()) }));
+const hoy = lista(7), mas = lista(8);
+const nombres: Record<string, string> = { consola: 'Panel de un IBM 650', datatron: 'Datatron 205', pittsburgh: 'Pittsburgh', carnegie: 'Universidad Carnegie Mellon', ibm650: 'IBM 650 en Texas', azucar: 'Terrones de azúcar', yale: 'Torre Harkness, Yale', emma: 'IBM 650 en Noruega', clase: 'Clase de programación, 1960', connecticut: 'Connecticut Hall, Yale', rueda: 'Rueda de imprimir APL', zurich: 'Escuela Politécnica de Zúrich', aetna: '«De Aetna», 1495' };
+const lineas = Array.from({ length: 120 }, (_, i) => 38 + ((i * 37 + (i % 7) * 13) % 58));
+const programa = ['para k := 1 hasta n', '  para i := k + 1 hasta n', '    m := a[i,k] / a[k,k];', '    para j := k hasta n', '      a[i,j] := a[i,j]', '              − m × a[k,j];', '    b[i] := b[i] − m × b[k];', 'fin'];
+---
+<Base titulo="Alan Perlis" descripcion="Alan Perlis, el primer Premio Turing (1966): enseñó a las máquinas a traducir lo que escribimos y a las personas a programar." imagen="/og/alan-perlis.jpg" color="#f4ead8">
+  <Fragment slot="cabeza"><Font cssVariable="--letra-per-titulo" preload /><Font cssVariable="--letra-per-texto" preload={[{ weight: 400, style: 'normal' }] as any} /></Fragment>
+  <div class="perlis"><Marco g={por('Alan Perlis')}>
+
+  <section id="entrada" class="ini">
+    <div class="ini-signo"><div class="cabeza" data-persona><Signo img={consola} alt="Luces y mandos de un IBM 650, el ordenador para el que Alan Perlis hizo su traductor" forma="punto" id="e1" foco="xMinYMin" /></div><Signo img={yale} alt="La torre Harkness de la Universidad de Yale contra el cielo azul" forma="coma" id="e2" /></div>
+    <div class="ini-t"><p class="premio">Premio Turing 1966, el primero</p><h1><span>Alan</span> <span>Perlis</span></h1><p class="lema" set:html={lema} /></div>
+  </section>
+
+  <section class="ori" id="p1">
+    <figure class="ori-foto"><img src={pittsburgh.src} width={pittsburgh.width} height={pittsburgh.height} alt="Pittsburgh vista desde lo alto, con los rascacielos entre dos ríos y sus puentes amarillos" loading="lazy" /></figure>
+    <h2>Química<i>,</i> <span>guerra<i>,</i></span> <span>matemáticas</span></h2>
+    <div class="ori-t"><div><b class="ano">1922</b><Fragment set:html={S[0].bloques[0]} /><p class="pie-f">Arriba, Pittsburgh hoy.</p></div><div><b class="ano">1943</b><Fragment set:html={S[0].bloques[1]} /></div><div><b class="ano">1952</b><Fragment set:html={S[0].bloques[2]} /></div></div>
+  </section>
+
+  <section class="via" id="p2">
+    <div class="via-cab"><h2>{S[1].titulo}<i>…</i></h2><div class="gr" set:html={S[1].bloques[0]} /></div>
+    <div class="ruta">
+      <svg class="camino" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210C120 250 150 60 330 90S560 260 700 220 900 40 1200 110" /></svg>
+      <svg class="coche" viewBox="0 0 120 56" aria-hidden="true"><path d="M6 40V28q2-8 16-9L36 6q3-3 8-3h28q6 0 10 5l9 11q20 1 23 10v11z" fill="#e3a93c" /><path d="M42 8h16v11H31zM63 8h10q3 0 5 3l6 8H63z" fill="#cfe3df" /><circle cx="30" cy="42" r="11" fill="#14292c" /><circle cx="30" cy="42" r="5" fill="#f4ead8" /><circle cx="92" cy="42" r="11" fill="#14292c" /><circle cx="92" cy="42" r="5" fill="#f4ead8" /></svg>
+      <div class="parada a"><div class="bola"><svg viewBox="0 0 200 200" role="img" aria-label="Dibujo de un ordenador con una cafetera enchufada encima"><rect width="200" height="200" fill="#e8c9a4" /><path d="M0 158H200V200H0z" fill="#b98d5f" /><rect x="48" y="92" width="104" height="80" rx="4" fill="#5d6f68" /><rect x="57" y="101" width="86" height="26" fill="#26383a" />{[0, 1, 2, 3, 4, 5].map((k) => <circle class="luz" style={`--k:${k}`} cx={66 + k * 13.6} cy="114" r="4" fill="#ffb347" />)}<path d="M60 140h36M60 150h36M60 160h24" stroke="#33443f" stroke-width="4" /><circle cx="124" cy="150" r="12" fill="#33443f" /><path d="M84 90V60q0-6 6-6h22q6 0 6 6v30z" fill="#c9472e" /><path d="M118 62q18 0 14 14-3 8-14 6M84 60l-12-6v10l12 6" fill="none" stroke="#c9472e" stroke-width="6" /><path d="M92 54q9-12 18 0z" fill="#8f2d1b" /><path class="humo" d="M96 38q-8-8 0-16t0-16M108 38q-8-8 0-16t0-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" /></svg></div><h3>Nueva York</h3><Fragment set:html={S[1].bloques[1]} /></div>
+      <div class="parada b"><div class="bola"><svg class="reloj" viewBox="0 0 200 200" role="img" aria-label="Un reloj que marca la hora de ahora, pero al revés, como en un espejo"><circle cx="100" cy="100" r="100" fill="#c9472e" /><circle cx="100" cy="100" r="86" fill="#fbf5e8" /><g transform="matrix(-1 0 0 1 200 0)"><g>{Array.from({ length: 12 }, (_, k) => { const a = ((k + 1) * Math.PI) / 6; return <text x={(100 + Math.sin(a) * 68).toFixed(1)} y={(108 - Math.cos(a) * 68).toFixed(1)} text-anchor="middle">{k + 1}</text>; })}</g><path class="hora" d="M100 108V58" stroke="#1d1a2b" stroke-width="7" stroke-linecap="round" transform="rotate(305 100 100)" /><path class="min" d="M100 112V36" stroke="#1d1a2b" stroke-width="4" stroke-linecap="round" transform="rotate(60 100 100)" /></g><circle cx="100" cy="100" r="6" fill="#c9472e" /></svg></div><h3>Minneapolis</h3><Fragment set:html={S[1].bloques[2]} /></div>
+      <div class="parada c"><div class="bola"><img src={datatron.src} width={datatron.width} height={datatron.height} alt="Un hombre delante de los armarios abiertos de un ordenador Datatron 205" loading="lazy" /></div><h3>California</h3><Fragment set:html={S[1].bloques[3]} /><p class="pie-f">Un Datatron 205, el modelo que compraron.</p></div>
+    </div>
+  </section>
+
+  <section class="tra" id="p3">
+    <h2><span>Ocho líneas</span></h2>
+    <div class="tra-motivo gr" set:html={S[2].bloques[0]} />
+    <div class="tra-obra">
+      <div class="hoja-a"><b>8</b><pre>{programa.join('\n')}</pre></div>
+      <div class="dos-puntos"><Signo img={ibm} alt="Dos hombres trabajando con un IBM 650 en los años cincuenta" forma="punto" id="t1" foco="xMidYMid" /><button type="button">Traducir</button><Signo img={emma} alt="Un IBM 650 en un museo, con sus armarios verdes" forma="punto" id="t2" foco="xMaxYMid" /></div>
+      <div class="hoja-b"><b aria-live="polite">120</b><div class="ln" aria-hidden="true">{lineas.map((w, i) => <i style={`--w:${w}%;--i:${i}`} />)}</div></div>
+    </div>
+    <div class="tra-t"><div set:html={S[2].bloques[1]} /><div set:html={S[2].bloques[2]} /><div set:html={S[2].bloques[3]} /></div>
+    <p class="pie-f">En los círculos, dos IBM 650. El programa es un dibujo del que él contó: resolver un sistema de ecuaciones.</p>
+  </section>
+
+  <section class="pun" id="p4">
+    <h2><span>¿Punto</span> <span>o coma?</span></h2>
+    <div class="pun-n"><svg viewBox="0 0 1200 520" role="img" aria-label="El número 3,14 en grande. Su signo es una foto de la Escuela Politécnica de Zúrich, donde se reunieron."><defs><clipPath id="pz"><path d={trazo(COMA)} transform="translate(432 208) scale(1.9)" /></clipPath></defs><text x="410" y="398" text-anchor="end">3</text><text x="640" y="398">14</text><image href={zurich.src} x="432" y="208" width="190" height="285" preserveAspectRatio="xMidYMin slice" clip-path="url(#pz)" /></svg>
+      <div class="pun-b" role="group" aria-label="Cómo se escribe"><button type="button" data-s="punto" aria-pressed="false">En Pittsburgh</button><button type="button" data-s="coma" aria-pressed="true">En Zúrich</button></div></div>
+    <div class="pun-t"><div set:html={S[3].bloques[0]} /><div set:html={S[3].bloques[1]} /><div set:html={S[3].bloques[2]} /></div>
+    <p class="pie-f">Dentro del signo, la Escuela Politécnica de Zúrich, donde se reunieron.</p>
+  </section>
+
+  <section class="noc" id="p5">
+    <div class="noc-a"><div class="noc-t"><h2>{S[4].titulo}</h2><Fragment set:html={S[4].bloques[0]} /><Fragment set:html={S[4].bloques[1]} /></div>
+      <figure class="parentesis"><svg viewBox="0 0 60 400" aria-hidden="true"><path d="M58 2Q-40 200 58 398Q4 200 58 2Z" /></svg><div class="lente"><img src={clase.src} width={clase.width} height={clase.height} alt="Una clase de programación en 1960: el profesor junto a la pizarra y los alumnos de espaldas" loading="lazy" /></div><svg viewBox="0 0 60 400" aria-hidden="true"><path d="M2 2Q100 200 2 398Q56 200 2 2Z" /></svg><figcaption>Una clase de programación en Nueva York, en 1960.</figcaption></figure></div>
+    <div class="noc-p"><Pasillo /><div class="sombra" aria-hidden="true"></div><button type="button" aria-pressed="false"><span></span><b>Enciende la luz</b></button></div>
+    <div class="noc-b"><div set:html={S[4].bloques[2]} /><div set:html={S[4].bloques[3]} /><div class="gr" set:html={S[4].bloques[4]} /></div>
+  </section>
+
+  <section class="sit" id="p6">
+    <figure class="arco"><img src={carnegie.src} width={carnegie.width} height={carnegie.height} alt="Edificios de la Universidad Carnegie Mellon, con una torre redonda en lo alto" loading="lazy" /><figcaption>Carnegie Mellon, en Pittsburgh.</figcaption></figure>
+    <div class="sit-q"><h2>{S[5].titulo}</h2><div set:html={S[5].bloques[0].replace(/ «La informática.*?»\./, '')} /><blockquote><p>La informática se pertenece a sí misma</p></blockquote></div>
+    <div class="sit-t"><div set:html={S[5].bloques[1]} /><div set:html={S[5].bloques[2]} /></div>
+    <figure class="ojo"><img src={connecticut.src} width={connecticut.width} height={connecticut.height} alt="Un edificio antiguo de ladrillo rojo de la Universidad de Yale" loading="lazy" /><figcaption>Yale, su última casa.</figcaption></figure>
+  </section>
+
+  <section class="fra" id="p7">
+    <div class="fra-cab"><h2>{S[6].titulo}</h2><div set:html={S[6].bloques[0]} /></div>
+    <div class="fra-c"><blockquote aria-live="polite"><p>{FRASES[5][1]}</p><footer>Frase <b>{FRASES[5][0]}</b> de 120</footer></blockquote><button type="button">Otra frase</button></div>
+    <figure class="dulce"><svg viewBox="0 0 400 400" role="img" aria-label="Terrones de azúcar amontonados, recortados en forma de asterisco"><clipPath id="ast">{[0, 60, 120, 180, 240, 300].map((a) => <path d="M200 206C176 150 146 84 150 46a50 46 0 0 1 100 0C254 84 224 150 200 206Z" transform={`rotate(${a} 200 200)`} />)}<circle cx="200" cy="200" r="44" /></clipPath><image href={azucar.src} x="-110" y="0" width="640" height="400" preserveAspectRatio="xMidYMid slice" clip-path="url(#ast)" /></svg><figcaption>La frase 3 dice que demasiado azúcar en un lenguaje le sienta fatal al punto y coma.</figcaption></figure>
+    <div class="nums" role="group" aria-label="Elige una frase por su número">{Array.from({ length: 120 }, (_, k) => k + 1).map((n) => { const k = FRASES.findIndex((f) => f[0] === n); return k < 0 ? <span aria-hidden="true">{n}</span> : <button type="button" data-k={k} aria-label={`Frase ${n}`} aria-pressed={k === 5 ? 'true' : 'false'}>{n}</button>; })}</div>
+  </section>
+
+  <section class="hoy" id="p8">
+    <h2>{S[7].titulo}</h2>
+    <figure><img src={rueda.src} width={rueda.width} height={rueda.height} alt="Rueda de una impresora, con una letra al final de cada varilla" loading="lazy" /><figcaption>Rueda para imprimir los signos de APL, un lenguaje que defendió toda su última época.</figcaption></figure>
+    <ul>{hoy.map((h, i) => <li><span class={`sg s${i}`} aria-hidden="true">{[';', ':', '¶', '!'][i]}</span><h3>{h.t}</h3><p set:html={h.d} /></li>)}</ul>
+  </section>
+
+  <section class="fin" id="p9">
+    <div class="punto-final"><h2>{S[8].titulo}<i>.</i></h2><div><h3>{mas[0].t}</h3><p class="gr" set:html={mas[0].d} /></div></div>
+    <div class="fin-t">
+      <figure><div class="lupa"><img src={aetna.src} width={aetna.width} height={aetna.height} alt="Página de un libro de 1495 en la que se ven varios puntos y comas" loading="lazy" /></div><figcaption>«De Aetna», impreso en Venecia en 1495: aquí se estrenó el punto y coma.</figcaption></figure>
+      {mas.slice(1).map((m) => <div><h3>{m.t}</h3><p set:html={m.d} /></div>)}
+    </div>
+  </section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : 'dominio público'}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { COMA, FRASES, PUNTO, trazo } from '../perfiles/per/signos';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = (q: string) => [...document.querySelectorAll<HTMLElement>(q)], d = quieto ? 0 : 1;
+
+  // El reloj al revés marca la hora de verdad
+  const hora = () => { const a = new Date(), m = a.getMinutes(); $('.hora').setAttribute('transform', `rotate(${(a.getHours() % 12) * 30 + m / 2} 100 100)`); $('.min').setAttribute('transform', `rotate(${m * 6} 100 100)`); }; hora(); setInterval(hora, 20000);
+
+  // Traducir: las ocho líneas se despliegan en ciento veinte
+  const tb = $<HTMLButtonElement>('.dos-puntos button'), cuenta = $('.hoja-b b');
+  tb.addEventListener('click', () => { const n = { v: 0 }; gsap.killTweensOf(['.ln i', n]); gsap.fromTo('.ln i', { scaleX: 0 }, { scaleX: 1, duration: 0.25 * d, stagger: 0.016 * d }); gsap.to(n, { v: 120, duration: 2.1 * d, ease: 'none', onUpdate: () => { cuenta.textContent = String(Math.round(n.v)); } }); });
+
+  // El punto se vuelve coma, y al revés
+  const p = $<SVGPathElement>('#pz path'), forma = [...COMA], bs = $$('.pun-b button');
+  bs.forEach((b) => b.addEventListener('click', () => { const a = b.dataset.s === 'coma' ? COMA : PUNTO; bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); gsap.to(forma, { endArray: a, duration: 0.6 * d, ease: 'power2.inOut', onUpdate: () => p.setAttribute('d', trazo(forma)) } as any); }));
+
+  // El pasillo: a oscuras se ve solo donde apuntas; el interruptor enciende la sección entera
+  const noc = $('.noc'), pas = $('.noc-p'), luz = $<HTMLButtonElement>('.noc-p button');
+  pas.addEventListener('pointermove', (e) => { const r = pas.getBoundingClientRect(); pas.style.setProperty('--x', `${e.clientX - r.left}px`); pas.style.setProperty('--y', `${e.clientY - r.top}px`); });
+  luz.addEventListener('click', () => { const on = noc.classList.toggle('luz-on'); luz.setAttribute('aria-pressed', String(on)); luz.querySelector('b')!.textContent = on ? 'Apaga la luz' : 'Enciende la luz'; });
+
+  // Las frases
+  let va = 5; const cita = $('.fra-c blockquote p'), num = $('.fra-c footer b'), ns = $$('.nums button');
+  const pon = (k: number) => { va = k; ns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.k) === k))); gsap.to(cita, { opacity: 0, y: -14 * d, duration: 0.18 * d, onComplete: () => { cita.textContent = FRASES[k][1]; num.textContent = String(FRASES[k][0]); gsap.fromTo(cita, { opacity: 0, y: 18 * d }, { opacity: 1, y: 0, duration: 0.35 * d }); } }); if (!quieto) gsap.to('.dulce svg', { rotation: '+=60', duration: 0.9, ease: 'back.out(1.4)' }); };
+  $('.fra-c button').addEventListener('click', () => { let k = Math.floor(Math.random() * (FRASES.length - 1)); if (k >= va) k++; pon(k); }); ns.forEach((b) => b.addEventListener('click', () => { pon(Number(b.dataset.k)); const c = $('.fra-c'), r = c.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) c.scrollIntoView({ block: 'center', behavior: quieto ? 'instant' : 'smooth' }); }));
+
+  if (!quieto) {
+    // El coche va por la línea de puntos
+    const via = $<SVGPathElement>('.camino path'), coche = $('.coche'), largo = via.getTotalLength(), t = { v: 0.02 };
+    const mueve = () => { const c = via.ownerSVGElement!.getBoundingClientRect(), a = via.getPointAtLength(largo * t.v), b = via.getPointAtLength(largo * t.v + 6), r = Math.atan2(((b.y - a.y) * c.height) / 300, ((b.x - a.x) * c.width) / 1200); gsap.set(coche, { x: (a.x * c.width) / 1200, y: c.height ? (a.y * c.height) / 300 : 0, rotation: (r * 180) / Math.PI }); };
+    if (matchMedia('(min-width: 861px)').matches) { gsap.to(t, { v: 0.97, ease: 'none', onUpdate: mueve, scrollTrigger: { trigger: '.ruta', start: 'top 80%', end: 'bottom 60%', scrub: 0.6, onRefresh: mueve } }); mueve(); }
+    else gsap.fromTo(coche, { left: '0%' }, { left: '74%', ease: 'none', scrollTrigger: { trigger: '.ruta', start: 'top 85%', end: 'top 15%', scrub: 0.6 } });
+    gsap.to('.hoy figure img', { rotation: 200, ease: 'none', scrollTrigger: { trigger: '.hoy', start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
+  }
+</script>

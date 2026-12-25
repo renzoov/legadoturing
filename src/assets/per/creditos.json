@@ -1,0 +1,80 @@
+{
+ "consola": {
+  "autor": "Mfc",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_650_panel_close-up_of_bi-quinary_indicators.jpg"
+ },
+ "pittsburgh": {
+  "autor": "Whpq",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Duquesne_Incline_in_operation_(cropped).jpg"
+ },
+ "carnegie": {
+  "autor": "Dllu",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Carnegie_Mellon_Hamerschlag_Hall_and_Scott_Hall.jpg"
+ },
+ "ibm650": {
+  "autor": "Cushing Memorial Library and Archives, Texas A&M",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_650_at_Texas_A%26M.jpg"
+ },
+ "datatron": {
+  "autor": "US Geological Survey",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Datatron_205_computer.jpg"
+ },
+ "azucar": {
+  "autor": "Dietmar Rabich",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:W%C3%BCrfelzucker_--_2018_--_3564.jpg"
+ },
+ "emma": {
+  "autor": "Mahlum",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_650_EMMA.jpg"
+ },
+ "clase": {
+  "autor": "Jsclar",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:BronxScienceProgrammingClassroom1960.jpg"
+ },
+ "yale": {
+  "autor": "Sage Ross",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Harkness_Tower,_high_contrast.jpg"
+ },
+ "connecticut": {
+  "autor": "Kenneth C. Zirkel",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Connecticut_Hall,_Yale_University.jpg"
+ },
+ "rueda": {
+  "autor": "Phil Ryals",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:APL_Greek_characters.jpg"
+ },
+ "aetna": {
+  "autor": "Aldus Manutius, Pietro Bembo",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:De_Aetna_1495.jpg"
+ },
+ "zurich": {
+  "autor": "Roland zh",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:ETH_Z%C3%BCrich_-_Hauptgeb%C3%A4ude_-_Unispital_2012-07-30_07-57-03_ShiftN.jpg"
+ }
+}

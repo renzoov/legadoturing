@@ -1,0 +1,13 @@
+---
+// El pasillo de noche: gente tumbada guardando turno. Ilustración.
+const mantas = ['#c9472e', '#2f6b6f', '#e3a93c', '#7b4a63', '#4b6a9b', '#8c7a4e', '#c9472e', '#2f6b6f', '#7b4a63'], pelo = ['#3b2418', '#1d1a22', '#8a4b22', '#d9b56a', '#2a1c16', '#6e6a68', '#1d1a22', '#a4552a', '#3b2418'];
+---
+<svg class="pasillo" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Dibujo de un pasillo con nueve personas tumbadas en el suelo, en fila, hasta la puerta de la sala del ordenador.">
+  <rect width="1600" height="420" fill="#f1dfb8" /><rect y="232" width="1600" height="98" fill="#d8b987" /><path d="M0 232H1600" stroke="#8f6a3e" stroke-width="3" /><rect y="330" width="1600" height="90" fill="#a8794c" /><path d="M0 330H1600" stroke="#6b4526" stroke-width="4" />
+  {[0, 1, 2, 3, 4, 5].map((i) => <path d={`M${i * 300 - 60} 420L${i * 300 + 30} 330`} stroke="#8d6039" stroke-width="2" />)}
+  {[90, 520, 950].map((x) => <g><rect x={x} y="88" width="136" height="242" fill="#7a5233" /><rect x={x + 10} y="98" width="116" height="232" fill="#94673f" /><rect x={x + 26} y="116" width="84" height="74" fill="#cfe0dc" /><path d={`M${x + 68} 116v74M${x + 26} 153h84`} stroke="#7a5233" stroke-width="4" /><rect x={x + 26} y="214" width="84" height="92" fill="none" stroke="#7a5233" stroke-width="3" /><circle cx={x + 114} cy="222" r="5" fill="#e3b75a" /></g>)}
+  <g><rect x="1360" y="70" width="176" height="260" fill="#1f474b" /><rect x="1372" y="82" width="152" height="248" fill="#2f6b6f" /><rect x="1392" y="104" width="112" height="86" fill="#ffe9a8" /><path d="M1404 176v-34h30v34M1444 176v-52h44v52" fill="#4c5552" /><circle cx="1454" cy="136" r="3" fill="#ff7a4f" /><circle cx="1466" cy="136" r="3" fill="#ff7a4f" /><circle cx="1478" cy="136" r="3" fill="#ff7a4f" /><rect x="1392" y="206" width="112" height="30" fill="#f6ecd6" /><text x="1448" y="227" text-anchor="middle" font-size="18" fill="#1d1a2b">ORDENADOR</text></g>
+  {[300, 730, 1160].map((x) => <g><path d={`M${x + 24} 0v34`} stroke="#6b4526" stroke-width="3" /><path d={`M${x - 14} 58a38 26 0 0 1 76 0z`} fill="#c9472e" /><ellipse cx={x + 24} cy="60" rx="18" ry="7" fill="#fff6d8" /></g>)}
+  {mantas.map((c, i) => { const x = 20 + i * 146; return (
+    <g transform={`translate(${x} ${i % 2 ? 336 : 344})`}><rect x="-6" y="16" width="44" height="18" rx="8" fill="#fdf6e6" /><circle cx="20" cy="8" r="13" fill="#efc39b" /><path d="M7 8a13 13 0 0 1 24-7q-8 2-12 1-6 0-12 6z" fill={pelo[i]} /><path d={`M30 34V16q4-14 22-12 14 4 26 ${i % 3 ? -2 : -10}t30 6q14-2 16 4l8-8 6 2v28z`} fill={c} /><path d="M46 34q-2-14 4-24M80 34q2-12-4-22" stroke="#0002" stroke-width="3" fill="none" /></g>); })}
+</svg>
