@@ -33,7 +33,13 @@
   "ano": 1968,
   "aporte": "Códigos que detectan y corrigen errores",
   "tema": "Teoría",
-  "foto": null
+  "foto": {
+   "archivo": "Update NPS, enero de 2015",
+   "autor": "Naval Postgraduate School, foto cedida",
+   "licencia": "Publicada por el Gobierno de EE. UU.; permiso por confirmar",
+   "enlace": "https://hdl.handle.net/10945/44775",
+   "local": "richard-hamming.jpg"
+  }
  },
  {
   "slug": "marvin-minsky",

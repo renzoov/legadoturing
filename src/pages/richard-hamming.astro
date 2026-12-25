@@ -1,0 +1,136 @@
+---
+// La tela de cuadros: su chaqueta roja es también su idea. Donde se cruzan la fila y la columna que no cuadran está el error.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import { GRUPOS, LADO, PIEZAS, TELA } from '../perfiles/ham/codigo'; import '../perfiles/ham/ham.css'; import creditos from '../assets/ham/creditos.json';
+import retrato from '../assets/ham/retrato.webp'; import chicago from '../assets/ham/chicago.webp'; import maquinas from '../assets/ham/maquinas.webp'; import trinity from '../assets/ham/trinity.webp'; import reles from '../assets/ham/reles.webp'; import shannon from '../assets/ham/shannon.webp'; import monterey from '../assets/ham/monterey.webp'; import memoria from '../assets/ham/memoria.webp'; import qr from '../assets/ham/qr.webp'; import nave from '../assets/ham/nave.webp'; import disco from '../assets/ham/disco.webp'; import tinta from '../assets/ham/tinta.webp';
+const { lema, secciones: S, fuentes } = leer('richard-hamming', ['Chicago', 'Los Álamos', 'Lunes', 'Turing', 'Correo', 'Puerta', 'Chaqueta', 'Hoy', 'Seguir']);
+const lista = (i: number) => [...S[i].bloques[0].matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2].replace(/^./, (c) => c.toUpperCase()) }));
+const hoy = lista(7), mas = lista(8);
+const nombres: Record<string, string> = { retrato: 'Richard Hamming en su despacho, hacia los años ochenta', tinta: 'Richard Hamming, dibujo a tinta, 1987', chicago: 'Universidad de Chicago', maquinas: 'Máquina de tarjetas de IBM', trinity: 'La prueba Trinity, 1945', reles: 'Ordenador de relés de Bell, 1946', shannon: 'Claude Shannon', monterey: 'Escuela Naval de Posgrado, Monterey', memoria: 'Memoria con corrección de errores', qr: 'Código QR dañado', nave: 'Voyager', disco: 'Disco compacto' };
+const parte = (h: string, corte: string) => { const i = h.indexOf(corte); if (i < 0) throw new Error(`No está «${corte}»`); return [h.slice(0, i).trim() + '</p>', h.slice(i).replace(/<\/p>$/, '')]; };
+const [pasillo, culpa] = parte(S[1].bloques[3], '«No te'), [lunes, pregunta] = parte(S[2].bloques[2], '«Si la');
+const pasos = Array.from({ length: 22 }, (_, i) => ({ x: 30 + i * 53, y: i % 2 ? 26 : 50 }));
+const fotosHoy = [[memoria, 'Módulo de memoria de un servidor, con sus chips en fila'], [qr, 'Código QR roto y sucio que aún se puede leer'], [nave, 'La nave Voyager con su gran antena blanca'], [disco, 'La superficie brillante de un disco compacto']] as const;
+---
+<Base titulo="Richard Hamming" descripcion="Richard Hamming, Premio Turing 1968: enseñó a las máquinas a encontrar sus propios errores y a corregirlos solas." imagen="/og/richard-hamming.jpg" color="#a81f2a">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-ham-titulo" preload /><Font cssVariable="--letra-ham-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="hamming"><Marco g={por('Richard Hamming')}>
+
+  <section id="entrada" class="h-ini">
+    <div class="tela" aria-hidden="true"><i class="col"></i><i class="fil"></i></div>
+    <div class="h-ini-t"><p class="premio">Premio Turing 1968</p><h1><span>Richard</span> <span>Hamming</span></h1><p class="lema" set:html={lema} /></div>
+    <div class="muestra" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Richard Hamming recostado en la silla de su despacho, con su chaqueta roja de cuadros y las manos cruzadas" /></div>
+  </section>
+
+  <section class="h-alc" id="p1">
+    <figure class="tapa"><svg viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="298" /><g>{Array.from({ length: 36 }, (_, i) => <rect x="288" y="14" width="24" height="44" rx="5" transform={`rotate(${i * 10} 300 300)`} />)}{Array.from({ length: 24 }, (_, i) => <circle class="p" cx="300" cy="82" r="7" transform={`rotate(${i * 15} 300 300)`} />)}</g></svg><img src={chicago.src} width={chicago.width} height={chicago.height} alt="Edificio gótico de piedra de la Universidad de Chicago" loading="lazy" /><figcaption>La Universidad de Chicago, vista desde la alcantarilla que no pisó.</figcaption></figure>
+    <h2>{S[0].titulo}</h2>
+    <div class="h-alc-t"><div class="gr" set:html={S[0].bloques[0]} /><div set:html={S[0].bloques[1]} /><div set:html={S[0].bloques[2]} /></div>
+  </section>
+
+  <section class="h-ala" id="p2">
+    <figure class="sombra"><img src={maquinas.src} width={maquinas.width} height={maquinas.height} alt="Máquina de IBM que calculaba con tarjetas perforadas" loading="lazy" /></figure>
+    <div class="h-ala-t"><h2>{S[1].titulo}</h2><div class="gr" set:html={S[1].bloques[0]} /><Fragment set:html={S[1].bloques[1]} /><p class="pie-f">Una máquina de tarjetas de IBM de aquella época.</p></div>
+    <div class="h-tri"><img src={trinity.src} width={trinity.width} height={trinity.height} alt="Bola de fuego de la primera prueba de una bomba atómica, en 1945" loading="lazy" />
+      <div class="cuentas" set:html={S[1].bloques[2]} />
+      <div class="pasillo"><div set:html={pasillo} /><svg viewBox="0 0 1200 76" aria-hidden="true">{pasos.map((p) => <g transform={`translate(${p.x} ${p.y})`}><ellipse rx="12" ry="6.5" /><ellipse cx="-19" rx="6" ry="5" /></g>)}</svg></div>
+      <blockquote set:html={`<p>${culpa}</p>`} /><p class="pie-f">La primera prueba, el 16 de julio de 1945.</p></div>
+  </section>
+
+  <section class="h-dia" id="p3">
+    <h2>{S[2].titulo}</h2>
+    <div class="dias">
+      <div class="d vie"><b>Vie</b><figure><img src={reles.src} width={reles.width} height={reles.height} alt="Un técnico agachado junto a los armarios de un ordenador de relés de Bell" loading="lazy" /></figure><div><Fragment set:html={S[2].bloques[0]} /><p class="pie-f">Uno de los que Bell hizo para el Ejército, en 1946.</p></div></div>
+      <div class="d sab"><b>Sáb</b><div class="luces" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i class={i === 9 ? 'mal' : i > 9 ? 'no' : ''} />)}</div><div set:html={S[2].bloques[1]} /></div>
+      <div class="d dom"><b>Dom</b><svg viewBox="0 0 200 200" role="img" aria-label="Una silla vacía delante de la máquina parada"><path d="M20 180h160M118 176V40h52v136M126 52h36v26h-36zM126 90h36M126 100h36M126 110h36" /><path d="M42 82l6 48h42M50 130v46M88 130v46M48 130h42" /></svg></div>
+      <div class="d lun"><b>Lun</b><div set:html={lunes} /></div>
+    </div>
+    <blockquote set:html={`<p>${pregunta}</p>`} />
+  </section>
+
+  <section class="h-tur" id="p4">
+    <div class="h-tur-c"><h2>La fila <span>y la columna</span></h2><div class="gr" set:html={S[3].bloques[0]} /></div>
+    <div class="telar">
+      <div class="cuadros" role="group" aria-label="Tela de cuadros. Estropea uno.">{TELA.flatMap((f, i) => f.map((v, j) => <button type="button" class:list={{ control: i === LADO - 1 || j === LADO - 1 }} data-f={i} data-c={j} aria-pressed={v ? 'true' : 'false'} aria-label={`Fila ${i + 1}, columna ${j + 1}, ${v ? 'oscuro' : 'claro'}`}></button>))}<i class="mf" aria-hidden="true"></i><i class="mc" aria-hidden="true"></i></div>
+      <div class="dice"><p aria-live="polite">Todo cuadra. Estropea el cuadro que quieras.</p><button type="button" class="arregla" disabled>Corregir</button></div>
+    </div>
+    <div class="h-tur-t"><div set:html={S[3].bloques[1]} /><div set:html={S[3].bloques[2]} /></div>
+  </section>
+
+  <section class="h-cor" id="p5">
+    <div class="h-cor-c"><h2>{S[4].titulo}</h2><div class="gr" set:html={S[4].bloques[0]} /></div>
+    <div class="ruta"><svg class="lejos" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V112H60V92H120V112H170V70H200V112H290V96H380V112H470V60H486V30H494V60H510V112H600V84H680V112H760V72H800V50H840V72H870V40H900V20H930V0H936V20H960V40H990V64H1040V30H1080V54H1120V80H1200V150Z" /></svg>
+      <svg class="furgo" viewBox="0 0 240 120" role="img" aria-label="El coche del correo camino de Nueva York"><path d="M10 92V30q0-10 10-10h128q8 0 13 7l22 30 38 8q11 3 11 14v13z" fill="#a81f2a" /><path d="M24 32h34v26H24zM66 32h34v26H66zM108 32h34v26h-34zM150 34l18 24h-18z" fill="#f6ead2" /><path d="M10 70h222" stroke="#f0b93a" stroke-width="5" /><circle cx="56" cy="94" r="19" fill="#1d181a" /><circle cx="56" cy="94" r="8" fill="#f6ead2" /><circle cx="184" cy="94" r="19" fill="#1d181a" /><circle cx="184" cy="94" r="8" fill="#f6ead2" /></svg></div>
+    <div class="h-cor-t"><div set:html={S[4].bloques[1]} /><div set:html={S[4].bloques[2]} /><div set:html={S[4].bloques[3]} /></div>
+    <div class="aros"><svg viewBox="0 0 600 560" role="group" aria-label="Tres grupos que se pisan, con cuatro datos y tres vigilantes">{GRUPOS.map((g, i) => <circle class={`g g${i}`} cx={g.x} cy={g.y} r="172" />)}
+      {PIEZAS.map((p, i) => <g class:list={['pz', { vig: i > 3 }]} data-i={i} transform={`translate(${p.x} ${p.y})`} role="button" tabindex="0" aria-label={`${i > 3 ? 'Vigilante' : 'Dato'} ${i > 3 ? i - 3 : i + 1}`}>{i > 3 ? <rect x="-31" y="-31" width="62" height="62" rx="8" /> : <circle r="35" />}<text y="13" text-anchor="middle">{p.v}</text></g>)}</svg>
+      <p aria-live="polite">Pulsa un número para estropearlo. Los redondos son datos; los cuadrados, vigilantes. En cada círculo, los unos deben ser pares.</p></div>
+  </section>
+
+  <section class="h-pue" id="p6">
+    <div class="h-pue-c"><h2>{S[5].titulo}</h2><div class="gr" set:html={S[5].bloques[0]} /></div>
+    <div class="marco-p"><div class="dentro"><img src={shannon.src} width={shannon.width} height={shannon.height} alt="Claude Shannon" loading="lazy" /></div><button type="button" class="hoja" aria-pressed="true"><span>R. W. Hamming</span><i></i></button></div>
+    <div class="h-pue-t"><p class="estado" aria-live="polite">Abierta: hoy avanzas menos, pero te enteras de lo que importa.</p><div set:html={S[5].bloques[1]} /><div set:html={S[5].bloques[2]} /><p class="pie-f">Detrás de la puerta, Claude Shannon. Pulsa la puerta.</p></div>
+  </section>
+
+  <section class="h-cha" id="p7">
+    <div class="poster" aria-hidden="true"><b>Bell</b><ol>{Array.from({ length: 30 }, (_, i) => <li class={i < 15 ? 'si' : ''}><span>{1946 + i}</span><i style={`--w:${46 + ((i * 37) % 50)}%`}></i></li>)}</ol></div>
+    <div class="h-cha-t"><h2>{S[6].titulo}</h2><div class="gr" set:html={S[6].bloques[0]} /></div>
+    <figure class="costa"><img src={monterey.src} width={monterey.width} height={monterey.height} alt="Edificio principal de la Escuela Naval de Posgrado, en Monterey, entre árboles" loading="lazy" /></figure>
+    <div class="solapa"><div set:html={S[6].bloques[1]} /><div><Fragment set:html={S[6].bloques[2]} /><Fragment set:html={S[6].bloques[3]} /></div><p class="pie-f">En la foto, la escuela de Monterey.</p></div>
+  </section>
+
+  <section class="h-hoy" id="p8">
+    <h2>{S[7].titulo}</h2>
+    <ul>{hoy.map((h, i) => <li class={`r${i}`}><div class="parche"><img src={fotosHoy[i][0].src} width={fotosHoy[i][0].width} height={fotosHoy[i][0].height} alt={fotosHoy[i][1]} loading="lazy" /></div><div><h3>{h.t}</h3><p set:html={h.d} /></div></li>)}</ul>
+  </section>
+
+  <section class="h-eti" id="p9">
+    <div class="etiqueta"><h2>{S[8].titulo}</h2><p class="frase" set:html={mas[0].d} /><dl>{mas.slice(1).map((m) => <div><dt>{m.t}</dt><dd set:html={m.d} /></div>)}</dl>
+    <figure class="tinta"><img src={tinta.src} width={tinta.width} height={tinta.height} alt="Retrato a tinta de Richard Hamming, serio, con traje oscuro y corbata" loading="lazy" /><figcaption>Así lo dibujó una revista de la Marina en 1987.</figcaption></figure></div>
+  </section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : 'dominio público'}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { GRUPOS, PIEZAS, TELA, revisar } from '../perfiles/ham/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
+
+  // La tela: al estropear un cuadro, su fila y su columna dejan de cuadrar
+  const t = TELA.map((f) => [...f]), bs = $$<HTMLButtonElement>('.cuadros button'), caja = $('.cuadros'), dice = $('.dice p'), fijo = $<HTMLButtonElement>('.arregla');
+  const pinta = (previo = '') => {
+    const { f, c } = revisar(t), malos = t.flatMap((x, i) => x.flatMap((v, j) => (v !== TELA[i][j] ? [[i, j]] : []))), uno = f.length === 1 && c.length === 1;
+    bs.forEach((b) => { const i = Number(b.dataset.f), j = Number(b.dataset.c), v = t[i][j]; b.setAttribute('aria-pressed', String(v === 1)); b.setAttribute('aria-label', `Fila ${i + 1}, columna ${j + 1}, ${v ? 'oscuro' : 'claro'}`); b.classList.toggle('mal', uno && i === f[0] && j === c[0]); });
+    caja.classList.toggle('fallo', uno); if (uno) { caja.style.setProperty('--f', String(f[0])); caja.style.setProperty('--c', String(c[0])); }
+    fijo.disabled = !malos.length; fijo.textContent = uno && malos.length === 1 ? 'Corregir' : malos.length ? 'Empezar de nuevo' : 'Corregir';
+    dice.textContent = !malos.length ? previo || 'Todo cuadra. Estropea el cuadro que quieras.' : uno && malos.length === 1 ? `No cuadran la fila ${f[0] + 1} ni la columna ${c[0] + 1}. El error está donde se cruzan.` : 'Con más de un error se confunde: esta tela solo sabe arreglar uno.';
+  };
+  bs.forEach((b) => b.addEventListener('click', () => { const i = Number(b.dataset.f), j = Number(b.dataset.c); t[i][j] ^= 1; pinta(); }));
+  fijo.addEventListener('click', () => { const solo = fijo.textContent === 'Corregir'; TELA.forEach((f, i) => f.forEach((v, j) => (t[i][j] = v))); pinta(solo ? 'Corregido, y sin preguntar a nadie. Prueba con otro.' : ''); bs[0].focus({ preventScroll: true }); });
+
+  // Los tres grupos: según cuáles protestan se sabe qué número falla
+  const pz = $$<SVGGElement>('.pz'), gs = $$<SVGCircleElement>('.aros .g'), habla = $('.aros p'); let roto = -1;
+  const rompe = (i: number) => {
+    roto = roto === i ? -1 : i; pz.forEach((x, k) => { x.classList.toggle('mal', k === roto); x.querySelector('text')!.textContent = String(PIEZAS[k].v ^ (k === roto ? 1 : 0)); });
+    const g = roto < 0 ? [] : PIEZAS[roto].g; gs.forEach((x, k) => x.classList.toggle('protesta', g.includes(k)));
+    const n = g.map((k) => GRUPOS[k].n); habla.textContent = !g.length ? 'Todo en orden. Pulsa otro número.' : g.length === 3 ? 'Protestan los tres círculos. Falla el único número que comparten todos: el del centro.' : g.length === 2 ? `Protestan el ${n[0]} y el ${n[1]}. Falla el número que solo comparten esos dos.` : `Protesta solo el ${n[0]}. Falla su propio vigilante.`;
+  };
+  pz.forEach((x, i) => { x.addEventListener('click', () => rompe(i)); x.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); rompe(i); } }); });
+
+  const hoja = $('.hoja'), estado = $('.estado');
+  hoja.addEventListener('click', () => { const a = hoja.getAttribute('aria-pressed') !== 'true'; hoja.setAttribute('aria-pressed', String(a)); estado.textContent = a ? 'Abierta: hoy avanzas menos, pero te enteras de lo que importa.' : 'Cerrada: hoy avanzas más, pero dentro de diez años no sabrás en qué trabajar.'; });
+
+  if (!quieto) {
+    // En la portada, la fila y la columna se cruzan sobre su retrato
+    gsap.from('.h-ini .col', { scaleY: 0, duration: 1, ease: 'power3.out' }); gsap.from('.h-ini .fil', { scaleX: 0, duration: 1.2, ease: 'power3.out' });
+    gsap.to('.tapa svg g', { rotation: 70, svgOrigin: '300 300', ease: 'none', scrollTrigger: { trigger: '.h-alc', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+    gsap.from('.pasillo svg g', { opacity: 0, stagger: 1, ease: 'none', scrollTrigger: { trigger: '.pasillo', start: 'top 85%', end: 'top 25%', scrub: 0.6 } });
+    gsap.from('.luces i', { opacity: 0, stagger: 0.09, duration: 0.05, scrollTrigger: { trigger: '.luces', start: 'top 80%' } });
+    gsap.fromTo('.furgo', { left: '0%' }, { left: '78%', ease: 'none', scrollTrigger: { trigger: '.ruta', start: 'top 90%', end: 'bottom 30%', scrub: 0.6 } });
+    gsap.from('.poster', { clipPath: 'inset(0 0 100% 0)', duration: 1.6, ease: 'power2.inOut', scrollTrigger: { trigger: '.h-cha', start: 'top 60%' } });
+  }
+</script>

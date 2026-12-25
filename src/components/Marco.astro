@@ -15,15 +15,15 @@ const { g } = Astro.props, ant = ganadores[g.i - 1], sig = ganadores[g.i + 1];
   // Si vienes de la portada, Volver te deja donde estabas
   document.querySelector('.volver')!.addEventListener('click', (e) => { if (document.referrer && new URL(document.referrer).origin === location.origin && new URL(document.referrer).pathname === '/' && history.length > 1) { e.preventDefault(); history.back(); } });
 
-  // La barra se esconde al bajar, vuelve al subir un poco y toma el color de la parte que se lee
+  // La barra se esconde al bajar, vuelve al subir un poco y toma los colores (fondo y texto) de la parte que se lee
   const barra = document.querySelector<HTMLElement>('.barra')!, partes = [...document.querySelectorAll<HTMLElement>('main > section')], raiz = document.documentElement;
   let antes = scrollY, pedido = false;
   const mirar = () => {
     pedido = false; const y = scrollY, alto = barra.offsetHeight;
     if (y <= alto || y < antes - 4) delete raiz.dataset.sinBarra; else if (y > antes + 4) raiz.dataset.sinBarra = '';
     if (Math.abs(y - antes) > 4) antes = y;
-    const p = partes.find((x) => { const r = x.getBoundingClientRect(); return r.top <= alto && r.bottom > alto; }), c = p ? getComputedStyle(p).backgroundColor : '';
-    barra.style.backgroundColor = c === 'rgba(0, 0, 0, 0)' ? '' : c;
+    const p = partes.find((x) => { const r = x.getBoundingClientRect(); return r.top <= alto && r.bottom > alto; }), e = p && getComputedStyle(p), c = e && e.backgroundColor !== 'rgba(0, 0, 0, 0)' ? e.backgroundColor : '';
+    barra.style.backgroundColor = c; barra.style.color = c && e ? e.color : ''; barra.style.setProperty('--logo-papel', c && e ? e.color : ''); barra.style.setProperty('--logo-tinta', c);
   };
   addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(mirar); } }, { passive: true }); mirar();
 </script>
@@ -31,7 +31,7 @@ const { g } = Astro.props, ant = ganadores[g.i - 1], sig = ganadores[g.i + 1];
   :global(body) { --alto: 60px; padding-top: var(--alto); background: var(--p-fondo); color: var(--p-texto); } :global(main section) { scroll-margin-top: var(--alto); }
   .barra { position: fixed; z-index: 30; inset: 0 0 auto; height: var(--alto); background: var(--p-fondo); transition: translate .3s, background-color .4s; display: flex; align-items: center; justify-content: space-between; gap: 48px; padding: 0 clamp(14px, 3vw, 44px); }
   :global([data-sin-barra]) .barra:not(:focus-within) { translate: 0 -100%; }
-  .volver { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; } .volver::before { content: '←'; margin-right: 8px; } .marca { --logo-papel: var(--p-texto); --logo-acento: var(--p-acento); --logo-tinta: var(--p-fondo); line-height: 0; }
+  .volver { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; } .volver::before { content: '←'; margin-right: 8px; } .barra { --logo-papel: var(--p-texto); --logo-acento: var(--p-acento); --logo-tinta: var(--p-fondo); } .marca { line-height: 0; }
   .extra { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px 40px; padding: 34px clamp(18px, 5vw, 90px); } .extra > a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; margin-left: auto; }
   .vecinos { display: grid; grid-template-columns: 1fr 1fr; } .vecinos a { background: var(--p-suave); display: flex; align-items: center; gap: 22px; } .vecinos .sig { grid-column: 2; flex-direction: row-reverse; text-align: right; background: var(--p-acento); color: var(--p-sobre-acento); } .vecinos :global(.cara) { width: 150px; flex: none; filter: grayscale(1) contrast(1.1); } .vecinos b { display: block; font: 700 clamp(24px, 2.7vw, 44px)/1.04 var(--p-titulo, var(--titulo)); } .vecinos a:hover b { text-decoration: underline; text-underline-offset: 5px; }
   .pie-p { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 40px; padding: 18px clamp(18px, 5vw, 90px); font-size: 16px; } .pie-p nav { display: flex; flex-wrap: wrap; gap: 0 24px; } .pie-p nav a { display: inline-flex; align-items: center; min-height: 44px; } .pie-p a:hover, .pie-p p a { text-decoration: underline; text-underline-offset: 4px; }

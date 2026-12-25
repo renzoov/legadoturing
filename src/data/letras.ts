@@ -21,6 +21,7 @@ export const LETRAS: [string, string, string, string[]?, (string | number)[]?][]
   ['all', 'Sanchez', 'PT Serif', ['normal', 'italic'], [400, 700]],
   ['pea', 'Gabriela', 'Newsreader', ['normal', 'italic'], [400, 700]],
   ['wil', 'Bellefair', 'Alegreya', ['normal', 'italic'], ['400 700']],
+  ['ham', 'Caprasimo', 'Literata', ['normal', 'italic'], ['400 700']],
   ['per', 'Abril Fatface', 'Spectral', ['normal', 'italic'], [400, 700]],
   ['gra', 'Radley', 'Vollkorn', ['normal', 'italic'], [400, 700]],
 ];

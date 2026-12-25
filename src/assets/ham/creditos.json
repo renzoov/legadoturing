@@ -1,0 +1,74 @@
+{
+ "retrato": {
+  "autor": "Naval Postgraduate School, foto cedida a la escuela",
+  "licencia": "publicada en un artículo oficial de 2015",
+  "urlLicencia": "https://hdl.handle.net/10945/44775",
+  "url": "https://nps.edu/-/iconic-researcher-teacher-richard-hamming-maintains-lasting-legacy-on-campus"
+ },
+ "tinta": {
+  "autor": "Office of Naval Research, Gobierno de EE. UU.",
+  "licencia": "dominio público en EE. UU.",
+  "urlLicencia": "",
+  "url": "https://hdl.handle.net/10945/55460"
+ },
+ "chicago": {
+  "autor": "Warren LeMay",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eckhart_Hall,_University_of_Chicago,_University_Avenue,_Hyde_Park,_Chicago,_IL_(54516029154).jpg"
+ },
+ "maquinas": {
+  "autor": "IISG",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_405_Alphabetical_Accounting_Machine_(1).jpg"
+ },
+ "trinity": {
+  "autor": "Jack W. Aeby",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_shot_color.jpg"
+ },
+ "reles": {
+  "autor": "Internet Archive Book Images",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Bell_Laboratories_relay_computer_for_U.S._Army_(1946).jpg"
+ },
+ "shannon": {
+  "autor": "Bell Telephone Laboratories, autor desconocido",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069_(2x3_crop).jpg"
+ },
+ "monterey": {
+  "autor": "Daderot",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Campus_-_Naval_Postgraduate_School_-_DSC06799.JPG"
+ },
+ "memoria": {
+  "autor": "ITEagle Europe, Sebastiaan Broekhoven",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Samsung_32GB_DDR4-2133_ECC_LRDIMM_M386A4G40DM0-CPB_-_front_view.jpg"
+ },
+ "qr": {
+  "autor": "Brdall",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:QR_Code_Damaged.jpg"
+ },
+ "disco": {
+  "autor": "VSchagow",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2002061401_Regenbogeneffekt_CD_2002.jpg"
+ },
+ "nave": {
+  "autor": "NASA/JPL",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://images.nasa.gov/details/PIA04495"
+ }
+}
