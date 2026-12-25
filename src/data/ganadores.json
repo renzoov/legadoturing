@@ -61,7 +61,13 @@
   "ano": 1970,
   "aporte": "Análisis numérico y errores de cálculo",
   "tema": "Cálculo numérico",
-  "foto": null
+  "foto": {
+   "archivo": "Wilkinson en la consola de la Pilot ACE, 1950",
+   "autor": "National Physical Laboratory",
+   "licencia": "Dominio público",
+   "enlace": "https://collection.sciencemuseumgroup.org.uk/documents/aa110130365",
+   "local": "james-h-wilkinson.jpg"
+  }
  },
  {
   "slug": "john-mccarthy",

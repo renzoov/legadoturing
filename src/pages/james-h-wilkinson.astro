@@ -1,0 +1,162 @@
+---
+// La cifra que sobra: todo lo que calcula un ordenador lleva un pequeño error al final. En rojo, siempre, lo que no encaja.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import { PASOS, cuadros, doce } from '../perfiles/wik/codigo'; import '../perfiles/wik/wik.css'; import creditos from '../assets/wik/creditos.json';
+import retrato from '../assets/wik/retrato.webp'; import equipo from '../assets/wik/equipo.webp'; import lecheria from '../assets/wik/lecheria.webp'; import puente from '../assets/wik/puente.webp'; import trinity from '../assets/wik/trinity.webp'; import brun from '../assets/wik/brun.webp'; import nieve from '../assets/wik/nieve.webp'; import valvulas from '../assets/wik/valvulas.webp'; import ace from '../assets/wik/ace.webp'; import consola from '../assets/wik/consola.webp'; import tarjetas from '../assets/wik/tarjetas.webp'; import deuce from '../assets/wik/deuce.webp'; import comet from '../assets/wik/comet.webp'; import stanford from '../assets/wik/stanford.webp'; import bici from '../assets/wik/bici.webp'; import furgo from '../assets/wik/furgo.webp'; import botellas from '../assets/wik/botellas.webp'; import tapones from '../assets/wik/tapones.webp';
+const { lema, secciones: S, fuentes } = leer('james-h-wilkinson', ['Lechería', 'Cambridge', 'Manivela', 'Turing', 'Luces', 'Prensa', 'Premio', 'Polinomio', 'Vino', 'Hoy', 'Seguir']);
+const lista = (i: number) => [...S[i].bloques[0].matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] }));
+const hoy = lista(9), mas = lista(10), { filas } = doce(), C = cuadros();
+// En rojo, tantas cifras finales como ocupa la diferencia entre lo que sale y lo que debía salir
+const cifras = ([a, b]: string[]) => { const d = Math.round(Math.abs(Number(a) - Number(b)) * 1e10), i = a.length - (d ? String(d).length : 0), c = (x: string) => x.replace('.', ',').replace('-', '−'); return `${c(a.slice(0, i))}<b>${c(a.slice(i))}</b>`; };
+const nombres: Record<string, string> = { retrato: 'Wilkinson en la consola de la Pilot ACE', equipo: 'La Pilot ACE y su equipo', lecheria: 'Lechería cooperativa de Strood, 1925', puente: 'El río Medway en Rochester', trinity: 'Trinity College, Cambridge', brun: 'Calculadora Brunsviga 20', nieve: 'Bushy House con nieve', valvulas: 'Válvulas de la Pilot ACE', ace: 'La Pilot ACE en el museo', consola: 'Consola de la Pilot ACE', tarjetas: 'Tarjetas perforadas de la Pilot ACE', deuce: 'Ordenador DEUCE', comet: 'Avión De Havilland Comet, 1953', stanford: 'Universidad de Stanford', bici: 'Bicicleta Raleigh de 1957', furgo: 'Furgoneta Volkswagen T2', botellas: 'Botellas de vino', tapones: 'Válvulas de colores de la Pilot ACE' };
+---
+<Base titulo="James H. Wilkinson" descripcion="James H. Wilkinson, Premio Turing 1970: descubrió cuándo puedes fiarte de las cuentas de un ordenador." imagen="/og/james-h-wilkinson.jpg" color="#f0cf78">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-wik-titulo" preload /><Font cssVariable="--letra-wik-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="wilki"><Marco g={por('James H. Wilkinson')}>
+  <svg class="formas" width="0" height="0" aria-hidden="true"><clipPath id="botella" clipPathUnits="objectBoundingBox"><path d="M.34 0H.66V.05C.66 .07 .63 .08 .63 .1V.2C.63 .3 1 .34 1 .48V.95Q1 1 .88 1H.12Q0 1 0 .95V.48C0 .34 .37 .3 .37 .2V.1C.37 .08 .34 .07 .34 .05z" /></clipPath></svg>
+
+  <section id="entrada" class="w-ini">
+    <div class="w-ini-t"><p class="premio">Premio Turing 1970</p><h1><span>James H.</span> Wilkinson</h1><p class="lema" set:html={lema} /></div>
+    <div class="retrato" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="James H. Wilkinson, de joven y con gafas, toca los mandos de la Pilot ACE en 1950" /></div>
+    <p class="cinta" aria-label="Para un ordenador, 0,1 más 0,2 da 0,30000000000000004"><span aria-hidden="true">0,1 + 0,2 =</span> <span aria-hidden="true" class="res">0,3000000000000000<b>4</b></span></p>
+  </section>
+
+  <section class="w-lec" id="p1">
+    <div class="w-lec-t"><h2>{S[0].titulo}</h2><div class="gr" set:html={S[0].bloques[0]} /><div set:html={S[0].bloques[1]} /></div>
+    <div class="botella"><img src={puente.src} width={puente.width} height={puente.height} alt="El río y el puente de Rochester, donde fue al colegio" loading="lazy" /><i></i></div>
+    <figure><img src={lecheria.src} width={lecheria.width} height={lecheria.height} alt="Edificio de ladrillo de una antigua lechería" loading="lazy" /><figcaption>Otra lechería de Strood, la de la cooperativa, de 1925.</figcaption></figure>
+    <div class="w-lec-f gr" set:html={S[0].bloques[2]} />
+  </section>
+
+  <section class="w-cam" id="p2">
+    <h2>{S[1].titulo}</h2>
+    <p class="apaga" aria-hidden="true">{[...'1234567890'].map((n) => <span>{n}</span>)}</p>
+    <figure><img src={trinity.src} width={trinity.width} height={trinity.height} alt="Patio del Trinity College, con su capilla y su fuente" loading="lazy" /></figure>
+    <div class="w-cam-t"><div class="gr" set:html={S[1].bloques[0]} /><div set:html={S[1].bloques[1]} /></div>
+    <div class="loco" set:html={S[1].bloques[2]} />
+  </section>
+
+  <section class="w-doc" id="p3">
+    <div class="w-doc-t"><h2>{S[2].titulo}</h2><div class="gr" set:html={S[2].bloques[0]} /><div set:html={S[2].bloques[1]} /></div>
+    <figure><img src={brun.src} width={brun.width} height={brun.height} alt="Calculadora mecánica Brunsviga con su manivela" loading="lazy" /></figure>
+    <div class="rollo"><div class="manda"><button type="button"><svg viewBox="0 0 40 40" aria-hidden="true"><g><path d="M33 20A13 13 0 1 1 27 9.1" /><path d="M20 4L28 9.6L21 17" /></g></svg><span>Dar una vuelta</span></button><p aria-live="polite">Cada vuelta comprueba una ecuación. En rojo, lo que no encaja.</p></div>
+      <p class="cabe"><span>Con su respuesta</span><span>Tenía que dar</span></p>
+      <ol>{filas.map((f) => <li><span class="iz" set:html={cifras(f)} /><span class="de">{f[1].replace('.', ',').replace('-', '−')}</span></li>)}</ol></div>
+    <div class="w-doc-f"><div class="gr" set:html={S[2].bloques[2]} /><div set:html={S[2].bloques[3]} /><p class="pie-f">Estas ecuaciones son inventadas, pero están resueltas de verdad como él: diez cifras y redondeando en cada paso.</p></div>
+  </section>
+
+  <section class="w-tur" id="p4">
+    <figure class="casa"><img src={nieve.src} width={nieve.width} height={nieve.height} alt="Bushy House, la casa del laboratorio, al fondo de un prado nevado" loading="lazy" /><figcaption>Bushy House, sede del laboratorio.</figcaption></figure>
+    <div class="w-tur-t"><h2>{S[3].titulo}</h2><div class="gr" set:html={S[3].bloques[0]} /><div set:html={S[3].bloques[1]} /></div>
+    <figure class="tarj"><img src={tarjetas.src} width={tarjetas.width} height={tarjetas.height} alt="Tres tarjetas de cartón llenas de agujeros" loading="lazy" /></figure>
+    <div class="w-tur-d" set:html={S[3].bloques[2]} />
+    <div class="asalto gr" set:html={S[3].bloques[3]} />
+  </section>
+
+  <section class="w-ace" id="p5">
+    <figure class="foto50"><img src={equipo.src} width={equipo.width} height={equipo.height} alt="Tres hombres con traje junto a la Pilot ACE, un muro lleno de válvulas. Wilkinson toca la consola" loading="lazy" /><figcaption>1950. El de la derecha es Wilkinson.</figcaption></figure>
+    <div class="w-ace-t"><h2>{S[4].titulo}</h2><div class="gr" set:html={S[4].bloques[0]} /></div>
+    <figure class="muro"><img src={valvulas.src} width={valvulas.width} height={valvulas.height} alt="Filas y filas de válvulas de la Pilot ACE, vistas de cerca" loading="lazy" /></figure>
+    <div class="w-ace-m"><div set:html={S[4].bloques[1]} /><div set:html={S[4].bloques[2]} /></div>
+    <div class="primero"><div class="luces" role="img" aria-label="Una fila de 32 luces">{Array.from({ length: 32 }, () => <i />)}</div>
+      <div class="veloz"><p>Pon un número y mira a qué velocidad se encienden:</p>{[['1', 'Un número'], ['2', 'El doble'], ['3', 'El triple']].map(([v, t]) => <button type="button" data-v={v}>{t}</button>)}</div></div>
+    <div class="w-ace-f gr" set:html={S[4].bloques[3]} />
+  </section>
+
+  <section class="w-pre" id="p6">
+    <div class="w-pre-t"><h2>{S[5].titulo}</h2><div class="gr" set:html={S[5].bloques[0]} /></div>
+    <figure><img src={consola.src} width={consola.width} height={consola.height} alt="Consola de la Pilot ACE, con interruptores, filas de luces y un disco de teléfono" loading="lazy" /></figure>
+    <div class="tablero">
+      <form class="num"><label for="w-num">Un número de hasta seis cifras</label><div><input id="w-num" type="text" inputmode="numeric" maxlength="6" value="123457" autocomplete="off" /><button type="submit">¿Es primo?</button></div></form>
+      <form class="fec"><label for="w-fec">Una fecha, desde 1753</label><div><input id="w-fec" type="date" min="1753-01-01" max="9999-12-31" value="1805-10-21" /><button type="submit">¿Qué día fue?</button></div></form>
+      <div class="lampara" aria-hidden="true">{[['Miles', 2], ['Centenas', 10], ['Decenas', 10], ['Unidades', 10]].map(([t, n]) => <div style={`--n:${n}`}><small>{t}</small><p>{Array.from({ length: n as number }, (_, i) => <i><span>{i}</span></i>)}</p></div>)}</div>
+      <p class="dice" aria-live="polite">Las luces dan la respuesta, como en su consola. Prueba.</p>
+    </div>
+    <div class="w-pre-f" set:html={S[5].bloques[1]} />
+    <div class="lunes" set:html={S[5].bloques[2]} />
+  </section>
+
+  <section class="w-err" id="p7">
+    <h2>{S[6].titulo.replace(', lo que le dio el Turing', '')}</h2>
+    <div class="premiado" set:html={S[6].bloques[0]} />
+    <figure><img src={deuce.src} width={deuce.width} height={deuce.height} alt="Sala con el ordenador DEUCE, la versión comercial de la Pilot ACE" loading="lazy" /><figcaption>La DEUCE, la hermana mayor de la Pilot ACE, salió a la venta en 1955.</figcaption></figure>
+    <div class="w-err-t"><div set:html={S[6].bloques[1]} /><div class="gr" set:html={S[6].bloques[2]} /></div>
+    <div class="raiz"><div class="r1"><small>Tú preguntas</small><p>¿Qué número, por sí mismo, da <strong>2</strong>?</p></div>
+      <div class="r2"><small>El ordenador contesta</small><output for="w-cif" class="va">1,41</output><label for="w-cif">Decimales que guarda: <b>2</b></label><input id="w-cif" type="range" min="1" max="9" value="2" /></div>
+      <div class="r3"><small>Y es la respuesta exacta para</small><output for="w-cif" class="cu">1,9881</output><p>Casi 2. Con más cifras, más cerca.</p></div></div>
+    <div class="w-err-f gr" set:html={S[6].bloques[3]} />
+  </section>
+
+  <section class="w-pol" id="p8">
+    <div class="w-pol-t"><h2>{S[7].titulo}</h2><div class="gr" set:html={S[7].bloques[0]} /></div>
+    <div class="recta" style={`--foto:url(${tapones.src})`} data-c={JSON.stringify(C)} role="img" aria-label="Las veinte soluciones sobre una recta. Al mover el mando, varias se salen de ella"><div class="eje">{Array.from({ length: 20 }, (_, i) => <span style={`left:${(i + 1) / 22 * 100}%`}>{i + 1}</span>)}</div>{C[0].map(([x], i) => <i style={`left:${x / 22 * 100}%;--a:${(i * 37) % 100}%;--b:${(i * 61) % 100}%`} />)}</div>
+    <div class="mueve"><label for="w-pol">Cambia un poco el 210</label><input id="w-pol" type="range" min="0" max={PASOS} value="0" /><output for="w-pol">210</output></div>
+    <div class="w-pol-m" set:html={S[7].bloques[1]} /><div class="w-pol-f gr" set:html={S[7].bloques[2]} />
+  </section>
+
+  <section class="w-vin" id="p9">
+    <h2>{S[8].titulo}</h2>
+    <div class="mueble"><div class="cajon" aria-hidden="true"><i></i><i></i><i></i></div><img src={botellas.src} width={botellas.width} height={botellas.height} alt="Botellas de vino tumbadas en sus baldas" loading="lazy" /></div>
+    <div class="w-vin-t"><div class="gr" set:html={S[8].bloques[0]} /><div set:html={S[8].bloques[1]} /></div>
+    <figure class="bici"><img src={bici.src} width={bici.width} height={bici.height} alt="Bicicleta inglesa negra con una caja de madera detrás" loading="lazy" /></figure>
+    <figure class="furgo"><img src={furgo.src} width={furgo.width} height={furgo.height} alt="Furgoneta Volkswagen granate en una calle inglesa" loading="lazy" /></figure>
+    <figure class="stan"><img src={stanford.src} width={stanford.width} height={stanford.height} alt="La iglesia de la Universidad de Stanford, con su fachada de mosaico" loading="lazy" /></figure>
+    <div class="w-vin-f"><div set:html={S[8].bloques[2]} /><div set:html={S[8].bloques[3]} /></div>
+  </section>
+
+  <section class="w-hoy" id="p10">
+    <h2>{S[9].titulo}</h2>
+    <div class="h0"><img src={comet.src} width={comet.width} height={comet.height} alt="Un avión Comet en la pista, en 1953" loading="lazy" /><div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div></div>
+    <div class="h1"><img src={ace.src} width={ace.width} height={ace.height} alt="La Pilot ACE iluminada en el museo" loading="lazy" /><div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div></div>
+    <div class="h2"><div class="movil" aria-hidden="true"><p>0,1 + 0,2</p><p>0,3000000000<br />000000<b>4</b></p><div>{Array.from({ length: 12 }, () => <i />)}</div></div><div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div></div>
+  </section>
+
+  <section class="w-seg" id="p11">
+    <figure><img src={retrato.src} width={retrato.width} height={retrato.height} alt="El perfil de Wilkinson, concentrado" loading="lazy" /></figure>
+    <div><h2>{S[10].titulo}</h2><p class="frase" set:html={mas[0].d} /></div>
+    <dl>{mas.slice(1).map((m) => <div><dt>{m.t}</dt><dd set:html={m.d} /></div>)}</dl>
+  </section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : 'dominio público'}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { PASOS, cambio, factor, raiz2 } from '../perfiles/wik/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
+  const alVer = (e: Element, f: () => void, m = '-25%') => { const o = new IntersectionObserver((x) => { if (x.some((y) => y.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: `0px 0px ${m} 0px` }); o.observe(e); };
+
+  // La manivela: una vuelta, una ecuación comprobada
+  const da = $<HTMLButtonElement>('.manda button'), dice = $('.manda p'), filas = $$('.rollo li'), giro = $('.manda g'), ORD = ['', 'Una casualidad.', 'Dos casualidades.', 'Tres casualidades.', 'Cuatro.', 'Cinco.', 'Seis.', 'Siete.', 'Ocho.', 'Nueve.', 'Diez.', 'Once.', 'Las doce. Ya no parece casualidad.']; let hechas = 0;
+  const pon = () => { filas.forEach((f, i) => f.classList.toggle('si', i < hechas)); da.querySelector('span')!.textContent = hechas === 12 ? 'Empezar otra vez' : 'Dar una vuelta'; };
+  const vuelta = () => { hechas = hechas === 12 ? 0 : hechas + 1; pon(); dice.textContent = ORD[hechas] || 'Cada vuelta comprueba una ecuación. En rojo, lo que no encaja.'; if (!quieto) gsap.fromTo(giro, { rotation: 0 }, { rotation: 360, svgOrigin: '20 20', duration: 0.45, ease: 'power2.inOut' }); };
+  da.addEventListener('click', vuelta); alVer($('.rollo'), () => { if (!hechas) vuelta(); });
+
+  // Su primer programa: cuanto mayor es el número, antes se enciende la luz siguiente
+  const luces = $$('.luces i'), vel = $$<HTMLButtonElement>('.veloz button'); let reloj = 0;
+  const corre = (v: number) => { clearInterval(reloj); vel.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.v) === v))); let n = quieto ? 32 : 0; const pinta = () => luces.forEach((l, i) => l.classList.toggle('si', i < n)); pinta(); if (!quieto) reloj = window.setInterval(() => { n++; pinta(); if (n >= 32) clearInterval(reloj); }, 240 / v); };
+  vel.forEach((b) => b.addEventListener('click', () => corre(Number(b.dataset.v)))); alVer($('.luces'), () => corre(1));
+
+  // El tablero de la prensa: 32 luces, como las de la foto de la portada
+  const grupos = $$('.lampara > div').map((d) => [...d.querySelectorAll('i')]), habla = $('.dice'), num = $<HTMLInputElement>('#w-num'), fec = $<HTMLInputElement>('#w-fec');
+  const alumbra = (n: number | null) => { const c = n === null ? null : String(n).padStart(4, '0'); grupos.forEach((g, i) => g.forEach((l, k) => l.classList.toggle('si', !!c && Number(c[i]) === k))); };
+  $('.num').addEventListener('submit', (e) => { e.preventDefault(); const n = Number(num.value.replace(/\D/g, '')); if (n < 2) { alumbra(null); habla.textContent = 'Escribe un número mayor que 1.'; return; } const f = factor(n); alumbra(f === n ? 1 : f); habla.textContent = f === n ? `${n} es primo: solo se puede dividir entre 1 y él mismo.` : `${n} no es primo: se puede dividir entre ${f}.`; });
+  $('.fec').addEventListener('submit', (e) => { e.preventDefault(); const [a, m, d] = fec.value.split('-').map(Number); if (!a || a < 1753 || a > 9999) { alumbra(null); habla.textContent = 'Pon una fecha desde 1753.'; return; } const t = new Date(Date.UTC(a, m - 1, d)), s = t.getUTCDay() || 7, cual = fec.value === '1805-10-21' ? 'La batalla de Trafalgar' : fec.value === '1815-06-18' ? 'La batalla de Waterloo' : `El ${d} del ${m} de ${a}`; alumbra(s); habla.textContent = `${cual}: ${t.toLocaleDateString('es', { weekday: 'long', timeZone: 'UTC' })}, el día ${s} de la semana.`; });
+
+  // La raíz de 2: la respuesta es exacta, pero para otra pregunta casi igual
+  const cif = $<HTMLInputElement>('#w-cif'); cif.addEventListener('input', () => { const n = Number(cif.value), r = raiz2(n); $('.raiz .va').textContent = r.raiz; $('.raiz .cu').textContent = r.cuadrado; $('.raiz label b').textContent = String(n); });
+
+  // El polinomio: cada paso del mando cambia el 210 un poco más
+  const recta = $('.recta'), sols = $$('.recta > i'), CU: number[][][] = JSON.parse(recta.dataset.c!), man = $<HTMLInputElement>('#w-pol'), sale = $('.mueve output');
+  const mueve = (k: number) => { sols.forEach((s, i) => { const [x, y] = CU[k][i]; s.style.left = `${(x / 22) * 100}%`; s.style.setProperty('--y', String(y)); s.classList.toggle('fuera', Math.abs(y) > 0.01); }); sale.innerHTML = k ? `210<b>,${cambio(k).toFixed(12).slice(2).replace(/0+$/, '')}</b>` : '210'; };
+  man.addEventListener('input', () => mueve(Number(man.value)));
+  if (quieto) { man.value = String(PASOS); mueve(PASOS); } else alVer(recta, () => { const o = { k: 0 }, t = gsap.to(o, { k: PASOS, duration: 3.2, delay: 0.6, ease: 'none', onUpdate: () => { man.value = String(Math.round(o.k)); mueve(Math.round(o.k)); } }); man.addEventListener('pointerdown', () => t.kill(), { once: true }); man.addEventListener('keydown', () => t.kill(), { once: true }); });
+
+  if (!quieto) {
+    gsap.from('.cinta b', { yPercent: -110, duration: 0.7, ease: 'bounce.out', delay: 0.7 });
+    gsap.fromTo('.botella i', { height: '92%' }, { height: '0%', ease: 'none', scrollTrigger: { trigger: '.botella', start: 'top 60%', end: 'bottom 55%', scrub: 0.5 } });
+    gsap.to('.apaga span', { opacity: 0.12, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: '.w-cam', start: 'top 45%', end: 'top -45%', scrub: 0.5 } });
+  } else { gsap.set('.botella i', { height: '0%' }); }
+</script>
