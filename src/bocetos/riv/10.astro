@@ -1,0 +1,26 @@
+---
+// El ave del mensaje secreto, en una lámina: su foto real, a color.
+import Hoja from './Hoja.astro'; import Partes from './Partes.astro'; import { LEMA, SECCIONES as S } from '../../perfiles/riv/texto'; import retrato from '../../assets/riv/retrato.webp';
+import ave from '../../assets/riv/ave.webp';
+---
+<Hoja clase="ave" letra="family=Junge&family=Tinos:ital,wght@0,400;0,700;1,400">
+  <section class="a0" id="entrada"><div class="lam"><img src={ave.src} width={ave.width} height={ave.height} alt="Un quebrantahuesos de cuello anaranjado y alas oscuras, posado en el suelo" /><p class="lat"><em>Gypaetus barbatus</em>. Quebrantahuesos; en inglés antiguo, <em>ossifrage</em>.</p></div>
+    <div class="fi"><div class="ca"><div><p class="an">Premio Turing 2002, junto a Adi Shamir y Leonard Adleman</p><h1>Ron Rivest</h1></div><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Ron Rivest, sonriente, con barba corta, camisa azul y chaqueta oscura" /></div><p class="lema" set:html={LEMA} />
+      <div class="men"><p class="ms" role="status" data-t="Las palabras mágicas son quebrantahuesos aprensivo">Las palabras mágicas son quebrantahuesos aprensivo</p><div class="ju"><button class="acc" type="button">Descifrar el mensaje</button><p>El mensaje que Ron escondió en 1977 y tardó diecisiete años en leerse.</p></div></div>
+      <nav aria-label="Partes">{S.map((s, i) => <a href={`#${s.id}`}><i>Fig. {i + 1}</i>{s.corto}</a>)}</nav></div></section>
+  <Partes r="a" />
+</Hoja>
+<script>
+  import { quieto } from '../../lib/movimiento';
+  const m = document.querySelector<HTMLElement>('.ms')!, b = document.querySelector<HTMLButtonElement>('.men button')!, T = m.dataset.t!, A = 'abcdefghijklmnopqrstuvwxyz', cif = (c: string) => c === ' ' ? ' ' : A[Math.floor(Math.random() * 26)], todo = () => [...T].map(cif).join(''); let v = false; m.textContent = todo();
+  b.addEventListener('click', () => { if (v) { v = false; m.textContent = todo(); b.textContent = 'Descifrar el mensaje'; return; } v = true; if (quieto) { m.textContent = T; b.textContent = 'Volver a cifrarlo'; return; } b.disabled = true; let i = 0; const t = setInterval(() => { i++; m.textContent = T.slice(0, i) + [...T.slice(i)].map(cif).join(''); if (i >= T.length) { clearInterval(t); b.disabled = false; b.textContent = 'Volver a cifrarlo'; } }, 42); });
+</script>
+<style is:global>
+  .ave { --p-fondo: #f4efe3; --p-texto: #33352e; --p-acento: #a2502a; --p-sobre-acento: #fff; --p-suave: #e2dac7; --p-titulo: 'Junge', serif; --s-tinta: #33352e; --s-papel: #f4efe3; --s-punto: #a2502a; background: #f4efe3; color: #33352e; }
+  .ave main { font: 400 clamp(17px, 1.12vw, 21px)/1.5 'Tinos', serif; } .ave h1, .ave h2 { font-family: 'Junge', serif; font-weight: 400; letter-spacing: -.045em; }
+  .a0 { min-height: calc(100vh - 60px); display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(20px, 3vw, 60px); padding: 4px clamp(16px, 4vw, 76px) 18px; align-items: center; } .a0 > * { min-width: 0; } .lam { background: #fffdf6; border: 1px solid #33352e; outline: 1px solid #33352e; outline-offset: -9px; padding: clamp(20px, 2.4vw, 44px); } .lam img { display: block; width: 100%; height: clamp(260px, 64vh, 800px); object-fit: cover; } .lat { text-align: center; margin-top: 10px; }
+  .fi { display: grid; gap: clamp(5px, 1.2vh, 22px); } .ca { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; } .ca img { height: clamp(120px, 20vh, 270px); width: auto; } .a0 h1 { font-size: clamp(50px, min(5.6vw, 13vh), 122px); line-height: .9; margin: 4px 0 0; } .ms { font: 400 clamp(21px, 1.85vw, 36px)/1.25 'Junge'; color: #a2502a; min-height: 2.5em; overflow-wrap: anywhere; }
+  .a0 nav { display: grid; grid-template-columns: 1fr 1fr; column-gap: 26px; border-top: 1px solid #33352e; } .a0 nav a { min-height: clamp(33px, 5.2vh, 48px); display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #33352e55; text-decoration: none; } .a0 nav i { color: #a2502a; min-width: 3.4em; } .a0 nav a:hover { background: #33352e; color: #fff; }
+  .ave .b0 { --b: #f4efe3; } .ave .b1 { --b: #dbe4e2; } .ave .b2 { --b: #efdcc0; } .ave .b3 { --b: #dfe3cf; } .ave h2 { font-size: clamp(44px, 5.8vw, 114px); line-height: .96; }
+  @media (max-width: 860px) { .a0 { grid-template-columns: minmax(0, 1fr); } .fi { order: -1; } .lam img { height: auto; } .a0 nav a { min-height: 44px; } }
+</style>

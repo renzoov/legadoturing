@@ -1,0 +1,6 @@
+---
+// El título de una parte y diez candados: los de las partes ya leídas están rotos. El cuarto, el del Turing, no se abre nunca.
+import Candado from './Candado.astro'; import { SECCIONES } from './texto';
+const { i } = Astro.props as { i: number };
+---
+<header><h2>{SECCIONES[i].titulo}</h2><a class="mini" href="#entrada" aria-label={`Volver a los candados. Vas por la parte ${i + 1} de ${SECCIONES.length}`}><svg viewBox="-6 -12 562 84" aria-hidden="true">{SECCIONES.map((_, j) => <g transform={`translate(${j * 56} 0)`} class:list={{ roto: j < i && j !== 3, ahora: j === i, luego: j > i }}><Candado i={j} oro={j === 3} />{j === i && <path class="aqui" d="M4 68H42" />}</g>)}</svg></a></header>

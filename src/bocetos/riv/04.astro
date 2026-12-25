@@ -1,0 +1,24 @@
+---
+// La hoja de cuadros de su primer programa: seis semanas para el área de un triángulo.
+import Hoja from './Hoja.astro'; import Partes from './Partes.astro'; import { LEMA, SECCIONES as S } from '../../perfiles/riv/texto'; import retrato from '../../assets/riv/retrato.webp';
+---
+<Hoja clase="hoja" letra="family=Yrsa:ital,wght@0,400..700;1,400..700&family=Charis+SIL:ital,wght@0,400;0,700;1,400">
+  <section class="h0" id="entrada"><div class="iz"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Ron Rivest, sonriente, con barba corta, camisa azul y chaqueta oscura" /><div><p class="an">Premio Turing 2002, junto a Adi Shamir y Leonard Adleman</p><h1>Ron<br />Rivest</h1></div><p class="lema" set:html={LEMA} /></div>
+    <div class="pg"><nav aria-label="Partes"><p>Hoja de programación, 1964</p>{S.map((s, i) => <a href={`#${s.id}`} aria-label={s.corto}><b>{String((i + 1) * 10).padStart(3, '0')}</b>{[...s.corto.toUpperCase().padEnd(12)].map((c) => <span>{c}</span>)}</a>)}</nav>
+      <div class="tri"><svg viewBox="0 0 340 250"><path class="som" d="M30 206L310 206L138 38Z" /><path class="lad l1" d="M30 206H310" /><path class="lad l2" d="M310 206L138 38" /><path class="lad l3" d="M138 38L30 206" /><path class="alt" d="M138 38V206M138 194H150V206" /><text x="170" y="236">14</text><text x="244" y="112">15</text><text x="60" y="112">13</text></svg><div class="sal"><b>Semana 1</b><p role="status">Entrega la hoja. Hay que esperar siete días.</p></div><button class="acc" type="button">Esperar una semana</button></div></div></section>
+  <Partes r="a" />
+</Hoja>
+<script>
+  import { gsap, quieto } from '../../lib/movimiento';
+  const b = document.querySelector('.tri button')!, n = document.querySelector('.sal b')!, s = document.querySelector('.sal p')!, k = quieto ? 0 : 1; let w = 1; const T = ['', 'Entrega la hoja. Hay que esperar siete días.', 'Error: falta un paréntesis. A corregir.', 'Error: ha leído mal el segundo lado.', 'Resultado: 0. Algo sigue mal.', 'Resultado: 21. Casi.', 'Área: 84. ¡Por fin!'];
+  gsap.set('.som', { opacity: 0 }); gsap.set('.alt', { opacity: 0 });
+  b.addEventListener('click', () => { w = w === 6 ? 1 : w + 1; n.textContent = 'Semana ' + w; s.textContent = T[w]; gsap.fromTo('.sal', { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 * k }); gsap.to('.alt', { opacity: w > 3 ? 1 : 0, duration: 0.5 * k }); gsap.to('.som', { opacity: w === 6 ? 1 : 0, duration: 0.8 * k }); b.textContent = w === 6 ? 'Empezar de nuevo' : 'Esperar una semana'; });
+</script>
+<style is:global>
+  .hoja { --p-fondo: #f0ecdd; --p-texto: #2b3a33; --p-acento: #a8482c; --p-sobre-acento: #fff; --p-suave: #dbe0c9; --p-titulo: 'Yrsa', serif; --s-tinta: #2b3a33; --s-papel: #f0ecdd; --s-punto: #a8482c; background: #f0ecdd; color: #2b3a33; }
+  .hoja main { font: 400 clamp(16.5px, 1.02vw, 19.5px)/1.6 'Charis SIL', serif; } .hoja h1, .hoja h2 { font-family: 'Yrsa', serif; font-weight: 600; letter-spacing: -.045em; }
+  .pg { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 3vw, 60px); align-items: center; } .pg nav { background: #e2ebd3; border: 1.6px solid #6f8d6a; padding: 12px 14px 16px; } .pg nav p { font-style: italic; margin-bottom: 6px; } .pg nav a { display: grid; grid-template-columns: 52px repeat(12, clamp(24px, 2.05vw, 38px)); text-decoration: none; height: clamp(38px, 6.6vh, 62px); align-items: center; } .pg nav b { font-weight: 400; color: #55704f; } .pg nav span { display: grid; place-items: center; height: 80%; border: 1px solid #8fa988; border-left-width: 0; background: #fbfcf4; font: 600 clamp(20px, 1.7vw, 32px)/1 'Yrsa'; padding-top: .16em; } .pg nav b + span { border-left-width: 1px; } .pg nav a:hover span, .pg nav a:focus-visible span { background: #a8482c; color: #fff; }
+  .tri { display: grid; gap: 10px; justify-items: start; } .tri svg { width: 100%; max-height: 40vh; } .lad { stroke: #2b3a33; stroke-width: 3.4; stroke-linecap: round; } .alt { fill: none; stroke: #a8482c; stroke-width: 2; stroke-dasharray: 6 5; } .som { fill: #e2a94f; } .tri text { font: 600 28px 'Yrsa'; text-anchor: middle; fill: #2b3a33; } .sal { min-height: 6.6em; } .sal b { font: 600 clamp(30px, 2.6vw, 50px)/1 'Yrsa'; color: #a8482c; }
+  .hoja .b0 { --b: #f0ecdd; } .hoja .b1 { --b: #dbe5ce; } .hoja .b2 { --b: #f3dcb9; } .hoja .b3 { --b: #d9dfe0; } .hoja h2 { font-size: clamp(48px, 6.4vw, 126px); line-height: .84; }
+  @media (max-width: 860px) { .pg { grid-template-columns: minmax(0, 1fr); } .pg nav { padding: 10px 8px; } .pg nav a { grid-template-columns: 38px repeat(12, minmax(0, 1fr)); height: 44px; } }
+</style>

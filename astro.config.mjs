@@ -49,6 +49,8 @@ const bocetos = {
       for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/dif/${n}`, entrypoint: `./src/bocetos/dif/${String(n).padStart(2, '0')}.astro` });
       injectRoute({ pattern: '/bocetos/hel', entrypoint: './src/bocetos/hel/indice.astro' });
       for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/hel/${n}`, entrypoint: `./src/bocetos/hel/${String(n).padStart(2, '0')}.astro` });
+      injectRoute({ pattern: '/bocetos/riv', entrypoint: './src/bocetos/riv/indice.astro' });
+      for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/riv/${n}`, entrypoint: `./src/bocetos/riv/${String(n).padStart(2, '0')}.astro` });
       for (const f of readdirSync('./src/bocetos/portada')) {
         const n = f.replace('.astro', '');
         injectRoute({ pattern: `/bocetos/portada/${n}`, entrypoint: `./src/bocetos/portada/${f}` });
@@ -97,6 +99,8 @@ export default defineConfig({
     // Perfil de Martin Hellman
     { provider: fontProviders.google(), name: 'Abhaya Libre', cssVariable: '--letra-hel-titulo', weights: [700], styles: ['normal'], subsets: ['latin'] },
     { provider: fontProviders.google(), name: 'STIX Two Text', cssVariable: '--letra-hel-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Cambo', cssVariable: '--letra-riv-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Caladea', cssVariable: '--letra-riv-texto', weights: [400, 700], styles: ['normal', 'italic'], subsets: ['latin'] },
   ],
   devToolbar: { enabled: false },
   integrations: [bocetos],

@@ -1,0 +1,12 @@
+---
+// Una muestra al azar de 70 votos, sacada de verdad cada vez, en un estado donde un partido gana 66 a 34.
+---
+<div class="pap"><p><b>Saca 70 papeletas.</b> Imagina un estado con millones de votos en el que Rojo ha ganado a Verde por 66 a 34 de cada cien. ¿Se nota mirando solo 70?</p>
+  <svg viewBox="0 0 420 152" role="img" aria-label="Setenta papeletas">{Array.from({ length: 70 }, (_, i) => <g transform={`translate(${(i % 14) * 30 + 3} ${Math.floor(i / 14) * 30 + 3})`}><path class="pa-h" d="M0 0H20L24 4V24H0Z" /><ellipse class="pa-o" cx="12" cy="13" rx="7.4" ry="5" /></g>)}</svg>
+  <button class="acc" type="button">Sacar 70 al azar</button><p class="tu-e" role="status">Las papeletas aún están dobladas.</p></div>
+<script>
+  import { quieto } from '../../lib/movimiento';
+  document.querySelectorAll('.pap').forEach((c) => { const o = [...c.querySelectorAll('.pa-o')], s = c.querySelector('.tu-e')!; let veces = 0, bien = 0;
+    c.querySelector('button')!.addEventListener('click', () => { let r = 0; o.forEach((e, i) => { const g = Math.random() < 0.66; r += +g; (e as SVGElement).style.transitionDelay = quieto ? '0s' : i * 9 + 'ms'; e.classList.toggle('ro', g); e.classList.toggle('ve', !g); }); veces++; bien += +(r > 35); s.innerHTML = `Rojo <b>${r}</b>, Verde <b>${70 - r}</b>. ${r > 35 ? 'La muestra confirma el resultado.' : 'Esta vez la muestra duda: tocaría sacar más.'} Llevas ${veces} ${veces > 1 ? 'intentos' : 'intento'} y ha acertado en ${bien}.`; }); });
+</script>
+<style is:global>.pap svg { display: block; width: 100%; margin: 14px 0; } .pa-h { fill: #fffdf6; stroke: var(--s-tinta); stroke-width: 1.1; } .pa-o { fill: transparent; stroke: var(--s-tinta); stroke-width: 1; transition: fill .2s; } .pa-o.ro { fill: #b4452f; } .pa-o.ve { fill: #5f8a5a; } .pap .tu-e { min-height: 4.8em; }</style>

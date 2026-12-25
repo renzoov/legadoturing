@@ -1,0 +1,21 @@
+---
+// De dónde sale cada parte. El detalle, dato por dato, está en investigacion/ron-rivest.md
+const fuentes = [
+  ["Historia oral del Computer History Museum, 2016", "https://archive.computerhistory.org/resources/access/text/2017/07/102717255-05-01-acc.pdf", "la infancia, Yale, Stanford, París, el artículo de Diffie y Hellman, la empresa y el voto, contado por él"],
+  ["Diapositivas de su clase en el MIT, 2026", "https://65610.csail.mit.edu/2026/lec/rivest.pdf", "el esquí, la cena en casa de Anni Bruss y los dos primos del ejemplo"],
+  ["Diapositivas de «The Early Days of RSA», 2003", "https://people.csail.mit.edu/rivest/pubs/ARS03.rivest-slides.pdf", "el reto de los cien dólares y las 4.000 copias"],
+  ["Su biografía en la web del MIT", "https://people.csail.mit.edu/rivest/bio.html", "estudios, premios y el manual de algoritmos"],
+  ["El artículo de RSA, 1978", "https://people.csail.mit.edu/rivest/Rsapaper.pdf", "el invento, y Alice y Bob"],
+  ["MIT CSAIL, 2019", "https://www.csail.mit.edu/news/programmers-solve-mits-20-year-old-cryptographic-puzzle", "la cápsula del tiempo y Bernard Fabrot"],
+  ["Su descripción del acertijo de 2019", "https://people.csail.mit.edu/rivest/pubs/Riv19f.new-puzzle.txt", "la revancha, hasta 2034"],
+  ["MIT News, 2020", "https://news.mit.edu/2020/3-questions-ron-rivest-trusting-electronic-voting-systems-0226", "las elecciones de Florida y el voto en papel"],
+  ["MacTutor: Leonard Adleman", "https://mathshistory.st-andrews.ac.uk/Biographies/Adleman/", "los 42 intentos y el orden de los nombres"],
+  ["Foro de Heidelberg: RSA y los primos", "https://scilogs.spektrum.de/hlf/the-internet-chronicles-part-9-of-12-rsa-and-prime-numbers/", "la noche del sofá"],
+  ["Wired, 1996", "https://www.wired.com/1996/03/crackers/", "el mensaje descifrado en 1994"],
+  ["Wikipedia: Ron Rivest", "https://en.wikipedia.org/wiki/Ron_Rivest", "fechas y otros premios"],
+  ["Wikipedia: RSA", "https://en.wikipedia.org/wiki/RSA_cryptosystem", "Clifford Cocks"],
+  ["Wikipedia: MD5", "https://en.wikipedia.org/wiki/MD5", "para qué sirve hoy y para qué no"],
+];
+---
+<details class="cred"><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map(([t, u, q]) => <li><a href={u} target="_blank" rel="noopener">{t}</a>: {q}.</li>)}</ul></details>
+<style>.cred { max-width: 60em; } summary { min-height: 44px; font-weight: 700; cursor: pointer; } ul { display: grid; gap: 6px; font-size: .9em; margin-bottom: 16px; } a { text-decoration: underline; }</style>

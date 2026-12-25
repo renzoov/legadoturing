@@ -1,0 +1,27 @@
+---
+// La mesa de la cena, desde arriba: diez platos, cada uno una parte.
+import Hoja from './Hoja.astro'; import Partes from './Partes.astro'; import { LEMA, SECCIONES as S } from '../../perfiles/riv/texto'; import retrato from '../../assets/riv/retrato.webp';
+const PL = [[196, 118], [358, 92], [522, 92], [684, 118], [806, 250], [684, 384], [522, 410], [358, 410], [196, 384], [74, 250]], VI = [[282, 164], [440, 150], [598, 164], [700, 214], [598, 338], [440, 352], [282, 338], [180, 288]];
+---
+<Hoja clase="cena" letra="family=Halant:wght@400;500;600;700&family=Inknut+Antiqua:wght@400">
+  <section class="h0" id="entrada"><div class="dib"><svg viewBox="-30 0 940 502"><path class="mt" d="M130 14H750Q900 14 900 250T750 488H130Q-20 488 -20 250T130 14Z" /><path class="mn" d="M150 34H730Q878 34 878 250T730 468H150Q2 468 2 250T150 34Z" /><path class="bd" d="M158 46H722Q864 46 864 250T722 456H158Q16 456 16 250T158 46Z" />
+      <g class="cen"><circle cx="440" cy="250" r="78" /><circle class="c2" cx="440" cy="250" r="66" />{[['#7f9a57', 0], ['#e9e0c8', 1], ['#a4633f', 2], ['#c9b98f', 3], ['#5f8a5a', 4], ['#8d5a3c', 5]].map(([c, i]) => <circle class="cu" cx={440 + 40 * Math.cos(+i * 1.047)} cy={250 + 40 * Math.sin(+i * 1.047)} r="14" fill={String(c)} />)}</g>
+      {[[286, 250, -6], [594, 250, 7]].map(([x, y, r]) => <g class="mz" transform={`translate(${x} ${y}) rotate(${r})`}><path d="M-34 -34H34V34H-34Z" />{Array.from({ length: 25 }, (_, k) => <circle cx={-24 + (k % 5) * 12} cy={-24 + Math.floor(k / 5) * 12} r="1.9" />)}</g>)}
+      {VI.map(([x, y]) => <g class="co" transform={`translate(${x} ${y})`}><circle r="17" /><circle class="vi" r="13" /></g>)}{PL.map(([x, y], i) => <a href={`#${S[i].id}`} class="pl"><circle cx={x} cy={y} r="62" /><circle class="in" cx={x} cy={y} r="49" /><path class="cb" d={`M${x - 74} ${y - 26}V${y + 28}M${x + 74} ${y - 26}V${y + 28}`} /><text x={x} y={y + 6}>{S[i].corto}</text></a>)}</svg>
+      <div class="ju"><button class="acc" type="button">Servir el vino</button><p role="status">Abril de 1977, en casa de Anni Bruss.</p></div></div>
+    <div class="iz"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Ron Rivest, sonriente, con barba corta, camisa azul y chaqueta oscura" /><div><p class="an">Premio Turing 2002, junto a Adi Shamir y Leonard Adleman</p><h1>Ron<br />Rivest</h1></div><p class="lema" set:html={LEMA} /></div></section>
+  <Partes r="b" />
+</Hoja>
+<script>
+  import { gsap, quieto } from '../../lib/movimiento';
+  const b = document.querySelector('.ju button')!, s = document.querySelector('.ju p')!, T = ['Abril de 1977, en casa de Anni Bruss.', 'Primera copa. Llevan meses buscando el candado perfecto.', 'Segunda copa. Ya van 42 sistemas rotos.', 'Tercera copa. Es casi medianoche: hora de volver a casa.', 'Ron no puede dormir. Se tumba en el sofá con un libro…'], R = [0, 0.55, 0.8, 1, 0.2]; let n = 0; gsap.set('.vi', { scale: 0, transformOrigin: '50% 50%' });
+  b.addEventListener('click', () => { n = (n + 1) % 5; gsap.to('.vi', { scale: R[n], duration: quieto ? 0 : 0.5, stagger: quieto ? 0 : 0.07 }); s.textContent = T[n]; b.textContent = n === 3 ? 'Volver a casa' : n === 4 ? 'Empezar la cena' : 'Servir el vino'; });
+</script>
+<style is:global>
+  .cena { --p-fondo: #efe4d2; --p-texto: #3b2b2a; --p-acento: #8b2f3a; --p-sobre-acento: #fff; --p-suave: #dfceb5; --p-titulo: 'Halant', serif; --s-tinta: #3b2b2a; --s-papel: #efe4d2; --s-punto: #8b2f3a; background: #efe4d2; color: #3b2b2a; }
+  .cena main { font: 400 clamp(17px, 1.12vw, 21px)/1.52 'Halant', serif; } .cena h1, .cena h2 { font-family: 'Halant', serif; font-weight: 600; letter-spacing: -.055em; } .cena .h0 { grid-template-columns: 1.32fr .68fr; }
+  .mt { fill: #9a6b45; stroke: #5b3c26; stroke-width: 2; } .mn { fill: #fbf7ec; } .bd { fill: none; stroke: #5d7fa0; stroke-width: 2.4; stroke-dasharray: 3 5; } .cen circle { fill: #dfe6ea; stroke: #3b2b2a; stroke-width: 1.8; } .cen .c2 { fill: #f8f6ee; stroke: #5d7fa0; } .cen .cu { stroke-width: 1.2; } .cen circle[fill='#7f9a57'] { fill: #7f9a57; } .cen circle[fill='#e9e0c8'] { fill: #e9e0c8; } .cen circle[fill='#a4633f'] { fill: #a4633f; } .cen circle[fill='#c9b98f'] { fill: #c9b98f; } .cen circle[fill='#5f8a5a'] { fill: #5f8a5a; } .cen circle[fill='#8d5a3c'] { fill: #8d5a3c; }
+  .mz path { fill: #e8cc97; stroke: #a57f45; stroke-width: 1.6; } .mz circle { fill: #a5713a; } .co circle { fill: #eef2f1; stroke: #6f7f84; stroke-width: 1.6; } .co .vi { fill: #7c2434; stroke: none; } .pl circle { fill: #fffdf7; stroke: #3b2b2a; stroke-width: 1.6; } .pl .in { fill: #fffdf7; stroke: #5d7fa0; stroke-width: 1.4; } .cb { stroke: #8f8b84; stroke-width: 4; stroke-linecap: round; } .pl text { font: 600 19px 'Halant'; text-anchor: middle; fill: #3b2b2a; letter-spacing: -.02em; } .pl:hover .in, .pl:focus-visible .in { fill: #8b2f3a; } .pl:hover text, .pl:focus-visible text { fill: #fff; }
+  .cena .b0 { --b: #efe4d2; } .cena .b1 { --b: #dbe2e3; } .cena .b2 { --b: #ecd4cc; } .cena .b3 { --b: #dde0c8; } .cena h2 { font-size: clamp(44px, 6vw, 118px); line-height: .88; }
+  @media (max-width: 860px) { .cena .h0 { grid-template-columns: minmax(0, 1fr); } .cena .iz { order: -1; } }
+</style>
