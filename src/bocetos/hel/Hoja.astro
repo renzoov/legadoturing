@@ -1,0 +1,19 @@
+---
+// Lo común a los diez bocetos de Martin Hellman: cabeza, marco y pie. Cada diseño pone lo demás.
+import Base from '../../layouts/Base.astro'; import Marco from '../../components/Marco.astro'; import Creditos from '../../perfiles/hel/Creditos.astro'; import { por } from '../../data/ganadores';
+interface Props { clase: string; letra: string }
+const { clase, letra } = Astro.props;
+---
+<Base titulo="Martin Hellman" noindex><link slot="cabeza" rel="stylesheet" href={`https://fonts.googleapis.com/css2?${letra}&family=Courier+Prime:wght@400;700&display=swap`} /><div class={clase}><Marco g={por("Martin Hellman")}><slot /><Creditos slot="fuentes" /></Marco></div></Base>
+<style is:global>.zona-pie { background: var(--fondo); color: #fff; overflow: hidden; } main .b + .b { margin-top: .9em; } main .b ol { margin: .5em 0 0; padding-left: 1.4em; display: grid; gap: .4em; list-style: decimal; } main .b ul { margin-top: .5em; display: grid; gap: .5em; } main .b a { text-decoration: underline; } main .pieza, main .fk { margin: 1.4em 0; } .fk img { display: block; width: 100%; height: auto; } .fk .marco-f { position: relative; overflow: hidden; } .fk figcaption { font-size: max(16px, .86em); line-height: 1.35; margin-top: .6em; } .lema { text-wrap: pretty; }
+.dos { background: var(--b); --s-papel: var(--b); display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(28px, 5vw, 90px); padding: clamp(46px, 5vw, 90px) clamp(16px, 5vw, 90px) clamp(56px, 6vw, 110px); } .dos > .fo { position: sticky; top: 80px; align-self: start; min-width: 0; } .dos > .t { min-width: 0; } .dos .fo .fk { margin: 0; } .dos .fo img { max-height: 68vh; object-fit: cover; } .dos.vuelta > .fo { order: 2; } .dos.vuelta > .t { order: 1; }
+@media (max-width: 860px) { .dos { grid-template-columns: minmax(0, 1fr); } .dos > .fo { position: static; order: 0 !important; } }
+/* Tres repartos más: columnas de periódico, foto ancha y título al margen */
+.per, .anc, .mar { background: var(--b); --s-papel: var(--b); padding: clamp(46px, 5vw, 90px) clamp(16px, 5vw, 90px) clamp(56px, 6vw, 110px); } .per > .col { columns: 3; column-gap: clamp(26px, 3vw, 54px); } .per .fk, .per .pieza, .anc .fk, .anc .pieza { break-inside: avoid; } .per .col .fk, .anc .col .fk { margin: 0 0 1.2em; } .per .col .b + .fk, .anc .col .b + .fk { margin-top: 1.2em; } .per img { max-height: 62vh; object-fit: cover; }
+.anc > .fk { margin: 0 calc(-1 * clamp(16px, 5vw, 90px)) 34px; } .anc > .fk img { height: min(62vh, 640px); object-fit: cover; } .anc > .fk figcaption { padding: 0 clamp(16px, 5vw, 90px); } .anc { padding-top: 0; } .anc > .col { columns: 2; column-gap: clamp(30px, 5vw, 90px); }
+.mar { display: grid; grid-template-columns: .8fr 1fr .8fr; gap: 24px clamp(26px, 3.4vw, 64px); } .mar > * { min-width: 0; } .mar > h2 { position: sticky; top: 80px; align-self: start; } .mar > .fo { position: sticky; top: 80px; align-self: start; } .mar > .fo .fk { margin: 0; } .mar > .fo img { max-height: 66vh; object-fit: cover; }
+@media (max-width: 1100px) { .per > .col { columns: 2; } .mar { grid-template-columns: 1fr 1fr; } .mar > h2 { position: static; grid-column: 1 / -1; } }
+@media (max-width: 860px) { .per > .col, .anc > .col { columns: 1; } .mar { grid-template-columns: minmax(0, 1fr); } .mar > .fo { position: static; } }
+/* Fotos altas: enteras, sin recortar el dibujo ni el aparato */
+main .f-arbol img, main .f-shannon img, main .f-torre img, main .f-merkle img, main .f-inman img, main .f-trinity img, main .f-gorbachov img, main .f-misil img, main .f-rivest img, main .f-cerf img, main .f-diffie img { width: min(100%, calc(62vh * var(--r))); height: auto; max-height: none; } main .otra-f img { max-height: 76vh; object-fit: cover; }
+</style>

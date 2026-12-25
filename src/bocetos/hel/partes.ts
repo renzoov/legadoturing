@@ -1,0 +1,2 @@
+// Cómo se reparte cada parte en la página: composiciones distintas, para que no se repitan seguidas.
+export const REPARTO = { a: ['dos', 'dos vuelta', 'per', 'dos', 'per', 'dos vuelta', 'dos', 'per', 'dos vuelta', 'per'], b: ['per', 'dos', 'dos vuelta', 'per', 'dos', 'dos vuelta', 'per', 'dos', 'dos vuelta', 'dos'], c: ['dos vuelta', 'per', 'dos', 'dos vuelta', 'per', 'dos', 'dos vuelta', 'dos', 'per', 'dos vuelta'] };

@@ -1,0 +1,20 @@
+---
+// De dónde sale cada parte. El detalle, dato por dato, está en investigacion/martin-hellman.md
+const fuentes = [
+  ["«A New Map for Relationships», de Dorothie y Martin Hellman, 2016", "https://ee.stanford.edu/~hellman/publications/book3.pdf", "la infancia, la petición de mano, el mapa roto, la pelea con la NSA y su padre, contado por ellos"],
+  ["Entrevista de Henry Corrigan-Gibbs, 2014", "https://people.csail.mit.edu/henrycg/files/academic/papers/stanfordmag14keeping-Hellman_Transcript.pdf", "el doctorado, el cifrado débil y su consejo, contado por él"],
+  ["Entrevista del Computer History Museum, 2011", "https://archive.computerhistory.org/resources/access/text/2011/10/102743050-05-01-acc.pdf", "sus colegas, la caja con dos candados, el abogado y los alumnos, contado por él"],
+  ["Diapositivas de su charla en Stanford, 2018", "https://web.stanford.edu/class/ee380/Abstracts/180228-slides.pdf", "John Gill y la noche de mayo"],
+  ["Lecturas de su charla «The Wisdom of Foolishness», 2013", "https://ee.stanford.edu/~hellman/soe_hero_reading.pdf", "la sabiduría de la insensatez y el televisor"],
+  ["Su página sobre guerra y paz", "https://ee.stanford.edu/~hellman/breakthrough.html", "el viaje a Moscú y «Breakthrough»"],
+  ["Su página sobre vuelo sin motor", "https://ee.stanford.edu/~hellman/soaring.html", "los planeadores y los pájaros"],
+  ["Su recuerdo de su padre", "https://ee.stanford.edu/~hellman/dad.html", "Robert Hellman"],
+  ["Stanford Engineering, 2016", "https://engineering.stanford.edu/news/martin-hellman-finding-truth-more-important-getting-your-way", "los años sin peleas"],
+  ["Entrevista de InfoWorld, 2024", "https://www.infoworld.com/article/3712783/an-interview-with-martin-hellman.html", "la ruleta nuclear y Vint Cerf"],
+  ["Foro de Heidelberg, 2017", "https://scilogs.spektrum.de/hlf/?p=4352", "el encuentro con el almirante Inman"],
+  ["Universidad de Stanford, 2016", "https://fsi.stanford.edu/news/stanford-cryptography-pioneers-whitfield-diffie-and-martin-hellman-win-acm-2015-am-turing-award", "el motivo del Turing"],
+  ["Wikipedia: Martin Hellman", "https://en.wikipedia.org/wiki/Martin_Hellman", "fechas y otros premios"],
+];
+---
+<details class="cred"><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map(([t, u, q]) => <li><a href={u} target="_blank" rel="noopener">{t}</a>: {q}.</li>)}</ul></details>
+<style>.cred { max-width: 60em; } summary { min-height: 44px; font-weight: 700; cursor: pointer; } ul { display: grid; gap: 6px; font-size: .9em; margin-bottom: 16px; } a { text-decoration: underline; }</style>

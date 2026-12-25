@@ -1,0 +1,6 @@
+---
+import Cuerpo from '../../perfiles/hel/Cuerpo.astro'; import Foto from '../../perfiles/hel/Foto.astro'; import { SECCIONES } from '../../perfiles/hel/texto'; import { REPARTO } from './partes';
+const { r = 'a' } = Astro.props as { r?: keyof typeof REPARTO }; const R = REPARTO[r];
+---
+{SECCIONES.map((s, i) => <section id={s.id} class={`${R[i]} b${i % 4}`}>{R[i] === 'anc' ? <Fragment><Foto i={i} /><h2>{s.titulo}</h2><div class="col"><Cuerpo i={i} una /></div></Fragment> : R[i] === 'per' ? <Fragment><h2>{s.titulo}</h2><div class="col"><Foto i={i} /><Cuerpo i={i} una /></div></Fragment> : R[i] === 'mar' ? <Fragment><h2>{s.titulo}</h2><div class="t"><Cuerpo i={i} una /></div><div class="fo"><Foto i={i} /></div></Fragment> : <Fragment><h2>{s.titulo}</h2><div class="fo"><Foto i={i} /></div><div class="t"><Cuerpo i={i} una /></div></Fragment>}</section>)}
+<style is:global>main section > h2 { margin-bottom: .42em; text-wrap: balance; } main .dos > h2 { grid-column: 1 / -1; margin-bottom: .1em; } main figcaption { font-style: italic; } .acc { font: inherit; font-weight: 700; min-height: 46px; padding: 6px 20px; border: 0; background: var(--s-tinta); color: #fff; cursor: pointer; } .acc:hover { background: var(--s-punto); } .acc:disabled { opacity: .55; }</style>

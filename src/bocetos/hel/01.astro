@@ -1,0 +1,36 @@
+---
+// La caja con dos candados: cruza tres veces entre desconocidos y nunca va abierta.
+import Hoja from './Hoja.astro'; import Partes from './Partes.astro'; import { LEMA, SECCIONES } from '../../perfiles/hel/texto'; import retrato from '../../assets/hel/retrato.webp';
+const gente = [330, 400, 468, 545, 615, 690, 762, 838];
+---
+<Hoja clase="doble" letra="family=Sorts+Mill+Goudy:ital@0;1&family=Crimson+Pro:ital,wght@0,400..700;1,400..700">
+  <section class="h0" id="entrada"><div class="cab"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Martin Hellman, con barba corta, traje oscuro y corbata" /><div><p class="an">Premio Turing 2015, junto a Whitfield Diffie</p><h1>Martin Hellman</h1><p class="lema" set:html={LEMA} /></div></div>
+    <div class="esc"><svg viewBox="0 52 1200 204" aria-hidden="true"><path class="sue" d="M0 250H1200" />
+      {gente.map((x, i) => <g transform={`translate(${x} ${i % 3 * 5}) scale(${i % 2 ? 1 : -1} 1)`}><path class={`ab g${i % 3}`} d="M-24 250L-19 142Q-17 118 0 117Q17 118 20 142L25 250Z" /><path class="ln" d="M0 122V206M6 150L14 172M-19 146L-13 200" /><circle class="ca" cx="2" cy="99" r="14" /><path class="so" d={i % 3 === 1 ? 'M-19 92H25L23 87H14L12 71H-9L-11 87H-17Z' : 'M-14 96Q-15 78 2 79Q18 80 17 93L24 95Q8 99 -14 96Z'} /><circle class="oj" cx="10" cy="99" r="1.8" /></g>)}
+      {[90, 1110].map((x) => <g transform={`translate(${x} 0)`}><path class="mes" d="M-86 178H86V190H-86ZM-74 190H-62V250H-74ZM62 190H74V250H62Z" /></g>)}<text x="90" y="236">Marty</text><text x="1110" y="236">Tú</text>
+      <g class="caja"><g class="tapa"><path class="ma" d="M40 128Q40 104 90 104Q140 104 140 128Z" /><path class="hi" d="M58 128V109M122 128V109" /></g><path class="car" d="M66 130H114V160H66ZM66 130L90 147L114 130" /><path class="ma" d="M40 128H140V178H40Z" /><path class="hi" d="M58 128V178M122 128V178M40 142H140" /><g class="c1"><path class="ar" d="M66 146V136Q66 126 74 126Q82 126 82 136V146" /><rect x="60" y="144" width="28" height="23" rx="3" /><path class="oj" d="M72 151H76V160H72Z" /></g><g class="c2"><path class="ar" d="M98 146V136Q98 126 106 126Q114 126 114 136V146" /><rect x="92" y="144" width="28" height="23" rx="11" /><path class="oj" d="M104 151H108V160H104Z" /></g></g></svg>
+      <div class="bo"><button class="acc" type="button">Cerrar y mandar</button><p role="status">Marty mete el mensaje en la caja. Entre los dos hay mucha gente con ganas de leerlo.</p></div></div>
+    <nav class="ets" aria-label="Partes">{SECCIONES.map((s) => <a href={`#${s.id}`}>{s.corto}</a>)}</nav></section>
+  <Partes r="a" />
+</Hoja>
+<script>
+  import { gsap, quieto } from '../../lib/movimiento';
+  const k = quieto ? 0 : 1, b = document.querySelector<HTMLButtonElement>('.bo button')!, s = document.querySelector('.bo p')!; let n = 0; const T = '58 128';
+  gsap.set('.c1, .c2', { opacity: 0, y: -16 }); gsap.set('.tapa', { rotation: -48, svgOrigin: '40 128' }); gsap.set('.car', { y: -22 });
+  const va = (l: gsap.core.Timeline, x: number) => l.to('.caja', { x, duration: 2 * k, ease: 'power1.inOut' }).to('.caja', { y: -7, duration: 0.2 * k, yoyo: true, repeat: 9 }, '<'), P = [
+    { t: 'Ha llegado cerrada. Tú tampoco puedes abrirla: el candado es de Marty.', b: 'Poner mi candado y devolverla', f: (l: gsap.core.Timeline) => va(l.to('.car', { y: 0, duration: 0.3 * k }).to('.tapa', { rotation: 0, svgOrigin: '40 128', duration: 0.4 * k }).to('.c1', { opacity: 1, y: 0, duration: 0.3 * k }), 1020) },
+    { t: 'Vuelve con dos candados. Marty quita el suyo, y todavía queda el tuyo.', b: 'Quitar el de Marty y mandarla', f: (l: gsap.core.Timeline) => va(l.to('.c2', { opacity: 1, y: 0, duration: 0.3 * k }), 0) },
+    { t: 'Tercer viaje. Ahora solo tiene tu candado, y tú sí tienes la llave.', b: 'Abrir', f: (l: gsap.core.Timeline) => va(l.to('.c1', { opacity: 0, y: -16, duration: 0.4 * k }), 1020) },
+    { t: 'Leído. Nadie la ha visto abierta y no habéis compartido ninguna llave.', b: 'Empezar otra vez', f: (l: gsap.core.Timeline) => l.to('.c2', { opacity: 0, y: -16, duration: 0.3 * k }).to('.tapa', { rotation: -48, svgOrigin: '40 128', duration: 0.5 * k }).to('.car', { y: -22, duration: 0.5 * k }) },
+    { t: 'Marty mete el mensaje en la caja. Entre los dos hay mucha gente con ganas de leerlo.', b: 'Cerrar y mandar', f: (l: gsap.core.Timeline) => l.to('.caja', { opacity: 0, duration: 0.25 * k }).set('.caja', { x: 0 }).to('.caja', { opacity: 1, duration: 0.25 * k }) }];
+  b.addEventListener('click', () => { const p = P[n]; n = (n + 1) % 5; b.disabled = true; p.f(gsap.timeline({ onComplete: () => { b.disabled = false; b.textContent = p.b; s.textContent = p.t; } })); });
+</script>
+<style is:global>
+  .doble { --p-fondo: #f3eee1; --p-texto: #2b3040; --p-acento: #9a4a2f; --p-sobre-acento: #fff; --p-suave: #e2dac5; --p-titulo: 'Sorts Mill Goudy', serif; --s-tinta: #2b3040; --s-papel: #f3eee1; --s-punto: #9a4a2f; background: #f3eee1; color: #2b3040; }
+  .doble main { font: 400 clamp(18px, 1.2vw, 22px)/1.5 'Crimson Pro', serif; } .doble h1, .doble h2 { font-family: 'Sorts Mill Goudy', serif; font-weight: 400; letter-spacing: -.03em; } .an { font-style: italic; color: #9a4a2f; }
+  .h0 { min-height: calc(100vh - 60px); display: grid; align-content: space-between; gap: 8px; padding: 6px clamp(16px, 5vw, 90px) 12px; } .cab { display: grid; grid-template-columns: auto 1fr; gap: clamp(18px, 2.6vw, 50px); align-items: center; } .cab img { height: clamp(180px, 32vh, 330px); width: auto; } .h0 h1 { font-size: clamp(52px, min(8vw, 17vh), 168px); line-height: .9; margin: 2px 0 10px; } .h0 .lema { max-width: 58em; }
+  .esc svg { display: block; width: 100%; height: clamp(170px, 34vh, 430px); } .bo { display: grid; grid-template-columns: auto 1fr; gap: 8px 22px; align-items: center; margin-top: 6px; } .sue { stroke: #2b3040; stroke-width: 1.6; } .ab, .ca, .so, .mes, .ma, .c1 rect, .c2 rect, .car { stroke: #2b3040; stroke-width: 1.7; stroke-linejoin: round; } .g0 { fill: #b9c6c9; } .g1 { fill: #d5c3a5; } .g2 { fill: #c9b0a6; } .ca { fill: #f1ddc6; } .so { fill: #6b6f78; } .ln, .hi { fill: none; stroke: #2b3040; stroke-width: 1.2; } .oj { fill: #2b3040; } .mes { fill: #c69a66; } .esc text { font: 26px 'Sorts Mill Goudy'; text-anchor: middle; fill: #2b3040; } .ma { fill: #d9a45f; } .car { fill: #fffdf6; } .ar { fill: none; stroke: #4b5260; stroke-width: 4; } .c1 rect { fill: #f0cd63; } .c2 rect { fill: #a9c1cc; }
+  .ets { display: grid; grid-template-columns: repeat(10, 1fr); border-top: 1.5px solid #2b3040; } .ets a { min-height: 44px; display: grid; place-items: center; text-decoration: none; border-right: 1px solid #b9b19c; } .ets a:last-child { border: 0; } .ets a:hover { background: #e2dac5; }
+  .doble .b0 { --b: #f3eee1; } .doble .b1 { --b: #dde5e6; } .doble .b2 { --b: #f0dfc4; } .doble .b3 { --b: #ead9d1; } .doble h2 { font-size: clamp(42px, 5.8vw, 114px); line-height: .98; }
+  @media (max-width: 860px) { .cab, .bo { grid-template-columns: minmax(0, 1fr); } .cab img { height: 220px; } .esc { overflow: hidden; } .esc svg { height: auto; } .ets { grid-template-columns: 1fr 1fr; } .bo p { min-height: 4.6em; } }
+</style>

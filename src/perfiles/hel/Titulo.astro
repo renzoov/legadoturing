@@ -1,0 +1,6 @@
+---
+// El título de una parte y el mapa hasta ese punto. Al llegar, el trozo de la parte encaja en su sitio.
+import { TROZOS } from './mapa'; import { SECCIONES } from './texto';
+const { i } = Astro.props as { i: number };
+---
+<header><h2>{SECCIONES[i].titulo}</h2><a class="mini" href="#entrada" aria-label={`Volver al mapa. Vas por el trozo ${i + 1} de ${TROZOS.length}`}><svg viewBox="-30 -40 960 552" aria-hidden="true">{TROZOS.map((t, j) => j > i ? <path class="falta" d={t.d} /> : <g class:list={{ nuevo: j === i }}><g clip-path={`url(#t${j})`}><use href="#plano" /></g><path class="rot" d={t.d} /></g>)}</svg></a></header>
