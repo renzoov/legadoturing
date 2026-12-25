@@ -1,0 +1,40 @@
+---
+// El acertijo de las monedas: nueve, una pesa más, y solo dos pesadas. ¿Cuál es el mínimo de pasos? Eso estudió él.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/blu/Marca.astro'; import Vigila from '../perfiles/blu/Vigila.astro';
+import fotos from '../perfiles/blu/fotos.json'; import credito from '../perfiles/blu/credito.json'; import retrato from '../assets/blu/retrato.webp';
+const slug = 'manuel-blum', cortos = ['El relojero', 'La maestra', 'Acertijos', 'El Turing', 'Sus alumnos', 'CAPTCHA', 'Lenore', 'La conciencia', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Manuel Blum" dir="blu" clase="blu" color="#eee8d6" Marca={Marca} piezas={[{ i: 3, j: 3, C: Vigila }]}
+  reparto={['dos', 'dos vuelta', 'per', 'dos', 'per', 'dos vuelta', 'per', 'dos', 'dos vuelta', 'dos']}
+  descripcion="Manuel Blum, Premio Turing 1995: estudió qué hace difícil un problema y lo usó para guardar secretos y comprobar programas.">
+  <section class="ent b0" id="entrada">
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Manuel Blum de joven, de perfil, con barba oscura" /><div><p class="an">Premio Turing 1995</p><h1>Manuel<br />Blum</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="lam"><svg viewBox="0 0 820 440" role="group" aria-label="Una balanza de dos platos y nueve monedas">
+      <path class="pie" d="M396 60H424L432 372H388ZM300 392Q410 350 520 392V404H300Z" /><circle class="pie" cx="410" cy="48" r="15" />
+      <g class="cruz"><path class="bra" d="M150 76Q280 58 410 66Q540 58 670 76Q540 84 410 92Q280 84 150 76Z" /></g>
+      {[150, 670].map((x, k) => <g class="plato" data-k={k}><path class="cad" d={`M${x} 78L${x - 92} 228M${x} 78L${x + 92} 228M${x} 78V228`} /><path class="cue" d={`M${x - 112} 228H${x + 112}Q${x + 84} 276 ${x} 276Q${x - 84} 276 ${x - 112} 228Z`} /></g>)}
+      {Array.from({ length: 9 }, (_, k) => <g class="mon" data-k={k} tabindex="0" role="button" aria-label={`Moneda ${k + 1}, en la mesa`}><circle r="29" /><circle class="in" r="23" /><text y="9">{k + 1}</text></g>)}
+      <path class="mesa" d="M14 436H806" /></svg>
+      <div class="ju"><p role="status"></p><div class="bo"><button class="acc pesa" type="button">Pesar</button><button class="otra" type="button">Otra vez</button></div></div></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="7" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  const M = [...document.querySelectorAll<SVGGElement>('.b0 .mon')], P = [...document.querySelectorAll<SVGGElement>('.plato')], cruz = document.querySelector('.cruz')!, est = document.querySelector('.b0 .ju p')!, pesa = document.querySelector<HTMLButtonElement>('.pesa')!, otra = document.querySelector('.otra')!;
+  // Dónde está cada moneda: -1 mesa, 0 plato izquierdo, 1 plato derecho
+  let don: number[] = [], mala = 0, usadas = 0, elige = false, g = 0; const t = quieto ? 0 : 0.45, baja = (k: number) => (k ? g : -g) * 5.2;
+  const coloca = (s = t) => { const c = [0, 0]; M.forEach((m, k) => { const d = don[k]; let x = 76 + k * 84, y = 405; if (d >= 0) { const j = c[d]++; x = (d ? 670 : 150) + (j % 3 - 1) * 62; y = 200 - Math.floor(j / 3) * 40 + baja(d); } gsap.to(m, { x, y, duration: s, overwrite: true }); m.setAttribute('aria-label', `Moneda ${k + 1}, ${d < 0 ? 'en la mesa' : d ? 'en el plato derecho' : 'en el plato izquierdo'}`); }); P.forEach((p, k) => gsap.to(p, { y: baja(k), duration: s })); gsap.to(cruz, { rotation: g, svgOrigin: '410 76', duration: s }); };
+  const nuevo = () => { don = Array(9).fill(-1); mala = Math.floor(Math.random() * 9); usadas = 0; elige = false; g = 0; pesa.disabled = false; M.forEach((m) => m.classList.remove('bien', 'mal')); est.innerHTML = 'Una de las nueve pesa un poco más. Tienes <b>dos pesadas</b>. Toca una moneda para subirla a un plato.'; coloca(); };
+  const toca = (k: number) => { if (elige) { elige = false; const ok = k === mala; M[mala].classList.add('bien'); if (!ok) M[k].classList.add('mal'); est.innerHTML = ok ? '<b>¡Era esa!</b> Dos pesadas bastan, y con una es imposible estar seguro. Manuel Blum estudió justo eso: el mínimo de pasos de cada problema.' : `Era la ${mala + 1}. Una pista: empieza con tres a cada lado.`; return; } if (usadas === 2) return; don[k] = don[k] === 1 ? -1 : don[k] + 1; g = 0; coloca(); };
+  M.forEach((m, k) => { m.addEventListener('click', () => toca(k)); m.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toca(k); } }); });
+  pesa.addEventListener('click', () => { const a = don.filter((d) => d === 0).length, b = don.filter((d) => d === 1).length; if (!a || a !== b) { est.textContent = a || b ? `Pon las mismas en cada plato. Ahora hay ${a} y ${b}.` : 'Sube primero alguna moneda a cada plato. Un toque la pone a la izquierda; dos, a la derecha.'; return; } usadas++; g = don[mala] < 0 ? 0 : don[mala] ? 7 : -7; coloca(); const r = g ? `Baja el plato ${g > 0 ? 'derecho' : 'izquierdo'}.` : 'Está en equilibrio.'; if (usadas === 2) { elige = true; pesa.disabled = true; est.innerHTML = `${r} Ya no quedan pesadas. <b>Señala la moneda que pesa más.</b>`; } else est.innerHTML = `${r} Cambia las monedas. <b>Te queda una pesada.</b>`; });
+  otra.addEventListener('click', nuevo); nuevo(); coloca(0);
+</script>
+<style is:global>
+  .blu { --p-fondo: #eee8d6; --p-texto: #23342e; --p-acento: #8a5a12; --p-sobre-acento: #fff; --p-suave: #dcd3b8; --b0: #eee8d6; --b1: #d9e4db; --b2: #f2dfc4; --b3: #dfe0ea; --ent: .8fr 1.2fr; } .blu main { font-size: clamp(17.5px, 1.12vw, 22px); } .blu .qu { gap: 10px; } .blu .qu img { height: clamp(140px, 25vh, 310px); } .blu .ent h1 { font-size: clamp(50px, min(5.4vw, 11.5vh), 120px); }
+  .pie, .bra { fill: #c8963c; stroke: #23342e; stroke-width: 1.8; } .cad { fill: none; stroke: #23342e; stroke-width: 1.4; } .cue { fill: #e0b760; stroke: #23342e; stroke-width: 1.8; } .mesa { stroke: #23342e; stroke-width: 2; } .b0 .mon { cursor: pointer; } .mon circle { fill: #f0cf7e; stroke: #23342e; stroke-width: 1.8; transition: fill .2s; } .mon .in { fill: none; stroke-width: 1; stroke-dasharray: 2 3; } .mon text { font: 26px var(--p-titulo); text-anchor: middle; fill: #23342e; } .mon:hover circle:first-child { fill: #f8e3ab; } .mon:focus-visible { outline: none; } .mon:focus-visible circle:first-child { stroke-width: 5; } .mon.bien circle:first-child { fill: #6fa37d; } .mon.mal circle:first-child { fill: #d98873; }
+  .blu .ju p { flex: 1; min-height: 3.1em; } .blu .bo { display: flex; gap: 12px; flex: none; } .otra { font: inherit; color: inherit; background: none; border: 1.5px solid; min-height: 44px; padding: 0 16px; cursor: pointer; } .pesa:disabled { opacity: .45; }
+  .blu .indice svg { width: 20px; } .blu .indice circle { fill: #f0cf7e; stroke: #23342e; stroke-width: 1.3; } .blu .mrc path { fill: none; stroke: currentColor; stroke-width: 2; } .blu .mrc circle { fill: none; stroke: currentColor; stroke-width: 1.5; } .blu .mrc .si { fill: #c8963c; }
+  @media (max-width: 860px) { .blu .ju { min-height: 170px; align-content: start; } .blu .ju p { flex-basis: 100%; } }
+</style>

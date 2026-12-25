@@ -1,0 +1,29 @@
+/* Lo común de los perfiles hechos con Perfil.astro. Colores: --p-* (Marco), --s-tinta, --s-punto y --b0…--b3 (fondo de cada parte). */
+.perfil { background: var(--p-fondo); color: var(--p-texto); --s-tinta: var(--p-texto); --s-punto: var(--p-acento); }
+.perfil main { font: 400 clamp(17px, 1.1vw, 21px)/1.55 var(--texto-p); }
+.perfil h1, .perfil h2 { font-family: var(--p-titulo); font-weight: 400; text-wrap: balance; }
+.perfil h2 { font-size: clamp(38px, 5vw, 96px); line-height: 1; margin: 0; }
+.perfil .lema { text-wrap: pretty; } .perfil .an { font-style: italic; color: var(--p-acento); }
+.perfil .b + .b { margin-top: .9em; } .perfil .b ol { padding-left: 1.4em; display: grid; gap: .4em; list-style: decimal; } .perfil .b ul { display: grid; gap: .5em; } .perfil .b a { text-decoration: underline; }
+.perfil .pieza, .perfil .fk { margin: 1.4em 0; } .perfil .fo .fk { margin: 0; }
+.perfil .fk img { display: block; width: 100%; height: auto; max-height: 68vh; object-fit: cover; } .perfil .alta img { width: min(100%, calc(66vh * var(--r))); max-height: none; }
+.perfil figcaption { font-size: max(16px, .86em); line-height: 1.35; margin-top: .6em; font-style: italic; }
+.b0 { --b: var(--b0); } .b1 { --b: var(--b1); } .b2 { --b: var(--b2); } .b3 { --b: var(--b3); }
+.parte { background: var(--b); --s-papel: var(--b); padding: clamp(46px, 5vw, 90px) clamp(16px, 5vw, 90px) clamp(56px, 6vw, 110px); }
+.parte > header { display: flex; justify-content: space-between; align-items: center; gap: clamp(20px, 4vw, 80px); margin-bottom: 30px; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(28px, 5vw, 90px); } .dos > header { grid-column: 1 / -1; } .dos > * { min-width: 0; }
+.dos > .fo { position: sticky; top: 80px; align-self: start; transition: top .3s; } [data-sin-barra] .dos > .fo { top: 24px; } .dos.vuelta > .fo { order: 2; } .dos.vuelta > .t { order: 1; }
+.per > .fo { float: left; width: calc((100% - 2 * clamp(26px, 3vw, 54px)) / 3); margin-right: clamp(26px, 3vw, 54px); } .per > .t { columns: 2; column-gap: clamp(26px, 3vw, 54px); } .per::after { content: ''; display: block; clear: both; } .per .fk, .per .pieza { break-inside: avoid; } .per .t .fk img { max-height: 52vh; }
+.ancha > .fo { margin: 0 calc(-1 * clamp(16px, 5vw, 90px)) 34px; } .ancha > .fo img { width: 100%; height: clamp(260px, 58vh, 640px); object-fit: cover; } .ancha > .fo figcaption { padding: 0 clamp(16px, 5vw, 90px); } .ancha > .t { columns: 2; column-gap: clamp(28px, 5vw, 90px); } .ancha .t .fk, .ancha .pieza { break-inside: avoid; } .ancha .t .fk:first-child { margin-top: 0; }
+.indice { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; } .indice a { display: flex; align-items: center; gap: 6px; min-height: 46px; text-decoration: none; } .indice a:hover { color: var(--p-acento); text-decoration: underline; text-underline-offset: 4px; } .perfil a:focus-visible, .perfil button:focus-visible { outline: 3px solid var(--p-acento); outline-offset: 2px; }
+.perfil .acc { font: inherit; font-weight: 700; min-height: 46px; padding: 6px 20px; border: 0; background: var(--p-texto); color: var(--p-fondo); cursor: pointer; } .perfil .acc:hover { background: var(--p-acento); color: var(--p-sobre-acento); }
+.refs { flex: 1 1 560px; } .refs details { max-width: 60em; } .refs summary { min-height: 44px; font-weight: 700; cursor: pointer; } .refs ul { display: grid; gap: 6px; font-size: .95em; margin-bottom: 16px; } .refs a { text-decoration: underline; }
+@media (max-width: 1100px) { .per > .fo { width: calc(50% - 20px); } .per > .t { columns: 1; } }
+@media (max-width: 860px) { .dos { grid-template-columns: minmax(0, 1fr); gap: 24px; } .dos > header { margin-bottom: 0; } .dos > .fo { position: static; order: 0 !important; } .per > .fo { float: none; width: auto; margin: 0 0 22px; } .ancha > .t { columns: 1; } .parte > header { display: block; } .indice { display: grid; grid-template-columns: 1fr 1fr; } }
+
+/* Entrada a dos columnas: retrato y nombre a un lado, la lámina al otro. Cada perfil cambia lo que quiera. */
+.ent { min-height: calc(100vh - 60px); display: grid; grid-template: 1fr auto / var(--ent, .74fr 1.26fr); gap: 10px clamp(24px, 4vw, 80px); padding: 4px clamp(16px, 4vw, 76px) 12px; align-items: center; } .ent > * { min-width: 0; } .ent > .indice { grid-column: 1 / -1; border-top: 1.5px solid; }
+.qu { display: grid; gap: 14px; } .qu img { width: auto; max-width: 100%; height: clamp(150px, 30vh, 330px); object-fit: cover; } .ent h1 { font-size: clamp(50px, min(6.2vw, 13vh), 132px); line-height: .92; margin: 6px 0 0; }
+.lam > svg { display: block; width: 100%; height: clamp(230px, 62vh, 720px); } .ju { display: flex; gap: 20px; align-items: center; justify-content: space-between; min-height: 58px; padding-top: 8px; }
+@media (max-width: 860px) { .ent { grid-template: none; grid-template-columns: minmax(0, 1fr); } .ent > .qu { order: -1; } .qu img { height: 230px; } .lam > svg { height: auto; } .ju { min-height: 84px; flex-wrap: wrap; } .mrc { display: block; margin-top: 16px; } }
+.mrc { flex: none; width: clamp(240px, 25vw, 460px); } .mrc svg { display: block; width: 100%; overflow: visible; }

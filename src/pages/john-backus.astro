@@ -1,0 +1,33 @@
+---
+// Una tarjeta perforada: se escribe una fórmula y aparecen los agujeros de verdad.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/bac/Marca.astro'; import Ordenes from '../perfiles/bac/Ordenes.astro';
+import fotos from '../perfiles/bac/fotos.json'; import credito from '../perfiles/bac/credito.json'; import retrato from '../assets/bac/retrato.webp';
+const slug = 'john-backus', cortos = ['Expulsado', 'Las mangas', 'La máquina', 'El Turing', 'Un papel', 'El discurso', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="John Backus" dir="bac" clase="bac" color="#f0e3c8" Marca={Marca} piezas={[{ i: 3, j: 4, C: Ordenes }]}
+  reparto={['per', 'dos', 'dos vuelta', 'dos', 'dos vuelta', 'dos', 'dos vuelta', 'dos']}
+  descripcion="John Backus, Premio Turing 1977: dirigió el equipo que creó Fortran, el primer lenguaje de programación usado en todas partes.">
+  <section class="ent b0a" id="entrada">
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="John Backus" /><div><p class="an">Premio Turing 1977</p><h1>John<br />Backus</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="lam"><svg class="tar" viewBox="0 0 860 400" role="img" aria-label="Una tarjeta perforada con la fórmula escrita arriba"><path class="car" d="M48 6H854V394H6V48Z" /><g class="nums"></g><g class="agu"></g><g class="let"></g></svg>
+      <div class="ju"><label for="fo">Escribe una fórmula</label><input id="fo" type="text" maxlength="24" value="X = A + B * C" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button class="acc" type="button">Otra</button></div><p class="pi" role="status"></p></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M6 1H25V19H1V6Z" /><path class="z" d="M8 6V10M13 11V15M18 6V10" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  // Código Hollerith de las perforadoras IBM 026 (juego de Fortran)
+  const COD: Record<string, string[]> = { '+': ['12'], '-': ['11'], '/': ['0', '1'], '=': ['3', '8'], '*': ['11', '4', '8'], '(': ['0', '4', '8'], ')': ['12', '4', '8'], ',': ['0', '3', '8'], '.': ['12', '3', '8'], ' ': [] };
+  [...'ABCDEFGHI'].forEach((l, k) => { COD[l] = ['12', String(k + 1)]; }); [...'JKLMNOPQR'].forEach((l, k) => { COD[l] = ['11', String(k + 1)]; }); [...'STUVWXYZ'].forEach((l, k) => { COD[l] = ['0', String(k + 2)]; }); [...'0123456789'].forEach((l) => { COD[l] = [l]; });
+  const FIL = ['12', '11', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'], N = 24, x = (c: number) => 62 + c * 32.6, y = (f: number) => 76 + f * 26.2, q = (s: string) => document.querySelector(`.b0a ${s}`)!, inp = q('input') as HTMLInputElement, EJ = ['X = A + B * C', 'AREA = 3.14 * R * R', 'F = 32 + C * 9 / 5', 'V = E / T'];
+  q('.nums').innerHTML = FIL.slice(2).flatMap((f, k) => Array.from({ length: N }, (_, c) => `<text x="${x(c)}" y="${y(k + 2) + 7}">${f}</text>`)).join('');
+  const pon = () => { const t = inp.value.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), L = [...t].map((l) => (l in COD ? l : ' ')); let n = 0; q('.let').innerHTML = L.map((l, c) => `<text x="${x(c)}" y="42">${l}</text>`).join(''); q('.agu').innerHTML = L.flatMap((l, c) => COD[l].map((f) => { n++; return `<rect x="${x(c) - 8}" y="${y(FIL.indexOf(f)) - 11}" width="16" height="22" rx="1.5"/>`; })).join(''); q('.pi').textContent = n ? `${n} agujeros. Con uno mal puesto, había que tirar la tarjeta y empezar otra.` : 'Cada letra es una columna, con uno, dos o tres agujeros.'; };
+  let k = 0; inp.addEventListener('input', pon); q('.acc').addEventListener('click', () => { k = (k + 1) % EJ.length; inp.value = EJ[k]; pon(); }); pon();
+</script>
+<style is:global>
+  .bac { --p-fondo: #f0e3c8; --p-texto: #35302a; --p-acento: #9a3b1f; --p-sobre-acento: #fff; --p-suave: #dfcda6; --b0: #f0e3c8; --b1: #e1e9e4; --b2: #f7ecdf; --b3: #f1d9ca; } .bac .ent h1 { line-height: .9; } .bac .ent .qu { gap: 8px; }
+  .car { fill: #fdf6e3; stroke: #35302a; stroke-width: 1.8; } .tar text { font: 17px ui-monospace, Consolas, monospace; fill: #b9a57c; text-anchor: middle; } .tar .let text { font-size: 24px; fill: #35302a; } .agu rect { fill: #5a4a38; }
+  .bac .ju { justify-content: start; } .bac .ju label { flex: none; } .bac .ju input { flex: 1; min-width: 0; font: 20px ui-monospace, Consolas, monospace; text-transform: uppercase; min-height: 46px; padding: 4px 14px; background: #fffaf0; border: 1.5px solid #35302a; color: inherit; } .bac .ju input:focus-visible { outline: 3px solid var(--p-acento); outline-offset: 2px; } .bac .lam > svg { height: clamp(230px, 54vh, 690px); } .pi { min-height: 1.6em; }
+  .bac .indice svg { width: 22px; } .bac .indice path { fill: #fdf6e3; stroke: #35302a; stroke-width: 1.4; } .bac .indice .z { stroke: #9a3b1f; stroke-width: 2.6; }
+  .bac .mrc .ta { fill: #fdf6e3; stroke: currentColor; stroke-width: 1.4; } .bac .mrc rect { fill: none; stroke: #cbb98f; } .bac .mrc .si { fill: #5a4a38; stroke: none; } .bac .mrc .aq { fill: #b8472a; stroke: none; }
+  @media (max-width: 860px) { .bac .ju label { flex-basis: 100%; } .bac .lam > svg { height: auto; } .tar .nums text { font-size: 20px; } .pi { min-height: 4.6em; } }
+</style>

@@ -1,0 +1,5 @@
+---
+// La mesa vista desde arriba: un plato por parte; los ya leídos quedan vacíos.
+const { i, n } = Astro.props as { i: number; n: number };
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 320 130" aria-hidden="true"><ellipse class="ms" cx="160" cy="65" rx="156" ry="62" />{Array.from({ length: n }, (_, k) => { const a = (k / n) * 2 * Math.PI - Math.PI / 2; return <g transform={`translate(${160 + Math.cos(a) * 122} ${65 + Math.sin(a) * 43})`} class:list={{ aq: k === i }}><ellipse rx="21" ry="12" />{k >= i && <ellipse class="fi" rx="12" ry="6" />}</g>; })}</svg></a>

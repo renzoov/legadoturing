@@ -1,0 +1,5 @@
+---
+// Un móvil colgante: una pieza por parte.
+const { i, n } = Astro.props as { i: number; n: number }; const C = ['#d8452e', '#2f6fa8', '#f0b72f', '#2b2f36'];
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 430 104" aria-hidden="true"><path d="M215 0V14M20 22Q215 4 410 22" />{Array.from({ length: n }, (_, k) => { const x = 22 + k * (386 / (n - 1)), l = 40 + [16, 34, 8, 26][k % 4]; return <g><path d={`M${x} 21V${l}`} /><ellipse class:list={{ aq: k === i }} cx={x} cy={l + 12} rx={k === i ? 21 : 15} ry={k === i ? 14 : 10} style={k <= i ? `fill:${C[k % 4]}` : ''} /></g>; })}</svg></a>

@@ -1,0 +1,43 @@
+---
+// Un móvil colgante que es un árbol biselado de verdad: lo que tocas sube, giro a giro, hasta arriba.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/tar/Marca.astro'; import Cables from '../perfiles/tar/Cables.astro';
+import fotos from '../perfiles/tar/fotos.json'; import credito from '../perfiles/tar/credito.json'; import retrato from '../assets/tar/retrato.webp';
+const slug = 'robert-tarjan', cortos = ['Marte', 'El asteroide', 'El despacho', 'El Turing', 'Sube', 'La bici', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Robert Tarjan" dir="tar" clase="tar" color="#eef0ec" Marca={Marca} piezas={[{ i: 3, j: 1, C: Cables }]}
+  reparto={['dos', 'dos vuelta', 'dos', 'dos vuelta', 'dos', 'per', 'dos', 'dos vuelta']}
+  descripcion="Robert Tarjan, Premio Turing 1986: inventó maneras rápidas y elegantes de recorrer y guardar la información.">
+  <section class="ent r0a" id="entrada">
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Robert Tarjan" /><div><p class="an">Premio Turing 1986, junto a John Hopcroft</p><h1>Robert<br />Tarjan</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="lam"><svg class="mov" viewBox="0 0 860 450" role="group" aria-label="Un móvil con nueve objetos colgados"><path class="te" d="M330 3H530" /><g class="hil"></g><g class="obj"></g></svg>
+      <div class="ju"><p role="status"></p><button class="acc" type="button">Como al principio</button></div></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M13 0V6M3 10Q13 3 23 10M3 10V15M23 10V13" /><circle cx="4" cy="19" r="4" /><circle class="z" cx="22" cy="17" r="4" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  type T = { k: number; l: T | null; r: T | null; p: T | null };
+  const S = 'http://www.w3.org/2000/svg', N = ['boli', 'café', 'gafas', 'gorra', 'libro', 'llaves', 'mapa', 'pan', 'reloj'], C = ['#d8452e', '#f0b72f', '#2f6fa8', '#f7f4ea', '#d8452e', '#f0b72f', '#2f6fa8', '#f7f4ea', '#d8452e'], oscuro = [0, 2, 4, 6, 8], gh = document.querySelector('.hil')!, go = document.querySelector('.obj')!, est = document.querySelector('.r0a .ju p')!;
+  const nodo = (k: number, l: T | null = null, r: T | null = null): T => { const n: T = { k, l, r, p: null }; if (l) l.p = n; if (r) r.p = n; return n; };
+  const ini = () => nodo(4, nodo(1, nodo(0), nodo(2, null, nodo(3))), nodo(6, nodo(5), nodo(7, null, nodo(8)))); let raiz = ini(), ocupado = false;
+  const Q = N.map(() => ({ x: 430, y: 60 })), H = N.map(() => { const h = document.createElementNS(S, 'path'); gh.append(h); return h; });
+  const O = N.map((t, k) => { const g = document.createElementNS(S, 'g'); g.innerHTML = `<ellipse rx="47" ry="24" style="fill:${C[k]}"/><text y="7" style="fill:${oscuro.includes(k) ? '#fff' : '#2b2f36'}">${t}</text>`; g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', t); go.append(g); return g; });
+  const padre = new Map<number, number>(), hondo = (n: T | null): number => n ? 1 + Math.max(hondo(n.l), hondo(n.r)) : 0, piso = (n: T): number => n.p ? 1 + piso(n.p) : 1, busca = (k: number) => { let n = raiz; while (n.k !== k) n = (k < n.k ? n.l : n.r)!; return n; };
+  const metas = () => { const d = hondo(raiz), alto = Math.min(88, 372 / Math.max(1, d - 1)), M: { x: number; y: number }[] = []; padre.clear(); const ve = (n: T | null, y: number) => { if (!n) return; if (n.p) padre.set(n.k, n.p.k); M[n.k] = { x: 52 + n.k * 94.5, y }; ve(n.l, y + alto); ve(n.r, y + alto); }; ve(raiz, 48); return M; };
+  // Cada pieza cuelga de una varilla curva que sale de su padre
+  const pinta = () => { O.forEach((g, k) => { g.setAttribute('transform', `translate(${Q[k].x} ${Q[k].y})`); const p = padre.get(k); H[k].setAttribute('d', p === undefined ? `M430 3Q${(430 + Q[k].x) / 2} 10 ${Q[k].x} ${Q[k].y - 22}` : `M${Q[p].x} ${Q[p].y + 22}Q${Q[k].x} ${Q[p].y + 16} ${Q[k].x} ${Q[k].y - 22}`); }); };
+  const mueve = (d: number) => { const M = metas(); return Promise.all(Q.map((q, k) => new Promise<void>((ya) => { gsap.to(q, { ...M[k], duration: d, ease: 'power2.inOut', onUpdate: k ? undefined : pinta, onComplete: () => { pinta(); ya(); } }); }))); };
+  const gira = (x: T) => { const p = x.p!, g = p.p; if (p.l === x) { p.l = x.r; if (x.r) x.r.p = p; x.r = p; } else { p.r = x.l; if (x.l) x.l.p = p; x.l = p; } p.p = x; x.p = g; if (g) { if (g.l === p) g.l = x; else g.r = x; } else raiz = x; };
+  const sube = async (k: number) => { if (ocupado) return; const x = busca(k), n = piso(x); if (n === 1) { est.innerHTML = `«${N[k]}» ya está arriba: lo encuentras a la primera.`; return; } ocupado = true; est.innerHTML = `«${N[k]}» estaba en el piso ${n}. Sube girando…`; const d = quieto ? 0 : 0.55;
+    while (x.p) { const p = x.p, g = p.p; if (!g) gira(x); else if ((g.l === p) === (p.l === x)) { gira(p); await mueve(d); gira(x); } else { gira(x); await mueve(d); gira(x); } await mueve(d); } est.innerHTML = `«${N[k]}» estaba en el piso ${n} y ahora está <b>arriba</b>. Si lo vuelves a buscar, sale a la primera.`; ocupado = false; };
+  O.forEach((g, k) => { g.addEventListener('click', () => sube(k)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sube(k); } }); });
+  const INI = 'Toca lo que quieras usar. El móvil se retuerce y lo deja arriba, a mano.'; document.querySelector('.r0a .acc')!.addEventListener('click', () => { if (ocupado) return; raiz = ini(); est.textContent = INI; mueve(quieto ? 0 : 0.7); }); est.textContent = INI; mueve(0);
+</script>
+<style is:global>
+  .tar { --p-fondo: #eef0ec; --p-texto: #2b2f36; --p-acento: #b8331e; --p-sobre-acento: #fff; --p-suave: #d8dcd5; --b0: #eef0ec; --b1: #f8ebc8; --b2: #dce7ee; --b3: #f6dcd3; } .tar main { font-size: clamp(16.5px, 1.08vw, 20px); } .tar .ent h1 { line-height: .94; }
+  .te { stroke: #2b2f36; stroke-width: 5; } .hil path { fill: none; stroke: #2b2f36; stroke-width: 2; } .obj g { cursor: pointer; outline: none; } .obj ellipse { stroke: #2b2f36; stroke-width: 2; } .obj text { font: 700 19px var(--texto-p); text-anchor: middle; } .obj g:hover ellipse, .obj g:focus-visible ellipse { stroke-width: 4.5; }
+  .tar .ju p { flex: 1; } .tar .acc { flex: none; }
+  .tar .indice svg { width: 22px; } .tar .indice path { fill: none; stroke: #2b2f36; stroke-width: 1.6; } .tar .indice circle { fill: #d8452e; } .tar .indice .z { fill: #2f6fa8; }
+  .tar .mrc path { fill: none; stroke: currentColor; stroke-width: 1.6; } .tar .mrc ellipse { fill: none; stroke: currentColor; stroke-width: 1.5; } .tar .mrc .aq { stroke-width: 3; }
+  @media (max-width: 860px) { .tar .ju { min-height: 160px; align-content: start; } .tar .ju p { flex-basis: 100%; } .obj text { font-size: 22px; } }
+</style>

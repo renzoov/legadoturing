@@ -1,0 +1,6 @@
+---
+// Una recta con un punto por parte: los leídos ya la dibujan, el resto queda por trazar.
+const { i, n } = Astro.props as { i: number; n: number };
+const X = (k: number) => 24 + k * 44, Y = (k: number) => 84 - k * 7.4;
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 450 100" aria-hidden="true"><path class="eje" d="M8 4V96" /><path class="falta" d={`M8 ${Y(-.36)}L${X(n - 1)} ${Y(n - 1)}`} /><path class="hecha" pathLength="1" d={`M8 ${Y(-.36)}L${X(i)} ${Y(i)}`} />{Array.from({ length: n }, (_, k) => <circle cx={X(k)} cy={Y(k)} r={k === i ? 9 : 5} class:list={{ si: k <= i, aq: k === i }} />)}</svg></a>

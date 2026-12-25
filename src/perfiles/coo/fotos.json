@@ -1,0 +1,122 @@
+[
+ {
+  "parte": 0,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "marcapasos",
+  "alt": "Un marcapasos metálico junto a una regla",
+  "pie": "Un marcapasos moderno.",
+  "autor": "Steven Fruitsmaak",
+  "licencia": "CC BY 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Jude_Medical_pacemaker_with_ruler.jpg"
+ },
+ {
+  "parte": 1,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "berkeley",
+  "alt": "Un prado con árboles y una torre al fondo",
+  "pie": "Berkeley, junto a la bahía.",
+  "autor": "Gku",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Berkeley_glade_afternoon.jpg"
+ },
+ {
+  "parte": 1,
+  "orden": 1,
+  "tras": 1,
+  "archivo": "harvard",
+  "alt": "Un patio con árboles y edificios de ladrillo",
+  "pie": "Harvard, donde hizo el doctorado.",
+  "autor": "The original uploader was Mancala",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:HarvardYard.jpg"
+ },
+ {
+  "parte": 2,
+  "orden": 0,
+  "tras": 0,
+  "archivo": "toronto",
+  "alt": "Rascacielos y una torre muy alta al otro lado del agua",
+  "pie": "Toronto y su lago.",
+  "autor": "Dillan Payne",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Toronto_Skyline_from_Snake_Island,_September_11_2026_(01).jpg"
+ },
+ {
+  "parte": 2,
+  "orden": 1,
+  "tras": 2,
+  "archivo": "karp",
+  "alt": "Un hombre con gafas, sonriente",
+  "pie": "Richard Karp, el del discurso.",
+  "autor": "Rama",
+  "licencia": "CC BY-SA 2.0 fr",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Karp_mg_7725-b.cr2.jpg"
+ },
+ {
+  "parte": 3,
+  "orden": 0,
+  "tras": 2,
+  "archivo": "joven",
+  "alt": "Un hombre joven con camisa clara",
+  "pie": "Stephen Cook en 1968.",
+  "autor": "George Bergman",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Stephen_A._Cook_1968_(enlarged_portion).jpg"
+ },
+ {
+  "parte": 4,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "levin",
+  "alt": "Un hombre mayor de barba blanca",
+  "pie": "Leonid Levin, en 2010.",
+  "autor": "Sergio01",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:LeonidLevin2010.jpg"
+ },
+ {
+  "parte": 5,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "velero",
+  "alt": "Un velero en tierra, colgado de una grúa",
+  "pie": "Un velero de quilla, de una clase parecida a los de sus carreras.",
+  "autor": "Paul Schultz",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:MariahQuarterView.jpg"
+ },
+ {
+  "parte": 6,
+  "orden": 0,
+  "tras": 0,
+  "archivo": "universidad",
+  "alt": "Un edificio con columnas",
+  "pie": "La Universidad de Toronto.",
+  "autor": "Jeff Hitchcock",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Simcoe_Hall_(University_of_Toronto)_(1).jpg"
+ },
+ {
+  "parte": 7,
+  "orden": 0,
+  "tras": 0,
+  "archivo": "stearns",
+  "alt": "Un hombre mayor, de perfil",
+  "pie": "Juris Hartmanis.",
+  "autor": "Wolfgang Hunscher, Dortmund",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Juris_Hartmanis(2002).jpg"
+ }
+]

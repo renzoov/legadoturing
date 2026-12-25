@@ -1,0 +1,6 @@
+---
+// La pelota que bota: una posición por parte, con la estela de las ya leídas.
+const { i, n } = Astro.props as { i: number; n: number }; const pos = (k: number) => { const t = (k / (n - 1)) * 2.5, f = t % 1, h = [74, 52, 34][Math.floor(t)] ?? 30; return [24 + (k / (n - 1)) * 402, 84 - 4 * h * f * (1 - f)]; };
+const cam = Array.from({ length: 121 }, (_, q) => pos((q / 120) * (n - 1)).map((v) => v.toFixed(1)).join(' ')).join('L');
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 450 104" aria-hidden="true"><path d={`M${cam}`} /><path class="su" d="M0 101H450" />{Array.from({ length: n }, (_, k) => { const [x, y] = pos(k); return <circle class:list={{ si: k < i, aq: k === i }} cx={x} cy={y} r="15" />; })}</svg></a>

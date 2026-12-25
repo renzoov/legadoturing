@@ -1,0 +1,5 @@
+---
+// Una mano de cartas en abanico, una por parte: la que lees se asoma.
+const { i, n } = Astro.props as { i: number; n: number }; const V = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 450 112" aria-hidden="true">{Array.from({ length: n }, (_, k) => <g transform={`translate(${30 + k * (390 / (n - 1))} ${k === i ? 4 : 26})`} class:list={{ si: k < i, aq: k === i }}><rect x="-24" width="60" height="82" rx="6" /><text x="-17" y="27" class:list={[k % 2 ? 'ne' : 'ro']}>{V[k]}</text></g>)}</svg></a>

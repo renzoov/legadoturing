@@ -1,0 +1,39 @@
+---
+// Sketchpad: una figura maestra y sus copias. Mueves un punto y cambian todas; «Enderezar» impone lados iguales y ángulos rectos.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/sut/Marca.astro'; import Cubo from '../perfiles/sut/Cubo.astro';
+import fotos from '../perfiles/sut/fotos.json'; import credito from '../perfiles/sut/credito.json'; import retrato from '../assets/sut/retrato.webp';
+const slug = 'ivan-sutherland', cortos = ['Las presas', 'Simon', 'El Turing', 'El Pentágono', 'Las gafas', 'Las chanclas', 'Las patas', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Ivan Sutherland" dir="sut" clase="sut" color="#f3edd3" Marca={Marca} piezas={[{ i: 4, j: 3, C: Cubo }]}
+  reparto={['ancha', 'per', 'dos', 'dos vuelta', 'dos', 'per', 'dos vuelta', 'dos', 'dos vuelta']}
+  descripcion="Ivan Sutherland, Premio Turing 1988: con Sketchpad enseñó a los ordenadores a dibujar.">
+  <section class="ent u0" id="entrada">
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Ivan Sutherland, sonriente" /><div><p class="an">Premio Turing 1988</p><h1>Ivan<br />Sutherland</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="lam"><svg viewBox="0 0 860 420" role="group" aria-label="Un cuadrado dibujado a pulso y quince copias suyas">
+      <rect class="hoj" x="2" y="2" width="856" height="416" /><path class="sep" d="M392 24V396" />
+      <text class="rot" x="28" y="42">Tu dibujo</text><text class="rot" x="420" y="42">Sus copias</text>
+      <g class="cop">{Array.from({ length: 15 }, (_, k) => <path class={`c${(k + Math.floor(k / 5)) % 3}`} data-x={464 + (k % 5) * 82} data-y={112 + Math.floor(k / 5) * 112} />)}</g>
+      <path class="mae" /><g class="pts">{[0, 1, 2, 3].map((k) => <g class="pt" tabindex="0" role="button" aria-label={`Punto ${k + 1}: muévelo con las flechas`}><circle class="zona" r="30" /><circle class="bol" r="11" /><path d="M-19 0H19M0 -19V19" /></g>)}</g></svg>
+      <div class="ju"><p role="status">Mueve un punto del dibujo de la izquierda: cambian todas las copias a la vez.</p><button class="acc" type="button">Enderezar</button></div></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1V23M1 12H23" /><circle cx="12" cy="12" r="5" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  const svg = document.querySelector<SVGSVGElement>('.u0 .lam svg')!, M = document.querySelector('.mae')!, C = [...document.querySelectorAll<SVGPathElement>('.cop path')], G = [...document.querySelectorAll<SVGGElement>('.pt')], est = document.querySelector('.u0 .ju p')!, bot = document.querySelector<HTMLButtonElement>('.u0 .ju button')!;
+  const TORCIDO = [[92, 118], [300, 86], [338, 322], [128, 350]], P = TORCIDO.map(([x, y]) => ({ x, y })); let recto = false;
+  const pinta = () => { M.setAttribute('d', `M${P.map((p) => `${p.x} ${p.y}`).join('L')}Z`); G.forEach((g, k) => g.setAttribute('transform', `translate(${P[k].x} ${P[k].y})`)); C.forEach((c) => c.setAttribute('d', `M${P.map((p) => `${(+c.dataset.x! + (p.x - 210) * 0.29).toFixed(1)} ${(+c.dataset.y! + (p.y - 218) * 0.29).toFixed(1)}`).join('L')}Z`)); };
+  const lleva = (k: number, x: number, y: number) => { gsap.killTweensOf(P); P[k].x = Math.max(24, Math.min(372, x)); P[k].y = Math.max(64, Math.min(396, y)); if (recto) { recto = false; bot.textContent = 'Enderezar'; est.textContent = 'Mueve un punto del dibujo de la izquierda: cambian todas las copias a la vez.'; } pinta(); };
+  G.forEach((g, k) => { let q = false; g.addEventListener('pointerdown', (e) => { q = true; g.setPointerCapture(e.pointerId); e.preventDefault(); }); g.addEventListener('pointermove', (e) => { if (!q) return; const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse()); lleva(k, p.x, p.y); }); ['pointerup', 'pointercancel'].forEach((n) => g.addEventListener(n, () => { q = false; })); g.addEventListener('keydown', (e) => { const d = ({ ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] } as Record<string, number[]>)[e.key]; if (d) { e.preventDefault(); lleva(k, P[k].x + d[0], P[k].y + d[1]); } }); });
+  const va = (Q: number[][], d = 0.9) => P.forEach((p, k) => gsap.to(p, { x: Q[k][0], y: Q[k][1], duration: quieto ? 0 : d, ease: 'power2.inOut', onUpdate: pinta, onComplete: pinta }));
+  bot.addEventListener('click', () => { recto = !recto; if (recto) { va([[98, 106], [322, 106], [322, 330], [98, 330]]); est.textContent = 'Lados iguales y esquinas rectas. Se lo pides y el ordenador coloca los puntos.'; bot.textContent = 'Torcerlo'; } else { va(TORCIDO); est.textContent = 'Mueve un punto del dibujo de la izquierda: cambian todas las copias a la vez.'; bot.textContent = 'Enderezar'; } });
+  pinta(); if (!quieto) gsap.from([...C], { opacity: 0, duration: 0.4, stagger: 0.05, delay: 0.3 });
+</script>
+<style is:global>
+  .sut { --p-fondo: #f3edd3; --p-texto: #24314a; --p-acento: #b13f16; --p-sobre-acento: #fff; --p-suave: #e0d6af; --b0: #f3edd3; --b1: #dbe6ea; --b2: #f4dfcf; --b3: #e2e6d0; } .sut main { font-size: clamp(18.5px, 1.18vw, 22.5px); line-height: 1.48; } .sut h1, .sut h2 { font-weight: 400; letter-spacing: -.05em; } .sut .qu { gap: 8px; }
+  .hoj { fill: #fffdf4; stroke: #24314a; stroke-width: 1.6; } .sep { stroke: #24314a; stroke-width: 1.2; stroke-dasharray: 5 7; } .rot { font: italic 21px var(--texto-p); fill: #24314a; } .cop path { stroke: #24314a; stroke-width: 1.6; stroke-linejoin: round; } .c0 { fill: #f0b98e; } .c1 { fill: #a9c8d2; } .c2 { fill: #ecd98f; } .mae { fill: rgba(240, 185, 142, .55); stroke: #b13f16; stroke-width: 3.4; stroke-linejoin: round; }
+  .pt { cursor: grab; touch-action: none; } .pt .zona { fill: transparent; } .pt .bol { fill: #fffdf4; stroke: #b13f16; stroke-width: 3; } .pt path { stroke: #b13f16; stroke-width: 1.8; } .pt:hover .bol { fill: #f0b98e; } .pt:focus-visible { outline: none; } .pt:focus-visible .bol { fill: #b13f16; }
+  .sut .ju p { flex: 1; } .sut .ju button { flex: none; } .sut .indice svg { width: 20px; } .sut .indice path, .sut .indice circle { fill: none; stroke: #b13f16; stroke-width: 1.6; }
+  .sut .mrc path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } .sut .mrc g:not(.si):not(.aq) path { stroke-dasharray: 3 4; } .sut .mrc .si path { fill: #a9c8d2; } .sut .mrc .aq path { fill: #f0b98e; stroke: #b13f16; } .sut .mrc circle { fill: #fffdf4; stroke: #b13f16; stroke-width: 2; }
+  @media (max-width: 860px) { .rot { font-size: 30px; } .sut .ju { min-height: 130px; align-content: start; } .pt .zona { r: 46px; } .pt .bol { r: 17px; } }
+</style>

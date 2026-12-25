@@ -1,0 +1,14 @@
+---
+// Contagio entre vecinas: pocas bombillas y se apaga solo; muchas y llega a toda la ciudad.
+---
+<div class="bom"><p><b>Contagia una bombilla.</b> Elige cuántas hay en la ciudad y toca el botón.</p><label>Bombillas: <b></b><input type="range" min="40" max="420" step="20" value="120" /></label><svg viewBox="0 0 480 250" role="img" aria-label="Plano de una ciudad con bombillas"></svg><div class="bom-p"><button class="acc" type="button">Infectar una</button><p role="status"></p></div></div>
+<script>
+  import { quieto } from '../../lib/movimiento';
+  document.querySelectorAll('.bom').forEach((c) => { const svg = c.querySelector('svg')!, r = c.querySelector('input')!, est = c.querySelector('[role=status]')!, num = c.querySelector('label b')!; let P: number[][] = [], t = 0;
+    const siembra = () => { clearInterval(t); num.textContent = r.value; est.textContent = ''; P = Array.from({ length: +r.value }, () => [8 + Math.random() * 464, 8 + Math.random() * 234]); svg.innerHTML = P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4"/>`).join(''); };
+    c.querySelector('button')!.addEventListener('click', () => { siembra(); const C = [...svg.children], mal = new Set<number>(); const [cx, cy] = [240, 125]; let ola = [P.map(([x, y], i) => [Math.hypot(x - cx, y - cy), i]).sort((a, b) => a[0] - b[0])[0][1]];
+      const paso = () => { ola.forEach((i) => { mal.add(i); C[i].classList.add('mal'); }); ola = P.flatMap((p, i) => !mal.has(i) && ola.some((j) => Math.hypot(p[0] - P[j][0], p[1] - P[j][1]) < 27) ? [i] : []); if (!ola.length) { clearInterval(t); const q = Math.round(mal.size / P.length * 100); est.textContent = `Infectadas: ${mal.size} de ${P.length}. ${q > 80 ? 'Ha llegado a casi toda la ciudad.' : q > 30 ? 'Ha llegado lejos, pero se ha parado.' : 'El contagio se ha apagado solo.'}`; return true; } return false; };
+      if (quieto) { while (!paso()); } else t = window.setInterval(paso, 90); });
+    r.addEventListener('input', siembra); siembra(); });
+</script>
+<style is:global>.bom label { display: block; margin-top: 10px; } .bom label b { color: var(--s-punto); font-size: 1.3em; } .bom svg { display: block; width: 100%; border: 1.5px solid var(--s-tinta); background: #fbfaf4; } .bom circle { fill: #f3d67c; stroke: #7d6a34; } .bom circle.mal { fill: #a63d22; stroke: #5f1f0e; } .bom-p { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; margin-top: 14px; min-height: 3.2em; }</style>

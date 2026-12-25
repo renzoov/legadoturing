@@ -1,0 +1,11 @@
+---
+// Cuántas rutas hay según el número de ciudades: (n-1)!/2.
+---
+<div class="rut"><p><b>¿Cuántas rutas hay?</b> Un ordenador que probara mil millones por segundo tardaría…</p><label>Ciudades <output></output><input type="range" min="5" max="26" value="10" /></label><p role="status"></p></div>
+<script>
+  document.querySelectorAll('.rut').forEach((c) => { const r = c.querySelector('input')!, o = c.querySelector('output')!, e = c.querySelector('[role=status]')!, f = (x: number) => Math.round(x).toLocaleString('es');
+    const G = (x: number) => x < 1e6 ? f(x) : x < 1e12 ? `${f(x / 1e6)} ${x < 2e6 ? 'millón' : 'millones'}` : x < 1e18 ? `${f(x / 1e12)} billones` : `${f(x / 1e18)} trillones`;
+    const T = (s: number) => s < 1 ? 'menos de un segundo' : s < 120 ? `${f(s)} segundos` : s < 7200 ? `${f(s / 60)} minutos` : s < 172800 ? `${f(s / 3600)} horas` : s < 63072000 ? `${f(s / 86400)} días` : s < 3.15576e13 ? `${f(s / 31557600)} años` : `${f(s / 3.15576e13)} millones de años`;
+    const pon = () => { const n = +r.value; let x = 0.5; for (let k = 2; k < n; k++) x *= k; o.textContent = String(n); e.innerHTML = `<b>${G(x)}</b> de rutas`.replace(/(\d)<\/b> de/, '$1</b>') + `<br />${T(x / 1e9)}`; }; r.addEventListener('input', pon); pon(); });
+</script>
+<style is:global>.rut { border-block: 1.5px solid; padding: 18px 0; display: grid; gap: 12px; } .rut output { font: 30px var(--p-titulo); margin-left: 8px; } .rut input { display: block; width: 100%; height: 44px; accent-color: var(--p-acento); } .rut [role=status] { min-height: 3.6em; } .rut [role=status] b { font: 400 1.6em var(--p-titulo); color: var(--p-acento); }</style>

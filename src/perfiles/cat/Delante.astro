@@ -1,0 +1,8 @@
+---
+// Quién tapa a quién: tres formas y la distancia de cada una.
+---
+<div class="del"><p><b>¿Quién está delante?</b> Cambia la distancia de cada figura. El dibujo se rehace solo.</p><svg viewBox="0 0 420 230" role="img" aria-label="Un círculo, un cuadrado y un triángulo que se tapan entre sí"><g data-k="0"><circle cx="160" cy="105" r="82" /></g><g data-k="1"><rect x="176" y="62" width="150" height="150" /></g><g data-k="2"><path d="M120 218L212 62L304 218Z" /></g></svg>{['Círculo', 'Cuadrado', 'Triángulo'].map((n, k) => <label><span>{n}</span><input type="range" min="1" max="9" value={[3, 5, 7][k]} data-k={k} /><output></output></label>)}</div>
+<script>
+  document.querySelectorAll('.del').forEach((c) => { const s = c.querySelector('svg')!, I = [...c.querySelectorAll('input')], pon = () => { I.forEach((i) => { i.nextElementSibling!.textContent = `a ${i.value} m`; }); [...I].sort((a, b) => +b.value - +a.value).forEach((i) => s.append(s.querySelector(`[data-k="${i.dataset.k}"]`)!)); }; I.forEach((i) => i.addEventListener('input', pon)); pon(); });
+</script>
+<style is:global>.del { border-block: 1.5px solid; padding: 18px 0; display: grid; gap: 8px; } .del svg { width: 100%; display: block; background: #fffdf6; border: 1.5px solid; } .del svg * { stroke: #332a45; stroke-width: 2; stroke-linejoin: round; } .del [data-k="0"] { fill: #e4694a; } .del [data-k="1"] { fill: #7fa8c4; } .del [data-k="2"] { fill: #f0c75e; } .del label { display: grid; grid-template-columns: 5.4em 1fr 3.4em; gap: 12px; align-items: center; min-height: 44px; } .del input { width: 100%; accent-color: var(--p-acento); }</style>

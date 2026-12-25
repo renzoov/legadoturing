@@ -1,0 +1,6 @@
+---
+// Una balanza que se inclina: a un lado lo leído, al otro lo que falta.
+const { i, n } = Astro.props as { i: number; n: number }; const g = 9 - (18 * (i + 1)) / n, r = (g * Math.PI) / 180, Y = (s: number) => 34 + s * 150 * Math.sin(r), X = (s: number) => 225 + s * 150 * Math.cos(r);
+const pila = (c: number, x: number, y: number) => Array.from({ length: c }, (_, k) => ({ x: x - 34 + (k % 4) * 23, y: y - 9 - Math.floor(k / 4) * 19 }));
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 450 160" aria-hidden="true"><path d={`M${X(-1)} ${Y(-1)}L${X(1)} ${Y(1)}M225 24V146M180 148H270`} />{[-1, 1].map((s) => <path d={`M${X(s) - 52} ${Y(s) + 74}L${X(s)} ${Y(s)}L${X(s) + 52} ${Y(s) + 74}M${X(s) - 58} ${Y(s) + 74}H${X(s) + 58}Q${X(s)} ${Y(s) + 104} ${X(s) - 58} ${Y(s) + 74}`} />)}{pila(i + 1, X(-1), Y(-1) + 74).map((m) => <circle class="si" cx={m.x} cy={m.y} r="9.5" />)}{pila(n - i - 1, X(1), Y(1) + 74).map((m) => <circle cx={m.x} cy={m.y} r="9.5" />)}</svg></a>

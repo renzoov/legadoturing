@@ -1,0 +1,36 @@
+---
+// El teatro: dos personas eligen la misma butaca a la vez, con y sin turnos.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/gra/Marca.astro'; import Banco from '../perfiles/gra/Banco.astro';
+import fotos from '../perfiles/gra/fotos.json'; import credito from '../perfiles/gra/credito.json'; import retrato from '../assets/gra/retrato.webp';
+const slug = 'jim-gray', cortos = ['En italiano', 'Las cintas', 'El Turing', 'El grupo', 'Tierra y cielo', 'El velero', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+const BUT = 'M6 24V8Q6 1 13 1H23Q30 1 30 8V24H35V42H1V24Z';
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Jim Gray" dir="gra" clase="gra" color="#f3e3d3" Marca={Marca} piezas={[{ i: 2, j: 3, C: Banco }]}
+  reparto={['dos', 'dos vuelta', 'dos', 'per', 'dos vuelta', 'dos', 'dos vuelta', 'dos']}
+  descripcion="Jim Gray, Premio Turing 1998: hizo posible que miles de personas usen los mismos datos a la vez sin estropearlos.">
+  <section class="ent g0a" id="entrada">
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Jim Gray, con barba" /><div><p class="an">Premio Turing 1998</p><h1>Jim<br />Gray</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="lam"><svg class="tea" viewBox="0 0 860 380"><path class="esc" d="M130 6H730L690 50H170Z" /><text x="430" y="37">Escenario</text>{Array.from({ length: 4 }, (_, f) => Array.from({ length: 12 }, (_, c) => <g class="but" role="button" tabindex="0" aria-label={`Fila ${f + 1}, butaca ${c + 1}`} data-n={`fila ${f + 1}, butaca ${c + 1}`} transform={`translate(${70 + c * 61} ${76 + f * 76 + Math.abs(c - 5.5) * -2}) scale(1.4)`}><path d={BUT} /><path class="mi" d="M18 1H23Q30 1 30 8V24H35V42H18Z" /></g>))}</svg>
+      <div class="ju"><p role="status"></p><button type="button" class="acc" aria-pressed="false">Poner turnos</button></div></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 36 44" aria-hidden="true"><path d={BUT} /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  const S = [...document.querySelectorAll<SVGGElement>('.g0a .but')], st = document.querySelector('.g0a [role=status]')!, bt = document.querySelector('.g0a .acc')!; let turnos = false, mal = 0, a = true;
+  const di = (t: string) => { st.innerHTML = t; }, ini = () => { mal = 0; S.forEach((g) => { g.classList.remove('ana', 'luis', 'dos'); g.setAttribute('aria-label', g.dataset.n!); }); di(turnos ? '<b>Con turnos.</b> Elige una butaca: Ana y Luis la quieren a la vez.' : '<b>Ana y Luis compran a la vez.</b> Elige la butaca que quieren los dos.'); };
+  const pide = (g: SVGGElement) => {
+    const n = g.dataset.n!; if (g.matches('.ana, .luis, .dos')) return di(`La ${n} ya está vendida. Elige otra.`);
+    if (!turnos) { mal++; g.classList.add('dos'); g.setAttribute('aria-label', `${n}, vendida dos veces`); return di(`<b>Vendida dos veces.</b> Los dos la vieron libre y los dos han pagado.${mal > 1 ? ` Ya van ${mal} peleas.` : ''}`); }
+    const [q, o] = a ? ['Ana', 'Luis'] : ['Luis', 'Ana']; g.classList.add(q.toLowerCase()); g.setAttribute('aria-label', `${n}, de ${q}`); a = !a; const k = S.indexOf(g), L = S.filter((x) => !x.matches('.ana, .luis, .dos')).sort((x, y) => Math.abs(S.indexOf(x) - k) - Math.abs(S.indexOf(y) - k))[0];
+    if (L) { L.classList.add(o.toLowerCase()); L.setAttribute('aria-label', `${L.dataset.n}, de ${o}`); } di(`<b>${q} llegó antes</b> y la butaca se cerró. ${L ? `${o} la vio ocupada y eligió otra.` : `${o} se queda sin sitio.`}`);
+  };
+  S.forEach((g) => { g.addEventListener('click', () => pide(g)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pide(g); } }); });
+  bt.addEventListener('click', () => { turnos = !turnos; bt.setAttribute('aria-pressed', String(turnos)); bt.textContent = turnos ? 'Quitar turnos' : 'Poner turnos'; ini(); }); ini();
+</script>
+<style is:global>
+  .gra { --p-fondo: #f3e3d3; --p-texto: #3a2430; --p-acento: #a2352b; --p-sobre-acento: #fff; --p-suave: #e4cdb8; --b0: #f3e3d3; --b1: #dfe8ea; --b2: #f8edd0; --b3: #e5e8d6; } .gra h1, .gra h2 { font-weight: 400; } .gra .ent h1 { line-height: .88; }
+  .tea .esc { fill: #dcb478; stroke: #3a2430; stroke-width: 1.8; } .tea text { font: 20px var(--texto-p); text-anchor: middle; fill: #3a2430; } .but { cursor: pointer; } .but path { fill: #fffaf0; stroke: #3a2430; stroke-width: 1.3; transition: fill .3s; } .but .mi { fill: none; stroke: none; } .but:hover path:first-child { fill: #f0cfae; } .but:focus-visible { outline: 3px solid var(--p-acento); }
+  .but.ana path:first-child, .but.dos path:first-child { fill: #d2604a; } .but.luis path:first-child { fill: #5f8fa3; } .but.dos .mi { fill: #5f8fa3; stroke: #3a2430; } .gra .lam > svg { height: clamp(220px, 58vh, 700px); } .gra .ju p { flex: 1; min-height: 3.2em; } .gra .ju .acc { flex: none; }
+  .gra .indice svg { width: 17px; } .gra .indice path { fill: #d2604a; stroke: #3a2430; stroke-width: 2.4; } .gra .mrc path { fill: #fffaf0; stroke: currentColor; stroke-width: 1.4; } .gra .mrc .si { fill: #5f8fa3; } .gra .mrc .aq { fill: #d2604a; }
+  @media (max-width: 860px) { .gra .lam > svg { height: auto; } .gra .ju p { flex-basis: 100%; min-height: 4.8em; } .tea text { font-size: 34px; } } @media (prefers-reduced-motion: reduce) { .but path { transition: none; } }
+</style>

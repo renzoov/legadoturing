@@ -1,0 +1,15 @@
+---
+// Quicksort a mano: se elige una carta y las demás se reparten a sus lados.
+---
+<div class="mon"><p><b>Ordénalas como él.</b> <span role="status">Se elige una carta y las demás se reparten: menores a un lado, mayores al otro.</span></p><div class="fil"></div><button type="button" class="acc">Repartir</button></div>
+<script>
+  const INI = [5, 8, 2, 9, 4, 1, 7, 3, 6];
+  document.querySelectorAll<HTMLElement>('.mon').forEach((c) => { const fil = c.querySelector<HTMLElement>('.fil')!, est = c.querySelector('[role=status]')!, bot = c.querySelector('button')!; let a = [...INI], ran: [number, number][] = [[0, 9]], fijo = new Set<number>(), v = 0;
+    const E = INI.map((n) => { const e = document.createElement('i'); e.textContent = String(n); fil.append(e); return e; });
+    const pon = (p = 0) => E.forEach((e, k) => { const n = INI[k]; e.style.left = `${(a.indexOf(n) / 9) * 100}%`; e.className = n === p ? 'pi' : fijo.has(n) ? 'ya' : ''; });
+    bot.addEventListener('click', () => { if (!ran.length) { a = [...INI]; ran = [[0, 9]]; fijo = new Set(); v = 0; pon(); bot.textContent = 'Repartir'; est.textContent = 'Se elige una carta y las demás se reparten: menores a un lado, mayores al otro.'; return; }
+      const [i, j] = ran.shift()!, t = a.slice(i, j), p = t[0], me = t.filter((x) => x < p), ma = t.filter((x) => x > p); a.splice(i, j - i, ...me, p, ...ma); fijo.add(p); v++; const m = i + me.length;
+      for (const [x, y] of [[i, m], [m + 1, j]] as [number, number][]) if (y - x === 1) fijo.add(a[x]); else if (y > x) ran.push([x, y]);
+      pon(p); est.textContent = ran.length ? `El ${p} ya está en su sitio. ${ran.length === 1 ? 'Queda un montón' : `Quedan ${ran.length} montones`} por repartir.` : `Ordenadas en ${v} repartos.`; bot.textContent = ran.length ? 'Repartir' : 'Otra vez'; }); pon(); });
+</script>
+<style is:global>.mon { border-block: 1.5px solid; padding: 18px 0; display: grid; gap: 14px; justify-items: start; } .mon p { min-height: 4.7em; } .fil { position: relative; width: 100%; height: 74px; } .fil i { position: absolute; top: 0; width: calc(100% / 9 - 6px); height: 70px; display: grid; place-items: center; font: 400 26px var(--p-titulo); background: #fffaf0; border: 1.5px solid #4a2a22; transition: left .5s, background .3s; } .fil .ya { background: #cfdcb4; } .fil .pi { background: #b8391f; color: #fff; } @media (prefers-reduced-motion: reduce) { .fil i { transition: none; } }</style>

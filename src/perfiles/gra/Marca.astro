@@ -1,0 +1,5 @@
+---
+// Una fila de butacas que se van ocupando, una por parte.
+const { i, n } = Astro.props as { i: number; n: number };
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 330 56" aria-hidden="true">{Array.from({ length: n }, (_, k) => <path class:list={{ si: k < i, aq: k === i }} transform={`translate(${k * (330 / n) + 2} 4)`} d="M6 24V8Q6 1 13 1H23Q30 1 30 8V24H35V42H1V24Z" />)}</svg></a>

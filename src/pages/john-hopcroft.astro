@@ -1,0 +1,37 @@
+---
+// Un plano de senderos enredado: se arrastran los puntos hasta que ningún camino se cruza.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/hop/Marca.astro'; import Torno from '../perfiles/hop/Torno.astro';
+import fotos from '../perfiles/hop/fotos.json'; import credito from '../perfiles/hop/credito.json'; import retrato from '../assets/hop/retrato.webp';
+const slug = 'john-hopcroft', cortos = ['El camino', 'Stanford', 'El libro', 'El Turing', 'China', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+const pinos = [[60, 210], [205, 70], [235, 340], [420, 165], [425, 365], [655, 250], [690, 60], [812, 260], [30, 60], [610, 392], [170, 250]];
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="John Hopcroft" dir="hop" clase="hop" color="#efe8d5" Marca={Marca} piezas={[{ i: 2, j: 2, C: Torno }]}
+  reparto={['dos', 'dos vuelta', 'dos', 'dos vuelta', 'per', 'dos', 'dos vuelta']}
+  descripcion="John Hopcroft, Premio Turing 1986: enseñó a diseñar métodos rápidos y a demostrar que lo son.">
+  <section class="ent t0a" id="entrada">
+    <div class="lam"><svg class="map" viewBox="0 0 860 430" role="group" aria-label="Ocho puntos unidos por caminos que se cruzan"><rect class="pap" x="2" y="2" width="856" height="426" />{pinos.map(([x, y]) => <path class="pin" d={`M${x} ${y}l13 -22h-7l11 -18h-7l9 -17l9 17h-7l11 18h-7l13 22h-15v9h-7v-9Z`} />)}<g class="cam"></g><g class="pts"></g></svg>
+      <div class="ju"><p role="status"></p><button class="acc" type="button">Desenredarlo</button></div></div>
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="John Hopcroft, de pelo blanco" /><div><p class="an">Premio Turing 1986, junto a Robert Tarjan</p><h1>John<br />Hopcroft</h1></div><p class="lema" set:html={lema} /></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 23V3H12V5H20L23 8.5L20 12H12V23Z" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  const S = 'http://www.w3.org/2000/svg', svg = document.querySelector<SVGSVGElement>('.map')!, gc = svg.querySelector('.cam')!, gp = svg.querySelector('.pts')!, est = document.querySelector('.t0a .ju p')!, bot = document.querySelector('.t0a .acc')!;
+  const BIEN = [[110, 100], [330, 60], [560, 100], [762, 150], [90, 340], [310, 226], [540, 270], [720, 366]], MAL = [[560, 366], [150, 110], [740, 250], [300, 366], [430, 60], [700, 110], [110, 250], [430, 215]], U = [[0, 1], [1, 2], [2, 3], [0, 4], [0, 5], [1, 5], [2, 5], [2, 6], [3, 6], [3, 7], [4, 5], [5, 6], [6, 7], [4, 7]];
+  const P = MAL.map(([x, y]) => ({ x, y })), L = U.map(() => { const l = document.createElementNS(S, 'line'); gc.append(l); return l; }); let hecho = false;
+  const G = P.map((_, k) => { const g = document.createElementNS(S, 'g'); g.innerHTML = '<circle class="to" r="34"/><circle class="pu" r="15"/>'; g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', `Punto ${k + 1}. Muévelo con las flechas.`); gp.append(g); return g; });
+  const lado = (a: any, b: any, c: any) => Math.sign((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)), cruza = ([a, b]: number[], [c, d]: number[]) => new Set([a, b, c, d]).size === 4 && lado(P[a], P[b], P[c]) !== lado(P[a], P[b], P[d]) && lado(P[c], P[d], P[a]) !== lado(P[c], P[d], P[b]);
+  const pinta = () => { const mal = new Set<number>(); let n = 0; U.forEach((u, i) => U.slice(i + 1).forEach((v, j) => { if (cruza(u, v)) { n++; mal.add(i); mal.add(i + 1 + j); } })); U.forEach(([a, b], i) => { L[i].setAttribute('x1', String(P[a].x)); L[i].setAttribute('y1', String(P[a].y)); L[i].setAttribute('x2', String(P[b].x)); L[i].setAttribute('y2', String(P[b].y)); L[i].classList.toggle('mal', mal.has(i)); }); G.forEach((g, k) => g.setAttribute('transform', `translate(${P[k].x} ${P[k].y})`)); svg.dataset.cruces = String(n);
+    est.innerHTML = n ? `Hay <b>${n} ${n === 1 ? 'cruce' : 'cruces'}</b>. Arrastra los puntos hasta que ningún camino se cruce.` : 'Ningún cruce: este plano se puede dibujar limpio. Su método lo sabe sin moverlos.'; hecho = !n; bot.textContent = n ? 'Desenredarlo' : 'Enredarlo'; };
+  const mete = (k: number, x: number, y: number) => { P[k].x = Math.min(836, Math.max(24, x)); P[k].y = Math.min(406, Math.max(24, y)); pinta(); };
+  G.forEach((g, k) => { g.addEventListener('pointerdown', (e) => { g.setPointerCapture(e.pointerId); gsap.killTweensOf(P); g.classList.add('co'); }); g.addEventListener('pointermove', (e) => { if (!g.hasPointerCapture(e.pointerId)) return; const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM()!.inverse()); mete(k, q.x, q.y); }); g.addEventListener('pointerup', () => g.classList.remove('co')); g.addEventListener('keydown', (e) => { const d = ({ ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] } as any)[e.key]; if (d) { e.preventDefault(); mete(k, P[k].x + d[0], P[k].y + d[1]); } }); });
+  bot.addEventListener('click', () => { const D = hecho ? MAL : BIEN; P.forEach((p, k) => gsap.to(p, { x: D[k][0], y: D[k][1], duration: quieto ? 0 : 1.3, delay: quieto ? 0 : k * 0.05, ease: 'power2.inOut', onUpdate: pinta, onComplete: pinta })); }); pinta();
+</script>
+<style is:global>
+  .hop { --p-fondo: #efe8d5; --p-texto: #2c3f34; --p-acento: #a34422; --p-sobre-acento: #fff; --p-suave: #ddd3b8; --b0: #efe8d5; --b1: #dfe9dc; --b2: #f6dfcf; --b3: #dde7ea; --ent: 1.3fr .7fr; } .hop main { font-size: clamp(16.5px, 1.05vw, 20px); } .hop .ent h1 { font-size: clamp(42px, min(4.9vw, 10.5vh), 100px); line-height: 1.05; } .hop h2 { font-size: clamp(32px, 3.9vw, 76px); line-height: 1.12; } .hop .qu { gap: 10px; }
+  .pap { fill: #fffcf2; stroke: #2c3f34; stroke-width: 1.5; } .pin { fill: #bcd0ae; } .cam line { stroke: #4f7a5b; stroke-width: 5; stroke-linecap: round; } .cam .mal { stroke: #d9774a; stroke-dasharray: 12 9; } .pts g { cursor: grab; outline: none; touch-action: none; } .pts .co { cursor: grabbing; } .pts .to { fill: transparent; } .pts .pu { fill: #f2c25b; stroke: #2c3f34; stroke-width: 2.4; } .pts g:hover .pu, .pts .co .pu { fill: #fff; } .pts g:focus-visible .to { stroke: #a34422; stroke-width: 3; }
+  .hop .ju p { flex: 1; } .hop .acc { flex: none; }
+  .hop .indice svg { width: 18px; } .hop .indice path { fill: #f2c25b; stroke: #2c3f34; stroke-width: 1.4; stroke-linejoin: round; }
+  .hop .mrc path { fill: none; stroke: #4f7a5b; stroke-width: 3; stroke-dasharray: 8 6; } .hop .mrc .ar { fill: #a9c29a; stroke: none; } .hop .mrc circle { fill: var(--b); stroke: currentColor; stroke-width: 1.8; } .hop .mrc .si { fill: #4f7a5b; } .hop .mrc .aq { fill: #f2c25b; }
+</style>

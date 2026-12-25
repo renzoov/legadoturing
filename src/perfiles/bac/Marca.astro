@@ -1,0 +1,5 @@
+---
+// Una tarjeta perforada que gana un agujero por parte.
+const { i, n } = Astro.props as { i: number; n: number };
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 330 112" aria-hidden="true"><path class="ta" d="M22 2H328V110H2V22Z" />{Array.from({ length: n }, (_, k) => [0, 1, 2, 3].map((f) => { const ok = f === (k * 5) % 4; return <rect class:list={{ si: ok && k < i, aq: ok && k === i }} x={28 + k * (276 / (n - 1)) - 5} y={20 + f * 22} width="10" height="16" />; }))}</svg></a>

@@ -1,0 +1,47 @@
+---
+// La cena de los filósofos: cinco platos, cinco tenedores y nadie come.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/hoa/Marca.astro'; import Montones from '../perfiles/hoa/Montones.astro';
+import fotos from '../perfiles/hoa/fotos.json'; import credito from '../perfiles/hoa/credito.json'; import retrato from '../assets/hoa/retrato.webp';
+const slug = 'tony-hoare', cortos = ['Ceilán', 'El sofá', 'La apuesta', 'El Turing', 'La cena', 'Su error', 'Oxford', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+const pos = (g: number, r: number) => { const a = (g * Math.PI) / 180; return [430 + Math.cos(a) * 300 * r, 262 + Math.sin(a) * 132 * r]; };
+const S = [0, 1, 2, 3, 4].map((k) => ({ k, g: -90 + 72 * k })), ropa = ['#7d93b8', '#c9a13b', '#8aa06a', '#a56a86', '#d08a5a'];
+const gente = S.map((s) => ({ ...s, p: pos(s.g, s.g > 0 && s.g < 180 ? 1.2 : 1.13), del: s.g > 0 && s.g < 180 }));
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Tony Hoare" dir="hoa" clase="hoa" color="#f7e3d6" Marca={Marca} piezas={[{ i: 1, j: 2, C: Montones }]}
+  reparto={['per', 'dos', 'dos vuelta', 'dos', 'dos vuelta', 'dos', 'per', 'dos', 'dos vuelta']}
+  descripcion="Tony Hoare, Premio Turing 1980: definió los lenguajes de programación con exactitud matemática e inventó Quicksort.">
+  <section class="ent h0a" id="entrada">
+    <div class="lam"><svg viewBox="0 -14 860 480" role="img" aria-label="Cinco filósofos alrededor de una mesa, con cinco platos de espaguetis y cinco tenedores">
+      {gente.filter((q) => !q.del).map(({ k, p }) => <g class="fil5" data-f={k} transform={`translate(${p[0]} ${p[1] - 62})`}><path style={`fill:${ropa[k]}`} d="M-60 104Q-58 10 0 8Q58 10 60 104Z" /><circle class="pl" cy="-18" r="29" /><path class="ba" d="M-27 -12Q-24 34 0 38Q24 34 27 -12Q14 2 0 -4Q-14 2 -27 -12Z" /><path class="oj" d="M-14 -22H-6M6 -22H14" /></g>)}
+      <path class="can" d="M84 262V284A346 162 0 0 0 776 284V262Z" /><ellipse class="mes" cx="430" cy="262" rx="346" ry="162" />
+      {S.map(({ k, g }) => { const [x, y] = pos(g, 0.72); return <g transform={`translate(${x} ${y})`}><ellipse class="pla" rx="62" ry="29" /><ellipse class="bor" rx="46" ry="20" /><g class="esp" data-f={k}><path d="M-36 2Q-30 -16 -8 -13Q10 -24 26 -11Q42 -4 32 7Q16 17 -4 13Q-30 17 -36 2Z" /><path class="hi" d="M-28 1Q-14 -13 2 -3T28 0M-20 8Q-4 -4 10 6T26 4M-14 -8Q4 -16 18 -7" /></g></g>; })}
+      {S.map(({ k, g }) => { const [x, y] = pos(g + 36, 0.72); return <g class="ten" data-t={k} transform={`translate(${x} ${y})`}><g class="gi"><path d="M0 31V-6M-8 -28V-15Q-8 -6 0 -6Q8 -6 8 -15V-28M0 -28V-6" /></g></g>; })}
+      {gente.filter((q) => q.del).map(({ k, p }) => <g class="fil5" data-f={k} transform={`translate(${p[0]} ${p[1] - 14})`}><path style={`fill:${ropa[k]}`} d="M-66 92Q-64 22 0 18Q64 22 66 92Z" /><circle class="ba" cy="-8" r="31" /></g>)}</svg>
+      <div class="ju"><p role="status"></p><button class="acc" type="button">Que coman</button></div></div>
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Tony Hoare, con gafas y barba blanca" /><div><p class="an">Premio Turing 1980</p><h1>Tony<br />Hoare</h1></div><p class="lema" set:html={lema} /></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23V12M7 1V7Q7 12 12 12Q17 12 17 7V1M12 1V12" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  const pos = (g: number, r: number) => { const a = (g * Math.PI) / 180; return { x: 430 + Math.cos(a) * 300 * r, y: 262 + Math.sin(a) * 132 * r }; };
+  const T = [0, 1, 2, 3, 4].map((k) => document.querySelector<SVGGElement>(`.ten[data-t="${k}"]`)!), P = [0, 1, 2, 3, 4].map((k) => document.querySelector<SVGGElement>(`.esp[data-f="${k}"]`)!), est = document.querySelector('.h0a .ju p')!, bot = document.querySelector<HTMLButtonElement>('.h0a .acc')!;
+  const d = quieto ? 0 : 0.5, casa = (k: number) => pos(-54 + 72 * k, 0.72); let fase = 0;
+  // El tenedor k está a la izquierda del filósofo k y a la derecha del k+1
+const lado = [1, 1, -1, -1, 1], junto = (k: number, m: number) => { const p = pos(-90 + 72 * k, 0.72); return { x: p.x + 78 * m, y: p.y }; }, izq = (k: number) => junto(k, lado[k]), der = (k: number) => junto(k, -lado[k]);
+  const di = (t: string, b: string) => { est.textContent = t; bot.textContent = b; };
+  di('Para comer hacen falta dos tenedores. Hay cinco filósofos y cinco tenedores.', 'Que coman');
+  bot.addEventListener('click', () => { fase = (fase + 1) % 3; bot.disabled = true; const l = gsap.timeline({ onComplete: () => { bot.disabled = false; } });
+    if (fase === 1) { T.forEach((t, k) => l.to(t, { ...izq(k), duration: d }, k * 0.08)); di('Cada uno coge el de su izquierda y espera el otro. Nadie lo suelta. Nadie come.', 'Cambiar una regla'); }
+    else if (fase === 2) { di('Uno empieza por el de la derecha. Con eso basta: van comiendo todos.', 'Servir otra vez'); l.to(T[4], { ...casa(4), duration: d });
+      [0, 1, 2, 3, 4].forEach((k) => { const r = (k + 4) % 5; l.to(T[k], { ...izq(k), duration: d }).to(T[r], { ...der(k), duration: d }, '<').to(P[k], { scale: 0.12, transformOrigin: '50% 50%', duration: d * 1.4 }).to(T[r], { ...casa(r), duration: d * 0.7 }).to(T[k], { ...casa(k), duration: d * 0.7 }, '<'); }); }
+    else { P.forEach((p) => l.to(p, { scale: 1, duration: d }, 0)); di('Para comer hacen falta dos tenedores. Hay cinco filósofos y cinco tenedores.', 'Que coman'); } });
+</script>
+<style is:global>
+  .hoa { --p-fondo: #f7e3d6; --p-texto: #4a2a22; --p-acento: #a8321a; --p-sobre-acento: #fff; --p-suave: #ebcdbb; --b0: #f7e3d6; --b1: #f8efd9; --b2: #e6e9d6; --b3: #f3d8c9; --ent: 1.3fr .7fr; } .hoa main { font-size: clamp(17px, 1.1vw, 21px); line-height: 1.5; } .hoa .ent h1 { font-size: clamp(46px, min(5.4vw, 11.5vh), 112px); line-height: 1; } .hoa .qu { gap: 8px; } .hoa .qu img { height: clamp(140px, 25vh, 320px); } .hoa h2 { font-size: clamp(34px, 4.2vw, 82px); line-height: 1.08; }
+  .h0a svg * { stroke-linejoin: round; stroke-linecap: round; } .fil5 path, .fil5 circle { stroke: #4a2a22; stroke-width: 2; } .fil5 .pl { fill: #f3cfae; } .fil5 .ba { fill: #fffaf0; } .fil5 .oj { stroke-width: 3; }
+  .mes { fill: #fffaf0; stroke: #4a2a22; stroke-width: 2; } .can { fill: #e2c3a6; stroke: #4a2a22; stroke-width: 2; } .pla { fill: #fff; stroke: #4a2a22; stroke-width: 1.8; } .bor { fill: none; stroke: #a8321a; stroke-width: 1.2; } .esp path { fill: #f0c65a; stroke: #4a2a22; stroke-width: 1.6; } .esp .hi { fill: none; stroke: #a8741e; } .ten path { fill: none; stroke: #4a2a22; stroke-width: 3.4; }
+  .hoa .ju p { flex: 1; } .hoa .acc { flex: none; } .hoa .acc:disabled { opacity: .55; cursor: default; }
+  .hoa .indice svg { width: 17px; } .hoa .indice path { fill: none; stroke: #a8321a; stroke-width: 2; stroke-linecap: round; }
+  .hoa .mrc ellipse { fill: #fffaf0; stroke: currentColor; stroke-width: 1.4; } .hoa .mrc .ms { fill: none; } .hoa .mrc .fi { fill: #f0c65a; } .hoa .mrc .aq ellipse { stroke-width: 2.6; } .hoa .mrc .aq .fi { fill: #b8391f; }
+</style>

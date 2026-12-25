@@ -1,0 +1,33 @@
+---
+// Demostrar sin contar: la carta tapada es roja, y se prueba enseñando las 26 negras.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/gol/Marca.astro'; import Carta from '../perfiles/gol/Carta.astro'; import Perro from '../perfiles/gol/Perro.astro';
+import fotos from '../perfiles/gol/fotos.json'; import credito from '../perfiles/gol/credito.json'; import retrato from '../assets/gol/retrato.webp';
+const slug = 'shafi-goldwasser', cortos = ['La playa', 'El coche azul', 'El perro', 'El Turing', 'Sin contar', 'Dos países', 'Las ballenas', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+const V = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Shafi Goldwasser" dir="gol" clase="gol" color="#e6edf2" Marca={Marca} piezas={[{ i: 2, j: 1, C: Perro }]}
+  reparto={['dos', 'per', 'dos vuelta', 'dos', 'dos vuelta', 'ancha', 'ancha', 'dos', 'dos vuelta']}
+  descripcion="Shafi Goldwasser, Premio Turing 2012: convirtió la criptografía en una ciencia e inventó cómo demostrar que sabes algo sin contarlo.">
+  <section class="ent g0" id="entrada">
+    <div class="lam"><svg viewBox="0 0 800 430" role="img" aria-label="Una carta boca abajo y, al lado, las cartas negras de una baraja">
+      <rect class="tap" x="6" y="6" width="788" height="418" rx="22" /><rect class="tap2" x="18" y="18" width="764" height="394" rx="14" />
+      <g class="neg">{[2, 3].map((p) => V.map((v, i) => <g class="una"><Carta v={v} p={p} x={262 + i * 38} y={p === 2 ? 118 : 296} /></g>))}</g>
+      <g class="maz">{[0, 1, 2, 3].map((k) => <Carta dorso x={476 + k * 5} y={214 - k * 5} g={0} />)}</g>
+      <g class="mia"><Carta dorso x={122} y={196} g={-7} /></g><g class="inc"><text x="122" y="204">?</text></g><text class="rot" x="122" y="330">Mi carta</text></svg>
+      <div class="ju"><p role="status">He guardado una carta roja. ¿Te lo creerías sin verla?</p><button class="acc" type="button">Demuéstralo</button></div></div>
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Shafi Goldwasser, de melena oscura, con flores detrás" /><div><p class="an">Premio Turing 2012, junto a Silvio Micali</p><h1>Shafi Goldwasser</h1></div><p class="lema" set:html={lema} /></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 20 26" aria-hidden="true"><rect x="2" y="2" width="16" height="22" rx="2.5" /><path d="M10 18C3 12 7 7 10 11C13 7 17 12 10 18Z" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  const U = [...document.querySelectorAll('.una')], b = document.querySelector<HTMLButtonElement>('.ju button')!, s = document.querySelector('.ju p')!; let ya = false; gsap.set(U, { opacity: 0, x: -140 });
+  b.addEventListener('click', () => { if (ya) { ya = false; gsap.set(U, { opacity: 0, x: -140 }); gsap.set('.maz', { opacity: 1 }); s.textContent = 'He guardado una carta roja. ¿Te lo creerías sin verla?'; b.textContent = 'Demuéstralo'; return; } b.disabled = true; gsap.to('.maz', { opacity: 0, duration: quieto ? 0 : 0.4 }); s.textContent = 'Pongo sobre la mesa las cartas negras que quedan en la baraja. Cuéntalas.'; gsap.to(U, { opacity: 1, x: 0, duration: quieto ? 0 : 0.35, stagger: quieto ? 0 : 0.07, onComplete: () => { b.disabled = false; ya = true; b.textContent = 'Otra vez'; s.textContent = 'Están las 26 negras, así que la mía es roja. Y sigues sin saber cuál.'; } }); });
+</script>
+<style is:global>
+  .gol { --p-fondo: #e6edf2; --p-texto: #1d2b45; --p-acento: #a92536; --p-sobre-acento: #fff; --p-suave: #cfdbe6; --b0: #e6edf2; --b1: #f6e9dc; --b2: #dfe8dd; --b3: #f2dcdc; --ent: 1.24fr .76fr; } .gol main { font-size: clamp(16.5px, 1.02vw, 20px); line-height: 1.62; } .gol .ent h1 { font-size: clamp(46px, min(5vw, 11vh), 112px); line-height: .96; }
+  .tap { fill: #31595a; } .tap2 { fill: none; stroke: #86a7a0; stroke-width: 1.5; } .car rect { fill: #fffdf6; stroke: #1d2b45; stroke-width: 1.4; } .car .dor { fill: #a92536; stroke: none; } .car .rom { stroke: #f3d9cf; stroke-width: 1.4; fill: none; } .roja path, .roja text { fill: #a92536; } .roja .rom { fill: none; } .negra path, .negra text { fill: #1d2b45; } .car text { font: 25px var(--p-titulo); text-anchor: middle; } .inc text { font: 62px var(--p-titulo); fill: #fffdf6; text-anchor: middle; paint-order: stroke; stroke: #a92536; stroke-width: 10px; } .rot { font: italic 23px var(--texto-p); fill: #f4eee0; text-anchor: middle; }
+  .gol .indice svg { width: 17px; } .gol .indice rect { fill: #fffdf6; stroke: #1d2b45; stroke-width: 1.5; } .gol .indice path { fill: #a92536; } .gol .ju p { flex: 1; } .gol .ju button { flex: none; }
+  .gol .mrc rect { fill: #fffdf6; stroke: #1d2b45; stroke-width: 1.4; } .gol .mrc .si rect { fill: #dcd9d0; } .gol .mrc text { font: 23px var(--p-titulo); fill: #1d2b45; } .gol .mrc .ro { fill: #a92536; } .gol .mrc .aq rect { stroke: #a92536; stroke-width: 3; }
+  @media (max-width: 860px) { .gol .ent .lam { order: 2; } .gol .ent .indice { order: 3; } .rot { font-size: 29px; } .gol .ju { min-height: 120px; align-content: start; } }
+</style>

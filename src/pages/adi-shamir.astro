@@ -1,0 +1,43 @@
+---
+// Repartir un secreto: por un punto pasan muchas rectas; por dos, solo una, y señala el secreto en la regla.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/sha/Marca.astro'; import Armario from '../perfiles/sha/Armario.astro'; import Bombillas from '../perfiles/sha/Bombillas.astro';
+import fotos from '../perfiles/sha/fotos.json'; import credito from '../perfiles/sha/credito.json'; import retrato from '../assets/sha/retrato.webp';
+const slug = 'adi-shamir', cortos = ['El campamento', 'El despacho', 'El Turing', 'El armario', 'Romper', 'Prohibido', 'Escuchar', 'El visado', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+const P = [[250, 'Ana'], [410, 'Leo'], [570, 'Eva'], [730, 'Hugo']] as const, y = (x: number) => 330 - (x - 70) * 0.34;
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Adi Shamir" dir="sha" clase="sha" color="#e4e9e1" Marca={Marca} piezas={[{ i: 3, j: 3, C: Armario }, { i: 6, j: 2, C: Bombillas }]}
+  reparto={['dos', 'per', 'dos vuelta', 'dos', 'per', 'ancha', 'per', 'ancha', 'dos vuelta', 'dos']}
+  descripcion="Adi Shamir, Premio Turing 2002: la S de RSA, inventó cómo repartir un secreto y rompió muchos códigos de otros.">
+  <section class="ent s0" id="entrada">
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Adi Shamir, calvo, con barba blanca corta, gafas y traje" /><div><p class="an">Premio Turing 2002, junto a Ron Rivest y Leonard Adleman</p><h1>Adi Shamir</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="lam"><svg viewBox="0 0 820 440" role="group" aria-label="Una regla y cuatro personas, cada una con un punto">
+      <defs><clipPath id="hoja"><rect x="70" y="14" width="736" height="412" /></clipPath></defs>
+      <rect class="pap" x="70" y="14" width="736" height="412" /><path class="cua" d={Array.from({ length: 17 }, (_, i) => `M${70 + i * 46} 14V426`).join('') + Array.from({ length: 9 }, (_, i) => `M70 ${14 + i * 51.5}H806`).join('')} />
+      <g class="regla"><rect x="14" y="14" width="56" height="412" />{Array.from({ length: 41 }, (_, i) => <path d={`M70 ${420 - i * 10}h${i % 5 ? -9 : -18}`} />)}{[0, 10, 20, 30, 40].map((v) => <text x="46" y={426 - v * 10 + (v === 40 ? 8 : 0)}>{v}</text>)}</g>
+      <g clip-path="url(#hoja)" class="abanico"></g><path class="recta" pathLength="1" d={`M806 ${y(806)}L70 330`} />
+      <g class="sec"><circle cx="70" cy="330" r="13" /><text x="98" y="410">El secreto es el 9</text></g>
+      {P.map(([x, n]) => <g class="pun" role="button" tabindex="0" aria-pressed="false" aria-label={`Punto de ${n}`} data-x={x} data-y={y(x)}><circle class="toc" cx={x} cy={y(x)} r="40" /><circle class="pt" cx={x} cy={y(x)} r="11" /><path class="hilo" d={`M${x} ${y(x) + 12}v36`} /><rect x={x - 42} y={y(x) + 48} width="84" height="42" rx="3" /><text x={x} y={y(x) + 77}>{n}</text></g>)}
+    </svg><div class="ju"><p role="status">Cada persona guarda un punto. Toca dos para encontrar el secreto.</p><button class="acc" type="button" hidden>Otra vez</button></div></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 23L23 3" /><circle cx="13" cy="13" r="5" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  const G = [...document.querySelectorAll<SVGGElement>('.pun')], ab = document.querySelector('.abanico')!, est = document.querySelector('.ju p')!, bot = document.querySelector<HTMLButtonElement>('.ju button')!, dur = quieto ? 0 : 0.9; let v: SVGGElement[] = [];
+  const cero = () => { v = []; ab.innerHTML = ''; G.forEach((g) => g.setAttribute('aria-pressed', 'false')); gsap.set('.recta', { strokeDashoffset: 1 }); gsap.set('.sec', { opacity: 0 }); bot.hidden = true; est.textContent = 'Cada persona guarda un punto. Toca dos para encontrar el secreto.'; }; cero();
+  const toca = (g: SVGGElement) => { if (v.length === 2) cero(); if (v.includes(g)) return; v.push(g); g.setAttribute('aria-pressed', 'true'); const n = g.querySelector('text')!.textContent, x = +g.dataset.x!, y = +g.dataset.y!;
+    if (v.length === 1) { gsap.killTweensOf(ab); gsap.set(ab, { opacity: 1 }); ab.innerHTML = Array.from({ length: 15 }, (_, i) => { const a = (i * 12 + 6) * Math.PI / 180, c = Math.cos(a) * 1100, s = Math.sin(a) * 1100; return `<path d="M${x - c} ${y - s}L${x + c} ${y + s}"/>`; }).join(''); gsap.from(ab.children, { opacity: 0, stagger: 0.03, duration: quieto ? 0 : 0.2 }); est.textContent = `Por el punto de ${n} pasan infinitas rectas. Con uno solo no sabes nada.`; return; }
+    gsap.to(ab, { opacity: 0, duration: quieto ? 0 : 0.3 }); gsap.to('.recta', { strokeDashoffset: 0, duration: dur }); gsap.to('.sec', { opacity: 1, delay: dur, duration: 0.2 }); est.textContent = `Por los puntos de ${v[0].querySelector('text')!.textContent} y ${n} pasa una sola recta, y señala el secreto en la regla.`; bot.hidden = false; };
+  G.forEach((g) => { g.addEventListener('click', () => toca(g)); g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toca(g); } }); }); bot.addEventListener('click', cero);
+  const io = new IntersectionObserver((e) => e.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('llega'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -20% 0px' }); document.querySelectorAll('.mrc').forEach((x) => io.observe(x));
+</script>
+<style is:global>
+  .sha { --p-fondo: #e4e9e1; --p-texto: #21352f; --p-acento: #a03a20; --p-sobre-acento: #fff; --p-suave: #ccd6cb; --b0: #e4e9e1; --b1: #f1ead9; --b2: #d3dfe2; --b3: #efdccb; }
+  .s0 h1 { letter-spacing: -.03em; }
+  .pap { fill: #fbfaf4; stroke: #21352f; stroke-width: 1.5; } .cua { stroke: #b9cbc6; fill: none; } .regla rect { fill: #e2c58b; stroke: #21352f; stroke-width: 1.5; } .regla path { stroke: #21352f; } .regla text { font: 17px var(--texto-p); text-anchor: end; fill: #21352f; }
+  .abanico path { stroke: #7c958e; stroke-width: 1.6; stroke-dasharray: 7 6; } .recta { stroke: #a03a20; stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1; } .sec circle { fill: none; stroke: #a03a20; stroke-width: 4; } .sec text { font: 34px var(--p-titulo); fill: #a03a20; } .sec { opacity: 0; }
+  .pun { cursor: pointer; } .pun:focus { outline: none; } .toc { fill: transparent; } .pun:focus-visible .toc { stroke: #a03a20; stroke-width: 3; } .pt { fill: #fbfaf4; stroke: #21352f; stroke-width: 3; } .hilo { stroke: #21352f; stroke-width: 1.5; } .pun rect { fill: #cfdcd6; stroke: #21352f; stroke-width: 1.5; } .pun text { font: 25px var(--p-titulo); text-anchor: middle; fill: #21352f; } .pun:hover rect { fill: #f0cdb2; } .pun[aria-pressed=true] .pt { fill: #a03a20; } .pun[aria-pressed=true] rect { fill: #a03a20; } .pun[aria-pressed=true] text { fill: #fff; }
+  .sha .indice svg { width: 24px; } .sha .indice path { stroke: #21352f; stroke-width: 1.5; } .sha .indice circle { fill: #a03a20; }
+  .mrc path { stroke: currentColor; stroke-width: 2; } .mrc .falta { stroke-dasharray: 3 7; } .mrc .hecha { stroke: var(--p-acento); stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s .3s; } .mrc.llega .hecha { stroke-dashoffset: 0; } .mrc circle { fill: var(--b); stroke: currentColor; stroke-width: 2; } .mrc .si { fill: var(--p-acento); stroke: var(--p-acento); }
+  @media (max-width: 860px) { .pun text { font-size: 30px; } } @media (prefers-reduced-motion: reduce) { .mrc .hecha { transition: none; } }
+</style>

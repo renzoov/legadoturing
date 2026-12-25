@@ -1,0 +1,122 @@
+[
+ {
+  "parte": 0,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "roma",
+  "alt": "Tejados y cúpulas de Roma",
+  "pie": "Roma, donde aprendió a hablar.",
+  "autor": "Nicholas Hartmann",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rome_skyline_panorama.jpg"
+ },
+ {
+  "parte": 1,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "berkeley",
+  "alt": "Una torre alta de piedra",
+  "pie": "La torre de Berkeley.",
+  "autor": "Ryan Schwark",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Campanile_Hi-Res_-_reduced_file_size.jpg"
+ },
+ {
+  "parte": 1,
+  "orden": 1,
+  "tras": 2,
+  "archivo": "cintas",
+  "alt": "Una bobina de cinta magnética",
+  "pie": "Una cinta de ordenador.",
+  "autor": "Autor desconocido",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Largetape.jpg"
+ },
+ {
+  "parte": 2,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "cine",
+  "alt": "Una sala de cine vacía, con filas de butacas",
+  "pie": "Cada butaca, para una sola persona.",
+  "autor": "Jorge Simonet",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sala_de_cine.jpg"
+ },
+ {
+  "parte": 3,
+  "orden": 0,
+  "tras": 0,
+  "archivo": "codd",
+  "alt": "Una máquina de escribir antigua",
+  "pie": "Ponerlo todo por escrito: su costumbre de siempre.",
+  "autor": "Martin Howard",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Underwood_1_typewriter,_1896.jpg"
+ },
+ {
+  "parte": 4,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "galaxia",
+  "alt": "Una galaxia pequeña sobre un cielo negro",
+  "pie": "Una galaxia del mapa que ayudó a publicar.",
+  "autor": "Sloan Digital Sky Survey",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:NGC5681_-_SDSS_DR14.jpg"
+ },
+ {
+  "parte": 5,
+  "orden": 0,
+  "tras": 0,
+  "archivo": "velero",
+  "alt": "Un hombre con sombrero al timón de un velero, ante un puente rojo",
+  "pie": "Jim en el Tenacious, en 2006.",
+  "autor": "Tony Hey",
+  "licencia": "CC BY-SA 3.0 us",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/us/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Jim_Gray_on_Tenacious_2006.jpg"
+ },
+ {
+  "parte": 5,
+  "orden": 1,
+  "tras": 1,
+  "archivo": "farallon",
+  "alt": "Unas islas rocosas entre olas, desde el aire",
+  "pie": "Las islas Farallón.",
+  "autor": "Jan Roletto",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:SE_Farallon_Island.jpg"
+ },
+ {
+  "parte": 6,
+  "orden": 0,
+  "tras": 0,
+  "archivo": "cajero",
+  "alt": "Un cajero automático",
+  "pie": "Un cajero automático.",
+  "autor": "Rfc1394",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:ATM_750x1300.jpg"
+ },
+ {
+  "parte": 7,
+  "orden": 0,
+  "tras": 0,
+  "archivo": "thompson",
+  "alt": "Un hombre de barba blanca con camiseta negra",
+  "pie": "Ken Thompson.",
+  "autor": "A.C.Diller",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg"
+ }
+]

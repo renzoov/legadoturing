@@ -1,0 +1,5 @@
+---
+// Una rama que da un fruto por parte.
+const { i, n } = Astro.props as { i: number; n: number }; const x = (k: number) => 24 + k * (380 / (n - 1)), y = (k: number) => 58 - Math.sin((k / (n - 1)) * Math.PI) * 26;
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 430 100" aria-hidden="true"><path d={`M0 66${Array.from({ length: n }, (_, k) => `L${x(k)} ${y(k)}`).join('')}L430 60`} />{Array.from({ length: n }, (_, k) => <g transform={`translate(${x(k)} ${y(k)})`} class:list={{ si: k < i, aq: k === i }}><path d="M0 0V12" /><path class="ho" d="M0 0Q10 -22 28 -18Q20 0 0 0Z" /><circle cy="24" r="12" /></g>)}</svg></a>

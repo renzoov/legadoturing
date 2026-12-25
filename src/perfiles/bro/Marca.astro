@@ -1,0 +1,5 @@
+---
+// Un corro que crece: una persona más por parte, y un hilo con cada una.
+const { i, n } = Astro.props as { i: number; n: number }; const m = i + 2, P = Array.from({ length: m }, (_, k) => { const a = (k / m) * 2 * Math.PI - Math.PI / 2; return [80 + Math.cos(a) * 58, 74 + Math.sin(a) * 58]; });
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 160 148" aria-hidden="true">{P.flatMap(([a, b], k) => P.slice(k + 1).map(([c, d]) => <path d={`M${a} ${b}L${c} ${d}`} />))}{P.map(([x, y], k) => <circle class:list={{ aq: k === m - 1 }} cx={x} cy={y} r="10" />)}</svg></a>

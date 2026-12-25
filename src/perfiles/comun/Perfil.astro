@@ -1,0 +1,34 @@
+---
+// Esqueleto de un perfil: texto, fotos, fuentes y créditos. Cada persona pone su entrada (slot), sus colores, sus letras, la marca de cada título y sus piezas.
+import { Font } from 'astro:assets'; import Base from '../../layouts/Base.astro'; import Marco from '../../components/Marco.astro'; import FotoK from './Foto.astro'; import { por } from '../../data/ganadores'; import { leer, type Foto } from './leer'; import './perfil.css';
+interface Props {
+  slug: string; nombre: string; descripcion: string; color: string; dir: string; clase: string; cortos: string[]; fotos: Foto[];
+  /** cómo se reparte cada parte: dos, dos vuelta, per (columnas) o ancha (foto a todo lo ancho) */
+  reparto: string[];
+  retrato: ImageMetadata; credito: { autor: string; licencia: string; urlLicencia: string; url: string };
+  Marca?: any; piezas?: { i: number; j: number; C: any }[];
+}
+const { slug, nombre, descripcion, color, dir, clase, cortos, fotos, reparto, retrato, credito, Marca, piezas = [] } = Astro.props;
+const { secciones, fuentes } = leer(slug, cortos);
+const de = (i: number) => fotos.filter((f) => f.parte === i).sort((a, b) => a.orden - b.orden);
+const perdida = fotos.find((f) => f.parte >= secciones.length || f.tras >= secciones[f.parte].bloques.length);
+if (perdida) throw new Error(`${slug}: la foto ${perdida.archivo} no cabe en su parte`);
+const sin = secciones.findIndex((_, i) => !de(i).some((f) => f.orden === 0));
+if (sin >= 0) throw new Error(`${slug}: la parte ${sin} no tiene foto principal`);
+---
+<Base titulo={nombre} descripcion={descripcion} imagen={`/og/${slug}.jpg`} color={color}>
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable={`--letra-${dir}-titulo` as any} preload /><Font cssVariable={`--letra-${dir}-texto` as any} preload={[{ weight: 400, style: 'normal' }] as any} /></Fragment>
+  <div class={`perfil ${clase}`} style={`--p-titulo:var(--letra-${dir}-titulo),serif;--texto-p:var(--letra-${dir}-texto),serif`}><Marco g={por(nombre)}>
+    <slot />
+    {secciones.map((s, i) => { const fs = de(i), una = fs[0], cuerpo = s.bloques.map((b, j) => ({ b, P: piezas.filter((p) => p.i === i && p.j === j), F: fs.filter((f) => f.tras === j && f.orden) })); return (
+      <section id={s.id} class={`parte ${reparto[i]} b${i % 4}`}>
+        <header><h2>{s.titulo}</h2>{Marca && <Marca i={i} n={secciones.length} />}</header>
+        <div class="fo"><FotoK f={una} dir={dir} /></div>
+        <div class="t">{cuerpo.map(({ b, P, F }) => <Fragment><div class="b" set:html={b} />{P.map(({ C }) => <div class="pieza"><C /></div>)}{F.map((f) => <FotoK f={f} dir={dir} />)}</Fragment>)}</div>
+      </section>); })}
+    <div slot="fuentes" class="refs">
+      <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+      <details><summary>Fotos: autores y licencias</summary><ul><li><a href={credito.url} target="_blank" rel="noopener">Retrato de la entrada</a>: {credito.autor}, {credito.urlLicencia ? <a href={credito.urlLicencia} target="_blank" rel="noopener">{credito.licencia}</a> : credito.licencia.toLowerCase()}.</li>{fotos.map((f) => <li><a href={f.url} target="_blank" rel="noopener">{f.pie.split('. ')[0].replace(/\.$/, '')}</a>: {f.autor}, {f.urlLicencia ? <a href={f.urlLicencia} target="_blank" rel="noopener">{f.licencia}</a> : f.licencia.toLowerCase()}.</li>)}</ul></details>
+    </div>
+  </Marco></div>
+</Base>

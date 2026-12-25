@@ -1,0 +1,40 @@
+---
+// El taller del garaje: cinco interruptores, seis reglas y una bombilla que solo se enciende si se cumplen todas.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/coo/Marca.astro'; import Suma from '../perfiles/coo/Suma.astro';
+import fotos from '../perfiles/coo/fotos.json'; import credito from '../perfiles/coo/credito.json'; import retrato from '../assets/coo/retrato.webp';
+const slug = 'stephen-cook', cortos = ['El garaje', 'El velero', 'Toronto', 'El Turing', 'El millón', 'Los jueves', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+const REG = ['C encendido o D apagado', 'A o B encendido', 'A apagado o D encendido', 'C, D o E apagado', 'A encendido o B apagado', 'B o D apagado, o E encendido'];
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Stephen Cook" dir="coo" clase="coo" color="#e4e8f0" Marca={Marca} piezas={[{ i: 3, j: 1, C: Suma }]}
+  reparto={['per', 'dos', 'dos vuelta', 'dos', 'dos vuelta', 'per', 'dos', 'dos vuelta']}
+  descripcion="Stephen Cook, Premio Turing 1982: planteó la pregunta más famosa de la informática, si P es igual a NP.">
+  <section class="ent o0a" id="entrada">
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Stephen Cook, con gafas" /><div><p class="an">Premio Turing 1982</p><h1>Stephen<br />Cook</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="lam"><div class="tab"><ul class="reg">{REG.map((r) => <li><i></i>{r}</li>)}</ul>
+      <svg class="bom" viewBox="0 0 160 220" role="img" aria-label="Una bombilla"><g class="ray"><path d="M80 4V-18M20 24L4 8M140 24L156 8M0 84H-20M160 84H180" /></g><path class="cr" d="M80 14C38 14 14 46 14 82C14 118 46 128 50 160H110C114 128 146 118 146 82C146 46 122 14 80 14Z" /><path class="fi" d="M62 158L54 92L68 104L80 90L92 104L106 92L98 158" /><path class="ro" d="M50 162H110V178H50ZM54 178H106V192H54ZM62 192H98L90 208H70Z" /></svg>
+      <div class="pal">{[...'ABCDE'].map((l) => <button type="button" role="switch" aria-checked="false" aria-label={`Interruptor ${l}`}><b>{l}</b><i></i></button>)}</div></div>
+      <div class="ju"><p role="status"></p><button class="acc" type="button">Que pruebe la máquina</button></div></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M9 1C4 1 1 5 1 9C1 13 5 14 5 18H13C13 14 17 13 17 9C17 5 14 1 9 1ZM6 21H12" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  import { quieto } from '../lib/movimiento';
+  // [interruptor, encendido]; solo A, C y D encendidos las cumple todas (comprobadas las 32)
+  const C: [number, boolean][][] = [[[2, true], [3, false]], [[0, true], [1, true]], [[0, false], [3, true]], [[2, false], [3, false], [4, false]], [[0, true], [1, false]], [[1, false], [3, false], [4, true]]];
+  const B = [...document.querySelectorAll<HTMLButtonElement>('.pal button')], L = [...document.querySelectorAll('.reg li')], bom = document.querySelector('.bom')!, est = document.querySelector('.o0a .ju p')!, bot = document.querySelector<HTMLButtonElement>('.o0a .acc')!; let v = [false, true, false, true, true], corre = 0;
+  const pinta = () => { let n = 0; B.forEach((b, k) => b.setAttribute('aria-checked', String(v[k]))); C.forEach((c, k) => { const ok = c.some(([i, e]) => v[i] === e); L[k].classList.toggle('ok', ok); if (ok) n++; }); bom.classList.toggle('luz', n === 6); return n; };
+  const di = (n: number) => { est.textContent = n === 6 ? 'Se cumplen las seis reglas. Comprobarlo es fácil: basta con mirar.' : `Se cumplen ${n} de 6 reglas. Mueve los interruptores hasta que se encienda la bombilla.`; };
+  B.forEach((b, k) => b.addEventListener('click', () => { corre++; bot.disabled = false; v[k] = !v[k]; di(pinta()); }));
+  bot.addEventListener('click', () => { const yo = ++corre; let m = 0; bot.disabled = true; const paso = () => { if (yo !== corre) return; v = [0, 1, 2, 3, 4].map((k) => !!((m >> k) & 1)); const n = pinta(); m++; if (n === 6) { est.textContent = `Ha probado ${m} de las 32 combinaciones. Con 300 interruptores habría más que átomos en el universo.`; bot.disabled = false; return; } est.textContent = `Probando la ${m} de 32…`; setTimeout(paso, quieto ? 0 : 150); }; paso(); });
+  di(pinta());
+</script>
+<style is:global>
+  .coo { --p-fondo: #e4e8f0; --p-texto: #24304a; --p-acento: #a3451c; --p-sobre-acento: #fff; --p-suave: #cdd5e3; --b0: #e4e8f0; --b1: #f8efcf; --b2: #dcebe6; --b3: #f3dfd5; } .coo main { line-height: 1.55; } .coo main { font-size: clamp(16px, 1.05vw, 20px); } .coo .qu { gap: 8px; } .coo .ent h1 { font-size: clamp(46px, min(5.4vw, 11.5vh), 112px); line-height: 1; } .coo h2 { font-size: clamp(34px, 4.4vw, 86px); line-height: 1.06; }
+  .tab { background: #fffdf4; border: 1.5px solid #24304a; padding: 18px 22px; display: grid; grid-template-columns: 1fr clamp(110px, 25vh, 230px); gap: 14px 24px; align-items: center; } .reg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; } .reg li { display: flex; align-items: center; gap: 10px; min-height: clamp(50px, 10vh, 92px); border: 1.5px solid #a9b4c9; padding: 4px 12px; line-height: 1.25; } .reg i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #24304a; background: #fff; } .reg .ok { border-color: #24304a; background: #fdf2c4; } .reg .ok i { background: #f4b62a; box-shadow: 0 0 0 4px #f4b62a55; }
+  .bom { width: 100%; height: clamp(150px, 31vh, 300px); overflow: visible; } .bom path { stroke: #24304a; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; fill: none; } .bom .cr { fill: #f2f4f8; transition: fill .3s; } .bom .ro { fill: #b9c2d3; } .bom .ray { opacity: 0; transition: opacity .3s; } .bom .ray path { stroke: #e09a12; stroke-width: 5; } .luz .cr { fill: #ffd95a; } .luz .ray { opacity: 1; }
+  .pal { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; } .pal button { font: 400 24px var(--p-titulo); color: inherit; display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 66px; background: #e4e8f0; border: 1.5px solid #24304a; cursor: pointer; } .pal b { font-weight: 400; } .pal i { width: 26px; height: 48px; border: 1.5px solid #24304a; border-radius: 4px; background: linear-gradient(#fff 50%, #24304a 50% 92%, #fff 92%); } .pal [aria-checked=true] { background: #f4c94c; } .pal [aria-checked=true] i { background: linear-gradient(#fff 8%, #24304a 8% 50%, #fff 50%); }
+  .coo .ju p { flex: 1; } .coo .acc { flex: none; } .coo .acc:disabled { opacity: .55; }
+  .coo .indice svg { width: 15px; } .coo .indice path { fill: #f4c94c; stroke: #24304a; stroke-width: 1.5; stroke-linecap: round; }
+  .coo .mrc rect { fill: none; stroke: currentColor; stroke-width: 1.5; } .coo .mrc .si rect { fill: #f4c94c; } .coo .mrc .pa, .coo .mrc .si .pa { fill: currentColor; } .coo .mrc .aq rect { stroke-width: 3; }
+  @media (max-width: 860px) { .tab { grid-template-columns: 1fr; padding: 14px; } .reg { grid-template-columns: 1fr; order: 3; } .reg li { min-height: 44px; } .bom { height: 150px; } .pal { order: 2; gap: 6px; } .pal button { flex-direction: column; gap: 6px; padding: 8px 0; } .coo .ju { min-height: 170px; align-content: start; } .coo .ju p { flex-basis: 100%; } }
+</style>

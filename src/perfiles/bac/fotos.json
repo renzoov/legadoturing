@@ -1,0 +1,110 @@
+[
+ {
+  "parte": 0,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "haverford",
+  "alt": "Un paseo entre árboles y nieve hacia un edificio antiguo",
+  "pie": "Haverford College, cerca de Filadelfia, donde empezó medicina.",
+  "autor": "Tlönorbis",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Founders_Hall_after_snowfall.JPG"
+ },
+ {
+  "parte": 1,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "ssec",
+  "alt": "Un mueble de mandos antiguo, con filas de botones",
+  "pie": "Un trozo de la máquina del escaparate, la SSEC.",
+  "autor": "Mark Hillary",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_Armonk,_computing_artifact_tour_(4857025116).jpg"
+ },
+ {
+  "parte": 2,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "ibm704",
+  "alt": "Dos personas trabajan con un ordenador enorme, en blanco y negro",
+  "pie": "Un IBM 704, el ordenador para el que nació Fortran.",
+  "autor": "NASA",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg"
+ },
+ {
+  "parte": 3,
+  "orden": 0,
+  "tras": 4,
+  "archivo": "tarjeta",
+  "alt": "Una tarjeta perforada",
+  "pie": "Una tarjeta de Fortran.",
+  "autor": "Arnold Reinhold",
+  "licencia": "CC BY-SA 2.5",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:FortranCardPROJ039.agr.jpg"
+ },
+ {
+  "parte": 3,
+  "orden": 1,
+  "tras": 2,
+  "archivo": "ajedrez",
+  "alt": "Piezas de ajedrez blancas y negras",
+  "pie": "La hora de comer.",
+  "autor": "Alan Light",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:ChessSet.jpg"
+ },
+ {
+  "parte": 4,
+  "orden": 0,
+  "tras": 1,
+  "archivo": "naur",
+  "alt": "Un hombre de pelo blanco habla ante un micrófono",
+  "pie": "Peter Naur, el que sí leyó el papel.",
+  "autor": "The original uploader was Eriktj",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Peternaur.JPG"
+ },
+ {
+  "parte": 5,
+  "orden": 0,
+  "tras": 0,
+  "archivo": "manual",
+  "alt": "La portada de un manual antiguo",
+  "pie": "El primer manual de Fortran, de 1956.",
+  "autor": "original uploader was en:User:Muhandis",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Fortran_acs_cover.jpeg"
+ },
+ {
+  "parte": 6,
+  "orden": 0,
+  "tras": 0,
+  "archivo": "nubes",
+  "alt": "Nubes blancas en un cielo azul",
+  "pie": "¿Lloverá mañana? Muchas veces responde un programa en Fortran.",
+  "autor": "Michael Jastremski",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cumulus_clouds_in_fair_weather.jpeg"
+ },
+ {
+  "parte": 7,
+  "orden": 0,
+  "tras": 0,
+  "archivo": "allen",
+  "alt": "Una mujer mayor sonriente, con gafas",
+  "pie": "Frances Allen.",
+  "autor": "Rama",
+  "licencia": "CC BY-SA 2.0 fr",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Allen_mg_2528-3750K-b.jpg"
+ }
+]

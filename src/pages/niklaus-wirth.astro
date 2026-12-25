@@ -1,0 +1,47 @@
+---
+// El plano de un avión de juguete: lo grande se parte en pasos cada vez más pequeños.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/wir/Marca.astro'; import Truco from '../perfiles/wir/Truco.astro';
+import fotos from '../perfiles/wir/fotos.json'; import credito from '../perfiles/wir/credito.json'; import retrato from '../assets/wir/retrato.webp';
+const slug = 'niklaus-wirth', cortos = ['Aviones', 'El barco', 'Pascal', 'El Turing', 'Lilith', 'Su ley', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+const cos = (a: number, b: number, n: number) => Array.from({ length: n }, (_, k) => a + ((b - a) * k) / (n - 1));
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Niklaus Wirth" dir="wir" clase="wir" color="#dfecf1" Marca={Marca} piezas={[{ i: 2, j: 2, C: Truco }]}
+  reparto={['per', 'dos', 'dos vuelta', 'dos', 'dos vuelta', 'per', 'dos', 'dos vuelta']}
+  descripcion="Niklaus Wirth, Premio Turing 1984: creó Pascal y una familia de lenguajes de programación sencillos y elegantes.">
+  <section class="ent w0a" id="entrada">
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Niklaus Wirth, con gafas y barba blanca" /><div><p class="an">Premio Turing 1984</p><h1>Niklaus<br />Wirth</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="lam"><svg viewBox="0 0 860 470" role="img" aria-label="El plano de un avión de juguete visto desde arriba">
+      <rect class="pap" x="2" y="2" width="856" height="466" /><path class="eje" d="M430 14V456M20 200H840" />
+      <g class="av">
+        <g data-p="motor"><path d="M408 136Q408 100 430 92Q452 100 452 136Z" /><path class="he" d="M430 88Q396 78 366 88Q396 98 430 88Q464 78 494 88Q464 98 430 88Z" /></g>
+        <g data-p="cuerpo"><path d="M410 252H450L438 398H422Z" /><path class="li" d="M414 288H446M417 324H443M420 360H440" /></g>
+        <g data-p="cabina"><path d="M406 136H454V252H406Z" /></g>
+        <g data-p="izq"><path d="M418 160H140Q112 160 110 190V210Q112 226 136 228L418 238Z" /><path class="li" d={cos(150, 392, 8).map((x) => `M${x} 160V${(228 + (x - 136) / 28).toFixed(1)}`).join('')} /></g>
+        <g data-p="der"><path d="M442 160H720Q748 160 750 190V210Q748 226 724 228L442 238Z" /><path class="li" d={cos(468, 710, 8).map((x) => `M${x} 160V${(228 + (724 - x) / 28).toFixed(1)}`).join('')} /></g>
+        <g data-p="burbuja"><ellipse class="cri" cx="430" cy="200" rx="13" ry="30" /></g>
+        <g data-p="estab"><path d="M340 366H520Q536 368 534 384L530 398H330L326 384Q324 368 340 366Z" /><path class="li" d="M370 366V398M400 366V398M460 366V398M490 366V398" /></g>
+        <g data-p="timon"><path d="M430 352Q438 372 435 412H425Q422 372 430 352Z" /></g>
+      </g><g class="rot"></g></svg>
+      <div class="ju"><p role="status"></p><button class="acc" type="button">Partirlo</button></div></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M25 12L2 2L8 12L2 22ZM8 12H25" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  type N = { t: string; b: string; c: Record<string, string>; m: Record<string, [number, number]>; r: [string, number, number, string?][] };
+  const A = '#c65a35', B = '#f0cf6b', C = '#8fb58c', D = '#eba58a', E = '#7fb0cc', F = '#c9b6dc', G = '#fff6df', rot = document.querySelector('.rot')!, est = document.querySelector('.w0a .ju p')!, bot = document.querySelector('.w0a .acc')!; let k = 0;
+  const L: N[] = [
+    { t: 'Un solo paso: «haz un avión». ¿Por dónde se empieza?', b: 'Partirlo', c: { motor: G, cuerpo: G, cabina: G, izq: G, der: G, estab: G, timon: G }, m: {}, r: [['Un avión', 430, 52]] },
+    { t: 'Tres pasos. Mejor, pero cada uno todavía cuesta.', b: 'Partirlo otra vez', c: { motor: B, cuerpo: B, cabina: B, izq: A, der: A, estab: C, timon: C }, m: { izq: [-34, 0], der: [34, 0], estab: [0, 34], timon: [0, 34], motor: [0, -8], cabina: [0, -8], burbuja: [0, -8], cuerpo: [0, -8] }, r: [['1. Las alas', 210, 138], ['2. El cuerpo', 500, 306, 'start'], ['3. La cola', 570, 424, 'start']] },
+    { t: 'Siete pasos, y cada uno ya es fácil. Así enseñaba a programar.', b: 'Montarlo', c: { motor: D, cuerpo: B, cabina: E, izq: A, der: A, estab: C, timon: F }, m: { motor: [0, -46], cabina: [0, -14], burbuja: [0, -14], izq: [-72, 0], der: [72, 0], cuerpo: [0, 12], estab: [-170, 30], timon: [150, 26] }, r: [['Motor', 510, 50, 'start'], ['Ala izquierda', 190, 138], ['Ala derecha', 670, 138], ['Cabina', 468, 268, 'start'], ['Cuerpo', 468, 340, 'start'], ['Estabilizador', 260, 376], ['Timón', 610, 420, 'start']] },
+  ];
+  const pon = (d: number) => { const l = L[k]; est.textContent = l.t; bot.textContent = l.b; document.querySelectorAll<SVGGElement>('.av > g').forEach((g) => { const p = g.dataset.p!, [x, y] = l.m[p] ?? [0, 0]; gsap.to(g, { x, y, duration: d, ease: 'power2.inOut' }); if (l.c[p]) gsap.to(g.querySelector('path'), { fill: l.c[p], duration: d }); }); rot.innerHTML = l.r.map(([t, x, y, a = 'middle']) => `<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`).join(''); gsap.fromTo(rot, { opacity: 0 }, { opacity: 1, duration: d, delay: d * 0.6 }); };
+  pon(0); bot.addEventListener('click', () => { k = (k + 1) % 3; pon(quieto ? 0 : 0.8); });
+</script>
+<style is:global>
+  .wir { --p-fondo: #dfecf1; --p-texto: #1f3a4a; --p-acento: #a5401d; --p-sobre-acento: #fff; --p-suave: #c7dbe3; --b0: #dfecf1; --b1: #f8eed8; --b2: #e4ecd9; --b3: #f6e0d3; } .wir main { line-height: 1.55; } .wir .ent h1 { line-height: .86; }
+  .pap { fill: #fffdf5; stroke: #1f3a4a; stroke-width: 1.5; } .eje { stroke: #9dc0cf; stroke-width: 1.2; stroke-dasharray: 14 5 3 5; } .av path, .av ellipse { stroke: #1f3a4a; stroke-width: 2; stroke-linejoin: round; } .av .li { fill: none; stroke-width: 1.1; } .av .he { fill: #1f3a4a; } .cri { fill: #cfe6f0; } .rot text { font: 400 25px var(--p-titulo); fill: #1f3a4a; }
+  .wir .ju p { flex: 1; } .wir .acc { flex: none; }
+  .wir .indice svg { width: 21px; } .wir .indice path { fill: #f0cf6b; stroke: #1f3a4a; stroke-width: 1.5; stroke-linejoin: round; }
+  .wir .mrc polyline { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 3 6; } .wir .mrc circle { fill: var(--b); stroke: currentColor; stroke-width: 1.5; } .wir .mrc .si { fill: currentColor; } .wir .mrc path { fill: #f0cf6b; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+</style>

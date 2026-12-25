@@ -1,0 +1,8 @@
+---
+// Un templo dórico con una columna por parte. El frontón lleva el nombre.
+const { n, i = -1 } = Astro.props as { n: number; i?: number }; const w = 700 / (n - 1);
+const col = (x: number) => `M${x - 22} 330L${x - 17} 150H${x + 17}L${x + 22} 330Z`;
+---
+<g class="tem"><path class="fro" d="M20 96L400 8L780 96Z" /><path class="tim" d="M96 88L400 20L704 88Z" /><path class="arq" d="M20 96H780V128H20Z" />{Array.from({ length: 24 }, (_, k) => <path class="tri" d={`M${34 + k * 32} 100V124M${40 + k * 32} 100V124M${46 + k * 32} 100V124`} />)}
+  {Array.from({ length: n }, (_, k) => { const x = 50 + k * w; return <g class:list={['col', { si: k < i, aq: k === i }]} data-k={k}><path class="cap" d={`M${x - 27} 128H${x + 27}V138L${x + 18} 150H${x - 18}L${x - 27} 138Z`} /><path class="fus" d={col(x)} /><path class="est" d={[-10, -3.4, 3.4, 10].map((d) => `M${x + d} 152L${x + d * 1.3} 328`).join('')} /></g>; })}
+  <path class="gra" d="M14 330H786V346H14ZM0 346H800V364H0ZM-14 364H814V384H-14Z" /></g>

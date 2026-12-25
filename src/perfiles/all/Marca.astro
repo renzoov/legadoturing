@@ -1,0 +1,5 @@
+---
+// Un programa que pierde un paso inútil en cada parte.
+const { i, n } = Astro.props as { i: number; n: number };
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 330 60" aria-hidden="true">{Array.from({ length: n }, (_, k) => { const w = 330 / n; return <rect class:list={{ si: k < i, aq: k === i }} x={k * w + 2} y={k === i ? 4 : 14} width={w - 5} height={k === i ? 50 : 30} />; })}</svg></a>

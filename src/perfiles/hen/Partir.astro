@@ -1,0 +1,8 @@
+---
+// Partir la orden una vez (compilador) o en cada vuelta (chip): cuenta los pasos.
+---
+<div class="par-h"><p><b>¿Quién parte la orden?</b> Un programa repite la misma orden complicada muchas veces. Elige cuántas.</p><label>Repeticiones <output>100</output><input type="range" min="1" max="1000" value="100" /></label><dl><dt>La parte el chip, cada vez</dt><dd data-a><i></i><b></b></dd><dt>La parte el compilador, una vez</dt><dd data-b><i></i><b></b></dd></dl><p>Ejemplo inventado: partirla cuesta 6 pasos y ejecutar los trocitos, 4.</p></div>
+<script>
+  document.querySelectorAll('.par-h').forEach((c) => { const r = c.querySelector('input')!, o = c.querySelector('output')!, f = (n: number) => n.toLocaleString('es'); const pon = () => { const n = +r.value, a = n * 10, b = 6 + n * 4; o.textContent = f(n); ([['[data-a]', a], ['[data-b]', b]] as const).forEach(([q, v]) => { const d = c.querySelector(q)!; d.querySelector('i')!.style.width = `${(100 * v) / Math.max(a, b)}%`; d.querySelector('b')!.textContent = `${f(v)} pasos`; }); }; r.addEventListener('input', pon); pon(); });
+</script>
+<style is:global>.par-h { border-block: 1.5px solid; padding: 18px 0; display: grid; gap: 12px; } .par-h input { display: block; width: 100%; height: 44px; accent-color: var(--p-acento); } .par-h output { font: 30px var(--p-titulo); margin-left: 8px; } .par-h dl { margin: 0; } .par-h dd { margin: 4px 0 14px; } .par-h dd i { display: block; height: 22px; background: var(--s-punto); } .par-h dd[data-a] i { background: #d9988c; }</style>

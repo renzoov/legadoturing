@@ -1,0 +1,34 @@
+---
+// La pila y la cola: por fuera iguales (dejar y coger), por dentro distintas. No se puede poner una en el sitio de la otra.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/lis/Marca.astro'; import Pared from '../perfiles/lis/Pared.astro';
+import fotos from '../perfiles/lis/fotos.json'; import credito from '../perfiles/lis/credito.json'; import retrato from '../assets/lis/retrato.webp';
+const slug = 'barbara-liskov', cortos = ['Por si acaso', 'La postal', 'El ajedrez', 'El Turing', 'CLU', 'Su regla', 'Los fallos', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Barbara Liskov" dir="lis" clase="lis" color="#dfeae6" Marca={Marca} piezas={[{ i: 3, j: 3, C: Pared }]}
+  reparto={['per', 'dos', 'per', 'dos vuelta', 'dos', 'per', 'dos vuelta', 'dos', 'dos vuelta']}
+  descripcion="Barbara Liskov, Premio Turing 2008: enseñó a construir programas enormes con piezas que esconden lo que llevan dentro.">
+  <section class="ent l0" id="entrada">
+    <div class="lam"><svg viewBox="0 0 820 410" role="img" aria-label="Una pila de platos y una cola de platos en una cinta"><path class="arm" d="M44 40H60V356H300V40H316V372H44Z" /><text class="rot" x="180" y="30">La pila</text><text class="rot" x="600" y="30">La cola</text>
+      <path class="cin" d="M420 214H780A17 17 0 0 1 780 248H420A17 17 0 0 1 420 214Z" />{[430, 500, 570, 640, 710, 770].map((x) => <circle class="rue" cx={x} cy="231" r="9" />)}<path class="arm" d="M470 262L456 372H474L486 262ZM730 262L744 372H726L714 262Z" /><text class="fl" x="600" y="196">primero en llegar, primero en salir</text><path class="su2" d="M4 372H816" /><g class="pl"></g></svg>
+      <div class="ju"><p role="status"></p><div class="bo"><button class="acc dej" type="button">Dejar un plato</button><button class="cog" type="button">Coger uno</button></div></div></div>
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Barbara Liskov, de pelo rizado" /><div><p class="an">Premio Turing 2008</p><h1>Barbara<br />Liskov</h1></div><p class="lema" set:html={lema} /></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 3H25Q22 7 16 7H10Q4 7 1 3ZM1 12H25Q22 16 16 16H10Q4 16 1 12Z" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  const S = 'http://www.w3.org/2000/svg', G = document.querySelector('.pl')!, est = document.querySelector('.l0 .ju p')!, dej = document.querySelector<HTMLButtonElement>('.dej')!, cog = document.querySelector<HTMLButtonElement>('.cog')!, COL = ['#f1c9b6', '#f4e0a4', '#bcd6e0', '#cfe0bf', '#dccbe4']; type Pl = { e: SVGGElement; n: number }; let pila: Pl[] = [], cola: Pl[] = [], c = 0; const D = quieto ? 0 : 0.5, MAX = 6;
+  const crea = (n: number, x: number, y: number, m = 90): Pl => { const e = document.createElementNS(S, 'g'); e.innerHTML = `<path d="M${-m} -17H${m}Q${m * 0.89} 10 ${m * 0.44} 13H${-m * 0.44}Q${-m * 0.89} 10 ${-m} -17Z" style="fill:${COL[(n - 1) % 5]}"/><text y="7">${n}</text>`; G.append(e); gsap.set(e, { x, y, opacity: 0 }); return { e, n }; };
+  const pon = (d = D) => { pila.forEach((p, i) => gsap.to(p.e, { x: 180, y: 338 - i * 36, opacity: 1, duration: d })); cola.forEach((p, i) => gsap.to(p.e, { x: 750 - i * 60, y: 200, opacity: 1, duration: d })); dej.disabled = pila.length >= MAX; cog.disabled = !pila.length; };
+  const deja = () => { c++; pila.push(crea(c, 180, 20)); const q = crea(c, 400, 200, 28); cola.push(q); };
+  dej.addEventListener('click', () => { deja(); pon(); est.textContent = pila.length >= MAX ? 'Ya no caben más. Coge uno.' : `Has dejado el plato ${c} en los dos sitios.`; });
+  cog.addEventListener('click', () => { const a = pila.pop()!, b = cola.shift()!; gsap.to(a.e, { y: 0, opacity: 0, duration: D, onComplete: () => a.e.remove() }); gsap.to(b.e, { x: 840, opacity: 0, duration: D, onComplete: () => b.e.remove() }); pon(); est.innerHTML = a.n === b.n ? `Las dos te dan el ${a.n}: solo quedaba ese.` : `La pila te da el <b>${a.n}</b>, el último. La cola, el <b>${b.n}</b>, el primero. Por eso no se puede cambiar una por otra: es la regla de Liskov.`; });
+  for (let i = 0; i < 4; i++) deja(); pon(0); est.textContent = 'La pila y la cola guardan los mismos cuatro platos. Coge uno de cada: ¿saldrá el mismo?';
+</script>
+<style is:global>
+  .lis { --p-fondo: #dfeae6; --p-texto: #26333a; --p-acento: #a34420; --p-sobre-acento: #fff; --p-suave: #c4d8d1; --b0: #dfeae6; --b1: #f6ead6; --b2: #f2d9ce; --b3: #dde4ee; --ent: 1.24fr .76fr; } .lis main { font-size: clamp(17px, 1.05vw, 20.5px); } .lis h1, .lis h2 { letter-spacing: -.04em; } .lis .ent h1 { font-size: clamp(46px, min(5.2vw, 11.5vh), 116px); line-height: 1; } .lis .qu { gap: 10px; }
+  .arm { fill: #c98f5a; stroke: #26333a; stroke-width: 1.6; } .rot { font: 25px var(--p-titulo); text-anchor: middle; fill: #26333a; } .fl { font: italic 19px var(--texto-p); text-anchor: middle; fill: none; } .cin { fill: #6f8790; stroke: #26333a; stroke-width: 1.8; } .rue { fill: #fffdf6; stroke: #26333a; stroke-width: 1.6; } .su2 { stroke: #26333a; stroke-width: 2; } .pl path { stroke: #26333a; stroke-width: 1.8; vector-effect: non-scaling-stroke; } .pl text { font: 25px var(--p-titulo); text-anchor: middle; fill: #26333a; }
+  .lis .ju p { flex: 1; min-height: 4.7em; display: grid; align-content: center; } .lis .ju p { display: block; } .lis .bo { display: flex; gap: 12px; flex: none; } .cog { font: inherit; color: inherit; background: none; border: 1.5px solid; min-height: 46px; padding: 0 18px; cursor: pointer; } .lis button:disabled { opacity: .45; }
+  .lis .indice svg { width: 22px; } .lis .indice path { fill: #f1c9b6; stroke: #26333a; stroke-width: 1.3; } .lis .mrc { width: clamp(150px, 12vw, 230px); } .lis .mrc path { fill: none; stroke: currentColor; stroke-width: 1.4; } .lis .mrc g:not(.si):not(.aq) { opacity: .3; } .lis .mrc .si path { fill: #f4e0a4; } .lis .mrc .aq path { fill: #d9764f; }
+  @media (max-width: 860px) { .lis .ent .lam { order: 2; } .lis .ent .indice { order: 3; } .rot { font-size: 34px; } .lis .ju { min-height: 220px; align-content: start; } .lis .ju p { flex-basis: 100%; } .lis .mrc { width: 150px; } }
+</style>

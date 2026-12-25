@@ -1,0 +1,5 @@
+---
+// Una fila de figuras dibujadas con la misma plantilla: las leídas, terminadas; la que lees, con sus puntos; las demás, a medias.
+const { i, n } = Astro.props as { i: number; n: number }; const w = 440 / n;
+---
+<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 450 96" aria-hidden="true">{Array.from({ length: n }, (_, k) => { const x = 5 + k * w, a = k <= i ? [[4, 30], [w - 8, 30], [w - 8, 30 + w - 12], [4, 30 + w - 12]] : [[8, 40], [w - 14, 26], [w - 5, 66], [2, 60]]; return <g transform={`translate(${x} 0)`} class:list={{ si: k < i, aq: k === i }}><path d={`M${a.map((p) => p.join(' ')).join('L')}Z`} />{k === i && a.map(([X, Y]) => <circle cx={X} cy={Y} r="5.5" />)}</g>; })}</svg></a>

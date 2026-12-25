@@ -1,0 +1,32 @@
+---
+// La caja del instituto: juega al tres en raya contra ella. No pierde nunca.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/hen/Marca.astro'; import Partir from '../perfiles/hen/Partir.astro';
+import fotos from '../perfiles/hen/fotos.json'; import credito from '../perfiles/hen/credito.json'; import retrato from '../assets/hen/retrato.webp';
+const slug = 'john-l-hennessy', cortos = ['La caja', 'Catorce', 'El Turing', 'MIPS', 'El libro', 'Stanford', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="John L. Hennessy" dir="hen" clase="hen" color="#f1e3cd" Marca={Marca} piezas={[{ i: 2, j: 4, C: Partir }]}
+  reparto={['dos', 'per', 'dos vuelta', 'per', 'ancha', 'ancha', 'dos vuelta', 'dos']}
+  descripcion="John Hennessy, Premio Turing 2017: demostró que un procesador va más rápido si solo sabe hacer cosas sencillas, y presidió Stanford.">
+  <section class="ent h0" id="entrada">
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="John Hennessy, de pelo blanco" /><div><p class="an">Premio Turing 2017, junto a David Patterson</p><h1>John<br />Hennessy</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="lam"><div class="caja"><div class="tab" role="group" aria-label="Tablero de tres en raya">{Array.from({ length: 9 }, (_, k) => <button type="button" data-k={k} aria-label={`Casilla ${k + 1}, vacía`}><svg viewBox="0 0 100 100" aria-hidden="true"><path class="equis" pathLength="1" d="M24 24L76 76M76 24L24 76" /><circle class="cero" pathLength="1" cx="50" cy="50" r="28" /></svg></button>)}</div><div class="lat"><p class="mar">Tres en raya</p><svg class="luz" viewBox="0 0 120 40" aria-hidden="true">{[20, 60, 100].map((x) => <circle cx={x} cy="20" r="13" />)}</svg><p role="status">Empiezas tú, con la X.</p><button class="acc" type="button">Otra partida</button></div></div></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 1V23M16 1V23M1 8H23M1 16H23" /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  const B = [...document.querySelectorAll<HTMLButtonElement>('.tab button')], s = document.querySelector('.lat [role=status]')!, luz = [...document.querySelectorAll('.luz circle')], R = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]; let t: string[] = [], fin = false, pausa = 0;
+  const gana = (j: string) => R.find((r) => r.every((k) => t[k] === j)), libres = () => t.flatMap((x, k) => (x ? [] : [k]));
+  // El árbol de decisiones entero: la máquina elige la jugada que nunca pierde
+  const valor = (j: string): number => { if (gana('O')) return 1; if (gana('X')) return -1; const L = libres(); if (!L.length) return 0; const v = L.map((k) => { t[k] = j; const r = valor(j === 'O' ? 'X' : 'O'); t[k] = ''; return r; }); return j === 'O' ? Math.max(...v) : Math.min(...v); };
+  const pinta = () => B.forEach((b, k) => { b.dataset.v = t[k]; b.setAttribute('aria-label', `Casilla ${k + 1}, ${t[k] || 'vacía'}`); }), acaba = (r?: number[]) => { fin = true; r?.forEach((k) => B[k].classList.add('raya')); s.textContent = r ? 'Gana la caja. Lo mismo les pasaba a sus compañeros.' : 'Empate. Es lo máximo que se le puede sacar.'; };
+  const nuevo = () => { clearTimeout(pausa); luz.forEach((l) => l.classList.remove('si')); t = Array(9).fill(''); fin = false; B.forEach((b) => b.classList.remove('raya')); pinta(); s.textContent = 'Empiezas tú, con la X.'; };
+  B.forEach((b, k) => b.addEventListener('click', () => { if (fin || t[k] || luz[0].classList.contains('si')) return; t[k] = 'X'; pinta(); if (!libres().length) return acaba(); luz.forEach((l) => l.classList.add('si')); s.textContent = 'Clic, clac… los relés deciden.'; pausa = window.setTimeout(() => { luz.forEach((l) => l.classList.remove('si')); let m = -2, j = -1; libres().forEach((q) => { t[q] = 'O'; const v = valor('X'); t[q] = ''; if (v > m) { m = v; j = q; } }); t[j] = 'O'; pinta(); const r = gana('O'); if (r) acaba(r); else s.textContent = 'Te toca.'; }, 550); })); document.querySelector('.lat .acc')!.addEventListener('click', nuevo); nuevo();
+</script>
+<style is:global>
+  .hen { --p-fondo: #f1e3cd; --p-texto: #2b211c; --p-acento: #8c1f2c; --p-sobre-acento: #fff; --p-suave: #dfcba9; --b0: #f1e3cd; --b1: #dde5e1; --b2: #f0d5cc; --b3: #e6dfc4; --ent: .82fr 1.18fr; } .hen main { font-size: clamp(18px, 1.12vw, 21.5px); } .hen .ent h1 { font-size: clamp(44px, min(5.4vw, 12vh), 116px); letter-spacing: -.03em; }
+  .caja { background: repeating-linear-gradient(178deg, #cfa66c 0 9px, #c89c60 9px 11px, #d3ac74 11px 24px, #c79a5d 24px 25px); color: #2b211c; border: 12px solid #5a3a22; outline: 1.5px solid #2b211c; box-shadow: inset 0 0 0 1.5px #2b211c, 18px 18px 0 #dfcba9; display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 3vw, 56px); padding: clamp(16px, 2.6vw, 48px); align-items: center; margin: 14px 18px 26px 0; }
+  .tab { display: grid; grid-template-columns: repeat(3, 1fr); width: clamp(250px, min(27vw, 52vh), 560px); gap: clamp(8px, .9vw, 16px); } .tab button { aspect-ratio: 1; background: #f6ead4; border: 0; border-radius: 10px; box-shadow: 0 5px 0 #b9986a; padding: 0; cursor: pointer; min-width: 0; } .tab button:hover, .tab button:focus-visible { background: #fffaf0; } .tab .raya { background: #ffc65c; } .tab path, .tab circle { fill: none; stroke: #8c1f2c; stroke-width: 10; stroke-linecap: round; opacity: 0; } .tab .cero { stroke: #2b4a55; } .tab [data-v=X] .equis, .tab [data-v=O] .cero { opacity: 1; }
+  .lat { display: grid; gap: 14px; justify-items: start; min-width: 0; } .lat .mar { font: clamp(26px, 2.3vw, 44px)/1.05 var(--p-titulo); } .luz { width: 120px; } .luz circle { fill: #6b4326; stroke: #2b211c; stroke-width: 2.5; transition: fill .2s; } .luz .si { fill: #ffe08a; } .lat [role=status] { min-height: 4.4em; } .lat .acc { background: #2b211c; }
+  .hen .indice svg { width: 20px; } .hen .indice path, .hen .mrc .re { fill: none; stroke: currentColor; stroke-width: 2; } .hen .mrc { width: clamp(130px, 11vw, 210px); } .hen .mrc .eq, .hen .mrc .ce { fill: none; stroke: #8c1f2c; stroke-width: 6; stroke-linecap: round; }
+  @media (max-width: 860px) { .caja { grid-template-columns: minmax(0, 1fr); margin-right: 10px; } .tab { width: 100%; } .lat [role=status] { min-height: 3em; } .hen .mrc { width: 130px; } }
+</style>

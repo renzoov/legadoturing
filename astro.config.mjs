@@ -2,6 +2,7 @@
 import { readdirSync } from 'node:fs';
 import { defineConfig, fontProviders } from 'astro/config';
 import { SITIO } from './src/data/sitio.ts';
+import { LETRAS } from './src/data/letras.ts';
 
 /** Los bocetos solo existen en `astro dev`: nunca entran en la web publicada. */
 const bocetos = {
@@ -101,6 +102,11 @@ export default defineConfig({
     { provider: fontProviders.google(), name: 'STIX Two Text', cssVariable: '--letra-hel-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
     { provider: fontProviders.google(), name: 'Cambo', cssVariable: '--letra-riv-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
     { provider: fontProviders.google(), name: 'Caladea', cssVariable: '--letra-riv-texto', weights: [400, 700], styles: ['normal', 'italic'], subsets: ['latin'] },
+    // Los demás perfiles salen de src/data/letras.ts
+    ...LETRAS.flatMap(([dir, titulo, texto, estilos = ['normal', 'italic'], pesos = ['400 700']]) => [
+      { provider: fontProviders.google(), name: titulo, cssVariable: `--letra-${dir}-titulo`, weights: [400], styles: ['normal'], subsets: ['latin'] },
+      { provider: fontProviders.google(), name: texto, cssVariable: `--letra-${dir}-texto`, weights: pesos, styles: estilos, subsets: ['latin'] },
+    ]),
   ],
   devToolbar: { enabled: false },
   integrations: [bocetos],

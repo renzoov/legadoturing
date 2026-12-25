@@ -1,0 +1,5 @@
+---
+// Prendas de la cuerda: camiseta, calcetín, pantalón y toalla.
+const { t, c = '#fff' } = Astro.props as { t: number; c?: string }; const D = ['M-34 0L-14 -4Q0 8 14 -4L34 0L46 26L30 32L28 24V74H-28V24L-30 32L-46 26Z', 'M-11 0H13V40Q13 48 22 54L34 62Q40 74 26 76H6Q-11 74 -11 56Z', 'M-26 0H26L32 82H8L0 30L-8 82H-32Z', 'M-30 0H30V72H-30Z'];
+---
+<path class="pre" d={D[t % 4]} style={`fill:${c}`} />{t % 4 === 3 && <path class="ray" d="M-30 58H30M-30 64H30" />}{t % 4 === 1 && <path class="ray" d="M-11 8H13M-11 14H13" />}<path class="pin" d="M-14 -8V6M14 -8V6" />

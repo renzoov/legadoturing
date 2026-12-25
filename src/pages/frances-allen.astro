@@ -1,0 +1,36 @@
+---
+// Desayuno para seis hermanos: tres mejoras de un compilador, aplicadas a una mañana.
+import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/all/Marca.astro'; import Mapa from '../perfiles/all/Mapa.astro';
+import fotos from '../perfiles/all/fotos.json'; import credito from '../perfiles/all/credito.json'; import retrato from '../assets/all/retrato.webp';
+const slug = 'frances-allen', cortos = ['La escuela', 'Las clases', 'Stretch', 'El Turing', 'El techo', 'El gato', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+const PASOS = [['fuego', 4, 'Encender el fuego'], ['leche', 2, 'Traer leche'], ['pan', 3, 'Tostar pan'], ['leche2', 2, 'Traer leche otra vez'], ['plato', 2, 'Poner un plato que nadie usa']] as const;
+const D: Record<string, string> = { fuego: 'M12 2C14 8 20 10 20 16A8 8 0 0 1 4 16C4 12 8 11 8 7C10 8 11 10 11 12C13 9 13 5 12 2Z', leche: 'M7 3H16L18 8V22H6V8ZM18 10H22V17H18', leche2: 'M7 3H16L18 8V22H6V8ZM18 10H22V17H18', pan: 'M4 8C1 3 7 2 12 2S23 3 20 8V21H4Z', plato: 'M1 12A11 7 0 0 0 23 12A11 7 0 0 0 1 12M6 12A6 3.4 0 0 0 18 12A6 3.4 0 0 0 6 12' };
+---
+<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Frances Allen" dir="all" clase="fal" color="#dfe9dc" Marca={Marca} piezas={[{ i: 3, j: 3, C: Mapa }]}
+  reparto={['dos', 'dos vuelta', 'per', 'dos vuelta', 'dos', 'per', 'dos', 'dos vuelta']}
+  descripcion="Frances Allen, Premio Turing 2006: enseñó a los compiladores a mejorar los programas. Fue la primera mujer en ganarlo.">
+  <section class="ent a0a" id="entrada">
+    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Frances Allen, sonriente" /><div><p class="an">Premio Turing 2006</p><h1>Frances<br />Allen</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="lam"><p class="ti">Desayuno para seis hermanos</p><div class="des" aria-hidden="true">{Array.from({ length: 7 }, (_, r) => <div class:list={['fi', { ant: r === 0 }]}><span>{r === 0 ? 'Antes' : `${r}.º`}</span><div>{(r === 0 ? PASOS.slice(0, 1) : PASOS).map(([k, m]) => <i class={k} style={`--m:${m}`}><svg viewBox="0 0 24 24"><path d={D[k]} /></svg></i>)}</div></div>)}</div>
+      <ul class="ley">{[['fuego', 'encender el fuego'], ['leche', 'traer leche'], ['pan', 'tostar pan'], ['plato', 'un plato que nadie usa']].map(([k, t]) => <li><i class={k} />{t}</li>)}</ul>
+      <div class="ju"><p role="status"></p><div class="mej" role="group" aria-label="Mejoras"><button type="button" aria-pressed="false" data-m="sacar">Sacar de la vuelta</button><button type="button" aria-pressed="false" data-m="junta">No repetir</button><button type="button" aria-pressed="false" data-m="quita">Quitar lo inútil</button></div></div></div>
+    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={D.pan} /></svg></Indice>
+  </section>
+</Perfil>
+<script>
+  const d = document.querySelector('.a0a .des')!, st = document.querySelector('.a0a [role=status]')!, B = [...document.querySelectorAll<HTMLButtonElement>('.mej button')];
+  const pon = () => { const on = (m: string) => d.classList.contains(m), min = 78 - (on('sacar') ? 20 : 0) - (on('junta') ? 12 : 0) - (on('quita') ? 12 : 0), n = B.filter((b) => b.getAttribute('aria-pressed') === 'true').length; st.innerHTML = `<b>${min} minutos.</b> ${n === 0 ? 'Seis veces lo mismo. ¿Qué se puede ahorrar?' : n < 3 ? 'El desayuno es el mismo.' : 'El mismo desayuno, en menos de la mitad.'}`; };
+  B.forEach((b) => b.addEventListener('click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); d.classList.toggle(b.dataset.m!, v); pon(); })); pon();
+</script>
+<style is:global>
+  .fal { --p-fondo: #dfe9dc; --p-texto: #243b34; --p-acento: #9c3f22; --p-sobre-acento: #fff; --p-suave: #c5d5c2; --b0: #dfe9dc; --b1: #faedcf; --b2: #f4dccd; --b3: #dde8ee; } .fal h1, .fal h2 { font-weight: 400; } .fal .ent h1 { font-size: clamp(46px, 4.7vw, 96px); line-height: 1; }
+  .ti { font: 400 clamp(22px, 1.8vw, 34px)/1.2 var(--p-titulo); } .des { display: grid; gap: clamp(4px, .8vh, 10px); background: #fffdf5; border: 1.5px solid #243b34; padding: 12px 18px; } .fi { display: grid; grid-template-columns: 3.6em 1fr; align-items: center; } .fi > div { display: flex; height: clamp(28px, 5.4vh, 64px); }
+  .des i { width: calc(var(--m) / 13 * 100%); display: grid; place-items: center; border: 1.5px solid #243b34; overflow: hidden; transition: width .6s, opacity .4s, border-width .6s; } .des svg { height: 72%; } .des path { fill: #fffdf5; stroke: #243b34; stroke-width: 1.6; stroke-linejoin: round; } .des i + i { margin-left: -1.5px; }
+  .fuego { background: #e9825c; } .leche, .leche2 { background: #a9c9d6; } .pan { background: #eebf66; } .plato { background: #d9d4c6; }
+  .des .ant i { opacity: 0; } .des.sacar .ant i { opacity: 1; } .des.sacar .fi:not(.ant) .fuego, .des.junta .leche2, .des.quita .plato { width: 0; opacity: 0; border-width: 1.5px 0; }
+  .ley { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; margin: 0; } .ley i { display: inline-block; width: 16px; height: 16px; border: 1.5px solid #243b34; margin-right: 7px; vertical-align: -2px; }
+  .fal .lam { gap: 10px; } .fal .ju p { flex: 1; min-width: 0; } .mej { display: flex; gap: 8px; flex: none; } .mej button { font: 400 16px var(--texto-p); min-height: 46px; padding: 6px 12px; background: #fffdf5; border: 1.5px solid #243b34; color: inherit; cursor: pointer; } .mej [aria-pressed=true] { background: #243b34; color: #fffdf5; } .mej button:focus-visible { outline: 3px solid var(--p-acento); outline-offset: 2px; }
+  .fal .indice svg { width: 18px; } .fal .indice path { fill: #eebf66; stroke: #243b34; stroke-width: 2; }
+  .fal .mrc rect { fill: none; stroke: currentColor; stroke-width: 1.4; } .fal .mrc .si { opacity: .28; stroke-dasharray: 3 3; } .fal .mrc .aq { fill: #eebf66; }
+  @media (max-width: 860px) { .fal .ju p { flex-basis: 100%; min-height: 3.2em; } .mej { flex: 1 1 100%; flex-wrap: wrap; } .des { padding: 10px; } } @media (prefers-reduced-motion: reduce) { .des i { transition: none; } }
+</style>
