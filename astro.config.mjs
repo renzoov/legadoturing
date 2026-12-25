@@ -39,6 +39,8 @@ const bocetos = {
       for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/ritchie/${n}`, entrypoint: `./src/bocetos/ritchie/${String(n).padStart(2, '0')}.astro` });
       injectRoute({ pattern: '/bocetos/tim', entrypoint: './src/bocetos/tim/indice.astro' });
       for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/tim/${n}`, entrypoint: `./src/bocetos/tim/${String(n).padStart(2, '0')}.astro` });
+      injectRoute({ pattern: '/bocetos/vint', entrypoint: './src/bocetos/vint/indice.astro' });
+      for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/vint/${n}`, entrypoint: `./src/bocetos/vint/${String(n).padStart(2, '0')}.astro` });
       for (const f of readdirSync('./src/bocetos/portada')) {
         const n = f.replace('.astro', '');
         injectRoute({ pattern: `/bocetos/portada/${n}`, entrypoint: `./src/bocetos/portada/${f}` });
@@ -72,6 +74,9 @@ export default defineConfig({
     // Perfil de Tim Berners-Lee (el código usa la misma letra que Ken)
     { provider: fontProviders.google(), name: 'IM Fell Double Pica', cssVariable: '--letra-tim-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
     { provider: fontProviders.google(), name: 'Sorts Mill Goudy', cssVariable: '--letra-tim-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'] },
+    // Perfil de Vint Cerf
+    { provider: fontProviders.google(), name: 'Gilda Display', cssVariable: '--letra-vint-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Source Serif 4', cssVariable: '--letra-vint-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
   ],
   devToolbar: { enabled: false },
   integrations: [bocetos],

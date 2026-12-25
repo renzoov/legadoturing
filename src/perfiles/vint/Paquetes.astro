@@ -1,0 +1,21 @@
+---
+// Un mensaje cortado en paquetes: llegan desordenados, falta uno, se vuelve a pedir y TCP lo recompone.
+---
+<div class="paq"><p><b>Envía un mensaje.</b> Escribe algo y mira cómo viaja.</p><div class="paq-f"><input type="text" value="Internet es para todos" maxlength="28" aria-label="Tu mensaje" /><button type="button">Enviar</button></div><ol class="paq-l" aria-hidden="true"></ol><p class="paq-e" role="status">Cada trozo lleva su número.</p></div>
+<script>
+  import { quieto } from '../../lib/movimiento';
+  document.querySelectorAll('.paq').forEach((c) => {
+    const t = c.querySelector('input')!, b = c.querySelector('button')!, l = c.querySelector('.paq-l')!, e = c.querySelector('.paq-e')!; let turno = 0;
+    const trozos = () => (t.value.trim() || 'Hola').match(/.{1,4}/gu)!.map((x, i) => ({ x, i }));
+    const pinta = (ps: { x: string; i: number }[], nuevo = -1) => l.replaceChildren(...ps.map((p) => { const d = document.createElement('li'), n = document.createElement('i'), s = document.createElement('span'); n.textContent = String(p.i + 1); s.textContent = p.x.replace(/ /g, '\u00a0'); if (p.i === nuevo) d.className = 'nuevo'; d.append(n, s); return d; }));
+    const pausa = (ms: number) => new Promise((r) => setTimeout(r, quieto ? 0 : ms));
+    pinta(trozos()); t.addEventListener('input', () => { turno++; b.disabled = false; pinta(trozos()); e.textContent = 'Cada trozo lleva su número.'; });
+    b.addEventListener('click', async () => { const y = ++turno, ps = trozos(); b.disabled = true; const falta = ps.length > 2 ? 1 + Math.floor(Math.random() * (ps.length - 2)) : -1, mez = ps.filter((p) => p.i !== falta).map((p) => ({ p, k: Math.random() })).sort((a, z) => a.k - z.k).map((o) => o.p), ll: typeof ps = [];
+      e.textContent = 'Van por caminos distintos y llegan desordenados.'; pinta([]); for (const p of mez) { await pausa(280); if (y !== turno) return; ll.push(p); pinta(ll, p.i); }
+      if (falta >= 0) { await pausa(900); if (y !== turno) return; e.textContent = `Falta el número ${falta + 1}. Se vuelve a pedir.`; await pausa(1500); if (y !== turno) return; ll.push(ps[falta]); pinta(ll, falta); }
+      await pausa(1000); if (y !== turno) return; pinta(ps); e.textContent = `TCP los ordena por su número: «${ps.map((p) => p.x).join('')}».`; b.disabled = false; });
+  });
+</script>
+<style is:global>
+  .paq, .dire4 { border-block: 1px solid var(--s-tinta); padding: 18px 0; } .paq-f { display: flex; gap: 12px; margin: 12px 0; } .paq input { font: inherit; color: inherit; flex: 1; min-width: 0; min-height: 48px; padding: 6px 0; border: 0; border-bottom: 2px solid var(--s-tinta); background: none; } .paq button { font: inherit; min-height: 48px; padding: 6px 20px; border: 0; background: var(--s-tinta); color: var(--s-papel); cursor: pointer; } .paq button:hover { background: var(--s-punto); color: #fff; } .paq button:disabled { opacity: .5; } .paq-l { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-wrap: wrap; gap: 6px; min-height: 5.6em; align-content: flex-start; } .paq-l li { border: 1.5px solid var(--s-tinta); min-width: 3.4em; text-align: center; } .paq-l i { display: block; font-style: normal; font-size: 16px; border-bottom: 1px solid var(--s-guia); } .paq-l span { display: block; padding: 4px 8px; font-weight: 700; } .paq-l .nuevo { border-color: var(--s-punto); color: var(--s-punto); } .paq-e { min-height: 3.2em; }
+</style>
