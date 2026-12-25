@@ -1,0 +1,2 @@
+// Los ocho hoyos del plano, en coordenadas del dibujo: salida (a, b), bandera (c, d) y calle p. Uno por parte.
+export const hoyos = [[150, 330, 90, 150], [180, 90, 380, 66], [470, 90, 440, 280], [350, 350, 560, 386], [650, 370, 640, 190], [690, 100, 880, 70], [960, 100, 940, 270], [880, 350, 1060, 380]].map(([a, b, c, d], i) => { const mx = (a + c) / 2 + (i % 2 ? 0 : 34), my = (b + d) / 2 + (i % 2 ? -34 : 0); return { a, b, c, d, p: `M${a} ${b}Q${mx} ${my} ${c} ${d}` }; });
