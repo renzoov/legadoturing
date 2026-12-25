@@ -1,0 +1,6 @@
+---
+// Un ordenador del pasillo. La pantalla dibuja de qué va su parte.
+const { i } = Astro.props as { i: number };
+const PANTALLA = ['M47 24H70M47 33H62', 'M47 22H73M47 30H73M47 38H60', 'M47 42L58 24L66 36L73 28', 'M47 33H73', 'M47 42V34M56 42V28M65 42V22', 'M47 22H56V31H47ZM62 22H73M62 31H73', 'M52 33a8 8 0 1 0 16 0a8 8 0 1 0 -16 0', 'M47 40L73 24M47 24H56'];
+---
+<svg class="equipo" viewBox="14 2 92 86" width="92" height="86" aria-hidden="true"><path class="pan" d="M34 6H86V74H34Z" /><path class="pa2" d="M41 13H79V52H41Z" /><path class="ln" d={PANTALLA[i]} /><path class="pan" d="M24 74H96L102 84H18Z" /></svg>
