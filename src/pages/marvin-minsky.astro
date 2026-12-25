@@ -1,0 +1,189 @@
+---
+// La mano: enciendes el interruptor y una mano robótica sale a apagarlo, como en su caja inútil. En cada parte hay algo que agarra, dibuja o empuja.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import { ALTO, ANCHO, ENTRADA, SALIDA, espiral, libre } from '../perfiles/min/codigo'; import '../perfiles/min/min.css'; import creditos from '../assets/min/creditos.json';
+import retrato from '../assets/min/retrato.webp'; import mano from '../assets/min/mano.webp'; import brazo from '../assets/min/brazo.webp'; import perfil from '../assets/min/perfil.webp'; import hierba from '../assets/min/hierba.webp'; import cangrejo from '../assets/min/cangrejo.webp'; import panel from '../assets/min/panel.webp'; import caja from '../assets/min/caja.webp'; import cajal from '../assets/min/cajal.webp'; import patente from '../assets/min/patente.webp'; import dartmouth from '../assets/min/dartmouth.webp'; import hal from '../assets/min/hal.webp'; import llave from '../assets/min/llave.webp'; import perceptron from '../assets/min/perceptron.webp'; import papert from '../assets/min/papert.webp'; import tortuga from '../assets/min/tortuga.webp'; import muse from '../assets/min/muse.webp'; import laboratorio from '../assets/min/laboratorio.webp'; import gafas from '../assets/min/gafas.webp'; import scratch from '../assets/min/scratch.webp';
+const { lema, secciones: S, fuentes } = leer('marvin-minsky', ['Pelota', 'Pinza', 'Ratas', 'Caja', 'Microscopio', 'Turing', '2001', 'Perceptrón', 'Sociedad', 'Hoy', 'Seguir']);
+const lista = (i: number) => [...S[i].bloques[0].matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2].replace(/^./, (c) => c.toUpperCase()) }));
+const hoy = lista(9), mas = lista(10);
+const parte = (h: string, corte: string) => { const i = h.indexOf(corte); if (i < 0) throw new Error(`No está «${corte}»`); return [h.slice(0, i).trim() + '</p>', h.slice(i).replace(/<\/p>$/, '')]; };
+const [mesa, clarke] = parte(S[3].bloques[1], '«Hay algo'), [visita, hablar] = parte(S[6].bloques[0], '«Hablarán');
+// Krona One dibuja « y » al revés: en los títulos, las comillas van con la letra del texto
+const com = (h: string) => h.replace(/[«»]/g, '<span class="com">$&</span>');
+const nombres: Record<string, string> = { retrato: 'Marvin Minsky, 2008', perfil: 'Marvin Minsky de perfil', cangrejo: 'Cangrejo de río, 1880', panel: 'Mando del piloto automático C-1', caja: 'Caja inútil', patente: 'Patente del microscopio', dartmouth: 'Dartmouth Hall', hal: 'Ojo de HAL 9000', llave: 'Llaves inglesas', perceptron: 'Perceptrón Mark I, 1960', muse: 'Triadex Muse, 1972', papert: 'Seymour Papert', tortuga: 'Tortuga Valiant, 1983', cajal: 'Neuronas dibujadas por Cajal', hierba: 'Hierba', laboratorio: 'Microscopio confocal, National Eye Institute', gafas: 'Realidad virtual en la NASA', scratch: 'Pantalla de Scratch', mano: 'Mano del brazo MA-3, Museo del MIT', brazo: 'Brazo robótico MA-3, Museo del MIT' };
+const E = espiral(9), linea = (p: number[][]) => 'M' + p.map(([x, y]) => `${x * 100 + 50} ${y * 100 + 50}`).join('L');
+---
+<Base titulo="Marvin Minsky" descripcion="Marvin Minsky, Premio Turing 1969: ayudó a crear la inteligencia artificial y le construyó manos, ojos y laberintos." imagen="/og/marvin-minsky.jpg" color="#f26f27">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-min-titulo" preload /><Font cssVariable="--letra-min-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="minsky"><Marco g={por('Marvin Minsky')}>
+
+  <section id="entrada" class="m-ini">
+    <div class="m-ini-t"><p class="premio">Premio Turing 1969</p><h1>Marvin <span>Minsky</span></h1><p class="lema" set:html={lema} />
+      <div class="mando"><button type="button" class="inter" role="switch" aria-checked="false" aria-label="Interruptor de la luz"><i></i></button><p aria-live="polite">No la enciendas.</p></div></div>
+    <div class="retrato" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Marvin Minsky sentado, sonriendo, con gafas, camisa de cuadros y las manos cruzadas" /></div>
+    <div class="robot" aria-hidden="true"><img src={mano.src} width={mano.width} height={mano.height} alt="" /></div>
+  </section>
+
+  <section class="m-pel" id="p1">
+    <div class="campo"><img src={hierba.src} width={hierba.width} height={hierba.height} alt="Un campo de hierba visto de cerca" loading="lazy" />
+      <svg viewBox="-200 0 1100 900" role="img" aria-label="Un camino en espiral que recorre el campo"><path class="llega" d="M-200 450H450" /><path class="ruta" pathLength="1000" d={linea(E)} /><circle class="pelota" cx="750" cy="250" r="30" /></svg>
+      <div class="elige" role="group" aria-label="Dos maneras de buscar la pelota"><button type="button" aria-pressed="false" data-v="centro">La respuesta oficial</button><button type="button" aria-pressed="true" data-v="borde">La de Marvin</button></div></div>
+    <div class="m-pel-t"><h2>{S[0].titulo}</h2><div class="gr" set:html={S[0].bloques[0]} /><div set:html={S[0].bloques[1]} /><div set:html={S[0].bloques[2]} /></div>
+    <div class="lentes"><figure><img src={perfil.src} width={perfil.width} height={perfil.height} alt="Marvin Minsky de perfil, ya mayor, con gafas" loading="lazy" /></figure><i></i><i></i><div class="gr" set:html={S[0].bloques[3]} /></div>
+  </section>
+
+  <section class="m-pin" id="p2">
+    <h2>{S[1].titulo}</h2>
+    <figure class="bicho"><img src={cangrejo.src} width={cangrejo.width} height={cangrejo.height} alt="Grabado antiguo de un cangrejo de río con las pinzas en alto" loading="lazy" />
+      <svg viewBox="0 0 1000 1307" aria-hidden="true"><g transform="translate(612 232)"><g class="lapiz"><g transform="translate(240 0)"><path d="M-250 -17H150V17H-250z" fill="#f2b11f" /><path d="M-250 -5H150V6H-250z" fill="#d8900b" /><path d="M150 -17L206 0L150 17z" fill="#f3dcb4" /><path d="M188 -6L206 0L188 6z" fill="#17130f" /><path d="M-284 -17h34v34h-34z" fill="#e8776b" /></g></g></g></svg></figure>
+    <svg class="garabato" viewBox="0 0 900 260" aria-hidden="true"><path pathLength="1000" d="M10 150C60 20 110 20 120 140S180 260 220 130S300 10 320 130S380 250 420 140S500 30 520 140S590 240 620 130S700 30 730 140S800 230 890 90" /></svg>
+    <div class="m-pin-t"><div class="gr" set:html={S[1].bloques[0]} /><div set:html={S[1].bloques[1]} /><div set:html={S[1].bloques[2]} /></div>
+  </section>
+
+  <section class="m-rat" id="p3">
+    <div class="m-rat-c"><h2>{S[2].titulo}</h2><div class="gr" set:html={S[2].bloques[0]} /></div>
+    <figure class="mandos"><img src={panel.src} width={panel.width} height={panel.height} alt="Panel negro con botones, luces amarillas e interruptores" loading="lazy" /><figcaption>El mando de un piloto automático C-1, como el del bombardero B&#8209;24.</figcaption></figure>
+    <div class="laberinto"><div class="focos" style={`--c:${ANCHO}`} role="img" aria-label="Laberinto de luces">{Array.from({ length: ANCHO * ALTO }, (_, i) => <i class:list={{ si: libre(i), ent: i === ENTRADA, sal: i === SALIDA }} />)}</div>
+      <div class="suelta"><button type="button" class="una">Soltar una rata</button><button type="button" class="tres">Soltar tres</button><button type="button" class="olvida">Olvidar todo</button><p aria-live="polite">Suelta la primera. Todavía no sabe nada.</p></div></div>
+    <div class="m-rat-t"><div set:html={S[2].bloques[1]} /><div set:html={S[2].bloques[2]} /></div>
+  </section>
+
+  <section class="m-caj" id="p4">
+    <figure><img src={caja.src} width={caja.width} height={caja.height} alt="Caja de madera con un interruptor; por la tapa asoma una pieza que lo apaga" loading="lazy" /></figure>
+    <div class="m-caj-t"><h2>{S[3].titulo}</h2><div class="gr" set:html={S[3].bloques[0]} /><Fragment set:html={mesa} /></div>
+    <blockquote set:html={`<p>${com(clarke)}</p>`} />
+    <p class="pie-f">Arriba del todo tienes una. <a href="#entrada">Vuelve a encenderla</a>.</p>
+  </section>
+
+  <section class="m-mic" id="p5">
+    <div class="visor"><canvas width="470" height="470" data-src={cajal.src} role="img" aria-label="Neuronas que aparecen poco a poco, punto a punto"></canvas><button type="button">Mirar punto a punto</button></div>
+    <div class="m-mic-t"><h2>{S[4].titulo}</h2><div class="gr" set:html={S[4].bloques[0]} /><div set:html={S[4].bloques[1]} /><p class="pie-f">En la pantalla, neuronas que dibujó Santiago Ramón y Cajal. Tarda diez segundos, como la suya.</p></div>
+    <div class="plano"><img src={patente.src} width={patente.width} height={patente.height} alt="Dibujos de la patente del microscopio, firmada por Marvin Minsky" loading="lazy" /></div>
+    <div class="m-mic-f"><div set:html={S[4].bloques[2]} /><p class="pie-f">Su patente, de 1961.</p></div>
+  </section>
+
+  <section class="m-tur" id="p6">
+    <div class="techo"><img src={brazo.src} width={brazo.width} height={brazo.height} alt="Brazo robótico largo, lleno de cables, que cuelga del techo" loading="lazy" /></div>
+    <h2>{S[5].titulo.replace(', lo que le dio el Turing', '')}</h2>
+    <div class="premiado" set:html={S[5].bloques[0]} />
+    <figure class="hall"><img src={dartmouth.src} width={dartmouth.width} height={dartmouth.height} alt="Edificio blanco con torre en la Universidad de Dartmouth" loading="lazy" /></figure>
+    <div class="m-tur-d"><div class="gr" set:html={S[5].bloques[1]} /><div set:html={S[5].bloques[2]} /></div>
+    <div class="mesa"><div class="riel" aria-hidden="true"><div class="pinza"><i></i><i></i></div></div>
+      <div class="tabla"><div class="cubo-caja" aria-hidden="true"></div>{['A', 'B', 'C', 'D'].map((l, i) => <button type="button" class={`cubo k${i}`} aria-label={`Guardar el cubo ${l}`}>{l}</button>)}</div></div>
+    <div class="m-tur-m"><div set:html={S[5].bloques[3]} /><div class="ordena"><p aria-live="polite">Toca un cubo y la mano lo guarda.</p><button type="button">Mover la caja</button></div></div>
+  </section>
+
+  <section class="m-odi" id="p7">
+    <figure class="ojo"><img src={hal.src} width={hal.width} height={hal.height} alt="Ojo rojo de HAL, el ordenador de la película" loading="lazy" /></figure>
+    <div class="m-odi-c"><h2 set:html={com(S[6].titulo)} /><div class="gr" set:html={visita} /></div>
+    <blockquote set:html={`<p>${com(hablar)}</p>`} />
+    <div class="sobre"><svg viewBox="0 0 700 420" role="img" aria-label="Un sobre con unas manos mecánicas dibujadas"><path class="carta" d="M4 4H696V416H4z" /><path class="doblez" d="M4 4L350 236L696 4" /><g class="tinta"><circle cx="350" cy="250" r="62" /><circle cx="350" cy="250" r="26" /><path d="M292 274L214 306L170 270M408 274L486 306L530 270" /><circle cx="214" cy="306" r="11" /><circle cx="486" cy="306" r="11" /><path d="M170 270L132 278L112 258M170 270L150 238L122 236M530 270L568 278L588 258M530 270L550 238L578 236" /></g></svg><div set:html={S[6].bloques[1]} /></div>
+    <figure class="cae"><img src={llave.src} width={llave.width} height={llave.height} alt="Una llave inglesa pesada" loading="lazy" /></figure>
+    <div class="susto gr" set:html={S[6].bloques[2]} />
+  </section>
+
+  <section class="m-per" id="p8">
+    <h2>{S[7].titulo}</h2>
+    <figure><img src={perceptron.src} width={perceptron.width} height={perceptron.height} alt="El perceptrón Mark I: una cámara frente a un armario lleno de cables" loading="lazy" /><figcaption>El perceptrón de Rosenblatt, en su manual de 1960.</figcaption></figure>
+    <div class="gr" set:html={S[7].bloques[0]} />
+    <div class="libro" aria-hidden="true"><b>Percep<br />trones</b><span>Minsky y Papert</span><i>1969</i></div>
+    <div class="m-per-t"><div set:html={S[7].bloques[1]} /><div set:html={S[7].bloques[2]} /></div>
+  </section>
+
+  <section class="m-soc" id="p9">
+    <canvas class="rostro" width="1000" height="1200" role="img" aria-label="La cara de Marvin Minsky hecha con muchos puntos"></canvas>
+    <div class="m-soc-c"><h2>{S[8].titulo}</h2><div class="gr" set:html={S[8].bloques[0]} /></div>
+    <figure class="pap"><img src={papert.src} width={papert.width} height={papert.height} alt="Seymour Papert, con barba, junto a una tortuga robot" loading="lazy" /></figure>
+    <figure class="tor"><img src={tortuga.src} width={tortuga.width} height={tortuga.height} alt="Tortuga robot que dibuja flores de colores en un papel" loading="lazy" /></figure>
+    <figure class="mus"><img src={muse.src} width={muse.width} height={muse.height} alt="La Muse, caja de madera y metal con palancas" loading="lazy" /></figure>
+    <div class="m-soc-t"><div set:html={S[8].bloques[1]} /><p class="pie-f">Seymour Papert, una tortuga de los años ochenta y la Muse.</p></div>
+    <div class="m-soc-f"><div class="gr" set:html={S[8].bloques[2]} /><div set:html={S[8].bloques[3]} /></div>
+  </section>
+
+  <section class="m-hoy" id="p10">
+    <h2>{S[9].titulo}</h2>
+    <div class="h0"><img src={laboratorio.src} width={laboratorio.width} height={laboratorio.height} alt="Dos científicos miran células de colores en la pantalla de un microscopio" loading="lazy" /><div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div></div>
+    <div class="h1"><img src={gafas.src} width={gafas.width} height={gafas.height} alt="Un científico de la NASA con gafas de realidad virtual" loading="lazy" /><div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div></div>
+    <div class="h2"><img src={scratch.src} width={scratch.width} height={scratch.height} alt="Pantalla de Scratch en español, con bloques de colores" loading="lazy" /><div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div></div>
+    <div class="h3"><div class="movil" aria-hidden="true"><p>¿Entiendes lo que dices?</p><p>Buena pregunta.</p></div><div><h3 set:html={com(hoy[3].t)} /><p set:html={hoy[3].d} /></div></div>
+  </section>
+
+  <section class="m-seg" id="p11">
+    <div class="tapa"><h2>{S[10].titulo}</h2><p class="frase" set:html={com(mas[0].d)} /></div>
+    <div class="fondo"><dl>{mas.slice(1).map((m) => <div><dt>{m.t}</dt><dd set:html={m.d} /></div>)}</dl><img src={mano.src} width={mano.width} height={mano.height} alt="" loading="lazy" /></div>
+  </section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : 'dominio público'}. {k === 'cangrejo' ? 'Sin cambios' : k === 'retrato' ? 'Recortada, y su cara convertida en puntos' : ['mano', 'brazo', 'llave'].includes(k) ? 'Sin el fondo' : 'Recortada'}.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { ENTRADA, SALIDA, paso, premia, type Memoria } from '../perfiles/min/codigo'; import { CARA } from '../perfiles/min/cara';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
+  const alVer = (e: Element, f: () => void, m = '-25%') => { const o = new IntersectionObserver((x) => { if (x.some((y) => y.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: `0px 0px ${m} 0px` }); o.observe(e); };
+
+  // La caja inútil: enciendes, sale la mano y apaga. Cada vez con más prisa.
+  const ini = $('.m-ini'), inter = $<HTMLButtonElement>('.inter'), robot = $('.robot'), dice = $('.mando p'), frases = ['Te lo dije.', 'Otra vez no.', 'Insistes.', 'No me voy a cansar.', 'Soy una máquina.']; let veces = 0, ocupada = false;
+  const luz = (v: boolean) => { inter.setAttribute('aria-checked', String(v)); ini.classList.toggle('luz', v); };
+  inter.addEventListener('click', () => {
+    if (ocupada) return; ocupada = true; luz(true); dice.textContent = '¡Luz!';
+    const fin = () => { luz(false); dice.textContent = frases[veces % frases.length]; veces++; };
+    if (quieto) { setTimeout(() => { fin(); ocupada = false; }, 700); return; }
+    const a = inter.getBoundingClientRect(), b = robot.getBoundingClientRect(), p = Math.max(0.45, 1 - veces * 0.14);
+    gsap.timeline({ onComplete: () => { ocupada = false; } })
+      .to(robot, { x: a.left + a.width * 0.62 - b.left, y: a.top + a.height * 0.3 - (b.top + b.height * 0.36), duration: 0.9 * p, ease: 'power2.inOut', delay: 0.55 * p })
+      .to(robot, { x: `-=${a.width * 0.3}`, duration: 0.14, ease: 'power3.in', onComplete: fin }).to(robot, { x: 0, y: 0, duration: 0.8 * p, ease: 'power2.inOut', delay: 0.12 });
+  });
+
+  // Dos espirales: la oficial cruza medio campo antes de empezar
+  const ruta = $<SVGPathElement>('.campo .ruta'), llega = $<SVGPathElement>('.campo .llega');
+  const busca = (v: string) => { const c = v === 'centro'; $$('.elige button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v))); gsap.killTweensOf([ruta, llega]); gsap.set(llega, { opacity: c ? 1 : 0 }); if (quieto) { gsap.set(ruta, { strokeDashoffset: 0 }); return; } gsap.fromTo(ruta, { strokeDashoffset: c ? 1000 : -1000 }, { strokeDashoffset: 0, duration: 5, ease: 'none', delay: c ? 0.5 : 0 }); if (c) gsap.fromTo(llega, { strokeDasharray: 650, strokeDashoffset: 650 }, { strokeDashoffset: 0, duration: 0.5, ease: 'none' }); };
+  $$('.elige button').forEach((b) => b.addEventListener('click', () => busca(b.dataset.v!))); alVer($('.campo'), () => busca('borde'));
+
+  // Las ratas comparten memoria: cada camino acertado se vuelve más probable
+  const focos = $$('.focos i'), cuenta = $('.suelta p'), mem: Memoria = new Map(); interface Rata { a: number; b: number; r: number[]; n: number } let ratas: Rata[] = [], total = 0, reloj = 0;
+  const brilla = () => { const mx = Math.max(1, ...mem.values()); focos.forEach((f) => { f.className = f.className.replace(/ ?rata\d?/g, ''); f.style.removeProperty('--m'); }); mem.forEach((v, k) => { const d = Number(k.split('>')[1]); focos[d].style.setProperty('--m', String(Math.max(Number(focos[d].style.getPropertyValue('--m') || 0), v / mx))); }); ratas.forEach((x) => focos[x.a].classList.add('rata', `rata${x.n % 3}`)); };
+  const anda = () => { ratas = ratas.filter((x) => { const s = paso(mem, x.a, x.b); x.b = x.a; x.a = s; x.r.push(s); if (s !== SALIDA) return true; premia(mem, x.r); cuenta.textContent = `La rata ${x.n} salió en ${x.r.length - 1} pasos. El camino más corto tiene 26.`; return false; }); brilla(); if (!ratas.length) { clearInterval(reloj); reloj = 0; } };
+  const suelta = (k: number) => { for (let i = 0; i < k; i++) { if (ratas.length > 5) break; total++; ratas.push({ a: ENTRADA, b: -1, r: [ENTRADA], n: total }); } brilla(); if (!reloj) reloj = window.setInterval(anda, 85); };
+  $('.una').addEventListener('click', () => suelta(1)); $('.tres').addEventListener('click', () => suelta(3)); $('.olvida').addEventListener('click', () => { mem.clear(); ratas = []; total = 0; clearInterval(reloj); reloj = 0; brilla(); cuenta.textContent = 'Memoria borrada. La próxima rata vuelve a ir al azar.'; });
+  if (!quieto) alVer($('.focos'), () => { if (!total) suelta(1); });
+
+  // El microscopio: primero la mancha; luego, un punto cada vez durante diez segundos
+  const lienzo = $<HTMLCanvasElement>('.visor canvas'), cx = lienzo.getContext('2d')!, foto = new Image(), LADO = lienzo.width; let tanda = 0;
+  const mancha = () => { cx.filter = 'blur(26px)'; cx.drawImage(foto, -30, -30, LADO + 60, LADO + 60); cx.filter = 'none'; };
+  const mira = () => { const yo = ++tanda, t0 = performance.now(), alto = 5; let hecho = 0; mancha(); if (quieto) { cx.drawImage(foto, 0, 0, LADO, LADO); return; } const f = (t: number) => { if (yo !== tanda) return; const k = Math.min(1, (t - t0) / 10000) * (LADO / alto), fila = Math.floor(k), x = (k - fila) * LADO; cx.drawImage(foto, 0, hecho, LADO, fila * alto - hecho, 0, hecho, LADO, fila * alto - hecho); hecho = fila * alto; if (hecho < LADO) { cx.drawImage(foto, 0, hecho, x, alto, 0, hecho, x, alto); requestAnimationFrame(f); } }; requestAnimationFrame(f); };
+  foto.onload = () => { mancha(); alVer(lienzo, mira); }; foto.src = lienzo.dataset.src!; $('.visor button').addEventListener('click', mira);
+
+  // La mesa: la mano busca el cubo, lo levanta y lo mete en la caja, esté donde esté
+  const tabla = $('.tabla'), pinza = $('.pinza'), arca = $('.cubo-caja'), cubos = $$<HTMLButtonElement>('.cubo'), avisa = $('.ordena p'), mueve = $<HTMLButtonElement>('.ordena button'); let cola: HTMLButtonElement[] = [], activa = false, guardados = 0;
+  const medio = (e: Element) => { const r = e.getBoundingClientRect(), t = tabla.getBoundingClientRect(); return r.left + r.width / 2 - t.left; }, D = quieto ? 0 : 1;
+  const trabaja = async () => {
+    if (activa) return; activa = true;
+    while (cola.length) {
+      const c = cola.shift()!, baja = pinza.parentElement!.offsetHeight - pinza.offsetHeight - 4; avisa.textContent = `Busca el cubo ${c.textContent}.`;
+      await gsap.to(pinza, { left: medio(c), duration: 0.7 * D, ease: 'power1.inOut' }); await gsap.to(pinza, { y: baja, duration: 0.4 * D }); pinza.classList.add('cierra');
+      await gsap.to([pinza, c], { y: (i: number) => (i ? -baja : 0), duration: 0.45 * D, delay: 0.1 * D }); let x0 = medio(c), d = medio(arca) - x0;
+      await gsap.to(pinza, { left: medio(arca), duration: 0.8 * D, ease: 'power1.inOut', onStart: () => { gsap.to(c, { x: `+=${d}`, duration: 0.8 * D, ease: 'power1.inOut' }); } });
+      const falta = medio(arca) - medio(c); if (Math.abs(falta) > 2) { avisa.textContent = 'La caja no está. La busca.'; gsap.to(c, { x: `+=${falta}`, duration: 0.6 * D }); await gsap.to(pinza, { left: medio(arca), duration: 0.6 * D }); }
+      pinza.classList.remove('cierra'); await gsap.to(c, { y: 0, scale: 0.5, opacity: 0, duration: 0.35 * D, ease: 'power2.in' }); c.disabled = true; guardados++; avisa.textContent = guardados === cubos.length ? 'Todo guardado.' : 'Guardado. ¿Otro?';
+    }
+    if (guardados === cubos.length) mueve.textContent = 'Sacar los cubos'; activa = false;
+  };
+  cubos.forEach((c) => c.addEventListener('click', () => { if (!cola.includes(c) && !c.dataset.va) { c.dataset.va = '1'; cola.push(c); trabaja(); } }));
+  mueve.addEventListener('click', () => { if (guardados === cubos.length) { guardados = 0; cubos.forEach((c) => { delete c.dataset.va; c.disabled = false; gsap.to(c, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.5 * D }); }); mueve.textContent = 'Mover la caja'; avisa.textContent = 'Toca un cubo y la mano lo guarda.'; return; } tabla.classList.toggle('otra'); if (!activa) avisa.textContent = 'Has movido la caja. Prueba a guardar un cubo.'; });
+
+  // Casi dos mil puntos tontos que juntos hacen una cara
+  const cv = $<HTMLCanvasElement>('.rostro'), g = cv.getContext('2d')!, N = 76, U = cv.width / 51, pts = [...CARA].map((c, i) => ({ r: (Number(c) / 9) * U * 0.6, x: ((i % N) - 12.5) * U, y: (Math.floor(i / N) - 5.5) * U, dx: (Math.random() - 0.5) * 900, dy: (Math.random() - 0.5) * 900 })).filter((p) => p.r > 0.8), orden = { k: quieto ? 0 : 1 };
+  const puntos = () => { g.clearRect(0, 0, cv.width, cv.height); g.fillStyle = getComputedStyle(cv).color; g.beginPath(); for (const p of pts) { const x = p.x + p.dx * orden.k, y = p.y + p.dy * orden.k; g.moveTo(x + p.r, y); g.arc(x, y, p.r, 0, 6.3); } g.fill(); }; puntos();
+
+  if (!quieto) {
+    gsap.from(robot, { xPercent: 60, duration: 1.1, ease: 'power3.out', delay: 0.3 });
+    gsap.fromTo('.lapiz', { rotation: -98 }, { rotation: -48, svgOrigin: '0 0', ease: 'none', scrollTrigger: { trigger: '.m-pin', start: 'top 70%', end: 'bottom 60%', scrub: 0.5 } });
+    gsap.fromTo('.garabato path', { strokeDashoffset: 1000 }, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '.garabato', start: 'top 95%', end: 'top 30%', scrub: 0.5 } });
+    gsap.from('.techo img', { rotation: 7, transformOrigin: '50% 0%', ease: 'none', scrollTrigger: { trigger: '.m-tur', start: 'top 80%', end: 'top -40%', scrub: 0.8 } });
+    gsap.from('.cae img', { yPercent: -130, rotation: -60, ease: 'power2.in', scrollTrigger: { trigger: '.cae', start: 'top 95%', end: 'top 45%', scrub: 0.4 } });
+    gsap.to(orden, { k: 0, ease: 'power2.out', onUpdate: puntos, scrollTrigger: { trigger: cv, start: 'top 95%', end: 'top 25%', scrub: 0.5 } });
+  }
+</script>
