@@ -1,0 +1,10 @@
+---
+// Lo común a los diez bocetos de Tim Berners-Lee: cabeza, marco y pie. Cada diseño pone lo demás.
+import Base from '../../layouts/Base.astro'; import Marco from '../../components/Marco.astro'; import Creditos from '../../perfiles/tim/Creditos.astro'; import { por } from '../../data/ganadores';
+interface Props { clase: string; letra: string }
+const { clase, letra } = Astro.props;
+---
+<Base titulo="Tim Berners-Lee" noindex><link slot="cabeza" rel="stylesheet" href={`https://fonts.googleapis.com/css2?${letra}&family=Courier+Prime:wght@400;700&display=swap`} /><div class={clase}><Marco g={por('Tim Berners-Lee')}><slot /><Creditos slot="fuentes" /></Marco></div></Base>
+<style is:global>.zona-pie { background: var(--fondo); color: #fff; overflow: hidden; } main .b + .b { margin-top: .9em; } main .b ul { margin-top: .5em; display: grid; gap: .5em; } main .b a { text-decoration: underline; } main .pieza, main .fk { margin: 1.4em 0; } .fk img { display: block; width: 100%; height: auto; } .fk .marco-f { position: relative; overflow: hidden; } .fk figcaption { font-size: max(16px, .86em); line-height: 1.35; margin-top: .6em; } .lema { text-wrap: pretty; }
+.dos { background: var(--b); --s-papel: var(--b); display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(28px, 5vw, 90px); padding: clamp(46px, 5vw, 90px) clamp(16px, 5vw, 90px) clamp(56px, 6vw, 110px); } .dos > .fo { position: sticky; top: 80px; align-self: start; min-width: 0; } .dos > .t { min-width: 0; } .dos .fo .fk { margin: 0; } .dos .fo img { max-height: 68vh; object-fit: cover; } .dos.vuelta > .fo { order: 2; } .dos.vuelta > .t { order: 1; }
+@media (max-width: 860px) { .dos { grid-template-columns: minmax(0, 1fr); } .dos > .fo { position: static; order: 0 !important; } }</style>

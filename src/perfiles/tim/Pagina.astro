@@ -1,0 +1,15 @@
+---
+// Escribe una línea y elige qué es: así funciona HTML.
+const tipos = [['h1', 'Título'], ['p', 'Párrafo'], ['a', 'Enlace']];
+---
+<div class="escri"><p><b>Escribe tu propia página.</b> Pon una frase y di qué es.</p><input type="text" value="Hola, mundo" maxlength="40" aria-label="Tu frase" /><div class="tipos-h">{tipos.map(([e, n]) => <button type="button" data-e={e} aria-pressed={e === 'a' ? 'true' : 'false'}>{n}</button>)}</div><dl><div><dt>Tú escribes</dt><dd><code class="cod"></code></dd></div><div><dt>Se ve</dt><dd class="sale" role="status"></dd></div></dl></div>
+<script>
+  document.querySelectorAll('.escri').forEach((c) => {
+    const bs = [...c.querySelectorAll<HTMLButtonElement>('button')], t = c.querySelector('input')!, cod = c.querySelector('.cod')!, sale = c.querySelector('.sale')!; let e = 'a';
+    const pinta = () => { cod.textContent = e === 'a' ? `<a href="/">${t.value}</a>` : `<${e}>${t.value}</${e}>`; const s = document.createElement('span'); s.className = `es-${e}`; s.textContent = t.value; sale.replaceChildren(s); };
+    bs.forEach((b) => b.addEventListener('click', () => { e = b.dataset.e!; bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); pinta(); })); t.addEventListener('input', pinta); pinta();
+  });
+</script>
+<style is:global>
+  .escri input { font: inherit; color: inherit; width: 100%; min-height: 48px; margin-top: 12px; padding: 6px 0; border: 0; border-bottom: 2px solid var(--s-tinta); background: none; } .tipos-h { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; } .tipos-h button { font: inherit; min-height: 46px; padding: 6px 16px; border: 1px solid var(--s-guia); background: none; color: inherit; cursor: pointer; } .tipos-h button:hover { border-color: var(--s-tinta); } .tipos-h [aria-pressed='true'] { background: var(--s-tinta); color: var(--s-papel); } .escri dl { margin: 0; } .escri dl div { display: grid; grid-template-columns: 6.6em 1fr; gap: 12px; padding: 8px 0; border-top: 1px solid var(--s-guia); align-items: baseline; } .escri dd { margin: 0; min-width: 0; overflow-wrap: anywhere; } .escri code { font: 700 1em var(--letra-ken-codigo, 'Courier Prime'), monospace; } .sale { min-height: 2.6em; } .es-h1 { font: 400 1.7em/1.2 var(--p-titulo); } .es-a { color: #1a3fb0; text-decoration: underline; }
+</style>

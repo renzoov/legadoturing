@@ -1,0 +1,16 @@
+---
+import Visor from '../comun/Visor.astro';
+const items = [
+  ['El dibujo en la nieve', 'Explicó la Web a un amigo dibujándola con un bastón de esquí. Toca la nieve y añade páginas.'],
+  ['La maqueta de trenes', 'Una estación de cuatro vías y túneles, como la de su cuarto. Para el tren y dale la salida.'],
+  ['El ordenador de clavos', 'El grabado de un electroimán casero. Cierra el circuito y atrae los clavos.'],
+  ['La propuesta de 1989', 'Círculos unidos por flechas y la nota de su jefe: «Vago, pero emocionante».'],
+  ['La guía de teléfonos', 'Lo que hizo que el CERN usara la Web. Busca a cualquier persona de su historia.'],
+  ['La nota del ordenador', '«¡¡NO APAGAR!!». Apágalo y mira qué pasa.'],
+  ['El edificio 31', 'Cada planta tenía el suelo de un color y él aún lo recuerda. Sube en el ascensor.'],
+  ['Las dos barras', 'Las que sobraban en las direcciones. Cortan la página en diagonal y se pueden quitar.'],
+  ['La primera página', 'Texto y enlaces azules. También se ve como en el navegador de Nicola Pellow.'],
+  ['Las gradas de Londres', '«Esto es para todos», escrito con asientos. Escribe tu propio mensaje.'],
+].map(([nombre, idea], i) => ({ nombre, idea, url: `/bocetos/tim/${i + 1}` }));
+---
+<Visor titulo="Tim Berners-Lee" nota="Los diez llevan el texto completo aprobado, fotos con su color real en cada parte y dos piezas para tocar: una dirección por partes y una página que escribes tú." items={items} />
