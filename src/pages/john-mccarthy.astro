@@ -1,0 +1,184 @@
+---
+// Los paréntesis de Lisp: el que se abre en la portada, abrazando su foto, no se cierra hasta el final.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import { partida } from '../perfiles/mca/codigo'; import '../perfiles/mca/mca.css'; import creditos from '../assets/mca/creditos.json';
+import retrato from '../assets/mca/a.webp'; import portatil from '../assets/mca/b.webp'; import boston from '../assets/mca/boston.webp'; import caltech from '../assets/mca/caltech.webp'; import sala from '../assets/mca/704.webp'; import flexo from '../assets/mca/flexo.webp'; import pala from '../assets/mca/pala.webp'; import tecla from '../assets/mca/tecla.webp'; import kl10 from '../assets/mca/kl10.webp'; import carro from '../assets/mca/carro.webp'; import stan from '../assets/mca/stan.webp'; import chuches from '../assets/mca/chuches.webp'; import morse from '../assets/mca/morse.webp'; import escena from '../assets/mca/esc.webp'; import termo from '../assets/mca/termo.webp'; import bibe from '../assets/mca/bibe.webp'; import anna from '../assets/mca/anna.webp';
+const { lema, secciones: S, fuentes } = leer('john-mccarthy', ['Infancia', 'El nombre', 'Lisp', 'Basura', 'Para todos', 'Laboratorio', 'Ajedrez', 'Premio', 'Termostato', 'Robot', 'Casa', 'Hoy', 'Seguir']);
+const lista = (i: number) => [...S[i].bloques[0].matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] }));
+const hoy = lista(11), mas = lista(12), J = partida(), PZ: Record<string, string> = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' };
+const nombres: Record<string, string> = { a: 'John McCarthy en Stanford', b: 'McCarthy en 2006', boston: 'Trinity Church, Boston, años veinte', caltech: 'Caltech, 1922', '704': 'Sala de cálculo con un IBM 704, 1957', flexo: 'Máquina de escribir Flexowriter', pala: 'Excavadora de vapor, 1923', tecla: 'Máquina de escribir de un ordenador PDP-1', kl10: 'El ordenador del laboratorio de Stanford, 1979', carro: 'Carrito y brazos robóticos de Stanford', stan: 'La Universidad de Stanford desde el aire', chuches: 'Máquinas de chucherías', morse: 'Telégrafo de madera', esc: 'McCarthy en un escenario', termo: 'Termostato antiguo', bibe: 'Biberón', anna: 'El Annapurna al amanecer' };
+---
+<Base titulo="John McCarthy" descripcion="John McCarthy, Premio Turing 1971: le puso nombre a la inteligencia artificial e inventó Lisp." imagen="/og/john-mccarthy.jpg" color="#bfd8ee">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-mca-titulo" preload /><Font cssVariable="--letra-mca-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="mccar"><Marco g={por('John McCarthy')}>
+
+  <section id="entrada" class="m-ini">
+    <div class="m-ini-t"><p class="premio">Premio Turing 1971</p><h1>John <span>McCarthy</span></h1><p class="lema" set:html={lema} /></div>
+    <div class="abre"><div class="retrato" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="John McCarthy, con barba blanca y gafas negras, habla animado al aire libre" /></div></div>
+  </section>
+
+  <section class="m-inf" id="p1">
+    <h2>{S[0].titulo}</h2>
+    <figure class="igle"><img src={boston.src} width={boston.width} height={boston.height} alt="Una iglesia de Boston con coches de los años veinte delante" loading="lazy" /><figcaption>Boston, en los años veinte.</figcaption></figure>
+    <div class="m-inf-t"><div class="gr" set:html={S[0].bloques[0]} /><div set:html={S[0].bloques[1]} /></div>
+    <div class="libro" aria-hidden="true"><p>Cien mil <b>porqués</b></p><div>{Array.from({ length: 40 }, () => <i>?</i>)}</div></div>
+    <figure class="calt"><img src={caltech.src} width={caltech.width} height={caltech.height} alt="El campus de Caltech, casi vacío, entre árboles" loading="lazy" /><figcaption>Caltech en 1922, cinco años antes de que naciera.</figcaption></figure>
+    <div class="m-inf-m" set:html={S[0].bloques[2]} /><div class="m-inf-f gr" set:html={S[0].bloques[3]} />
+  </section>
+
+  <section class="m-nom" id="p2">
+    <h2>{S[1].titulo}</h2>
+    <div class="m-nom-t"><div class="gr" set:html={S[1].bloques[0]} /><div set:html={S[1].bloques[1]} /></div>
+    <div class="hoja" role="img" aria-label="Portada de la propuesta de 1955: A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence"><p>A Proposal for the<br />Dartmouth Summer Research Project<br />on <mark>Artificial Intelligence</mark></p><p>J. McCarthy, Dartmouth College<br />M. L. Minsky, Harvard University<br />N. Rochester, I.B.M. Corporation<br />C. E. Shannon, Bell Telephone Laboratories</p><p>August 31, 1955</p></div>
+    <div class="m-nom-m gr" set:html={S[1].bloques[2]} />
+    <figure><img src={portatil.src} width={portatil.width} height={portatil.height} alt="McCarthy, ya mayor, mira la pantalla de un portátil" loading="lazy" /><figcaption>En 2006, cincuenta años después de aquel verano.</figcaption></figure>
+    <div class="m-nom-f" set:html={S[1].bloques[3]} />
+  </section>
+
+  <section class="m-lis" id="p3">
+    <figure><img src={sala.src} width={sala.width} height={sala.height} alt="Oficina grande con mesas, gente calculando y armarios de un ordenador" loading="lazy" /><figcaption>1957. Lisp nació en un ordenador como el de esta sala, un IBM 704.</figcaption></figure>
+    <div class="m-lis-t"><h2>{S[2].titulo}</h2><div class="gr" set:html={S[2].bloques[0]} /></div>
+    <div class="m-lis-m" set:html={S[2].bloques[1]} />
+    <div class="nido">
+      <div class="ejem"><button type="button" data-e="(* 7 (* 24 60))">Minutos de una semana</button><button type="button" data-e="(- (* 12 12) (+ 1 1))">Doce docenas menos dos</button><button type="button" data-e="(+ (* 2 3) (- 10 (/ 8 (+ 1 3))))">Un nido de cuentas</button></div>
+      <div class="expr" aria-live="polite"></div>
+      <button type="button" class="paso">Resolver el de más adentro</button>
+      <form><label for="m-ex">O escribe la tuya. El signo va primero: <span style="white-space:nowrap">(+ 1 2)</span></label><div><input id="m-ex" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" value="(+ 1 (* 2 3)" /><button type="submit">Probar</button></div></form>
+    </div>
+    <div class="m-lis-a" set:html={S[2].bloques[2]} /><div class="m-lis-f" set:html={S[2].bloques[3]} />
+  </section>
+
+  <section class="m-bas" id="p4">
+    <div class="m-bas-t"><h2>{S[3].titulo}</h2><div class="gr" set:html={S[3].bloques[0]} /><div set:html={S[3].bloques[1]} /></div>
+    <div class="maqui"><div class="papelito" role="img" aria-label="El mensaje en inglés: ha sido llamado el recolector de basura. Algunas estadísticas interesantes son las siguientes"><p aria-hidden="true"></p></div><img src={flexo.src} width={flexo.width} height={flexo.height} alt="Máquina de escribir Flexowriter, de color crema" loading="lazy" /><button type="button">Que se ponga a teclear</button></div>
+    <p class="trad">«Ha sido llamado el recolector de basura. Algunas estadísticas interesantes son las siguientes:» <span>Escribe a la velocidad de verdad: diez letras por segundo.</span></p>
+    <div class="m-bas-f gr" set:html={S[3].bloques[2]} />
+  </section>
+
+  <section class="m-tod" id="p5">
+    <div class="m-tod-t"><h2>{S[4].titulo}</h2><div class="gr" set:html={S[4].bloques[0]} /></div>
+    <figure class="tecl"><img src={tecla.src} width={tecla.width} height={tecla.height} alt="Máquina de escribir azul conectada a un ordenador" loading="lazy" /><figcaption>Así se hablaba con el PDP-1, uno de los primeros ordenadores que atendió a varios a la vez.</figcaption></figure>
+    <div class="turno"><div class="gente" aria-hidden="true">{Array.from({ length: 24 }, () => <svg viewBox="0 0 48 56"><rect x="4" y="3" width="40" height="30" rx="5" /><path d="M12 13h16M12 21h9" /><path class="base" d="M16 33v7M32 33v7M3 44h42v9H3z" /></svg>)}</div>
+      <div class="cuantos"><label for="m-ge">Personas conectadas: <b>6</b></label><input id="m-ge" type="range" min="1" max="24" value="6" /><p aria-live="polite"></p></div></div>
+    <div class="m-tod-m" set:html={S[4].bloques[1]} />
+    <figure class="pala"><img src={pala.src} width={pala.width} height={pala.height} alt="Una vieja excavadora de vapor abre una ladera" loading="lazy" /></figure>
+    <div class="m-tod-p" set:html={S[4].bloques[2]} /><div class="m-tod-f gr" set:html={S[4].bloques[3]} />
+  </section>
+
+  <section class="m-lab" id="p6">
+    <figure class="kl"><img src={kl10.src} width={kl10.width} height={kl10.height} alt="Armarios negros de ordenador con papeles pegados y una silla" loading="lazy" /><figcaption>El ordenador del laboratorio, en 1979.</figcaption></figure>
+    <h2>{S[5].titulo}</h2>
+    <div class="m-lab-t gr" set:html={S[5].bloques[0]} />
+    <figure class="stan"><img src={stan.src} width={stan.width} height={stan.height} alt="Los tejados rojos de Stanford vistos desde un avión" loading="lazy" /></figure>
+    <figure class="carr"><img src={carro.src} width={carro.width} height={carro.height} alt="Un carrito con ruedas de bicicleta y una cámara, junto a dos brazos robóticos" loading="lazy" /><figcaption>El carrito y los brazos, hoy en un museo.</figcaption></figure>
+    <div class="m-lab-m" set:html={S[5].bloques[1]} />
+    <div class="poni"><img src={chuches.src} width={chuches.width} height={chuches.height} alt="Máquinas de chucherías llenas de bolas de colores" loading="lazy" /><div><h3>El Poni Pisador</h3><div set:html={S[5].bloques[2]} /><p class="cuenta" aria-live="polite">Debes un donut: <b>20 centavos</b>.</p><button type="button">Doble o nada</button><div class="apues" set:html={S[5].bloques[3]} /></div></div>
+  </section>
+
+  <section class="m-aje" id="p7">
+    <div class="m-aje-t"><h2>{S[6].titulo}</h2><div class="gr" set:html={S[6].bloques[0]} /></div>
+    <figure><img src={morse.src} width={morse.width} height={morse.height} alt="Aparato de telégrafo de madera y metal" loading="lazy" /></figure>
+    <div class="tabl" data-j={JSON.stringify(J)}><div class="casillas" role="img" aria-label="Tablero con la tercera partida del encuentro">{[...J[0].t].map((p, i) => <span class:list={[((i >> 3) + i) % 2 && 'os']}>{p !== '.' && <i class:list={[p === p.toUpperCase() && 'bl']}>{PZ[p.toLowerCase()] + '\uFE0E'}</i>}</span>)}</div></div>
+    <div class="m-aje-m"><div class="jugar"><p aria-live="polite">{J[0].dice}</p><div><button type="button" class="ade">Siguiente jugada</button><button type="button" class="ini">Empezar</button></div><small>La tercera partida, tal como se jugó en 1967.</small></div><div set:html={S[6].bloques[1]} /><div class="gr" set:html={S[6].bloques[2]} /></div>
+  </section>
+
+  <section class="m-pre" id="p8">
+    <figure><img src={escena.src} width={escena.width} height={escena.height} alt="McCarthy de perfil, sentado en un escenario oscuro" loading="lazy" /></figure>
+    <div class="m-pre-t"><h2>{S[7].titulo}</h2><div class="premiado" set:html={S[7].bloques[0]} /><div set:html={S[7].bloques[1]} /></div>
+    <div class="m-pre-m gr" set:html={S[7].bloques[2]} /><div class="m-pre-f" set:html={S[7].bloques[3]} />
+  </section>
+
+  <section class="m-ter" id="p9">
+    <div class="pared"><img src={termo.src} width={termo.width} height={termo.height} alt="Termostato antiguo de latón en una pared blanca" loading="lazy" /></div>
+    <div class="m-ter-t"><h2>{S[8].titulo}</h2><div class="gr" set:html={S[8].bloques[0]} /><div set:html={S[8].bloques[1]} />
+      <div class="cree"><small>El termostato cree que</small><p class="voz" aria-live="polite">se está bien</p><label for="m-te">En la habitación hay <b>21</b> grados. Él quiere 21.</label><input id="m-te" type="range" min="12" max="30" value="21" /><button type="button">¿Quién ganó en Waterloo?</button></div>
+      <div set:html={S[8].bloques[2]} /></div>
+  </section>
+
+  <section class="m-rob" id="p10">
+    <figure><img src={bibe.src} width={bibe.width} height={bibe.height} alt="Un biberón de leche sobre fondo rojo" loading="lazy" /></figure>
+    <div class="m-rob-t"><h2>{S[9].titulo}</h2><div class="gr" set:html={S[9].bloques[0]} /><div set:html={S[9].bloques[1]} /></div>
+    <div class="r781"><svg viewBox="0 0 420 400" role="img" aria-label="El robot R781, una araña de metal. Cuando decide querer al bebé, se tapa con una manta y se pone cara de muñeca"><g class="patas"><path d="M150 170L70 110L20 210" /><path d="M150 205L60 210L30 330" /><path d="M270 170L350 110L400 210" /><path d="M270 205L360 210L390 330" /><path d="M165 235Q90 270 120 320T90 385" /><path d="M190 245Q160 300 185 330T160 392" /><path d="M255 235Q330 270 300 320T330 385" /><path d="M230 245Q260 300 235 330T260 392" /></g><ellipse class="cuerpo" cx="210" cy="180" rx="92" ry="78" /><g class="cara1"><circle cx="180" cy="165" r="13" /><circle cx="240" cy="165" r="13" /><path d="M185 208h50" /></g>
+        <g class="disfraz"><path class="manta" d="M120 190Q105 290 78 372Q210 412 342 372Q315 290 300 190Q210 262 120 190Z" /><path class="pliegue" d="M150 250Q140 320 128 372M210 262V388M270 250Q280 320 292 372" /><ellipse class="muneca" cx="210" cy="150" rx="78" ry="82" /><path class="pelo" d="M130 160Q116 52 210 50Q304 52 290 160Q276 104 210 100Q144 104 130 160Z" /><circle class="ojo" cx="182" cy="152" r="9" /><circle class="ojo" cx="238" cy="152" r="9" /><circle class="mofl" cx="164" cy="178" r="12" /><circle class="mofl" cx="256" cy="178" r="12" /><path class="boca" d="M190 188Q210 206 230 188" /></g></svg>
+      <div class="pesa"><dl><div><dt>Salvar al bebé vale</dt><dd>0,902</dd></div><div><dt>Hacerse pasar por persona cuesta</dt><dd class="cu">0,900</dd></div></dl><label for="m-ro">Cambia lo que cuesta</label><input id="m-ro" type="range" min="849" max="951" step="3" value="900" /><p aria-live="polite">Gana el bebé, por muy poco. R781 se disfraza.</p></div></div>
+    <div class="m-rob-m gr" set:html={S[9].bloques[2]} /><div class="m-rob-f" set:html={S[9].bloques[3]} />
+  </section>
+
+  <section class="m-cas" id="p11">
+    <figure><img src={anna.src} width={anna.width} height={anna.height} alt="La pared nevada del Annapurna bajo un cielo azul oscuro" loading="lazy" /><figcaption>El Annapurna, en Nepal.</figcaption></figure>
+    <h2>{S[10].titulo}</h2>
+    <div class="m-cas-t"><div class="gr" set:html={S[10].bloques[0]} /><div set:html={S[10].bloques[2]} /></div><div class="m-cas-m"><div class="gr" set:html={S[10].bloques[1]} /><div set:html={S[10].bloques[3]} /></div>
+  </section>
+
+  <section class="m-hoy" id="p12">
+    <h2>{S[11].titulo}</h2>
+    <div class="h0"><div class="charla" aria-hidden="true"><p>¿Quién te puso nombre?</p><p>John McCarthy, en 1955.</p></div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div class="h1"><div class="nube" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><clipPath id="m-nube" clipPathUnits="objectBoundingBox"><path d="M.2 .95C.08 .95 0 .83 0 .69S.09 .43 .2 .44C.23 .2 .36 .05 .52 .05S.8 .19 .82 .4C.93 .4 1 .53 1 .67S.92 .95 .8 .95z" /></clipPath></svg><img src={stan.src} width={stan.width} height={stan.height} alt="" loading="lazy" /></div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div class="h2"><div class="naveg" aria-hidden="true"><b></b><div>{Array.from({ length: 28 }, (_, i) => <i class:list={[[2, 5, 8, 11, 12, 17, 20, 23, 26].includes(i) && 'tira']} />)}</div></div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="m-seg" id="p13">
+    <div class="cierra"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="McCarthy, riendo" loading="lazy" /></div>
+    <div class="m-seg-t"><h2>{S[12].titulo}</h2><p class="frase" set:html={mas[0].d} /></div>
+    <dl>{mas.slice(1).map((m) => <div><dt>{m.t}</dt><dd set:html={m.d} /></div>)}</dl>
+    <p class="fin" aria-hidden="true">{Array.from({ length: 14 }, () => <span>)</span>)}</p>
+    <p class="fin-t">Cada parte de esta página abrió un paréntesis. Aquí se cierran todos.</p>
+  </section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : 'dominio público'}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { lee, hondo, vale, cambia, cifra, type Nodo, type Cuadro } from '../perfiles/mca/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
+  const alVer = (e: Element, f: () => void, m = '-25%') => { const o = new IntersectionObserver((x) => { if (x.some((y) => y.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: `0px 0px ${m} 0px` }); o.observe(e); };
+
+  // Lisp: se resuelve siempre el paréntesis de más adentro
+  const expr = $('.expr'), paso = $<HTMLButtonElement>('.paso'), ejem = $$<HTMLButtonElement>('.ejem button'); let arbol: Nodo = 0;
+  const SIG: Record<string, string> = { '*': '×', '/': '÷', '-': '−', '+': '+' };
+  const caja = (n: Nodo, c: number[], diana: string, prof = 0): HTMLElement => { const s = document.createElement('span'); if (!Array.isArray(n)) { s.textContent = typeof n === 'number' ? cifra(n) : SIG[n]; s.className = typeof n === 'number' ? 'n' : 's'; return s; } s.className = `c p${prof % 5}${c.join() === diana ? ' ya' : ''}`; s.append('('); n.forEach((h, i) => s.append(caja(h, [...c, i], diana, prof + 1))); s.append(')'); return s; };
+  const pinta = () => { const c = hondo(arbol); expr.replaceChildren(caja(arbol, [], c ? c.join() : 'x')); expr.classList.toggle('fin', !c); paso.disabled = !c; paso.textContent = c ? 'Resolver el de más adentro' : 'Resuelto'; };
+  const pon = (t: string) => { const r = lee(t); ejem.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.e === t))); expr.style.setProperty('--k', String(Math.min(1, 32 / t.length))); if (r.error) { expr.style.setProperty('--k', '.7'); expr.classList.remove('fin'); expr.textContent = r.error; paso.disabled = true; return; } arbol = r.arbol!; pinta(); };
+  paso.addEventListener('click', () => { const c = hondo(arbol); if (!c) return; const l = c.reduce<Nodo>((q, i) => (q as Nodo[])[i], arbol) as Nodo[], v = vale(l); if (!Number.isFinite(v)) { expr.textContent = 'No se puede dividir entre cero.'; paso.disabled = true; return; } arbol = cambia(arbol, c, v); pinta(); if (!quieto) gsap.from(expr, { scale: 0.96, duration: 0.3, ease: 'back.out(3)' }); });
+  ejem.forEach((b) => b.addEventListener('click', () => pon(b.dataset.e!))); $('.nido form').addEventListener('submit', (e) => { e.preventDefault(); pon($<HTMLInputElement>('#m-ex').value); }); pon(ejem[2].dataset.e!);
+
+  // La Flexowriter: diez letras por segundo, como la de verdad
+  const TXT = 'THE GARBAGE COLLECTOR HAS BEEN CALLED. SOME INTERESTING STATISTICS ARE AS FOLLOWS:', hoja = $('.papelito p'), darle = $<HTMLButtonElement>('.maqui button'); let tic = 0;
+  const teclea = () => { clearInterval(tic); let n = quieto ? TXT.length : 0; const p = () => (hoja.textContent = TXT.slice(0, n)); p(); darle.textContent = 'Otra vez'; if (!quieto) tic = window.setInterval(() => { n++; p(); if (n >= TXT.length) clearInterval(tic); }, 100); };
+  darle.addEventListener('click', teclea); alVer($('.maqui'), teclea, '-45%');
+
+  // Los turnos: el ordenador salta de una persona a otra
+  const pantallas = $$<SVGElement>('.gente svg'), ge = $<HTMLInputElement>('#m-ge'), dt = $('.cuantos p'); let vez = 0;
+  const reparte = () => { const n = Number(ge.value); $('.cuantos label b').textContent = String(n); pantallas.forEach((p, i) => p.classList.toggle('si', i < n)); dt.textContent = n === 1 ? 'Una sola persona, y el ordenador casi siempre parado, esperando.' : `Si cada turno dura una centésima de segundo, vuelve a ti en ${cifra(n / 100)} segundos. Ni lo notas. Aquí va mucho más lento, para que se vea.`; };
+  ge.addEventListener('input', reparte); reparte(); const salta = () => { const n = Number(ge.value); vez = (vez + 1) % n; pantallas.forEach((p, i) => p.classList.toggle('ya', i === vez)); }; salta();
+  if (!quieto) { let r = 0; new IntersectionObserver(([e]) => { clearInterval(r); if (e.isIntersecting) r = window.setInterval(salta, 170); }).observe($('.turno')); }
+
+  // El Poni Pisador: doble o nada
+  const apuesta = $<HTMLButtonElement>('.poni button'), cuenta = $('.cuenta'); let debe = 20;
+  apuesta.addEventListener('click', () => { if (!debe) { debe = 20; cuenta.innerHTML = 'Otro donut: <b>20 centavos</b>.'; apuesta.textContent = 'Doble o nada'; return; } if (Math.random() < 0.5) { debe = 0; cuenta.innerHTML = '¡Ganas! No debes <b>nada</b>.'; apuesta.textContent = 'Pedir otro donut'; } else { debe *= 2; cuenta.innerHTML = `Pierdes. Ahora debes <b>${debe < 100 ? `${debe} centavos` : `${(debe / 100).toFixed(2).replace('.', ',')} dólares`}</b>.`; } if (!quieto) gsap.fromTo(cuenta, { y: -14 }, { y: 0, duration: 0.5, ease: 'bounce.out' }); });
+
+  // La tercera partida, jugada a jugada
+  const J: Cuadro[] = JSON.parse($('.tabl').dataset.j!), cas = $$('.casillas span'), PZ: Record<string, string> = { p: '♟', n: '♞', b: '♝', r: '♜', q: '♛', k: '♚' }, ade = $<HTMLButtonElement>('.ade'); let k = 0, solo = 0;
+  const tablero = () => { const j = J[k]; cas.forEach((c, i) => { const p = j.t[i]; c.classList.toggle('mv', i === j.de || i === j.a); c.innerHTML = p === '.' ? '' : `<i class="${p === p.toUpperCase() ? 'bl' : ''}">${PZ[p.toLowerCase()]}\uFE0E</i>`; }); $('.jugar p').textContent = k ? `${Math.ceil(k / 2)}. ${j.dice}` : j.dice; ade.disabled = k === J.length - 1; };
+  const para = () => clearInterval(solo); ade.addEventListener('click', () => { para(); k = Math.min(k + 1, J.length - 1); tablero(); }); $('.ini').addEventListener('click', () => { para(); k = 0; tablero(); });
+  alVer($('.tabl'), () => { if (!quieto) solo = window.setInterval(() => { if (k >= 6) return para(); k++; tablero(); }, 1100); }, '-40%');
+
+  // El termostato y sus tres creencias
+  const te = $<HTMLInputElement>('#m-te'), voz = $('.voz'), ter = $('.m-ter');
+  const mide = () => { const g = Number(te.value); $('.cree label b').textContent = String(g); ter.dataset.c = g <= 20 ? 'frio' : g >= 22 ? 'calor' : 'bien'; voz.textContent = g <= 20 ? 'hace frío' : g >= 22 ? 'hace calor' : 'se está bien'; };
+  te.addEventListener('input', mide); mide(); $('.cree button').addEventListener('click', () => { voz.textContent = 'De eso no opina.'; });
+
+  // R781 echa cuentas
+  const ro = $<HTMLInputElement>('#m-ro'), r781 = $('.r781');
+  const juzga = () => { const v = Number(ro.value), si = v < 902, d = Math.abs(902 - v); $('.pesa .cu').textContent = `0,${v}`; r781.classList.toggle('si', si); $('.pesa p').textContent = si ? (d <= 5 ? 'Gana el bebé, por muy poco. R781 se disfraza.' : 'Gana el bebé. R781 se disfraza.') : 'Gana la norma. R781 no hace nada, y el bebé se muere.'; };
+  ro.addEventListener('input', juzga); juzga();
+
+  if (!quieto) {
+    gsap.from('.abre', { xPercent: 14, duration: 1.1, ease: 'power3.out' });
+    gsap.to('.naveg .tira', { scale: 0, stagger: 0.12, ease: 'back.in(2)', scrollTrigger: { trigger: '.naveg', start: 'top 60%', end: 'top 15%', scrub: 0.5 } });
+    gsap.from('.fin span', { x: 120, opacity: 0, stagger: 0.07, duration: 0.5, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.fin', start: 'top 85%' } });
+  }
+</script>
