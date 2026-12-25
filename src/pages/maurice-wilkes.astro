@@ -1,0 +1,139 @@
+---
+// Un solo hilo de cobre cruza toda la página y cambia de forma: tendedero, onda de radio, mar, tubo de mercurio, escalera y anillo.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import Pinza from '../perfiles/wil/Pinza.astro'; import Cinta from '../perfiles/wil/Cinta.astro'; import { CAJONES, CINTAS, cuerda } from '../perfiles/wil/datos'; import '../perfiles/wil/wil.css'; import creditos from '../assets/wil/creditos.json';
+import retrato from '../assets/wil/retrato.webp'; import analizador from '../assets/wil/analizador.webp'; import pie from '../assets/wil/pie.webp'; import tubos from '../assets/wil/tubos.webp'; import completa from '../assets/wil/completa.webp'; import pantallas from '../assets/wil/pantallas.webp'; import mesa from '../assets/wil/mesa.webp'; import lector from '../assets/wil/lector.webp'; import colegio from '../assets/wil/colegio.webp'; import tanque from '../assets/wil/tanque.webp'; import leo from '../assets/wil/leo.webp'; import anillo from '../assets/wil/anillo.webp'; import placa from '../assets/wil/placa.webp'; import abierta from '../assets/wil/abierta.webp';
+const { lema, secciones: S, fuentes } = leer('maurice-wilkes', ['Radio', 'Barco', 'Mercurio', 'Turing', 'Tendedero', 'Escalera', 'Biblioteca', 'Anillo', 'Hoy', 'Seguir']);
+const lista = (i: number) => [...S[i].bloques[0].matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2].replace(/^./, (c) => c.toUpperCase()) }));
+const hoy = lista(8), mas = lista(9), c1 = cuerda(34, 24), c2 = cuerda(30, 34), c3 = cuerda(40, 40);
+const onda = 'M0 90' + Array.from({ length: 300 }, (_, i) => { const x = (i + 1) * 4, a = 70 * Math.pow(Math.sin((Math.PI * x) / 1200), 2) * (0.55 + 0.45 * Math.sin(x / 46)); return `L${x} ${(90 + a * Math.sin(x / 5.2)).toFixed(1)}`; }).join('');
+const olas = 'M0 30' + Array.from({ length: 24 }, () => 'q12.5 -16 25 0t25 0').join('');
+const nombres: Record<string, string> = { retrato: 'Maurice Wilkes, 1980', analizador: 'Analizador diferencial', pie: 'Wilkes junto a EDSAC', tubos: 'Wilkes con los tubos de mercurio', equipo: 'El equipo montando EDSAC', completa: 'Wilkes y Bill Renwick con EDSAC', pantallas: 'Pantallas de EDSAC', mesa: 'La mesa de EDSAC', lector: 'Bill Renwick con el lector de cintas', colegio: 'Instituto King Edward VI, Stourbridge', tanque: 'Tanque de mercurio', leo: 'LEO III', anillo: 'Anillo de Cambridge, 1979', placa: 'Placa de EDSAC en Cambridge', abierta: 'EDSAC 2 abierta' };
+const cuadrados = Array.from({ length: 60 }, (_, i) => i * i);
+const piezas = ['Memoria', 'Cálculo', 'Control', 'Entrada', 'Salida'];
+---
+<Base titulo="Maurice Wilkes" descripcion="Maurice Wilkes, Premio Turing 1967: construyó EDSAC, uno de los primeros ordenadores con el programa guardado dentro, y dio a conocer las bibliotecas de programas." imagen="/og/maurice-wilkes.jpg" color="#dbe7e4">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-wil-titulo" preload /><Font cssVariable="--letra-wil-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="wilkes"><Marco g={por('Maurice Wilkes')}>
+
+  <section id="entrada" class="w-ini">
+    <svg class="hilo" viewBox="0 0 100 110" preserveAspectRatio="none" aria-hidden="true"><path d={c1.d} /></svg>
+    <div class="w-ini-t"><p class="premio">Premio Turing 1967</p><h1>Maurice <span>Wilkes</span></h1><p class="lema" set:html={lema} /></div>
+    <div class="cuelga a" style={`--y:${c1.y(46)}px;--g:-2deg`}><Pinza /><Cinta n={2} filas={11} /></div>
+    <div class="cuelga b" style={`--y:${c1.y(62)}px;--g:-1.4deg`}><Pinza /><Pinza /><div class="tela" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Maurice Wilkes en 1980, con gafas negras, traje de rayas y corbata" /></div></div>
+    <div class="cuelga c" style={`--y:${c1.y(77)}px;--g:2deg`}><Pinza /><Cinta n={4} filas={17} /></div>
+    <div class="cuelga d" style={`--y:${c1.y(90)}px;--g:1.6deg`}><Pinza /><Pinza /><div class="tela"><img src={pie.src} width={pie.width} height={pie.height} alt="Wilkes de joven, de pie junto a los paneles de EDSAC" /></div></div>
+  </section>
+
+  <section class="w-rad" id="p1">
+    <svg class="hilo onda" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true"><path d={onda} /></svg>
+    <figure class="w-emisora"><div class="aros" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="redonda"><img src={colegio.src} width={colegio.width} height={colegio.height} alt="Edificio de ladrillo del instituto King Edward VI de Stourbridge" loading="lazy" /></div><figcaption>Su instituto, en Stourbridge.</figcaption></figure>
+    <div class="w-rad-t"><h2>{S[0].titulo}</h2><div class="gr" set:html={S[0].bloques[0]} /><Fragment set:html={S[0].bloques[1]} /></div>
+    <div class="w-ana"><figure><img src={analizador.src} width={analizador.width} height={analizador.height} alt="Tres hombres alrededor de una mesa llena de ejes y ruedas; Wilkes está de pie a la derecha" loading="lazy" /><figcaption>Hacia 1937, con una máquina de calcular hecha con piezas de Meccano. Wilkes es el de la derecha.</figcaption></figure><div set:html={S[0].bloques[2]} /></div>
+  </section>
+
+  <section class="w-mar" id="p2">
+    <div class="w-noche"><div class="luna"><h2>{S[1].titulo}</h2></div><div class="gr" set:html={S[1].bloques[0]} /></div>
+    <div class="w-viaje">
+      <ol class="w-plan" aria-label="El plan del ordenador, dibujado en cinco días">{piezas.map((p, i) => <li><svg viewBox="0 0 120 90" aria-hidden="true">{[<path d="M14 24h92M14 45h92M14 66h92M14 16v16M106 16v16M14 37v16M106 37v16M14 58v16M106 58v16" />, <path d="M60 14v62M29 45h62M20 12h80v66H20z" />, <path d="M60 16a29 29 0 1 0 .1 0zM60 45V26M60 45l15 10" />, <path d="M18 30h84v30H18zM32 45h.1M46 45h.1M60 45h.1M74 45h.1M88 45h.1" />, <path d="M26 34h68v34H26zM40 34V14h40v20M40 50h40M40 58h26" />][i]}</svg><b>Día {i + 1}</b><span>{p}</span></li>)}</ol>
+      <svg class="barco" viewBox="0 0 260 110" aria-hidden="true"><path d="M8 72h244l-22 34H34z" fill="#f4ecdb" /><path d="M8 72h244l-3 6H11z" fill="#c8733f" /><path d="M58 72V52h140v20M76 52V38h96v14" fill="#dfd3ba" /><path d="M92 38V12h16v26M122 38V12h16v26M152 38V12h16v26" fill="#c8733f" /><path d="M92 12h16v7H92zM122 12h16v7h-16zM152 12h16v7h-16z" fill="#14303a" /><path d="M66 62h.1M82 62h.1M98 62h.1M114 62h.1M130 62h.1M146 62h.1M162 62h.1M178 62h.1" stroke="#14303a" stroke-width="7" stroke-linecap="round" /><path d="M40 72V20M218 72V24" stroke="#f4ecdb" stroke-width="3" /></svg>
+      <svg class="hilo olas" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d={olas} /></svg>
+    </div>
+    <div class="w-mar-t"><div set:html={S[1].bloques[1]} /><div class="gr" set:html={S[1].bloques[2]} /></div>
+  </section>
+
+  <section class="w-son" id="p3">
+    <figure class="pildora"><img src={tubos.src} width={tubos.width} height={tubos.height} alt="Maurice Wilkes, en cuclillas, junto a una batería de tubos largos apoyada en el suelo" loading="lazy" /></figure>
+    <div class="w-son-t"><h2>{S[2].titulo}</h2><Fragment set:html={S[2].bloques[0]} /><Fragment set:html={S[2].bloques[1]} /><p class="pie-f">En la foto, Wilkes con los tubos de la primera memoria.</p></div>
+    <div class="w-tubo">
+      <svg viewBox="0 0 1200 230" role="img" aria-label="Un tubo de mercurio por el que viajan golpecitos de sonido. Al llegar al final vuelven al principio."><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8f9ba3" /><stop offset=".22" stop-color="#f7fafb" /><stop offset=".5" stop-color="#b9c4ca" /><stop offset="1" stop-color="#5f6d76" /></linearGradient></defs>
+        <path class="vuelta" d="M1090 75h48a42 42 0 0 1 42 42v36a42 42 0 0 1-42 42H62a42 42 0 0 1-42-42v-36a42 42 0 0 1 42-42h48" /><rect x="110" y="34" width="980" height="82" rx="41" fill="url(#hg)" /><rect x="100" y="24" width="34" height="102" rx="8" fill="#c8733f" /><rect x="1066" y="24" width="34" height="102" rx="8" fill="#c8733f" />
+        <g class="golpes">{[0, 1, 2, 3, 4].map((k) => <g data-k={k}><path d="M-9 -28q18 28 0 56M3 -28q18 28 0 56" /></g>)}</g></svg>
+      <div class="bits"><div role="group" aria-label="Golpecitos del número">{[16, 8, 4, 2, 1].map((v) => <button type="button" data-v={v} aria-pressed={[8, 4, 1].includes(v) ? 'true' : 'false'} aria-label={`Golpecito que vale ${v}`}><i></i>{v}</button>)}</div><p>El tubo recuerda el <output>13</output></p></div>
+      <p class="pie-f">Pulsa los golpecitos. Cada uno vale lo que pone debajo, y el número es la suma.</p>
+    </div>
+    <div class="w-son-b"><div set:html={S[2].bloques[2]} /><figure><img src={tanque.src} width={tanque.width} height={tanque.height} alt="Tanque de mercurio de EDSAC en un museo" loading="lazy" /><figcaption>Uno de aquellos tanques, hoy en un museo.</figcaption></figure></div>
+  </section>
+
+  <section class="w-may" id="p4">
+    <div class="w-papel" aria-hidden="true"><p>{cuadrados.map((n) => <span>{n}</span>)}</p></div>
+    <div class="w-may-t"><h2><span>El 6</span> de mayo</h2><div class="gr" set:html={S[3].bloques[0]} /></div>
+    <figure class="hoja-f"><img src={completa.src} width={completa.width} height={completa.height} alt="Maurice Wilkes y Bill Renwick delante de EDSAC terminada" loading="lazy" /><figcaption>Wilkes y Bill Renwick con EDSAC terminada.</figcaption></figure>
+    <div class="w-may-b"><div set:html={S[3].bloques[1]} /><div set:html={S[3].bloques[2]} /></div>
+  </section>
+
+  <section class="w-ten" id="p5">
+    <div class="w-ten-c"><h2>{S[4].titulo}</h2><div class="gr" set:html={S[4].bloques[0]} /></div>
+    <div class="w-cuerda"><svg class="hilo" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path d={c2.d} /></svg>
+      {CINTAS.map((c, i) => { const x = [14, 38, 62, 86][i]; return <button type="button" class="cuelga" data-i={i} aria-pressed={i === 0 ? 'true' : 'false'} style={`left:${x}%;--y:${c2.y(x)}px;--g:${[-1.5, 1, -0.6, 1.6][i]}deg`}><Pinza /><Cinta n={i + 3} filas={[15, 19, 14, 17][i]} /><span>{c.nombre}</span></button>; })}
+    </div>
+    <div class="w-sale" aria-live="polite"><div class="rodillo" aria-hidden="true"></div><div class="folio"><pre>{CINTAS[0].sale.join('\n')}</pre></div><p>{CINTAS[0].que}</p></div>
+    <div class="w-ten-b"><figure class="huevo"><img src={pantallas.src} width={pantallas.width} height={pantallas.height} alt="Panel con las tres pantallas redondas de EDSAC" loading="lazy" /></figure><div set:html={S[4].bloques[1]} /><div set:html={S[4].bloques[2]} /></div>
+  </section>
+
+  <section class="w-esc" id="p6">
+    <figure class="arriba"><img src={mesa.src} width={mesa.width} height={mesa.height} alt="La sala de EDSAC, con la mesa de mando y las pantallas" loading="lazy" /><figcaption>Arriba, la sala de EDSAC.</figcaption></figure>
+    <div class="w-esc-t"><h2>{S[5].titulo}</h2><Fragment set:html={S[5].bloques[0]} /></div>
+    <svg class="escalera" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true"><path class="rell" d="M0 420V390H200V330H400V270H600V210H800V150H1000V90H1200V420Z" /><path class="linea" d="M0 390H200V330H400V270H600V210H800V150H1000V90H1200" /></svg>
+    <div class="w-esc-p"><div class="gr" set:html={S[5].bloques[1]} /><figure class="abajo"><img src={lector.src} width={lector.width} height={lector.height} alt="Bill Renwick con el lector de cintas y el teletipo" loading="lazy" /><figcaption>Bill Renwick con el lector de cintas y la máquina que imprimía.</figcaption></figure></div>
+  </section>
+
+  <section class="w-bib" id="p7">
+    <div class="w-bib-t"><h2>{S[6].titulo}</h2><Fragment set:html={S[6].bloques[0]} /></div>
+    <div class="mueble"><div class="cajones" role="group" aria-label="Biblioteca de trozos de programa">{CAJONES.map((c, i) => <button type="button" aria-pressed={i < 2 ? 'true' : 'false'} style={`--c:${['#e8c77f', '#b9d3cd', '#e3ab8a', '#cfc6df', '#f1e2bf', '#a9c3b0', '#e7b9a7', '#c4d2e2', '#dcc79f'][i]}`}><b>{c}</b><i></i></button>)}</div></div>
+    <div class="empalme"><p aria-live="polite"><b>2</b> trozos hechos por otros. Abre más cajones.</p><div class="tira" aria-hidden="true"></div></div>
+    <div class="w-bib-b"><div set:html={S[6].bloques[1]} /><div set:html={S[6].bloques[2]} /><figure><img src={abierta.src} width={abierta.width} height={abierta.height} alt="EDSAC 2 con las puertas abiertas y varias personas trabajando dentro" loading="lazy" /><figcaption>EDSAC 2, la primera que usó esa idea.</figcaption></figure></div>
+  </section>
+
+  <section class="w-ani" id="p8">
+    <h2>{S[7].titulo}</h2>
+    <div class="aro"><svg viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="205" /><g class="mensajes">{[0, 72, 144, 216, 288].map((a) => <rect x="290" y="86" width="20" height="18" rx="4" transform={`rotate(${a} 300 300)`} />)}</g></svg>
+      <figure class="n1"><img src={leo.src} width={leo.width} height={leo.height} alt="Panel de un ordenador LEO III" loading="lazy" /></figure><figure class="n2"><svg class="oxo" viewBox="0 0 200 200" role="img" aria-label="Dibujo de una partida de tres en raya hecha de puntos de luz"><path class="r" d="M80 45V155M120 45V155M45 80H155M45 120H155" /><path d="M52 52L70 70M70 52L52 70M92 92L108 108M108 92L92 108M132 52L150 70M150 52L132 70" /><circle cx="61" cy="100" r="10" /><circle cx="141" cy="141" r="10" /><circle cx="61" cy="141" r="10" /></svg></figure><figure class="n3"><img src={anillo.src} width={anillo.width} height={anillo.height} alt="Armario con las piezas del anillo de Cambridge en 1979" loading="lazy" /></figure></div>
+    <div class="w-ani-t">{['Té', 'Moléculas y juegos', 'El anillo'].map((t, i) => <div><h3>{t}</h3><Fragment set:html={S[7].bloques[i]} /></div>)}<p class="pie-f">En el círculo: un LEO posterior, un dibujo del tres en raya y el anillo en 1979.</p></div>
+  </section>
+
+  <section class="w-hoy" id="p9">
+    <h2>{S[8].titulo}</h2>
+    <div class="w-cuerda"><svg class="hilo" viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><path d={c3.d} /></svg><ul>{hoy.map((h, i) => <li class="cuelga" style={`--y:${c3.y([14, 38, 62, 86][i])}px;--g:${[-1, 0.8, -0.6, 1.2][i]}deg`}><Pinza /><div><h3>{h.t}</h3><p set:html={h.d} /></div></li>)}</ul></div>
+  </section>
+
+  <section class="w-fin" id="p10">
+    <figure><img src={placa.src} width={placa.width} height={placa.height} alt="Placa azul y redonda que recuerda en Cambridge el ordenador EDSAC" loading="lazy" /></figure>
+    <div><h2>{S[9].titulo}</h2><dl>{mas.map((m) => <div><dt>{m.t}</dt><dd set:html={m.d} /></div>)}</dl></div>
+    <svg class="hilo nudo" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60H520C600 60 640 10 600 10S560 110 600 110 600 60 680 60H1200" /></svg>
+  </section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : 'dominio público'}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { CINTAS } from '../perfiles/wil/datos';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)], d = quieto ? 0 : 1;
+
+  // Los golpecitos dan vueltas: van por el tubo y vuelven por el cable
+  const bits = $$('.bits button'), golpes = $$<SVGGElement>('.golpes g'), sale = $('.bits output'), cable = $<SVGPathElement>('.vuelta'), largo = cable.getTotalLength(), tubo = 956, total = largo + tubo;
+  const pon = (t: number) => golpes.forEach((g, k) => { let s = (((t * total - k * 74) % total) + total) % total; const en = s < tubo, p = en ? { x: 122 + s, y: 75 } : cable.getPointAtLength(s - tubo); g.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${en ? 1 : 0.42})`); });
+  const suma = () => { bits.forEach((b, k) => golpes[k].classList.toggle('no', b.getAttribute('aria-pressed') !== 'true')); sale.textContent = String(bits.filter((b) => b.getAttribute('aria-pressed') === 'true').reduce((a, b) => a + Number(b.dataset.v), 0)); };
+  bits.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); suma(); })); suma(); pon(0.3);
+  if (!quieto) { const t = { v: 0.3 }, a = gsap.to(t, { v: 1.3, duration: 9, ease: 'none', repeat: -1, paused: true, onUpdate: () => pon(t.v) }); new IntersectionObserver((e) => (e[0].isIntersecting ? a.play() : a.pause())).observe($('.w-tubo')); }
+
+  // El tendedero: la cinta elegida baja y la máquina imprime
+  const cs = $$('.w-cuerda button'), folio = $('.folio'), pre = $('.folio pre'), que = $('.w-sale > p');
+  cs.forEach((b) => b.addEventListener('click', () => { const c = CINTAS[Number(b.dataset.i)]; cs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); const w = $('.w-sale').getBoundingClientRect(); if (w.bottom > innerHeight) scrollBy({ top: Math.min(w.bottom - innerHeight + 16, b.getBoundingClientRect().top - 70), behavior: quieto ? 'instant' : 'smooth' }); gsap.killTweensOf(folio); gsap.to(folio, { yPercent: -101, duration: 0.3 * d, ease: 'power1.in', onComplete: () => { pre.textContent = c.sale.join('\n'); que.textContent = c.que; gsap.to(folio, { yPercent: 0, duration: 1.3 * d, ease: 'steps(9)' }); } }); }));
+
+  // La biblioteca: cada cajón abierto añade su trozo a la cinta
+  const cj = $$('.cajones button'), tira = $('.tira'), dice = $('.empalme p');
+  const une = () => { const on = cj.filter((b) => b.getAttribute('aria-pressed') === 'true'); tira.replaceChildren(...on.map((b) => { const s = document.createElement('span'); s.textContent = b.querySelector('b')!.textContent; s.style.background = b.style.getPropertyValue('--c'); return s; })); dice.innerHTML = on.length ? `<b>${on.length}</b> ${on.length === 1 ? 'trozo hecho' : 'trozos hechos'} por otros. ${on.length === cj.length ? 'No te queda nada que escribir.' : 'Abre más cajones.'}` : 'Abre un cajón para empezar tu programa.'; };
+  cj.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); une(); })); une();
+
+  if (!quieto) {
+    // La ropa se mece un poco
+    $$('.w-ini .cuelga, .w-hoy .cuelga').forEach((x, i) => gsap.fromTo(x, { rotation: -1.1 }, { rotation: 1.1, duration: 2.6 + (i % 4) * 0.4, ease: 'sine.inOut', repeat: -1, yoyo: true }));
+    gsap.fromTo('.barco', { left: '2%' }, { left: '80%', ease: 'none', scrollTrigger: { trigger: '.w-viaje', start: 'top 75%', end: 'bottom 45%', scrub: 0.6 } }); gsap.to('.barco', { rotation: 1.6, y: 4, duration: 2, ease: 'sine.inOut', repeat: -1, yoyo: true });
+    gsap.from('.w-plan li', { opacity: 0.12, stagger: 1, ease: 'none', scrollTrigger: { trigger: '.w-viaje', start: 'top 70%', end: 'bottom 50%', scrub: 0.6 } });
+    gsap.to('.mensajes', { rotation: 360, svgOrigin: '300 300', duration: 26, ease: 'none', repeat: -1 });
+  }
+</script>

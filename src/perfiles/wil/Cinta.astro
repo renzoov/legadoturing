@@ -1,0 +1,6 @@
+---
+// Una cinta de papel de cinco agujeros. n cambia el dibujo de los agujeros.
+const { n = 1, filas = 16 } = Astro.props as { n?: number; filas?: number };
+const hay = (f: number, c: number) => ((f + 3) * (c + 2) * (n + 5) + f * f * n + c) % 7 < 3, X = [12, 24, 44, 56, 68], H = filas * 13 + 14;
+---
+<svg class="cinta" viewBox={`0 0 80 ${H}`} aria-hidden="true"><path d={`M0 0H80V${H - 8}l-10 8-10-8-10 8-10-8-10 8-10-8-10 8L0 ${H - 8}z`} fill="#f3e3b8" />{Array.from({ length: filas }, (_, f) => <g>{X.map((x, c) => hay(f, c) && <circle cx={x} cy={14 + f * 13} r="4.2" fill="#24404a" />)}<circle cx="34" cy={14 + f * 13} r="1.8" fill="#24404a" /></g>)}</svg>

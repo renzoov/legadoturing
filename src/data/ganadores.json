@@ -5,7 +5,13 @@
   "ano": 1966,
   "aporte": "Técnicas de programación y compiladores",
   "tema": "Lenguajes",
-  "foto": null
+  "foto": {
+   "archivo": "GPC_Perlis_Alan_003",
+   "autor": "Carnegie Mellon University Archives",
+   "licencia": "InC-NC (uso no comercial)",
+   "enlace": "https://digitalcollections.library.cmu.edu/node/393417",
+   "local": "alan-perlis.jpg"
+  }
  },
  {
   "slug": "maurice-wilkes",

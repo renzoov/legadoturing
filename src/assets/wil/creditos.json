@@ -1,0 +1,86 @@
+{
+ "retrato": {
+  "autor": "Computer Laboratory, Universidad de Cambridge",
+  "licencia": "CC BY 2.0 uk",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/uk/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Maurice_Vincent_Wilkes_1980_(3,_cropped).jpg"
+ },
+ "pie": {
+  "autor": "Computer Laboratory, Universidad de Cambridge",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_(7).jpg"
+ },
+ "pantallas": {
+  "autor": "Computer Laboratory, Universidad de Cambridge",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_(5).jpg"
+ },
+ "mesa": {
+  "autor": "Computer Laboratory, Universidad de Cambridge",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_(6).jpg"
+ },
+ "analizador": {
+  "autor": "The .jpg file was made by me from one supplied by the above William Irwin.",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:DA_Cambridge_c1937.jpg"
+ },
+ "completa": {
+  "autor": "Computer Laboratory, Universidad de Cambridge",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_(12).jpg"
+ },
+ "tubos": {
+  "autor": "Computer Laboratory, Universidad de Cambridge",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_(9).jpg"
+ },
+ "lector": {
+  "autor": "Computer Laboratory, Universidad de Cambridge",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_(20).jpg"
+ },
+ "anillo": {
+  "autor": "Computer Laboratory, Universidad de Cambridge",
+  "licencia": "CC BY 2.0 uk",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/uk/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Ring.jpg"
+ },
+ "colegio": {
+  "autor": "Andrew Abbott",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:King_Edward_VI_college,_Stourbridge_-_geograph.org.uk_-_7312603.jpg"
+ },
+ "leo": {
+  "autor": "tpholland",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:LEO_III_(4813117200).jpg"
+ },
+ "tanque": {
+  "autor": "BadgersCP",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_mercury_delay_line_memory_tank_TNMOC-CP.jpg"
+ },
+ "abierta": {
+  "autor": "Computer Laboratory, Universidad de Cambridge",
+  "licencia": "CC BY 2.0 uk",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/uk/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_2_open_with_engineers.jpg"
+ },
+ "placa": {
+  "autor": "Cavendish Laboratory and Cambridge Past, Present and Future",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_Computer_Blue_Plaque,_Cambridge.png"
+ }
+}
