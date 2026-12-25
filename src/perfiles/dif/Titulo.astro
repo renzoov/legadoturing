@@ -1,0 +1,6 @@
+---
+// El título de una parte, con su candado colgado de la barra.
+import Candado from './Candado.astro'; import { SECCIONES } from './texto';
+const { i } = Astro.props as { i: number };
+---
+<header><Candado i={i} /><h2>{SECCIONES[i].titulo}</h2></header>

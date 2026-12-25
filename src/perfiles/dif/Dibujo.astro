@@ -1,0 +1,17 @@
+---
+// Un dibujo a línea por cada parte: libro, nube, ardilla, reloj, dos llaves, sobre lacrado, candado, palillos y medalla.
+const { i } = Astro.props as { i: number };
+const D = [
+  '<path class="r" d="M32 18C24 11 13 11 6 14V50C13 47 24 47 32 54C40 47 51 47 58 50V14C51 11 40 11 32 18Z"/><path d="M32 18V54M12 21Q20 19 26 23M12 29Q20 27 26 31M38 23Q44 19 52 21M38 31Q44 27 52 29"/>',
+  '<path d="M4 60L36 28"/><rect class="r" x="27" y="9" width="28" height="24" rx="9" transform="rotate(45 41 21)"/><path d="M37 13Q42 12 46 17"/>',
+  '<path class="r" d="M22 56C4 54 2 30 14 20C6 18 8 6 18 6C31 7 31 24 25 34C29 26 34 24 38 24C36 17 41 11 45 12L47 6L51 13C58 15 60 22 56 26C52 29 49 29 48 31C52 40 50 52 44 56Z"/><path d="M48 31C43 34 41 36 45 40L52 38M34 56C32 47 36 42 42 44"/><circle class="t" cx="51" cy="19" r="1.7"/>',
+  '<circle class="r" cx="32" cy="32" r="25"/><path d="M32 32L38 49M32 32L23 25M32 10V14M32 50V54M10 32H14M50 32H54"/><circle class="t" cx="32" cy="32" r="2"/>',
+  '<circle class="r" cx="17" cy="18" r="11"/><circle cx="17" cy="18" r="4"/><path d="M25 26L54 55M46 47L52 41M52 53L58 47"/><circle class="r" cx="47" cy="18" r="11"/><circle cx="47" cy="18" r="4"/><path d="M39 26L10 55M18 47L12 41M12 53L6 47"/>',
+  '<path class="r" d="M5 15H59V51H5Z"/><path d="M5 15L32 38L59 15M5 51L24 31M59 51L40 31"/><circle class="s" cx="32" cy="38" r="7"/>',
+  '<path d="M19 30V20C19 4 45 4 45 20V30"/><rect class="r" x="12" y="29" width="40" height="28" rx="3"/><circle class="t" cx="32" cy="41" r="3.6"/><path d="M32 42V50"/>',
+  '<path class="r" d="M10 34H54C54 48 45 56 32 56C19 56 10 48 10 34Z"/><path d="M4 34H60M26 34L52 5M33 34L59 9M15 41H49"/>',
+  '<path class="r" d="M20 5H44L38 30H26Z"/><path d="M28 5L31 29"/><circle class="r" cx="32" cy="43" r="16"/><path d="M32 33L35 40L42 41L37 46L38 53L32 49L26 53L27 46L22 41L29 40Z"/>',
+][i];
+---
+<svg class="dbj" viewBox="0 0 64 64" aria-hidden="true" set:html={D} />
+<style is:global>.dbj { display: block; width: 64px; height: 64px; fill: none; stroke: var(--s-tinta); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .dbj .r { fill: var(--d-r, #fff8e6); } .dbj .t { fill: var(--s-tinta); stroke: none; } .dbj .s { fill: var(--s-punto); }</style>

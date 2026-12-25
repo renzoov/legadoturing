@@ -45,6 +45,8 @@ const bocetos = {
       for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/bob/${n}`, entrypoint: `./src/bocetos/bob/${String(n).padStart(2, '0')}.astro` });
       injectRoute({ pattern: '/bocetos/met', entrypoint: './src/bocetos/met/indice.astro' });
       for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/met/${n}`, entrypoint: `./src/bocetos/met/${String(n).padStart(2, '0')}.astro` });
+      injectRoute({ pattern: '/bocetos/dif', entrypoint: './src/bocetos/dif/indice.astro' });
+      for (let n = 1; n <= 10; n++) injectRoute({ pattern: `/bocetos/dif/${n}`, entrypoint: `./src/bocetos/dif/${String(n).padStart(2, '0')}.astro` });
       for (const f of readdirSync('./src/bocetos/portada')) {
         const n = f.replace('.astro', '');
         injectRoute({ pattern: `/bocetos/portada/${n}`, entrypoint: `./src/bocetos/portada/${f}` });
@@ -87,6 +89,9 @@ export default defineConfig({
     // Perfil de Bob Metcalfe
     { provider: fontProviders.google(), name: 'Ibarra Real Nova', cssVariable: '--letra-met-titulo', weights: ['400 700'], styles: ['normal'], subsets: ['latin'] },
     { provider: fontProviders.google(), name: 'Castoro', cssVariable: '--letra-met-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'] },
+    // Perfil de Whitfield Diffie
+    { provider: fontProviders.google(), name: 'Bona Nova', cssVariable: '--letra-dif-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Gelasio', cssVariable: '--letra-dif-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
   ],
   devToolbar: { enabled: false },
   integrations: [bocetos],

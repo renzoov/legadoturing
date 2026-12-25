@@ -1,0 +1,18 @@
+---
+// De dónde sale cada parte. El detalle, dato por dato, está en investigacion/whitfield-diffie.md
+const fuentes = [
+  ["«Prophet of Privacy», de Steven Levy, Wired, 1994", "https://www.wired.com/1994/11/diffie/", "el Datsun, la tarde de la Coca-Cola, la noche con Hellman y el Senado"],
+  ["Primer capítulo de «Crypto», de Steven Levy, en The New York Times", "https://archive.nytimes.com/www.nytimes.com/books/first/l/levy-crypto.html", "la infancia, el hornillo, el MIT, la ferretería, los animales y los palillos"],
+  ["Entrevista de Peter McCormack, 2019", "https://hackernoon.com/whitfield-diffie-on-the-history-of-cryptography-cae4d2469268", "la NSA, la media hora, lo que debe a Mary y la buena hora de trabajo, contado por él"],
+  ["Entrevista del instituto ITAS, 2002", "https://www.itas.kit.edu/pub/m/2002/wedi02a.htm", "la maestra Collins, el viaje y la casa de McCarthy, contado por él"],
+  ["Pódcast de Freshfields con Vint Cerf, 2023", "https://www.freshfields.com/globalassets/podcasts/legends-of-tech/legends-of-tech-turing-with-vint-and-whit-transcript.pdf", "«He descubierto algo grande», James Ellis y su consejo"],
+  ["Entrevista de Dataquest, 2026", "https://www.dqindia.com/features/whitfield-diffie-50-years-cryptography-local-ai-digital-trust-12503857", "la buena hora de trabajo y Ralph Merkle"],
+  ["Universidad de Stanford, 2016", "https://fsi.stanford.edu/news/stanford-cryptography-pioneers-whitfield-diffie-and-martin-hellman-win-acm-2015-am-turing-award", "el motivo del Turing, las firmas digitales y los miles de millones de usuarios"],
+  ["«Keeping Secrets», Stanford Magazine, 2014", "https://people.csail.mit.edu/henrycg/files/academic/papers/stanfordmag14keeping.pdf", "la carta de 1977"],
+  ["CISAC, Universidad de Stanford", "https://cisac.fsi.stanford.edu/people/whitfield_diffie", "sus empleos y el libro con Susan Landau"],
+  ["Wikipedia: James H. Ellis", "https://en.wikipedia.org/wiki/James_H._Ellis", "el secreto británico hasta 1997"],
+  ["Wikipedia: Whitfield Diffie", "https://en.wikipedia.org/wiki/Whitfield_Diffie", "fechas y otros premios"],
+];
+---
+<details class="cred"><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map(([t, u, q]) => <li><a href={u} target="_blank" rel="noopener">{t}</a>: {q}.</li>)}</ul></details>
+<style>.cred { max-width: 60em; } summary { min-height: 44px; font-weight: 700; cursor: pointer; } ul { display: grid; gap: 6px; font-size: .9em; margin-bottom: 16px; } a { text-decoration: underline; }</style>

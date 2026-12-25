@@ -1,0 +1,16 @@
+---
+import Visor from '../comun/Visor.astro';
+const items = [
+  ['El candado abierto', 'Su idea hecha objeto. Cierra una caja con el candado de Whit y mira quién puede abrirla.'],
+  ['La carretera', 'Los dos años en el Datsun. Avanza de parada en parada, de Stanford a Stanford.'],
+  ['Los cajones de la ferretería', 'Donde conoció a Mary. Cada cajón guarda una parte de su vida.'],
+  ['La escalera y la Coca-Cola', 'La casa de McCarthy por dentro. Baja a por la bebida sin que se te olvide la idea.'],
+  ['La rueda de cifrar', 'La tarde de la maestra Collins. Escribe una palabra y gira la rueda.'],
+  ['Nubes de azúcar en clase', 'La broma al profesor. Acerca la nube al hornillo.'],
+  ['La media hora', 'La cita con Hellman. Mueve el reloj y mira cómo se hace de noche.'],
+  ['El gato en el espacio', 'El primer libro que leyó entero. Las partes son estrellas.'],
+  ['La estantería', 'Los libros que le trajo su padre. Cada lomo abre una parte.'],
+  ['El cheque', 'Un grabado de banco antiguo. Cambia la cifra y mira qué le pasa a la firma.'],
+].map(([nombre, idea], i) => ({ nombre, idea, url: `/bocetos/dif/${i + 1}` }));
+---
+<Visor titulo="Whitfield Diffie" nota="Los diez llevan el texto completo aprobado, fotos en cada parte y dos piezas para tocar: la firma digital y el secreto acordado a la vista de todos." items={items} />

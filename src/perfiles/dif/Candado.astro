@@ -1,0 +1,5 @@
+---
+// El candado de una parte: cuelga abierto de la barra y se cierra al llegar.
+const { i } = Astro.props as { i: number };
+---
+<svg class="candado" viewBox="0 0 90 92" width="90" height="92" aria-hidden="true"><path class="ar" d="M24 52V26C24 2 66 2 66 26V34" /><rect class="cu" x="10" y="40" width="70" height="48" rx="5" /><text x="45" y="74">{i + 1}</text></svg>
