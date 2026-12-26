@@ -1,0 +1,62 @@
+{
+ "pdc": {
+  "autor": "Microsoft PDC",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Professional_Developers_Conference_2009_Technical_Leaders_Panel_6_(cropped).jpg"
+ },
+ "colegio": {
+  "autor": "autor desconocido",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Upper_House,_Lawrenceville_School.jpg"
+ },
+ "libro": {
+  "autor": "ilustración para Owen Johnson, 1910",
+  "licencia": "sin restricciones conocidas",
+  "urlLicencia": "https://www.flickr.com/commons/usage/",
+  "url": "https://commons.wikimedia.org/wiki/File:The_varmint_(1910)_(14752791285).jpg"
+ },
+ "ibm650": {
+  "autor": "Biblioteca Cushing, Texas A&M",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_650_at_Texas_A%26M.jpg"
+ },
+ "habla": {
+  "autor": "orcmid",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2012-06-15_Butler_Lampson_on_What_Computers_Do.jpg"
+ },
+ "parc77": {
+  "autor": "Dicklyon",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Xerox_PARC_in_1977.jpg"
+ },
+ "alto": {
+  "autor": "The wub",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Xerox_Alto_I,_1973,_Computer_History_Museum.jpg"
+ },
+ "alto2": {
+  "autor": "Joho345",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Xerox_Alto_mit_Rechner.JPG"
+ },
+ "teclas": {
+  "autor": "Vincent Lextrait",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Xerox_Alto_keyset.jpg"
+ },
+ "panel": {
+  "autor": "Microsoft PDC",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Professional_Developers_Conference_2009_Technical_Leaders_Panel_1.jpg"
+ }
+}
