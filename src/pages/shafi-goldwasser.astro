@@ -15,7 +15,7 @@ const V = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
       <g class="maz">{[0, 1, 2, 3].map((k) => <Carta dorso x={476 + k * 5} y={214 - k * 5} g={0} />)}</g>
       <g class="mia"><Carta dorso x={122} y={196} g={-7} /></g><g class="inc"><text x="122" y="204">?</text></g><text class="rot" x="122" y="330">Mi carta</text></svg>
       <div class="ju"><p role="status">He guardado una carta roja. ¿Te lo creerías sin verla?</p><button class="acc" type="button">Demuéstralo</button></div></div>
-    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Shafi Goldwasser, de melena oscura, con flores detrás" /><div><p class="an">Premio Turing 2012, junto a Silvio Micali</p><h1>Shafi Goldwasser</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Shafi Goldwasser, de melena oscura, con flores detrás" /><div><p class="an">Premio Turing 2012, junto a Silvio Micali</p><h1>Shafi Goldwasser</h1></div><p class="lema" set:html={lema} /></div>
     <Indice {...{ slug, cortos }}><svg viewBox="0 0 20 26" aria-hidden="true"><rect x="2" y="2" width="16" height="22" rx="2.5" /><path d="M10 18C3 12 7 7 10 11C13 7 17 12 10 18Z" /></svg></Indice>
   </section>
 </Perfil>

@@ -7,7 +7,7 @@ const R = ['dos', 'per', 'dos vuelta', 'dos', 'anc', 'dos vuelta', 'per', 'dos']
 <Base titulo="Bob Metcalfe" descripcion="Bob Metcalfe, Premio Turing 2022: inventó Ethernet, la forma de conectar con un cable los ordenadores de un edificio, y la convirtió en una norma para todos." imagen="/og/robert-metcalfe.jpg" color="#f3eee1">
   <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-met-titulo" preload /><Font cssVariable="--letra-met-texto" preload={[{ style: 'normal' }]} /></Fragment>
   <div class="cable"><Marco g={por('Robert Metcalfe')}>
-  <section class="c0" id="entrada"><div class="cab"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Bob Metcalfe, con el pelo blanco, chaqueta oscura y camisa blanca" /><div><p class="an">Premio Turing 2022</p><h1>Bob Metcalfe</h1><p class="lema" set:html={LEMA} /></div></div>
+  <section class="c0" id="entrada"><div class="cab"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Bob Metcalfe, con el pelo blanco, chaqueta oscura y camisa blanca" /><div><p class="an">Premio Turing 2022</p><h1>Bob Metcalfe</h1><p class="lema" set:html={LEMA} /></div></div>
     <div class="mandar"><button class="acc" type="button">Enviar un mensaje</button><p role="status">Un solo cable y ocho ordenadores. Cada uno abre una parte de la historia.</p></div>
     <nav class="pas" aria-label="Partes">{SECCIONES.map((s, i) => <a href={`#${s.id}`}><span>{s.corto}</span><Equipo i={i} /><b class="bajada"></b><i></i></a>)}</nav></section>
   {SECCIONES.map((s, i) => <section id={s.id} class={`${R[i]} b${i % 4}`}><Titulo i={i} />

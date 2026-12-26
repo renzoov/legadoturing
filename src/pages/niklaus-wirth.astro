@@ -14,7 +14,7 @@ const cartel: [string, string][] = [['marco', 'El marco'], ['flores', 'Las flore
 
   <section id="entrada" class="n-ini">
     <h1><span>Niklaus</span><span>Wirth</span></h1>
-    <figure class="n-ret" data-persona><img src={retrato.src} width="900" height="885" alt="Niklaus Wirth, con barba blanca, chaqueta azul y corbata" /></figure>
+    <figure class="n-ret"><img src={retrato.src} width="900" height="885" alt="Niklaus Wirth, con barba blanca, chaqueta azul y corbata" /></figure>
     <div class="n-ini-t"><p class="premio">Premio Turing 1984</p><p class="lema" set:html={lema} /></div>
     <svg class="reloj" viewBox="-110 -110 220 220" role="img" aria-label="Reloj de estación con la hora actual"><circle r="106" class="rf" />{Array.from({ length: 60 }, (_, i) => <path d={i % 5 ? 'M0 -98V-90' : 'M0 -98V-74'} transform={`rotate(${i * 6})`} class={i % 5 ? 'm1' : 'm2'} />)}<path class="hh" d="M-6 20L-5 -60H5L6 20Z" /><path class="mm" d="M-5 22L-3.6 -92H3.6L5 22Z" /><g class="ss"><path d="M0 28V-56" /><circle cy="-60" r="11" /></g></svg>
   </section>

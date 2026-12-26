@@ -14,7 +14,7 @@ const nombres: Record<string, string> = { retrato: 'Robert W. Floyd, años seten
   <section id="entrada" class="f-ini">
     <div class="f-esc"><Punto f={dome} c="f-dom" alt="La montaña Half Dome, en Yosemite, dibujada con puntos azules" pos="50% 30%" luz={1.25} azul ya /></div>
     <div class="f-ini-t"><p class="premio">Premio Turing 1978</p><h1>Robert W. Floyd</h1><p class="lema" set:html={lema} /></div><p class="f-ini-p">Mueve la luz. Le encantaba caminar por la montaña.</p>
-    <div class="f-yo" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Robert W. Floyd en los años setenta" fetchpriority="high" /></div>
+    <div class="f-yo"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Robert W. Floyd en los años setenta" fetchpriority="high" /></div>
   </section>
 
   <section class="f-pro" id="p1"><h2 set:html={S[0].titulo} /><div class="f-pro-a gr" set:html={S[0].bloques[0]} /><Punto normal f={harper} c="f-har" alt="Sala de lectura de piedra con lámparas grandes" pie="Una biblioteca de la Universidad de Chicago." /><div class="f-pro-b" set:html={S[0].bloques[1]} /><Punto normal f={sagan} c="f-sag" alt="Carl Sagan habla ante un micrófono" pie="Carl Sagan, treinta años después." pos="55% 30%" luz={1.5} /></section>

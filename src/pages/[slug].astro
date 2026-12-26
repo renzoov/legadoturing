@@ -9,7 +9,7 @@ const { g } = Astro.props as { g: Ganador };
 ---
 <Base titulo={g.nombre} descripcion={`${g.nombre}, Premio Turing ${g.ano}: ${g.aporte}.`} noindex>
   <div class="prov" style={`--k:var(--c${tono(g)})`}>
-    <Marco g={g}><section class="hero" id="entrada"><div><p class="ano">{g.ano}</p><h1>{g.nombre}</h1><p class="ap">{g.aporte}</p><p>Este perfil está en preparación.</p></div><div class="ret" data-persona><Cara g={g} pronto /></div></section></Marco>
+    <Marco g={g}><section class="hero" id="entrada"><div><p class="ano">{g.ano}</p><h1>{g.nombre}</h1><p class="ap">{g.aporte}</p><p>Este perfil está en preparación.</p></div><div class="ret"><Cara g={g} pronto /></div></section></Marco>
   </div>
 </Base>
 <style>

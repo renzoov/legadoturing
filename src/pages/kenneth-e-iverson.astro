@@ -15,7 +15,7 @@ const ejemplos: [string, string][] = [['3×4+5', 'La cuenta de arriba'], ["⌽'R
   <div class="iver"><Marco g={por('Kenneth E. Iverson')}>
 
   <section id="entrada" class="i-ini">
-    <figure data-persona class="i-ken"><img src={ken.src} width={ken.width} height={ken.height} alt="Ken Iverson sonríe, con gafas, traje gris y corbata" fetchpriority="high" /></figure>
+    <figure class="i-ken"><img src={ken.src} width={ken.width} height={ken.height} alt="Ken Iverson sonríe, con gafas, traje gris y corbata" fetchpriority="high" /></figure>
     <h1 aria-label="Kenneth E. Iverson"><span class="nom" aria-hidden="true">{[...'KENNETHIVERSON'].map((l, i) => <i style={`--x:${i % 7};--y:${Math.floor(i / 7)}`}>{l}</i>)}</span></h1>
     <div class="i-ops" role="group" aria-label="Signos que mueven su nombre">{ops.map(([s, n]) => <button type="button" data-op={s}><Signo s={s} /><span>{n}</span></button>)}<button type="button" class="i-dev" disabled>Como estaba</button></div>
     <div class="i-ini-t"><p class="premio">Premio Turing 1979</p><p class="lema" set:html={lema} /></div>

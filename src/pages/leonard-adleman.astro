@@ -11,7 +11,7 @@ const fle = ([a, b]: number[]) => { const [, x, y] = C[a], [, X, Y] = C[b], d = 
   reparto={['dos', 'per', 'dos vuelta', 'dos', 'ancha', 'dos vuelta', 'per', 'per', 'dos', 'dos vuelta']}
   descripcion="Leonard Adleman, Premio Turing 2002: la A de RSA, puso nombre a los virus informáticos e hizo calcular al ADN.">
   <section class="ent a0" id="entrada">
-    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Leonard Adleman, de pelo oscuro y camisa negra" /><div><p class="an">Premio Turing 2002, junto a Ron Rivest y Adi Shamir</p><h1>Leonard<br />Adleman</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Leonard Adleman, de pelo oscuro y camisa negra" /><div><p class="an">Premio Turing 2002, junto a Ron Rivest y Adi Shamir</p><h1>Leonard<br />Adleman</h1></div><p class="lema" set:html={lema} /></div>
     <div class="lam"><svg viewBox="0 0 820 420" role="img" aria-label="Un mapa con siete ciudades unidas por vuelos, junto a un tubo de ensayo">
       <defs><marker id="pt" viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" /></marker><clipPath id="tub"><path d="M612 40V320A76 76 0 0 0 764 320V40Z" /></clipPath></defs>
       <g class="vue">{V.map((v) => <path data-v={v.join('-')} d={fle(v)} marker-end="url(#pt)" />)}</g>

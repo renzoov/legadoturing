@@ -9,7 +9,7 @@ const BUT = 'M6 24V8Q6 1 13 1H23Q30 1 30 8V24H35V42H1V24Z';
   reparto={['dos', 'dos vuelta', 'dos', 'per', 'dos vuelta', 'dos', 'dos vuelta', 'dos']}
   descripcion="Jim Gray, Premio Turing 1998: hizo posible que miles de personas usen los mismos datos a la vez sin estropearlos.">
   <section class="ent g0a" id="entrada">
-    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Jim Gray, con barba" /><div><p class="an">Premio Turing 1998</p><h1>Jim<br />Gray</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Jim Gray, con barba" /><div><p class="an">Premio Turing 1998</p><h1>Jim<br />Gray</h1></div><p class="lema" set:html={lema} /></div>
     <div class="lam"><svg class="tea" viewBox="0 0 860 380"><path class="esc" d="M130 6H730L690 50H170Z" /><text x="430" y="37">Escenario</text>{Array.from({ length: 4 }, (_, f) => Array.from({ length: 12 }, (_, c) => <g class="but" role="button" tabindex="0" aria-label={`Fila ${f + 1}, butaca ${c + 1}`} data-n={`fila ${f + 1}, butaca ${c + 1}`} transform={`translate(${70 + c * 61} ${76 + f * 76 + Math.abs(c - 5.5) * -2}) scale(1.4)`}><path d={BUT} /><path class="mi" d="M18 1H23Q30 1 30 8V24H35V42H18Z" /></g>))}</svg>
       <div class="ju"><p role="status"></p><button type="button" class="acc" aria-pressed="false">Poner turnos</button></div></div>
     <Indice {...{ slug, cortos }}><svg viewBox="0 0 36 44" aria-hidden="true"><path d={BUT} /></svg></Indice>

@@ -16,7 +16,7 @@ const nb = (t: string) => t.replace(/ /g, '\u00a0');
   <section id="entrada" class="n-ini">
     <div class="n-ini-t"><p class="premio">Premio Turing 1975</p><h1>Allen Newell</h1><p class="lema" set:html={lema} />
       <label class="corre">Foto<input type="range" min="0" max="100" value="50" aria-label="Cuánto del retrato es foto y cuánto letras" />Letras</label></div>
-    <div class="impreso" data-persona style="--c:50%"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Allen Newell hacia 1975, con gafas, chaqueta y corbata" /><svg viewBox="0 0 708 1036" aria-hidden="true"><rect width="708" height="1036" />{letras.map((l, i) => <text x="0" y={(i + 0.82) * 1036 / letras.length} textLength="708" lengthAdjust="spacingAndGlyphs">{nb(l)}</text>)}</svg><i></i></div>
+    <div class="impreso" style="--c:50%"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Allen Newell hacia 1975, con gafas, chaqueta y corbata" /><svg viewBox="0 0 708 1036" aria-hidden="true"><rect width="708" height="1036" />{letras.map((l, i) => <text x="0" y={(i + 0.82) * 1036 / letras.length} textLength="708" lengthAdjust="spacingAndGlyphs">{nb(l)}</text>)}</svg><i></i></div>
   </section>
 
   <section class="n-mon" id="p1">

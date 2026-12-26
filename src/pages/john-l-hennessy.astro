@@ -8,7 +8,7 @@ const slug = 'john-l-hennessy', cortos = ['La caja', 'Catorce', 'El Turing', 'MI
   reparto={['dos', 'per', 'dos vuelta', 'per', 'ancha', 'ancha', 'dos vuelta', 'dos']}
   descripcion="John Hennessy, Premio Turing 2017: demostró que un procesador va más rápido si solo sabe hacer cosas sencillas, y presidió Stanford.">
   <section class="ent h0" id="entrada">
-    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="John Hennessy, de pelo blanco" /><div><p class="an">Premio Turing 2017, junto a David Patterson</p><h1>John<br />Hennessy</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="John Hennessy, de pelo blanco" /><div><p class="an">Premio Turing 2017, junto a David Patterson</p><h1>John<br />Hennessy</h1></div><p class="lema" set:html={lema} /></div>
     <div class="lam"><div class="caja"><div class="tab" role="group" aria-label="Tablero de tres en raya">{Array.from({ length: 9 }, (_, k) => <button type="button" data-k={k} aria-label={`Casilla ${k + 1}, vacía`}><svg viewBox="0 0 100 100" aria-hidden="true"><path class="equis" pathLength="1" d="M24 24L76 76M76 24L24 76" /><circle class="cero" pathLength="1" cx="50" cy="50" r="28" /></svg></button>)}</div><div class="lat"><p class="mar">Tres en raya</p><svg class="luz" viewBox="0 0 120 40" aria-hidden="true">{[20, 60, 100].map((x) => <circle cx={x} cy="20" r="13" />)}</svg><p role="status">Empiezas tú, con la X.</p><button class="acc" type="button">Otra partida</button></div></div></div>
     <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 1V23M16 1V23M1 8H23M1 16H23" /></svg></Indice>
   </section>

@@ -11,7 +11,7 @@ const slug = 'barbara-liskov', cortos = ['Por si acaso', 'La postal', 'El ajedre
     <div class="lam"><svg viewBox="0 0 820 410" role="img" aria-label="Una pila de platos y una cola de platos en una cinta"><path class="arm" d="M44 40H60V356H300V40H316V372H44Z" /><text class="rot" x="180" y="30">La pila</text><text class="rot" x="600" y="30">La cola</text>
       <path class="cin" d="M420 214H780A17 17 0 0 1 780 248H420A17 17 0 0 1 420 214Z" />{[430, 500, 570, 640, 710, 770].map((x) => <circle class="rue" cx={x} cy="231" r="9" />)}<path class="arm" d="M470 262L456 372H474L486 262ZM730 262L744 372H726L714 262Z" /><text class="fl" x="600" y="196">primero en llegar, primero en salir</text><path class="su2" d="M4 372H816" /><g class="pl"></g></svg>
       <div class="ju"><p role="status"></p><div class="bo"><button class="acc dej" type="button">Dejar un plato</button><button class="cog" type="button">Coger uno</button></div></div></div>
-    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Barbara Liskov, de pelo rizado" /><div><p class="an">Premio Turing 2008</p><h1>Barbara<br />Liskov</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Barbara Liskov, de pelo rizado" /><div><p class="an">Premio Turing 2008</p><h1>Barbara<br />Liskov</h1></div><p class="lema" set:html={lema} /></div>
     <Indice {...{ slug, cortos }}><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M1 3H25Q22 7 16 7H10Q4 7 1 3ZM1 12H25Q22 16 16 16H10Q4 16 1 12Z" /></svg></Indice>
   </section>
 </Perfil>

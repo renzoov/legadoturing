@@ -8,7 +8,7 @@ const slug = 'edwin-catmull', cortos = ['Peter Pan', 'La suerte', 'La mano', 'El
   reparto={['per', 'dos', 'dos vuelta', 'dos', 'per', 'per', 'dos vuelta', 'dos', 'dos vuelta']}
   descripcion="Edwin Catmull, Premio Turing 2019: enseñó a los ordenadores a dibujar en tres dimensiones y fundó Pixar.">
   <section class="ent c0a" id="entrada">
-    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Edwin Catmull, con barba y gafas" /><div><p class="an">Premio Turing 2019, junto a Pat Hanrahan</p><h1>Edwin<br />Catmull</h1></div><p class="lema" set:html={lema} /></div>
+    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Edwin Catmull, con barba y gafas" /><div><p class="an">Premio Turing 2019, junto a Pat Hanrahan</p><h1>Edwin<br />Catmull</h1></div><p class="lema" set:html={lema} /></div>
     <div class="lam"><svg viewBox="0 0 860 430" role="img" aria-label="Una hoja de animación con una pelota que bota">
       <path class="hoja" d="M30 34H846V424H30ZM16 20H832V34M832 20V34M16 20V410H30" /><rect class="hoja" x="4" y="6" width="816" height="392" /><g class="per">{[330, 412, 494].map((x, k) => k === 1 ? <circle cx={x} cy="28" r="9" /> : <rect x={x - 20} y="20" width="40" height="16" rx="8" />)}</g>
       <path class="arco" /><path class="piso" d="M44 352H780" /><g class="fan"></g><g class="pel"><ellipse class="som" cx="0" cy="0" rx="44" ry="7" /><g class="bo"><circle r="40" /><path d="M-40 0Q0 18 40 0M0 -40Q18 0 0 40" /></g></g></svg>

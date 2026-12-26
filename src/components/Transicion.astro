@@ -1,6 +1,7 @@
 ---
-// Une la foto pulsada con el retrato del perfil al entrar, y el retrato con su tarjeta al volver (View Transitions entre páginas).
-// Cada perfil marca su retrato con data-persona, y tiene que ser la misma foto de la tarjeta: con otra distinta, las dos caras se mezclan. Va en la cabeza y sin módulo: tiene que estar listo antes del primer dibujado.
+// Paso entre la portada y los perfiles (View Transitions entre páginas).
+// Al entrar, un matasellos cae sobre el sello pulsado y aparece el perfil. Al volver, su sello se posa en su sitio. Los movimientos están en estilos/global.css.
+// Va en la cabeza y sin módulo: tiene que estar listo antes del primer dibujado.
 ---
 <!-- En línea a propósito: desde un CSS externo el navegador no llega a tiempo de activarla en la página nueva -->
 <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
@@ -9,39 +10,42 @@
 <script is:inline>
   (() => {
     if (!('onpagereveal' in window) || !window.navigation) return;
-    const de = () => { const u = navigation.activation?.from?.url; return u ? new URL(u).pathname.replace(/\.html$/, '') : ''; }, portada = location.pathname === '/';
+    const de = () => { const u = navigation.activation?.from?.url; return u ? new URL(u).pathname.replace(/\.html$/, '') : ''; }, portada = location.pathname === '/', raiz = document.documentElement;
     // La página espera a tener su contenido antes de mostrarse, para que haya a qué unir la foto
-    if (de()) { const l = document.createElement('link'); l.rel = 'expect'; l.href = portada ? '#contenido' : '#entrada'; /* la primera pantalla del perfil */ l.setAttribute('blocking', 'render'); document.head.append(l); if (portada && de() !== '/') document.documentElement.dataset.vuelve = ''; }
+    if (de()) { const l = document.createElement('link'); l.rel = 'expect'; l.href = portada ? '#contenido' : '#entrada'; /* la primera pantalla del perfil */ l.setAttribute('blocking', 'render'); document.head.append(l); if (portada && de() !== '/') document.documentElement.dataset.vuelve = ''; /* lib/portada.ts: al volver, los sellos ya están en su sitio */ }
 
-    let pulsado = null, puestas = [], guardada = false;
-    const limpiar = () => { puestas.forEach((x) => (x.style.viewTransitionName = x.style.viewTransitionClass = '')); puestas = []; };
-    const nombrar = (x) => { limpiar(); const propio = document.querySelector('[data-persona]'); if (propio) { propio.style.viewTransitionName = 'none'; puestas.push(propio); } x.style.viewTransitionName = 'persona'; puestas.push(x); };
-    const foto = (a) => a?.querySelector('.cara'); // solo la foto: el texto y el año se quedan en la tarjeta
+    let pulsado = null, elegido = null, guardada = false;
+    const suelta = () => { if (elegido) elegido.style.viewTransitionName = ''; elegido = null; delete raiz.dataset.paso; };
+    const elige = (a) => { suelta(); elegido = a; a.style.viewTransitionName = 'elegido'; };
     const seVe = (x) => { const r = x.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+    const golpe = ({ x, y, ano, tinta }) => {
+      const c = document.createElement('div'); c.className = 'matasellos'; c.setAttribute('aria-hidden', 'true'); c.style.left = `${x}px`; c.style.top = `${y}px`; if (tinta) c.style.color = tinta;
+      c.innerHTML = `<svg viewBox="0 0 330 200"><g fill="none" stroke="currentColor" stroke-width="5"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="60" stroke-width="3.5"/>${[58, 86, 114, 142].map((y) => `<path d="M196 ${y}q16 -13 32 0t32 0t32 0t32 0"/>`).join('')}</g><defs><path id="vt-aro" d="M100 100m-71 0a71 71 0 1 1 142 0a71 71 0 1 1 -142 0"/></defs><g fill="currentColor" font-family="Arial, sans-serif" font-weight="700"><text font-size="17"><textPath href="#vt-aro" textLength="438">PREMIO TURING · LEGADO TURING · </textPath></text><text x="100" y="114" font-size="40" text-anchor="middle">${ano}</text></g></svg>`;
+      document.body.append(c); return c;
+    };
 
     addEventListener('click', (e) => { pulsado = e.target.closest?.('a') ?? null; }, true);
     addEventListener('pageswap', (e) => {
-      if (portada) sessionStorage.setItem('altura', String(scrollY));
-      const va = e.activation?.entry?.url, x = foto(pulsado);
-      if (e.viewTransition && va && x && new URL(va).pathname === pulsado.pathname && seVe(x)) {
-        nombrar(x);
-        // Las demás tarjetas se caen mientras la foto viaja: la página nueva no espera a que terminen
-        if (portada) [...document.querySelectorAll('.hoja li, .sobre > *')].filter((y) => !y.contains(x) && seVe(y)).forEach((y, i) => { y.style.viewTransitionName = `cae-${i}`; y.style.viewTransitionClass = `cae cae${i % 4}`; puestas.push(y); });
-      }
+      if (!portada) return; sessionStorage.setItem('altura', String(scrollY)); sessionStorage.removeItem('golpe');
+      const va = e.activation?.entry?.url, ano = pulsado?.querySelector('.cara') && pulsado.querySelector('i')?.textContent;
+      if (!e.viewTransition || !va || !ano || new URL(va).pathname !== pulsado.pathname || !seVe(pulsado)) return;
+      const r = pulsado.getBoundingClientRect(); sessionStorage.setItem('golpe', JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2, ano, tinta: pulsado.closest('dialog') ? '#1a1f5e' : '' /* el buscador es blanco */ })); elige(pulsado);
     });
     addEventListener('pageshow', (e) => { guardada = e.persisted; });
     addEventListener('pagereveal', (e) => {
-      limpiar(); if (!e.viewTransition) return;
-      // Si el retrato aún no ha cargado, viaja la foto de la tarjeta hasta el final: así nunca se ve un hueco
-      if (!portada) { const r = document.querySelector('[data-persona]'), i = r?.matches('img') ? r : r?.querySelector('img'); if (i && !(i.complete && i.naturalWidth)) document.documentElement.dataset.tarda = ''; return; }
-      const p = de(), tipo = navigation.activation.navigationType, fotos = [...document.querySelectorAll('a[href]')].filter((a) => a.getAttribute('href') === p).map(foto).filter(Boolean);
+      suelta(); if (!e.viewTransition) return;
+      if (!portada) {
+        const g = de() === '/' && JSON.parse(sessionStorage.getItem('golpe') || 'null'); if (!g) return;
+        const c = golpe(g); raiz.dataset.paso = 'entra'; e.viewTransition.finished.finally(() => { c.remove(); suelta(); }); return;
+      }
+      const p = de(), tipo = navigation.activation.navigationType; if (!p || p === '/') return;
       if (tipo === 'traverse' && !guardada) scrollTo({ top: Number(sessionStorage.getItem('altura')) || 0, behavior: 'instant' });
-      let x = fotos.find((f) => f.closest('dialog[open]') && seVe(f)) ?? fotos.find(seVe);
-      // El enlace Volver sin historial previo: lleva hasta la tarjeta de esa persona
-      if (!x && tipo !== 'traverse' && location.hash === '#ganadores') { x = fotos.find((f) => f.closest('.hoja')); if (x) { history.replaceState(history.state, '', '/'); x.scrollIntoView({ block: 'center', behavior: 'instant' }); } }
-      if (!x) return; nombrar(x);
-      // La tarjeta tiñe su foto con el color del tema: el tinte entra poco a poco, no de golpe
-      e.viewTransition.finished.finally(() => { limpiar(); const c = getComputedStyle(x); if (c.mixBlendMode === 'normal' || c.position !== 'absolute') return; const y = x.cloneNode(); y.style.mixBlendMode = 'normal'; x.after(y); y.animate({ opacity: [1, 0] }, { duration: 260, fill: 'forwards' }).finished.finally(() => y.remove()); });
+      const sellos = [...document.querySelectorAll('a[href]')].filter((a) => a.getAttribute('href') === p && a.querySelector('.cara'));
+      let a = sellos.find((x) => x.closest('dialog[open]') && seVe(x)) ?? sellos.find(seVe);
+      // Si su sello no está a la vista (llegó por el buscador o por un enlace directo), la portada se coloca en él
+      if (!a) { a = sellos.find((x) => x.closest('.hoja')); a?.scrollIntoView({ block: 'center', behavior: 'instant' }); }
+      if (location.hash === '#ganadores') history.replaceState(history.state, '', '/');
+      if (!a) return; elige(a); raiz.dataset.paso = 'vuelve'; e.viewTransition.finished.finally(suelta);
     });
   })();
 </script>

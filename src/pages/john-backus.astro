@@ -14,7 +14,7 @@ const NOM = [...'JOHN BACKUS'], C4 = ['Rojo', 'Amarillo', 'Verde', 'Azul'];
 
   <section id="entrada" class="b-ini"><div class="tarj">
     <div class="b-ini-t"><p class="premio">Premio Turing 1977</p><h1>John<br />Backus</h1><p class="lema" set:html={lema} /></div>
-    <div class="ventana" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="John Backus, mayor, con gafas, traje oscuro y corbata" /></div>
+    <div class="ventana"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="John Backus, mayor, con gafas, traje oscuro y corbata" /></div>
     <svg class="perfo" viewBox="0 0 880 330" role="img" aria-label="Su nombre escrito en agujeros, como en una tarjeta">{NOM.map((l, c) => <g transform={`translate(${c * 80 + 40})`}><text y="26">{l}</text>{FILAS.map((f, r) => (COD[l].includes(f) ? <rect class="si" x="-13" y={40 + r * 24} width="26" height="19" rx="3" /> : <text class="no" y={56 + r * 24}>{+f < 10 ? f : '·'}</text>))}</g>)}</svg>
   </div></section>
 

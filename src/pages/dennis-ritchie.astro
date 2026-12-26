@@ -13,7 +13,7 @@ const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)]
   <section id="entrada" class="d-ini">
     <button type="button" class="bc" aria-label="Pasar a la letra siguiente"><span class="b1" aria-hidden="true">B</span><span class="c1" aria-hidden="true">C</span></button>
     <div class="d-ini-t"><p class="premio">Premio Turing 1983, con Ken Thompson</p><h1>Dennis<br />Ritchie</h1><p class="lema" set:html={lema} /></div>
-    <figure class="d-ret" data-persona><img src={retrato.src} width="530" height="530" alt="Dennis Ritchie, con barba blanca y gafas, de traje oscuro" /></figure>
+    <figure class="d-ret"><img src={retrato.src} width="530" height="530" alt="Dennis Ritchie, con barba blanca y gafas, de traje oscuro" /></figure>
   </section>
 
   <section class="d-pad" id="p1"><Letra l="P" f={bell} c="d-pad-l" alt="Sala grande con sillones y ventanales" pie="Una sala de Bell en 1942, en tiempos de su padre." pos="40% 60%" /><h2 set:html={S[0].titulo} /><div class="d-pad-a gr" set:html={S[0].bloques[0]} /><div class="d-pad-b gr" set:html={S[0].bloques[1]} /></section>

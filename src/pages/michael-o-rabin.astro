@@ -14,7 +14,7 @@ const PIP: Record<number, number[]> = { 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 
 
   <section id="entrada" class="b-ini">
     <div class="b-ini-t"><p class="premio">Premio Turing 1976</p><h1>Michael Rabin</h1><p class="lema" set:html={lema} /><button type="button" class="tira">Tirar el dado</button></div>
-    <div class="mesa"><div class="dadon"><div class="cubo"><div class="car c1" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Michael Rabin, mayor, sonríe con traje oscuro y corbata" /></div>{[2, 3, 4, 5, 6].map((n) => <div class={`car c${n}`} aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i class:list={{ p: PIP[n].includes(i) }}></i>)}</div>)}</div></div></div>
+    <div class="mesa"><div class="dadon"><div class="cubo"><div class="car c1"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Michael Rabin, mayor, sonríe con traje oscuro y corbata" /></div>{[2, 3, 4, 5, 6].map((n) => <div class={`car c${n}`} aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i class:list={{ p: PIP[n].includes(i) }}></i>)}</div>)}</div></div></div>
   </section>
 
   <section class="b-pas" id="p1">

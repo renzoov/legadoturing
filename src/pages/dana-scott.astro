@@ -14,7 +14,7 @@ const NOT = ['La', 'La#', 'Si', 'Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'So
 
   <section id="entrada" class="o-ini">
     <div class="o-ini-t"><p class="premio">Premio Turing 1976</p><h1>Dana Scott</h1><p class="lema" set:html={lema} /></div>
-    <div class="esfera" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Dana Scott, mayor, con gafas, camisa de cuadros y chaqueta de cuero" /></div>
+    <div class="esfera"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Dana Scott, mayor, con gafas, camisa de cuadros y chaqueta de cuero" /></div>
     <div class="bolas">{BOL.map(([k, w]) => <button type="button" data-k={k} style={`--w:${w}`} aria-label={`Hacer sonar un ${NOT[k]}`}></button>)}<p>Tócalas: cada esfera tiene su nota.</p></div>
   </section>
 
