@@ -7,12 +7,12 @@ const { g } = Astro.props;
 <a class="tarjeta" href={g.url} style={`--k:var(--c${tono(g)})`}><span class="papel"><span class="lam"><Cara g={g} /><i>{g.ano}</i><span class="tx"><b>{g.nombre}</b><small>{g.aporte}</small></span></span></span></a>
 <style>
   .tarjeta { display: block; height: 100%; color: var(--tinta); } .papel { display: block; height: 100%; }
-  .lam { position: relative; display: flex; height: 100%; min-height: 310px; background: var(--k); overflow: hidden; }
-  .lam :global(.cara) { position: absolute; inset: 0 0 auto; width: 100%; height: calc(100% - 88px); mix-blend-mode: multiply; filter: grayscale(1) contrast(1.25) brightness(1.15); transition: filter .28s; }
+  .lam { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 310px; background: var(--k); overflow: hidden; }
+  .lam :global(.cara) { /* ocupa justo el hueco que deja el texto, para que nunca tape la barbilla */ flex: 1 1 0; min-height: 150px; width: 100%; aspect-ratio: auto; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.25) brightness(1.15); transition: filter .28s; }
   .lam :global(.sin-foto) { filter: none; }
   .tarjeta:is(:hover, :focus-visible) :global(.cara) { mix-blend-mode: normal; filter: none; }
   i { position: absolute; z-index: 1; right: 0; top: 0; font: 700 22px/1 var(--titulo); background: var(--k); padding: 5px 7px 3px; }
-  .tx { position: relative; margin-top: auto; width: 100%; min-height: 92px; background: var(--k); padding: 8px 12px 12px; }
+  .tx { position: relative; flex: none; width: 100%; box-sizing: border-box; min-height: 92px; background: var(--k); padding: 8px 12px 12px; }
   b { display: block; font-size: 17px; line-height: 1.12; font-weight: 600; } small { display: block; font-size: 14.5px; line-height: 1.25; margin-top: 3px; }
   @media (max-width: 860px) { .lam { min-height: 270px; } b { font-size: 16px; } }
 </style>
