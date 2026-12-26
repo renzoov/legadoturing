@@ -1,0 +1,212 @@
+---
+// Un viaje por carretera: títulos en carteles de los Países Bajos, contados desde el cero, y su algoritmo buscando el camino de verdad.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import { mapa, SALTOS, ORDEN, FLECHAS } from '../perfiles/dij/codigo'; import '../perfiles/dij/dij.css'; import creditos from '../assets/dij/creditos.json';
+import retrato from '../assets/dij/a.webp'; import pizarra from '../assets/dij/piz.webp'; import rot from '../assets/dij/rot.webp'; import leiden from '../assets/dij/leiden.webp'; import edsac from '../assets/dij/edsac.webp'; import cafe from '../assets/dij/cafe.webp'; import cobre from '../assets/dij/cobre.webp'; import x1 from '../assets/dij/x1.webp'; import modulos from '../assets/dij/mod.webp'; import espagueti from '../assets/dij/spa.webp'; import the from '../assets/dij/the.webp'; import telefono from '../assets/dij/tel.webp'; import pluma from '../assets/dij/pluma.webp'; import furgo from '../assets/dij/furgo.webp'; import torre from '../assets/dij/torre.webp'; import piano from '../assets/dij/piano.webp'; import texas from '../assets/dij/texas.webp'; import poste from '../assets/dij/poste.webp';
+const { lema, secciones: S, fuentes } = leer('edsger-w-dijkstra', ['Infancia', 'Cambridge', 'Boda', 'Camino', 'Máquina', 'Filósofos', 'GO TO', 'Premio', 'Humilde', 'Pluma', 'Texas', 'Hoy', 'Seguir']);
+const lista = (i: number) => [...S[i].bloques[0].matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] }));
+const hoy = lista(11), mas = lista(12), orden = mapa.ciudades.map((c, i) => ({ n: c[0], i })).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+const LADO: Record<string, string> = { Haarlem: 'iz', Utrecht: 'ab ut', Groninga: 'ce', 'La Haya': 'iz', Enschede: 'ab', Midelburgo: 'ar', Emmen: 'iz2', Alkmaar: 'iz', 'Den Helder': 'iz' };
+const nombres: Record<string, string> = { a: 'Edsger W. Dijkstra', piz: 'Dijkstra en Zúrich, 1994', rot: 'El canal Delftsevaart, Róterdam', edsac: 'El ordenador EDSAC, Cambridge', cobre: 'Cableado de un Electrologica X1', x1: 'El príncipe Bernardo ante un ordenador de Electrologica', mod: 'Módulos de un Electrologica X1', spa: 'Espaguetis frescos', the: 'Obras de la universidad de Eindhoven', tel: 'Teléfono de disco', pluma: 'Pluma Montblanc Meisterstück', furgo: 'Furgoneta Volkswagen de 1970', torre: 'La torre de la Universidad de Texas', piano: 'Manos en un piano Bösendorfer', poste: 'Poste de carretera en Veghel', leiden: 'El canal Rapenburg, Leiden', cafe: 'Un café de Ámsterdam', texas: 'Carretera 118 de Texas' };
+const mesa = Array.from({ length: 5 }, (_, i) => { const a = (-90 + i * 72) * Math.PI / 180, b = a - 36 * Math.PI / 180; return { x: 300 + 168 * Math.cos(a), y: 300 + 168 * Math.sin(a), px: 300 + 268 * Math.cos(a), py: 300 + 268 * Math.sin(a), g: -90 + i * 72 - 36, tx: 300 + 168 * Math.cos(b), ty: 300 + 168 * Math.sin(b) }; });
+const ALTO = 48, CORTE = ['El mejor|de la clase', 'Tres semanas|en Cambridge', 'Profesión:|ninguna', 'Veinte minutos|al sol', 'Programar una máquina|que no existe', 'Cinco filósofos|y cinco tenedores', 'Prohibido|saltar', 'Suena|el teléfono', 'El programador|humilde', 'Páginas|a pluma', 'Sandalias y|sombrero vaquero', 'Todos|los días', 'Para|seguir'];
+const T = CORTE.map((c, i) => { if (c.replace('|', ' ') !== S[i].titulo) throw new Error(`Título ${i} distinto del texto`); return c.replace(/(.*)\|(.*)/, '<i>$1 </i><i>$2</i>'); });
+---
+<Base titulo="Edsger W. Dijkstra" descripcion="Edsger W. Dijkstra, Premio Turing 1972: el camino más corto entre dos ciudades y la programación bien pensada." imagen="/og/edsger-w-dijkstra.jpg" color="#ffd02e">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-dij-titulo" /><Font cssVariable="--letra-dij-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="dijks"><Marco g={por('Edsger W. Dijkstra')}>
+
+  <section id="entrada" class="d-ini">
+    <div class="d-ini-t"><p class="premio">Premio Turing 1972</p>
+      <h1><span class="cartel iz"><span>Edsger W.</span></span><span class="cartel"><span>Dijkstra</span></span></h1><p class="lema" set:html={lema} /></div>
+    <div class="retrato" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Edsger W. Dijkstra, con barba, gafas y chaleco naranja, mira hacia un lado" /></div>
+  </section>
+
+  <section class="d-inf" id="p1">
+    <h2 class="cartel"><span><Fragment set:html={`<em>${T[0]}</em>`} /><b>0</b></span></h2>
+    <figure class="rot"><img src={rot.src} width={rot.width} height={rot.height} alt="Un canal de Róterdam con un puente de madera y una farola" loading="lazy" /><figcaption>Un canal de Róterdam, en los años treinta.</figcaption></figure>
+    <div class="d-inf-t gr" set:html={S[0].bloques[0]} />
+    <div class="cinco"><div aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <i><b>{i + 1}</b></i>)}</div><div set:html={S[0].bloques[1]} /></div>
+    <div class="d-inf-m gr" set:html={S[0].bloques[2]} />
+    <div class="noche"><img src={leiden.src} width={leiden.width} height={leiden.height} alt="El canal Rapenburg, en Leiden, con árboles sin hojas" loading="lazy" /><div class="gr" set:html={S[0].bloques[3]} /></div>
+  </section>
+
+  <section class="d-cam" id="p2">
+    <figure><img src={edsac.src} width={edsac.width} height={edsac.height} alt="Dos hombres delante de los armarios llenos de válvulas del EDSAC" loading="lazy" /><figcaption>El ordenador del curso: el EDSAC, en Cambridge.</figcaption></figure>
+    <h2 class="cartel iz"><span><b>1</b><Fragment set:html={`<em>${T[1]}</em>`} /></span></h2>
+    <div class="d-cam-t gr" set:html={S[1].bloques[0]} /><div class="d-cam-m" set:html={S[1].bloques[1] + S[1].bloques[2]} />
+    <div class="d-cam-p" set:html={S[1].bloques[3]} /><div class="otra" set:html={S[1].bloques[4]} />
+  </section>
+
+  <section class="d-bod" id="p3">
+    <div class="d-bod-t"><h2 class="cartel"><span><Fragment set:html={`<em>${T[2]}</em>`} /><b>2</b></span></h2><div class="gr" set:html={S[2].bloques[0]} /><div class="gr" set:html={S[2].bloques[1]} /></div>
+    <div class="acta"><p class="ac-t">Acta de matrimonio</p><p class="ac-s">Ámsterdam, 1957</p><dl><div><dt>Él</dt><dd>Edsger Wybe Dijkstra</dd></div><div><dt>Ella</dt><dd>Maria Cornelia Debets</dd></div><div><dt>Profesión de él</dt><dd class="prof">programador</dd></div></dl>
+      <p class="sello" aria-live="polite">No existe</p>
+      <div class="ac-b"><button type="button" data-p="programador" data-r="No existe" aria-pressed="true">Programador</button><button type="button" data-p="físico teórico" data-r="Aceptado" aria-pressed="false">Físico teórico</button></div></div>
+    <div class="d-bod-f" set:html={S[2].bloques[2]} />
+  </section>
+
+  <section class="d-map" id="p4">
+    <h2 class="cartel"><span><Fragment set:html={`<em>${T[3]}</em>`} /><b>3</b></span></h2>
+    <div class="d-map-t"><div class="gr" set:html={S[3].bloques[0]} /><figure class="cafe"><img src={cafe.src} width={cafe.width} height={cafe.height} alt="Café con toldo en una esquina de Ámsterdam y un coche pequeño aparcado" loading="lazy" /><figcaption>Un café de Ámsterdam. El suyo no se sabe cuál fue.</figcaption></figure><div set:html={S[3].bloques[1]} /><div set:html={S[3].bloques[2]} />
+      <form class="viaje"><div><label for="d-de">De</label><select id="d-de">{orden.map((c) => <option value={c.i} selected={c.n === 'Róterdam'}>{c.n}</option>)}</select></div><div><label for="d-a">A</label><select id="d-a">{orden.map((c) => <option value={c.i} selected={c.n === 'Groninga'}>{c.n}</option>)}</select></div><button type="submit">Buscar el camino</button></form>
+      <div class="llega" aria-live="polite"><p class="km"></p><p class="por"></p></div></div>
+    <div class="plano"><svg viewBox={`0 0 ${mapa.W} ${mapa.H}`} role="img" aria-label="Mapa de los Países Bajos con 26 ciudades y las carreteras entre ellas">
+      <path class="otros" d={mapa.otros} /><path class="tierra" d={mapa.tierra} /><path class="agua" d={mapa.agua} fill-rule="evenodd" /><path class="rios" d={mapa.rios} />
+      <g class="borde">{mapa.vias.map((v) => <path d={v[3]} />)}</g><g class="vias">{mapa.vias.map((v) => <path d={v[3]} pathLength="1" />)}</g><g class="buenas">{mapa.vias.map((v) => <path d={v[3]} />)}</g>
+      {mapa.ciudades.map(([n, x, y], i) => <g class:list={['ciu', LADO[n]]} data-i={i} transform={`translate(${x} ${y})`}><circle r="6" /><text>{n}</text><text class="dist" /></g>)}
+    </svg></div>
+    <div class="d-map-f"><div class="gr" set:html={S[3].bloques[3]} /><small>En 1956 usó 64 ciudades. Aquí hay 26, con las carreteras y los kilómetros de hoy. Carreteras: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</small></div>
+  </section>
+
+  <section class="d-maq" id="p5">
+    <h2 class="cartel iz"><span><b>4</b><Fragment set:html={`<em>${T[4]}</em>`} /></span></h2>
+    <figure class="x1"><img src={x1.src} width={x1.width} height={x1.height} alt="El príncipe Bernardo pulsa las teclas de un ordenador mientras lo fotografían" loading="lazy" /><figcaption>El príncipe Bernardo prueba un ordenador de Electrologica, la fábrica del X1.</figcaption></figure>
+    <div class="d-maq-t"><div class="gr" set:html={S[4].bloques[0]} /><div set:html={S[4].bloques[1]} /></div>
+    <figure class="cobre"><img src={cobre.src} width={cobre.width} height={cobre.height} alt="Haces de cables de cobre rojos, blancos y amarillos" loading="lazy" /></figure>
+    <div class="d-maq-c"><div class="gr" set:html={S[4].bloques[2]} /><p class="pie">Estos son los cables de un X1 de verdad.</p></div>
+    <figure class="mod"><img src={modulos.src} width={modulos.width} height={modulos.height} alt="Filas de piezas rojas, amarillas y azules" loading="lazy" /></figure>
+    <div class="d-maq-f gr" set:html={S[4].bloques[3]} />
+  </section>
+
+  <section class="d-fil" id="p6">
+    <h2 class="cartel"><span><Fragment set:html={`<em>${T[5]}</em>`} /><b>5</b></span></h2>
+    <div class="d-fil-t"><div class="gr" set:html={S[5].bloques[0]} /><div set:html={S[5].bloques[1]} /></div>
+    <div class="cena"><svg viewBox="-10 -10 620 620" role="img" aria-label="Mesa redonda con cinco filósofos, cinco platos de espagueti y cinco tenedores">
+      <defs><clipPath id="d-plato"><circle r="46" /></clipPath></defs><circle class="mesa" cx="300" cy="300" r="238" />
+      {mesa.map((m, i) => <g class="filo" data-i={i}><g transform={`translate(${m.x} ${m.y})`}><circle class="plato" r="60" /><g clip-path="url(#d-plato)"><image href={espagueti.src} x="-75" y="-50" width="150" height="100" preserveAspectRatio="xMidYMid slice" /></g></g><g transform={`translate(${m.px} ${m.py})`}><circle class="cabeza" r="33" /><text y="13">{i}</text></g></g>)}
+      {mesa.map((m, i) => <g class="tene" data-i={i} data-x={m.tx} data-y={m.ty} data-g={m.g} transform={`translate(${m.tx} ${m.ty}) rotate(${m.g + 90})`}><path d="M0 46V4M-11 -40V-14Q-11 2 0 4Q11 2 11 -14V-40M0 -40V0" /></g>)}
+    </svg></div>
+    <div class="d-fil-m"><div set:html={S[5].bloques[2]} /><div class="mandos"><button type="button" class="todos">Todos cogen el de su izquierda</button><button type="button" class="uno">Que el 4 empiece por el otro lado</button></div><p class="pasa" aria-live="polite">Nadie ha empezado.</p></div>
+    <div class="d-fil-f gr" set:html={S[5].bloques[3]} />
+  </section>
+
+  <section class="d-got" id="p7">
+    <svg class="senal" viewBox="0 0 200 200" role="img" aria-label="Señal de prohibido saltar"><circle cx="100" cy="100" r="86" /><path class="fl" d="M58 142V104Q58 60 100 60T142 100V126M120 108L142 132L164 108" /><path class="ba" d="M40 40L160 160" /></svg>
+    <div class="d-got-t"><h2 class="cartel iz"><span><b>6</b><Fragment set:html={`<em>${T[6]}</em>`} /></span></h2><div class="gr" set:html={S[6].bloques[0]} /></div>
+    <div class="dos">
+      <div class="lista l-s"><h3>Con GO TO</h3><div class="cod"><svg viewBox={`0 0 90 ${ALTO * 8}`} aria-hidden="true">{FLECHAS.map(([a, b]) => { const y = (a - .5) * ALTO, z = (b - .5) * ALTO, x = 78 - Math.abs(a - b) * 15; return <path data-f={a} d={`M88 ${y}H${x + 8}Q${x} ${y} ${x} ${y + Math.sign(z - y) * 8}V${z - Math.sign(z - y) * 8}Q${x} ${z} ${x + 8} ${z}H86M78 ${z - 6}L87 ${z}L78 ${z + 6}`} />; })}</svg><ol>{SALTOS.map((l, i) => <li><b>{i + 1}</b><code>{l}</code></li>)}</ol></div><p>Escribe:<output></output></p><p class="cu">Saltos: <b>0</b></p></div>
+      <div class="lista l-o"><h3>Sin GO TO</h3><div class="cod"><ol>{ORDEN.map((l) => <li><code>{l}</code></li>)}</ol></div><p>Escribe:<output></output></p><p class="cu">Saltos: <b>0</b></p></div>
+      <button type="button">Seguir los dos programas</button>
+    </div>
+    <div class="d-got-m" set:html={S[6].bloques[1]} /><div class="d-got-p" set:html={S[6].bloques[2]} /><div class="d-got-f" set:html={S[6].bloques[3]} />
+  </section>
+
+  <section class="d-pre" id="p8">
+    <figure class="the"><img src={the.src} width={the.width} height={the.height} alt="Un edificio en obras con una grúa, y coches aparcados delante" loading="lazy" /><figcaption>La universidad de Eindhoven, todavía en obras.</figcaption></figure>
+    <h2 class="cartel"><span><Fragment set:html={`<em>${T[7]}</em>`} /><b>7</b></span></h2>
+    <div class="d-pre-t" set:html={S[7].bloques[0]} /><div class="d-pre-m" set:html={S[7].bloques[1]} />
+    <figure class="tel"><img src={telefono.src} width={telefono.width} height={telefono.height} alt="Teléfono de disco de color crema" loading="lazy" /></figure>
+    <div class="premiado" set:html={S[7].bloques[2]} />
+    <div class="d-pre-f gr" set:html={S[7].bloques[3]} />
+  </section>
+
+  <section class="d-hum" id="p9">
+    <figure><img src={pizarra.src} width={pizarra.width} height={pizarra.height} alt="Dijkstra señala una pizarra llena de fórmulas" loading="lazy" /><figcaption>En una pizarra de Zúrich, en 1994.</figcaption></figure>
+    <div class="d-hum-t"><h2 class="cartel iz"><span><b>8</b><Fragment set:html={`<em>${T[8]}</em>`} /></span></h2><div class="gr" set:html={S[8].bloques[0]} /><div class="gr" set:html={S[8].bloques[1]} /></div>
+    <div class="d-hum-m" set:html={S[8].bloques[2]} />
+    <div class="prueba"><div><h3>Pruébalo tú</h3><p>Este programa dice si un año tuvo 29 de febrero. ¿Está bien hecho?</p><div class="ac-b"><button type="button" class="p1">Probar un año</button><button type="button" class="p100">Probar 100 más</button><button type="button" class="p19">Probar 1900</button></div></div><div><p class="res" aria-live="polite">Todavía no lo has probado.</p><p class="cuen"><span>Pruebas <b class="np">0</b></span><span>Fallos <b class="nf">0</b></span></p></div></div>
+  </section>
+
+  <section class="d-plu" id="p10">
+    <figure class="plum"><img src={pluma.src} width={pluma.width} height={pluma.height} alt="Pluma Montblanc negra con su capucha al lado" loading="lazy" /></figure>
+    <div class="d-plu-t"><h2 class="cartel"><span><Fragment set:html={`<em>${T[9]}</em>`} /><b>9</b></span></h2><div class="gr" set:html={S[9].bloques[0]} /></div>
+    <p class="ewd" aria-hidden="true">EWD 1318</p>
+    <div class="d-plu-m" set:html={S[9].bloques[1]} /><div class="d-plu-p" set:html={S[9].bloques[2]} />
+    <div class="copia"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="d-foto" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="4" result="r" /><feDisplacementMap in="SourceGraphic" in2="r" scale="0" result="d" /><feGaussianBlur in="d" stdDeviation="0" /><feComponentTransfer><feFuncR type="linear" slope="1" /><feFuncG type="linear" slope="1" /><feFuncB type="linear" slope="1" /></feComponentTransfer></filter></svg>
+      <div class="pagina"><div><p>NOTES ON STRUCTURED PROGRAMMING</p><p>by<br />prof.dr.Edsger W.Dijkstra</p><p>August 1969</p></div></div><div><p class="gen" aria-live="polite">El original</p><p>Sus notas de 1969 viajaron así, de copia en copia.</p><button type="button">Fotocopiar</button></div></div>
+    <div class="cero" set:html={S[9].bloques[3]} />
+  </section>
+
+  <section class="d-tex" id="p11">
+    <figure class="ruta"><img src={texas.src} width={texas.width} height={texas.height} alt="Una carretera recta y vacía de Texas, con su señal" loading="lazy" /></figure>
+    <h2 class="cartel iz"><span><b>10</b><Fragment set:html={`<em>${T[10]}</em>`} /></span></h2>
+    <div class="d-tex-t"><div class="gr" set:html={S[10].bloques[0]} /><div set:html={S[10].bloques[1]} /></div>
+    <figure class="torre"><img src={torre.src} width={torre.width} height={torre.height} alt="La torre de la Universidad de Texas contra el cielo azul" loading="lazy" /></figure>
+    <div class="d-tex-m" set:html={S[10].bloques[2]} />
+    <figure class="furgo"><img src={furgo.src} width={furgo.width} height={furgo.height} alt="Furgoneta Volkswagen blanca con el techo levantado" loading="lazy" /></figure>
+    <div class="d-tex-p" set:html={S[10].bloques[3]} />
+    <figure class="piano"><img src={piano.src} width={piano.width} height={piano.height} alt="Dos manos tocan un piano Bösendorfer" loading="lazy" /></figure>
+    <div class="d-tex-f gr" set:html={S[10].bloques[4]} />
+  </section>
+
+  <section class="d-hoy" id="p12">
+    <h2 class="cartel"><span><Fragment set:html={`<em>${T[11]}</em>`} /><b>11</b></span></h2>
+    <div class="h0"><div class="dibu" aria-hidden="true"><svg viewBox="130 60 380 330"><path class="tierra" d={mapa.tierra} /><path class="agua" d={mapa.agua} fill-rule="evenodd" /><g class="borde">{mapa.vias.map((v) => <path d={v[3]} />)}</g><g class="vias ya">{mapa.vias.map((v) => <path d={v[3]} />)}</g><g class="rutah" /></svg></div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div class="h1"><div class="dibu" aria-hidden="true"><svg viewBox="0 0 380 330"><path class="red" d="M40 170L120 70L230 60L330 140M40 170L130 260L250 270L330 140M120 70L130 260M230 60L250 270M120 70L250 270" /><path class="va" d="M40 170L120 70L230 60L330 140" />{[[40, 170], [120, 70], [230, 60], [330, 140], [130, 260], [250, 270]].map(([x, y]) => <circle cx={x} cy={y} r="17" />)}<g class="sobre"><rect x="-24" y="-17" width="48" height="34" rx="4" /><path d="M-24 -14L0 5L24 -14" /></g></svg></div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div class="h2"><div class="dibu" aria-hidden="true"><svg viewBox="0 0 380 330"><rect class="tf" x="112" y="22" width="156" height="286" rx="26" /><rect class="pn" x="124" y="40" width="132" height="250" rx="14" /><g class="luz"><rect x="140" y="56" width="100" height="46" rx="10" /><circle cx="162" cy="79" r="11" /><path d="M184 79H224" /></g><g class="luz si"><rect x="140" y="114" width="100" height="46" rx="10" /><circle cx="162" cy="137" r="11" /><path d="M184 137H224" /></g><g class="luz"><rect x="140" y="172" width="100" height="46" rx="10" /><circle cx="162" cy="195" r="11" /><path d="M184 195H224" /></g></svg></div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="d-seg" id="p13">
+    <figure><img src={poste.src} width={poste.width} height={poste.height} alt="Poste de carretera holandés con carteles blancos a Eindhoven, Nimega y Helmond" loading="lazy" /><figcaption>En este poste, uno de los carteles lleva a Eindhoven.</figcaption></figure>
+    <div class="d-seg-t"><h2 class="cartel iz"><span><b>12</b><Fragment set:html={`<em>${T[12]}</em>`} /></span></h2><p class="frase" set:html={mas[0].d} />
+      <dl>{mas.slice(1).map((m, i) => <div class:list={['cartel', i % 2 && 'iz']}><span><dt>{m.t}</dt><dd set:html={m.d} /></span></div>)}</dl></div>
+  </section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos y mapa: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : 'dominio público'}. Recortada.</li>)}<li>Mapa: costa, lagos y ríos de <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>, dominio público. Carreteras y kilómetros: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, licencia ODbL.</li></ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { mapa, camino, sigueSaltos, sigueOrden, dice, es } from '../perfiles/dij/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
+  const alVer = (e: Element, f: () => void, m = '-25%') => { const o = new IntersectionObserver((x) => { if (x.some((y) => y.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: `0px 0px ${m} 0px` }); o.observe(e); };
+
+  // El acta de matrimonio
+  const sello = $('.sello'), op = $$<HTMLButtonElement>('.acta button');
+  op.forEach((b) => b.addEventListener('click', () => { op.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); $('.prof').textContent = b.dataset.p!; sello.textContent = b.dataset.r!; sello.classList.toggle('si', b.dataset.r === 'Aceptado'); if (!quieto) gsap.fromTo(sello, { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'power3.in' }); }));
+
+  // El mapa: su algoritmo, ciudad a ciudad
+  const ciu = $$<SVGGElement>('.plano .ciu'), vias = $$<SVGPathElement>('.plano .vias path'), buenas = $$<SVGPathElement>('.plano .buenas path'), de = $<HTMLSelectElement>('#d-de'), a = $<HTMLSelectElement>('#d-a'), km = $('.km'), porD = $('.por'); let reloj = 0, toca = 0, usado = false;
+  const nom = (i: number) => mapa.ciudades[i][0];
+  const limpia = () => { clearInterval(reloj); ciu.forEach((c, i) => { c.classList.remove('fija', 'ruta'); c.classList.toggle('punta', i === +de.value || i === +a.value); c.querySelector('.dist')!.textContent = ''; }); [...vias, ...buenas].forEach((v) => v.classList.remove('ya')); };
+  const busca = () => {
+    limpia(); if (de.value === a.value) { km.textContent = '0 km'; porD.textContent = 'Ya estás allí.'; return; }
+    const r = camino(+de.value, +a.value); let k = 0;
+    const fin = () => { clearInterval(reloj); r.vias.forEach((v) => buenas[v].classList.add('ya')); r.ruta.forEach((c) => ciu[c].classList.add('ruta')); km.textContent = `${r.km} km`; porD.textContent = `${r.ruta.map(nom).join(' → ')}. Ha mirado ${r.pasos.length} de las ${ciu.length} ciudades.`; };
+    const paso = () => { const p = r.pasos[k++]; ciu[p.ciudad].classList.add('fija'); ciu[p.ciudad].querySelector('.dist')!.textContent = String(p.km); if (p.via >= 0) vias[p.via].classList.add('ya'); km.textContent = `${p.km} km`; porD.textContent = `La más cercana que falta: ${nom(p.ciudad)}.`; if (k === r.pasos.length) { clearInterval(reloj); reloj = window.setTimeout(fin, 500); } };
+    if (quieto) { r.pasos.forEach(() => paso()); clearTimeout(reloj); fin(); } else { paso(); reloj = window.setInterval(paso, 330); }
+  };
+  $('.viaje').addEventListener('submit', (e) => { e.preventDefault(); usado = true; busca(); }); [de, a].forEach((s) => s.addEventListener('change', () => { usado = true; limpia(); km.textContent = ''; porD.textContent = 'Pulsa «Buscar el camino».'; }));
+  ciu.forEach((c, i) => c.addEventListener('click', () => { if (toca++ % 2 === 0) { de.value = String(i); a.value = String(i); limpia(); km.textContent = nom(i); porD.textContent = 'Ahora toca la ciudad de destino.'; } else { a.value = String(i); busca(); } }));
+  limpia(); alVer($('.plano'), () => { if (!toca && !usado) busca(); }, '-45%');
+
+  // Los cinco filósofos
+  const filo = $$<SVGGElement>('.filo'), tene = $$<SVGGElement>('.tene'), pasa = $('.pasa'), P = tene.map((t) => ({ x: +t.dataset.x!, y: +t.dataset.y!, g: +t.dataset.g! + 90 })); let turno = 0;
+  const pon = (i: number, x: number, y: number, g: number) => { const t = tene[i], d = `translate(${x} ${y}) rotate(${g})`; if (quieto) t.setAttribute('transform', d); else gsap.to(t, { attr: { transform: d }, duration: 0.45, ease: 'power2.out' }); };
+  const junto = (f: number, lado: number) => { const w = (-90 + f * 72 + lado * 27) * Math.PI / 180; return [300 + 168 * Math.cos(w), 300 + 168 * Math.sin(w), f * 72 + lado * 14] as const; };
+  const deja = (i: number) => pon(i, P[i].x, P[i].y, P[i].g), coge = (t: number, f: number, lado: number) => pon(t, ...junto(f, lado));
+  const vacia = () => { clearInterval(turno); filo.forEach((f) => f.classList.remove('come', 'mal')); P.forEach((_, i) => deja(i)); };
+  $('.todos').addEventListener('click', () => { vacia(); filo.forEach((f, i) => { coge(i, i, -1); f.classList.add('mal'); }); pasa.textContent = 'Cada uno tiene un tenedor y espera el otro. Nadie come. Nadie suelta. Abrazo mortal.'; });
+  $('.uno').addEventListener('click', () => { vacia(); [0, 1, 2, 3].forEach((i) => coge(i, i, -1)); const cola = [3, 2, 1, 0, 4]; let k = -1; pasa.textContent = 'El 4 quiere primero el de su derecha, que ya lo tiene el 0. Espera sin coger nada.';
+    const va = () => { if (k >= 0) { const f = cola[k]; filo[f].classList.remove('come'); deja(f); deja((f + 1) % 5); } if (++k === 5) { clearInterval(turno); pasa.textContent = 'Han comido los cinco. Bastaba con que uno fuera distinto.'; return; } const f = cola[k]; coge(f, f, -1); coge((f + 1) % 5, f, 1); filo[f].classList.add('come'); pasa.textContent = `Come el ${f}.`; };
+    if (quieto) { P.forEach((_, i) => deja(i)); pasa.textContent = 'El 4 espera sin coger nada, y así van comiendo todos: el 3, el 2, el 1, el 0 y el 4.'; } else turno = window.setInterval(va, 1500); });
+
+  // El mismo programa, con saltos y sin ellos
+  const corre = $<HTMLButtonElement>('.dos > button'), LA = ['.l-s', '.l-o'].map((q) => ({ li: $$(`${q} li`), s: $(`${q} output`), n: $(`${q} .cu b`), fl: $$<SVGPathElement>(`${q} svg path`) })), R = [sigueSaltos(), sigueOrden()]; let marcha = 0;
+  const muestra = (k: number) => LA.forEach((l, j) => { const t = R[j], i = Math.min(k, t.length - 1), c = t[i]; l.li.forEach((x, m) => x.classList.toggle('ya', m === c.l - 1)); l.s.textContent = c.sale; l.n.textContent = String(t.slice(0, i + 1).filter((x) => x.salta).length); l.fl.forEach((f) => f.classList.toggle('ya', c.salta && k === i && +f.dataset.f! === t[i - 1].l)); });
+  corre.addEventListener('click', () => { clearInterval(marcha); const u = Math.max(R[0].length, R[1].length) - 1; if (quieto) { muestra(u); return; } let k = 0; muestra(0); marcha = window.setInterval(() => { muestra(++k); if (k >= u) clearInterval(marcha); }, 420); });
+
+  // Mil pruebas que salen bien
+  const res = $('.res'), np = $('.np'), nf = $('.nf'); let pruebas = 0, fallos = 0;
+  const cuenta = () => { np.textContent = String(pruebas); nf.textContent = String(fallos); $('.prueba').classList.toggle('mal', fallos > 0); }, azar = () => 1901 + Math.floor(Math.random() * 199);
+  $('.p1').addEventListener('click', () => { const y = azar(); pruebas++; res.textContent = `${y}: «${dice(y) ? 'sí' : 'no'}». ${dice(y) === es(y) ? 'Correcto.' : 'Mal.'}`; cuenta(); });
+  $('.p100').addEventListener('click', () => { let m = 0; for (let i = 0; i < 100; i++) { const y = azar(); if (dice(y) !== es(y)) m++; } pruebas += 100; fallos += m; res.textContent = m ? `${m} mal.` : '100 años más, todos bien. ¿Te fías ya?'; cuenta(); });
+  $('.p19').addEventListener('click', () => { pruebas++; fallos++; res.textContent = '1900: «sí». Mal: 1900 no tuvo 29 de febrero. El error estaba ahí desde el principio.'; cuenta(); });
+
+  // Fotocopia de fotocopia
+  const GEN = ['El original', 'Una copia', 'Copia de la copia', 'Tercera copia', 'Cuarta copia', 'Quinta copia', 'Sexta copia. Hay quien la guardaba como un tesoro'], pag = $('.pagina div'), bc = $<HTMLButtonElement>('.copia button'); let g = 0;
+  bc.addEventListener('click', () => { g = (g + 1) % 7; $('feDisplacementMap').setAttribute('scale', String(g * 1.5)); $('.copia feGaussianBlur').setAttribute('stdDeviation', String(g * 0.22)); $$('.copia feComponentTransfer > *').forEach((f) => { f.setAttribute('slope', String(1 + g * 0.42)); f.setAttribute('intercept', String(-g * 0.2)); }); pag.style.filter = g ? 'url(#d-foto)' : 'none'; pag.style.rotate = `${[0, -0.8, 1, -1.6, 1.4, -2.2, 2.6][g]}deg`; $('.gen').textContent = GEN[g]; bc.textContent = g === 6 ? 'Volver al original' : g ? 'Fotocopiar la copia' : 'Fotocopiar'; if (!quieto) gsap.fromTo('.pagina', { '--luz': '-30%' }, { '--luz': '130%', duration: 0.8, ease: 'none' }); });
+
+  // La ruta de Hoy, con el mismo cálculo
+  const NS = 'http://www.w3.org/2000/svg', idx = (n: string) => mapa.ciudades.findIndex((c) => c[0] === n), h = camino(idx('Leiden'), idx('Zwolle')); h.vias.forEach((v) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', mapa.vias[v][3]); $('.rutah').append(p); }); [h.ruta[0], h.ruta.at(-1)!].forEach((c) => { const p = document.createElementNS(NS, 'circle'); p.setAttribute('cx', String(mapa.ciudades[c][1])); p.setAttribute('cy', String(mapa.ciudades[c][2])); p.setAttribute('r', '11'); $('.rutah').append(p); });
+
+  if (!quieto) {
+    gsap.from('.d-ini h1 .cartel', { rotateY: (i) => (i ? -70 : 70), transformOrigin: (i) => (i ? '0% 50%' : '100% 50%'), duration: 0.9, stagger: 0.12, ease: 'back.out(1.4)' });
+    alVer($('.tel'), () => gsap.fromTo('.tel img', { rotate: -2.4 }, { rotate: 2.4, duration: 0.05, repeat: 24, yoyo: true, ease: 'none', onComplete: () => { gsap.to('.tel img', { rotate: 0, duration: 0.1 }); } }), '-40%');
+    const luces = $$('.luz'); let v = 1, r = 0; new IntersectionObserver(([e]) => { clearInterval(r); if (e.isIntersecting) r = window.setInterval(() => { v = (v + 1) % 3; luces.forEach((l, i) => l.classList.toggle('si', i === v)); }, 800); }).observe($('.h2'));
+    const t = gsap.timeline({ repeat: -1, repeatDelay: 0.8, scrollTrigger: { trigger: '.h1', toggleActions: 'play pause resume pause' } }); t.set('.sobre', { x: 40, y: 170 }).to('.sobre', { x: 120, y: 70, duration: 0.7 }).to('.sobre', { x: 230, y: 60, duration: 0.7 }).to('.sobre', { x: 330, y: 140, duration: 0.7 });
+  } else gsap.set('.sobre', { x: 230, y: 60 });
+</script>

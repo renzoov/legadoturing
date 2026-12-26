@@ -1,0 +1,178 @@
+---
+// Un atlas celeste de 1660: los datos en el centro y todo lo demás en órbita. Los títulos cuelgan de anillos, como los que unían sus datos.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import { PAGINAS } from '../perfiles/bch/codigo'; import '../perfiles/bch/bch.css'; import creditos from '../assets/bch/creditos.json';
+import retrato from '../assets/bch/a.webp'; import azul from '../assets/bch/b.webp'; import charla from '../assets/bch/c.webp'; import cop from '../assets/bch/cop.webp'; import pto from '../assets/bch/pto.webp'; import atlas from '../assets/bch/atlas.webp'; import coche from '../assets/bch/soap.webp'; import piloto from '../assets/bch/ric.webp'; import biak from '../assets/bch/biak.webp'; import taller from '../assets/bch/taller.webp'; import postal from '../assets/bch/postal.webp'; import tarjetas from '../assets/bch/tarj.webp'; import cinta from '../assets/bch/cinta.webp'; import madera from '../assets/bch/mad.webp'; import guildford from '../assets/bch/gui.webp'; import locomotora from '../assets/bch/loc.webp';
+const { lema, secciones: S, fuentes } = leer('charles-bachman', ['Infancia', 'Guerra', 'Fábrica', 'Anillos', 'Prueba', 'Locomotora', 'Madera', 'Copérnico', 'Turing', 'Codd', 'Orgullo', 'Hoy', 'Seguir']);
+const lista = (i: number) => [...S[i].bloques[0].matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] })), hoy = lista(11), mas = lista(12);
+const nombres: Record<string, string> = { a: 'Charles Bachman en 2012', b: 'Bachman habla de su relación con Turing, 2012', c: 'Bachman en una reunión de usuarios, 2006', cop: 'El universo de Copérnico, 1661', pto: 'La hipótesis de Ptolomeo, 1660', atlas: 'Las constelaciones, 1660', soap: 'Coche de la Soap Box Derby de Janesville, 1948', ric: 'Eddie Rickenbacker en su avión', biak: 'La isla de Biak, junio de 1944', taller: 'Un taller de máquinas', postal: 'Postal de General Electric en Schenectady', tarj: 'Una caja de tarjetas perforadas', cinta: 'Cintas magnéticas en Aquisgrán', mad: 'Madera apilada', gui: 'High Street, Guildford', loc: 'Locomotora U25B de General Electric' };
+const OP = ['Cortar', 'Pulir', 'Taladrar', 'Pintar', 'Montar'], DIAS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'], COLA = [2, 4, 6, 8, 10, 5, 0];
+---
+<Base titulo="Charles Bachman" descripcion="Charles Bachman, Premio Turing 1973: la primera base de datos y el programador que navega entre los datos." imagen="/og/charles-bachman.jpg" color="#22343f">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-bch-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-bch-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="bach"><Marco g={por('Charles Bachman')}>
+
+  <section id="entrada" class="b-ini">
+    <div class="b-ini-t"><p class="premio">Premio Turing 1973</p><h1>Charles Bachman</h1><p class="lema" set:html={lema} /></div>
+    <div class="cielo"><img class="disco" src={cop.src} width={cop.width} height={cop.height} alt="" /><div class="retrato" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Charles Bachman sonríe, con gafas y una pajarita de colores" /></div></div>
+  </section>
+
+  <section class="b-inf" id="p1">
+    <h2 set:html={S[0].titulo} />
+    <div class="b-inf-t gr" set:html={S[0].bloques[0]} /><div class="b-inf-n" set:html={S[0].bloques[1]} />
+    <div class="cuesta"><img src={coche.src} width={coche.width} height={coche.height} alt="Coche de carreras sin motor, naranja y blanco, de los que construían los niños" loading="lazy" /></div>
+    <div class="b-inf-c gr" set:html={S[0].bloques[2]} />
+    <figure class="ric"><img src={piloto.src} width={piloto.width} height={piloto.height} alt="Un piloto asoma detrás del motor de su avión biplano" loading="lazy" /><figcaption>Rickenbacker en su avión.</figcaption></figure>
+    <div class="b-inf-r gr" set:html={S[0].bloques[3]} />
+  </section>
+
+  <section class="b-gue" id="p2">
+    <h2 set:html={S[1].titulo} />
+    <div class="b-gue-t"><div class="gr" set:html={S[1].bloques[0]} /><div set:html={S[1].bloques[1]} /></div>
+    <div class="tiro"><img src={biak.src} width={biak.width} height={biak.height} alt="La costa de Biak en 1944, con palmeras y una lancha de desembarco" loading="lazy" />
+      <svg viewBox="0 0 1000 480" aria-hidden="true"><path class="ruta" d="M-40 250C90 90 190 60 290 170S430 380 560 270S700 40 830 130S960 300 1060 240" /><path class="recta" /><g class="puntos"></g><g class="bum"><circle r="34" /><circle r="17" /></g><g class="avion"><path d="M26 0L10-4 2-30H-5L-3-4-17-3-22-12H-27L-25 0-27 12H-22L-17 3-3 4-5 30H2L10 4Z" /></g></svg>
+      <div class="tiro-m"><button type="button">Disparar</button><p aria-live="polite">Apunta el cálculo, no tú.</p></div></div>
+    <div class="b-gue-q" set:html={S[1].bloques[2]} /><div class="b-gue-f gr" set:html={S[1].bloques[3]} />
+  </section>
+
+  <section class="b-fab" id="p3">
+    <h2 set:html={S[2].titulo} />
+    <div class="b-fab-t"><div set:html={S[2].bloques[0]} /><div class="sofi" set:html={S[2].bloques[1]} /></div>
+    <figure class="postal"><img src={postal.src} width={postal.width} height={postal.height} alt="Postal antigua con las naves de la fábrica de General Electric" loading="lazy" /><figcaption>General Electric en Schenectady, donde trabajó.</figcaption></figure>
+    <div class="taller"><img src={taller.src} width={taller.width} height={taller.height} alt="Taller lleno de máquinas y mesas de trabajo" loading="lazy" /><div class="gr" set:html={S[2].bloques[2]} /></div>
+    <div class="b-fab-p" set:html={S[2].bloques[3]} />
+    <div class="plan"><ol>{OP.map((o, i) => <li data-i={i}><b>{o}</b><span>semana <i>{i + 1}</i></span><em></em></li>)}</ol><div class="plan-m"><button type="button" class="tarde">El pulido se retrasa</button><button type="button" class="arregla" disabled>Hacer otro plan</button><p aria-live="polite">Cinco tarjetas, impresas el primer día.</p></div></div>
+    <img class="caja" src={tarjetas.src} width={tarjetas.width} height={tarjetas.height} alt="Caja de cartón llena de tarjetas perforadas" loading="lazy" /><div class="b-fab-f" set:html={S[2].bloques[4]} />
+  </section>
+
+  <section class="b-ani" id="p4">
+    <h2 set:html={S[3].titulo} />
+    <div class="b-ani-t"><div class="gr" set:html={S[3].bloques[0]} /><div set:html={S[3].bloques[1]} /></div>
+    <div class="aro"><svg viewBox="0 0 600 600" aria-hidden="true"><defs><marker id="b-pun" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" /></marker></defs><g></g></svg><div class="nodos"></div><p class="centro" aria-live="polite"></p></div>
+    <div class="b-ani-f gr" set:html={S[3].bloques[2]} /><p class="b-ani-i">Toca cualquier nombre del anillo para saltar al suyo.</p>
+  </section>
+
+  <section class="b-pru" id="p5">
+    <figure class="cinta"><img src={cinta.src} width={cinta.width} height={cinta.height} alt="Un técnico con bata maneja un armario con dos cintas magnéticas" loading="lazy" /><figcaption>Cintas de los años sesenta.</figcaption></figure>
+    <h2 set:html={S[4].titulo} /><div class="b-pru-a gr" set:html={S[4].bloques[0]} /><div class="b-pru-b" set:html={S[4].bloques[1]} />
+    <div class="rollo"><div class="celdas" aria-hidden="true">{Array.from({ length: PAGINAS }, (_, i) => <i data-i={i}></i>)}</div><div class="rollo-m">{[17, 31, 5, 60].map((n) => <button type="button" data-n={n}>Página {n}</button>)}</div><p aria-live="polite">La cinta está en la página 23. ¿Cuál quieres leer?</p></div>
+    <div class="b-pru-c" set:html={S[4].bloques[2]} /><div class="b-pru-d" set:html={S[4].bloques[3]} />
+  </section>
+
+  <section class="b-loc" id="p6">
+    <figure><img src={locomotora.src} width={locomotora.width} height={locomotora.height} alt="Locomotora diésel oscura en un patio de vías" loading="lazy" /><figcaption>Una locomotora de General Electric de los años sesenta.</figcaption></figure>
+    <h2 set:html={S[5].titulo} /><div class="b-loc-a gr" set:html={S[5].bloques[0]} /><div class="b-loc-b" set:html={S[5].bloques[1]} />
+    <div class="pasos"><div class="pa"><span>Desde el principio cada vez</span><b class="n1">0</b><i></i></div><div class="pb"><span>Con la flecha a la última</span><b class="n2">0</b><i></i></div><button type="button">Guardar 4.000 piezas</button><small>Pasos por el anillo. La cuenta es nuestra.</small></div>
+    <div class="b-loc-c gr" set:html={S[5].bloques[2]} />
+  </section>
+
+  <section class="b-mad" id="p7">
+    <h2 set:html={S[6].titulo} /><div class="b-mad-a gr" set:html={S[6].bloques[0]} />
+    <figure class="mad"><img src={madera.src} width={madera.width} height={madera.height} alt="Montaña de tablones de madera clara contra el cielo azul" loading="lazy" /></figure>
+    <div class="b-mad-b" set:html={S[6].bloques[1]} />
+    <figure class="cola"><div aria-hidden="true">{DIAS.map((d, i) => <span><u>{Array.from({ length: COLA[i] }, () => <i></i>)}</u><b>{d}</b></span>)}</div><figcaption>Así crecía la cola. Es un dibujo: no se saben las cifras.</figcaption></figure>
+    <div class="b-mad-q" set:html={S[6].bloques[2]} />
+  </section>
+
+  <section class="b-cop" id="p8">
+    <h2 set:html={S[7].titulo} /><div class="b-cop-a" set:html={S[7].bloques[0]} />
+    <div class="giro" data-v="0"><img class="g0" src={pto.src} width={pto.width} height={pto.height} alt="Lámina antigua con la Tierra en el centro" loading="lazy" /><img class="g1" src={cop.src} width={cop.width} height={cop.height} alt="Lámina antigua con el Sol en el centro" loading="lazy" /><div class="rueda" aria-hidden="true">{[0, 1, 2].map((i) => <span style={`--k:${i}`}><b></b></span>)}</div><p class="sol"></p></div>
+    <div class="b-cop-m"><button type="button" data-v="0" aria-pressed="true">Antes</button><button type="button" data-v="1" aria-pressed="false">Con Bachman</button></div>
+    <div class="b-cop-b gr" set:html={S[7].bloques[1]} /><div class="b-cop-c gr" set:html={S[7].bloques[2]} />
+  </section>
+
+  <section class="b-tur" id="p9">
+    <figure class="gui"><img src={guildford.src} width={guildford.width} height={guildford.height} alt="Calle empedrada de Guildford con un gran reloj que cuelga sobre ella" loading="lazy" /><figcaption>Guildford, al sur de Londres.</figcaption></figure>
+    <h2 set:html={S[8].titulo} /><div class="b-tur-a gr" set:html={S[8].bloques[0] + S[8].bloques[1]} /><div class="b-tur-b gr" set:html={S[8].bloques[2]} />
+    <div class="carta"><svg viewBox="0 0 150 150" role="img" aria-label="Matasellos de Guildford, 17 de enero de 1974"><circle cx="75" cy="75" r="68" /><circle cx="75" cy="75" r="46" /><path id="b-arco" d="M24 82A52 52 0 1 1 126 82" /><text><textPath href="#b-arco" startOffset="50%">GUILDFORD</textPath></text><text class="f" x="75" y="72">17 ENE</text><text class="f" x="75" y="93">1974</text></svg><p>De Sara Turing<br />para Connie Bachman</p></div>
+    <div class="b-tur-c" set:html={S[8].bloques[3]} />
+  </section>
+
+  <section class="b-cod" id="p10">
+    <h2 set:html={S[9].titulo} />
+    <div class="b-cod-t gr" set:html={S[9].bloques[0]} />
+    <div class="dosm" role="img" aria-label="A un lado, datos unidos por flechas. Al otro, datos en una tabla"><div><svg viewBox="0 0 300 220"><path d="M75 60H205M225 78V142M205 160H95M75 142V78M95 75L208 148" /><g><circle cx="75" cy="60" r="24" /><circle cx="225" cy="60" r="24" /><circle cx="225" cy="160" r="24" /><circle cx="75" cy="160" r="24" /></g></svg><b>Bachman: sigue las flechas</b></div><div><svg viewBox="0 0 300 220"><path class="t0" d="M40 36H260V76H40Z" /><path d="M40 36H260V186H40ZM40 76H260M40 113H260M40 150H260M113 36V186M186 36V186" /></svg><b>Codd: pregunta a la tabla</b></div></div>
+    <figure class="charla"><img src={charla.src} width={charla.width} height={charla.height} alt="Bachman, con camisa lila y pajarita, habla en una reunión" loading="lazy" /></figure>
+    <div class="b-cod-u" set:html={S[9].bloques[1]} />
+    <div class="votos" role="img" aria-label="Cuatro puntos de veinte">{Array.from({ length: 20 }, (_, i) => <i class:list={{ si: i < 4 }}></i>)}</div><div class="b-cod-v gr" set:html={S[9].bloques[2]} />
+  </section>
+
+  <section class="b-org" id="p11">
+    <h2 set:html={S[10].titulo} /><figure class="azul"><img src={azul.src} width={azul.width} height={azul.height} alt="Bachman sentado en un escenario, de perfil, ante un telón azul" loading="lazy" /></figure>
+    <div class="b-org-a" set:html={S[10].bloques[0]} /><div class="b-org-b" set:html={S[10].bloques[1]} />
+    <div class="b-org-q" set:html={S[10].bloques[2]} /><div class="b-org-f gr" set:html={S[10].bloques[3]} />
+  </section>
+
+  <section class="b-hoy" id="p12">
+    <h2 set:html={S[11].titulo} />
+    <div class="o1"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="150" /><path class="pan" d="M70 74Q150 54 230 74" />{Array.from({ length: 20 }, (_, i) => <rect class="asi" x={64 + (i % 5) * 36} y={102 + Math.floor(i / 5) * 36} width="28" height="26" rx="7" />)}</svg><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div class="o2"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="150" /><circle class="via" cx="150" cy="150" r="92" /><g class="est"><circle cx="150" cy="58" r="19" /><circle cx="230" cy="196" r="19" /><circle cx="70" cy="196" r="19" /></g><g class="paq"><rect x="128" y="36" width="44" height="44" rx="4" /><path d="M150 36V80M128 52H172" /></g></svg><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div class="o3"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="150" /><rect class="mov" x="95" y="42" width="110" height="216" rx="16" />{[0, 1, 2, 3].map((i) => <g class="cont"><circle cx="121" cy={84 + i * 44} r="13" /><path d={`M144 ${84 + i * 44}H188`} /></g>)}</svg><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="b-seg" id="p13">
+    <div class="mapa"><img src={atlas.src} width={atlas.width} height={atlas.height} alt="Lámina de 1660 con las constelaciones dibujadas como figuras" loading="lazy" /></div>
+    <div class="b-seg-t"><h2 set:html={S[12].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></div>
+  </section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos y láminas: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : 'dominio público'}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { anillo, esProducto, pasa, PAGINAS, sinFlecha } from '../perfiles/bch/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)], mil = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
+  const alVer = (e: Element, f: () => void, m = '-25%') => { const o = new IntersectionObserver((x) => { if (x.some((y) => y.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: `0px 0px ${m} 0px` }); o.observe(e); };
+
+  // El cañón: mira tres puntos, tira una línea recta y dispara donde el avión debería estar
+  const ruta = $<SVGPathElement>('.ruta'), avion = $('.avion'), recta = $('.recta'), puntos = $('.puntos'), bum = $('.bum'), dice = $('.tiro-m p'), L = ruta.getTotalLength(); let v = { t: quieto ? 0.3 : 0 }, n = 0, da = 0, ocupado = false;
+  const en = (t: number) => ruta.getPointAtLength(((t % 1) + 1) % 1 * L), pon = () => { const a = en(v.t), b = en(Math.min(v.t + 0.004, 0.9999)); avion.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI})`); }; pon();
+  const vuelo = quieto ? null : gsap.to(v, { t: 0.9999, duration: 15, ease: 'none', repeat: -1, onUpdate: pon, scrollTrigger: { trigger: '.tiro', toggleActions: 'play pause resume pause' } });
+  $('.tiro button').addEventListener('click', () => {
+    if (ocupado) return; if (v.t < 0.1 || v.t > 0.8) { v.t = 0.12; vuelo?.progress(0.12); pon(); } ocupado = true; n++; const t = v.t, D = 0.12, a = en(t - 0.05), b = en(t - 0.025), c = en(t), px = c.x + (c.x - a.x) * D / 0.05, py = c.y + (c.y - a.y) * D / 0.05;
+    puntos.innerHTML = [a, b, c].map((p) => `<circle cx="${p.x}" cy="${p.y}" r="7"/>`).join(''); recta.setAttribute('d', `M${a.x} ${a.y}L${px} ${py}`); bum.setAttribute('transform', `translate(${px} ${py})`); bum.classList.remove('si'); dice.textContent = 'La línea dice dónde estará.';
+    const fin = () => { const r = en(t + D); bum.classList.add('si'); if (Math.hypot(r.x - px, r.y - py) < 26) da++; dice.textContent = `El avión ya no estaba allí. ${n === 1 ? '1 disparo' : `${n} disparos`}, ${da} aciertos.`; ocupado = false; };
+    if (quieto) { v.t = t + D; pon(); fin(); v.t = t > 0.6 ? 0.2 : t + 0.1; } else setTimeout(fin, D * 15000);
+  });
+
+  // El plan que no se puede cambiar
+  const tj = $$('.plan li'), dp = $('.plan-m p'), tarde = $<HTMLButtonElement>('.tarde'), arregla = $<HTMLButtonElement>('.arregla');
+  tarde.addEventListener('click', () => { tj.forEach((t, i) => { t.classList.toggle('mal', i > 0); t.querySelector('em')!.textContent = i === 1 ? 'tarde' : i > 1 ? 'no llega' : ''; }); dp.textContent = 'Un solo retraso y cuatro tarjetas mienten.'; tarde.disabled = true; arregla.disabled = false; });
+  arregla.addEventListener('click', () => { tj.forEach((t, i) => { t.classList.remove('mal'); t.querySelector('em')!.textContent = ''; t.querySelector('i')!.textContent = String(i ? i + 2 : 1); }); dp.textContent = 'Eso buscaba él: un plan que se rehace cuando algo cambia.'; arregla.disabled = true; setTimeout(() => { tarde.disabled = false; tarde.addEventListener('click', () => tj.forEach((t, i) => { t.querySelector('i')!.textContent = String(i + 1); }), { once: true, capture: true }); }, 0); });
+
+  // Los anillos: el dueño arriba, los suyos detrás, y vuelta al dueño
+  const nodos = $('.nodos'), arcos = $('.aro svg g'), centro = $('.centro');
+  const pinta = (d: string, foco = false) => {
+    const m = anillo(d), T = [d, ...m], N = T.length, R = 220, h = (i: number) => (-90 + i * 360 / N) * Math.PI / 180, o = 0.33;
+    arcos.innerHTML = T.map((_, i) => { const a = h(i) + o, b = h(i + 1) - o; return `<path d="M${300 + R * Math.cos(a)} ${300 + R * Math.sin(a)}A${R} ${R} 0 ${b - a > Math.PI ? 1 : 0} 1 ${300 + R * Math.cos(b)} ${300 + R * Math.sin(b)}" marker-end="url(#b-pun)"/>`; }).join('');
+    nodos.innerHTML = T.map((t, i) => `<button type="button" class="${i ? '' : 'jefe'}" data-n="${t}" style="left:${50 + R / 6 * Math.cos(h(i))}%;top:${50 + R / 6 * Math.sin(h(i))}%">${t}</button>`).join('');
+    centro.innerHTML = esProducto(d) ? `<b>${d}</b> lleva ${m.length} piezas` : `<b>${d}</b> se usa en ${m.length === 1 ? 'un producto' : `${m.length} productos`}`;
+    if (foco) nodos.querySelector<HTMLElement>('.jefe')!.focus({ preventScroll: true }); if (!quieto) { gsap.from('.nodos button', { scale: 0, duration: 0.4, stagger: 0.09, ease: 'back.out(1.6)' }); gsap.from(arcos.children, { opacity: 0, duration: 0.3, stagger: 0.09, delay: 0.15 }); }
+  };
+  nodos.addEventListener('click', (e) => { const b = (e.target as Element).closest<HTMLElement>('button'); if (b && !b.classList.contains('jefe')) pinta(b.dataset.n!, true); }); pinta('Ventilador');
+
+  // Dos cintas que hacen de disco
+  const cel = $$('.celdas i'), dr = $('.rollo > p'); let pos = 23, rel = 0; const marca = () => cel.forEach((c, i) => c.classList.toggle('aqui', i === pos)); marca();
+  $$('.rollo button').forEach((b) => b.addEventListener('click', () => { const q = +b.dataset.n!; if (q === pos) { dr.textContent = 'Ya estás en esa página.'; return; } clearInterval(rel); const k = pasa(pos, q); let j = 0; cel.forEach((c) => c.classList.remove('leida')); const fin = () => { dr.textContent = `Con las cintas pasan ${k === 1 ? 'una página' : `${k} páginas`}. Con un disco, se va directo a una.`; };
+    if (quieto) { pos = q; marca(); fin(); return; } dr.textContent = 'Buscando…'; rel = window.setInterval(() => { cel[pos].classList.add('leida'); pos = (pos + 1) % PAGINAS; marca(); if (++j === k) { clearInterval(rel); fin(); } }, 28); }));
+
+  // Cuatro mil repuestos
+  const guarda = $<HTMLButtonElement>('.pasos button'), n1 = $('.n1'), n2 = $('.n2'), b1 = $('.pa i'), b2 = $('.pb i');
+  guarda.addEventListener('click', () => { const c = { k: 0 }, f = () => { n1.textContent = mil(sinFlecha(Math.round(c.k))); n2.textContent = mil(c.k); b1.style.scale = `${sinFlecha(c.k) / sinFlecha(4000)} 1`; b2.style.scale = `${c.k / sinFlecha(4000)} 1`; }; gsap.killTweensOf(c); if (quieto) { c.k = 4000; f(); } else { guarda.disabled = true; gsap.to(c, { k: 4000, duration: 3.2, ease: 'none', onUpdate: f, onComplete: () => { guarda.disabled = false; } }); } });
+
+  // El giro: quién está en el centro
+  const giro = $('.giro'), sol = $('.sol'), orb = $$('.rueda b'), bs = $$<HTMLButtonElement>('.b-cop-m button'), pone = (x: string) => { giro.dataset.v = x; sol.textContent = x === '1' ? 'Los datos' : 'El ordenador'; orb.forEach((o) => { o.textContent = x === '1' ? 'programa' : 'datos'; }); bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === x))); };
+  bs.forEach((b) => b.addEventListener('click', () => pone(b.dataset.v!))); pone('0');
+
+  if (!quieto) {
+    gsap.to('.disco', { rotate: 360, duration: 240, ease: 'none', repeat: -1 }); gsap.from('.b-ini .retrato', { scale: 0.7, duration: 1, ease: 'power3.out' });
+    gsap.fromTo('.cuesta img', { xPercent: -45 }, { xPercent: 60, ease: 'none', scrollTrigger: { trigger: '.cuesta', start: 'top 85%', end: 'bottom 10%', scrub: 0.6 } });
+    gsap.from('.cola i', { scaleX: 0, duration: 0.25, stagger: 0.03, scrollTrigger: { trigger: '.cola', start: 'top 75%' } });
+    gsap.from('.carta svg', { scale: 1.8, opacity: 0, rotate: -30, duration: 0.35, ease: 'power3.in', scrollTrigger: { trigger: '.carta', start: 'top 65%' } });
+    gsap.from('.votos i.si', { scale: 0, duration: 0.4, stagger: 0.2, ease: 'back.out(2)', scrollTrigger: { trigger: '.votos', start: 'top 80%' } });
+    gsap.to('.paq', { rotate: 360, svgOrigin: '150 150', duration: 7, ease: 'none', repeat: -1, scrollTrigger: { trigger: '.o2', toggleActions: 'play pause resume pause' } }); gsap.to('.mapa img', { rotate: 30, ease: 'none', scrollTrigger: { trigger: '.b-seg', scrub: 1 } });
+    const as = $$('.asi'); let k = 7, r = 0; new IntersectionObserver(([e]) => { clearInterval(r); if (e.isIntersecting) r = window.setInterval(() => { k = (k + 7) % 20; as[k].classList.toggle('si'); }, 700); }).observe($('.o1'));
+  } else [3, 7, 8, 13].forEach((i) => $$('.asi')[i].classList.add('si'));
+</script>

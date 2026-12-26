@@ -1,0 +1,128 @@
+{
+ "retrato": {
+  "autor": "Denise Panyik-Dale",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_2011.jpg",
+  "nombre": "Dennis Ritchie en 2011"
+ },
+ "lowell": {
+  "autor": "Boston Public Library",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://www.flickr.com/photos/24029425@N06/2381340088",
+  "nombre": "Lowell House, la residencia de Harvard donde vivió, en una postal antigua"
+ },
+ "univac": {
+  "autor": "Marcin Wichary",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://www.flickr.com/photos/8399025@N07/2190080367",
+  "nombre": "Los mandos de un Univac, el ordenador de aquellas primeras charlas"
+ },
+ "tarjeta": {
+  "autor": "Marcin Wichary",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://www.flickr.com/photos/8399025@N07/2356656000",
+  "nombre": "Una tarjeta perforada"
+ },
+ "spacewar": {
+  "autor": "Joi Ito",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Spacewar!-PDP-1-20070512.jpg",
+  "nombre": "Spacewar en un PDP-1 restaurado: dos naves alrededor de un sol"
+ },
+ "mandos": {
+  "autor": "Marcin Wichary",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://www.flickr.com/photos/8399025@N07/2221989731",
+  "nombre": "Los mandos de Spacewar, uno para cada jugador"
+ },
+ "carro": {
+  "autor": "Dennis van Zuijlekom",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "url": "https://www.flickr.com/photos/52365139@N05/14560514420",
+  "nombre": "La cinta de tinta de un teletipo de 1968"
+ },
+ "bell": {
+  "autor": "Gottscho-Schleisner, Biblioteca del Congreso de Estados Unidos",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Bell_Telephone_Laboratory,_Murray_Hill,_New_Jersey._LOC_gsc.5a17937.jpg",
+  "nombre": "Una sala de los laboratorios Bell de Murray Hill en 1942, cuando ya trabajaba allí la generación de su padre"
+ },
+ "chalet": {
+  "autor": "Perry Kivolowitz",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_in_a_chalet_in_the_mountains_surrounding_Salt_Lake_City,_Utah--Summer_1984,_Usenix_conference.jpg",
+  "nombre": "Dennis, con su polo de rayas, en una reunión de usuarios de Unix en 1984"
+ },
+ "juntos": {
+  "autor": "Autor desconocido",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Ken_Thompson_and_Dennis_Ritchie--1973.jpg",
+  "nombre": "Ken Thompson, a la izquierda, y Dennis Ritchie"
+ },
+ "pdp11": {
+  "autor": "Pargon",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://www.flickr.com/photos/24539921@N08/2444138491",
+  "nombre": "Un PDP-11, la primera máquina para la que se hizo C"
+ },
+ "magos": {
+  "autor": "Alan Light",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://www.flickr.com/photos/42274165@N00/2091685585",
+  "nombre": "Teller y Penn en 1988, un año antes de la broma"
+ },
+ "manuales": {
+  "autor": "Lvcipriani",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:CB_Unix_Manuals.jpg",
+  "nombre": "Los manuales de una de las versiones de Unix que se usaron dentro de Bell"
+ },
+ "servidores": {
+  "autor": "cbowns",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "url": "https://www.flickr.com/photos/15417585@N00/2414578731",
+  "nombre": "Un centro de datos de la universidad Virginia Tech"
+ },
+ "cables": {
+  "autor": "Idaho National Laboratory",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://www.flickr.com/photos/30369883@N03/6236052094",
+  "nombre": "Cables de un superordenador en un laboratorio de Idaho"
+ },
+ "ratas": {
+  "autor": "ViNull",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://www.flickr.com/photos/32363615@N00/201343007",
+  "nombre": "Una colonia de ratas topo desnudas en el zoo de Knoxville"
+ },
+ "nieve": {
+  "autor": "Spencer Thomas",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:USENIX_1984_Summer_speakers_having_some_fun..jpg",
+  "nombre": "Congreso de Unix de 1984"
+ },
+ "japon": {
+  "autor": "Denise Panyik-Dale",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Dennis_Ritchie_(right)_Receiving_Japan_Prize.jpeg",
+  "nombre": "Dennis, a la derecha, con el Premio Japón y su compañero Doug McIlroy, en 2011"
+ }
+}

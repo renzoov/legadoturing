@@ -1,0 +1,5 @@
+---
+// Letras de un panel de aeropuerto: cada letra en su ficha. El texto real va aparte para quien usa lector de pantalla.
+interface Props { t: string; n?: number; c?: string } const { t, n = 0, c = '' } = Astro.props, l = [...t.toUpperCase().padEnd(n)];
+---
+<span class:list={['pan', c]} data-t={t.toUpperCase()}><span class="pan-v">{t}</span>{l.map((x) => <i aria-hidden="true">{x === ' ' ? '\u00a0' : x}</i>)}</span>

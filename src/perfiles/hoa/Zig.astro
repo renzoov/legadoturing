@@ -1,0 +1,5 @@
+---
+// Una foto cortada con tijera de zigzag, como un retal
+interface Props { f: ImageMetadata; c: string; alt: string; pie?: string; pos?: string; ya?: boolean } const { f, c, alt, pie, pos = '50% 50%', ya } = Astro.props;
+---
+<figure class={c}><div class="zig"><img src={f.src} width={f.width} height={f.height} alt={alt} loading={ya ? 'eager' : 'lazy'} style={`object-position: ${pos}`} /></div>{pie && <figcaption>{pie}</figcaption>}</figure>

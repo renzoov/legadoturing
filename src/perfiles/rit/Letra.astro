@@ -1,0 +1,5 @@
+---
+// Una letra gigante con una foto dentro
+interface Props { l: string; f: ImageMetadata; alt: string; c?: string; pos?: string; pie?: string } const { l, f, alt, c = '', pos = '50% 50%', pie } = Astro.props;
+---
+<figure class={`let ${c}`}><span role="img" aria-label={alt} style={`background-image:url(${f.src});background-position:${pos}`}>{l}</span>{pie && <figcaption>{pie}</figcaption>}</figure>

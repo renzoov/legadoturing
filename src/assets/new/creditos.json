@@ -1,0 +1,104 @@
+{
+ "john2": {
+  "autor": "autor sin indicar",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Johnniac.jpg"
+ },
+ "lowell": {
+  "autor": "autor desconocido",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Lowell_HS_SF_(Hayes-Masonic_1917).jpg"
+ },
+ "botones": {
+  "autor": "Marcin Wichary from San Francisco, Calif.",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:CHM_Artifacts_(2635724786).jpg"
+ },
+ "john": {
+  "autor": "Adam Schuster from Orlando, FL, USA",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Johniac_(411106583).jpg"
+ },
+ "ajedrez": {
+  "autor": "Internet Archive Book Images",
+  "licencia": "No restrictions",
+  "urlLicencia": "https://www.flickr.com/commons/usage/",
+  "url": "https://commons.wikimedia.org/wiki/File:Image_from_page_467_of_%22The_literary_digest%22_(1890)_(14782840604).jpg"
+ },
+ "radar": {
+  "autor": "Joi Ito from Inbamura, Japan",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:SAGE_console.jpeg"
+ },
+ "porta": {
+  "autor": "U.S. Department of Defense Current Photos",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:120520-N-DR144-525_(7296513966).jpg"
+ },
+ "russell": {
+  "autor": "Rijksmuseum",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Bertrand_Russell_tijdens_rede_Columbia_University,_N.Y._1950,_RP-F-F01637.jpg"
+ },
+ "pm": {
+  "autor": "wvbailey created this from a www.google.books pdf cc of Russell and Whitehead's work above",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Russell_PM_1%2B1%3D2.png"
+ },
+ "baker2": {
+  "autor": "U.S. Navy (photo 80-G-396229)",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Baker_nucelar_test_at_Bikini_atoll_1946.jpg"
+ },
+ "baker": {
+  "autor": "United States Department of Defense (either the U.S. Army or the U.S. Navy)",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Operation_Crossroads_Baker_(wide).jpg"
+ },
+ "nieve": {
+  "autor": "Carol M. Highsmith",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:House_in_snow,_Mammoth_Lakes,_California_LCCN2013633678.tif"
+ },
+ "rand2": {
+  "autor": "Cbl62 (talk)",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rand_Corporation_Headquarters,_Santa_Monica.jpg"
+ },
+ "b": {
+  "autor": "Courtesy of the Carnegie Mellon University Archives",
+  "licencia": "con derechos, solo uso no comercial",
+  "urlLicencia": "http://rightsstatements.org/vocab/InC-NC/1.0/",
+  "url": "https://digitalcollections.library.cmu.edu/node/393396"
+ },
+ "d": {
+  "autor": "Courtesy of the Carnegie Mellon University Archives",
+  "licencia": "con derechos, solo uso no comercial",
+  "urlLicencia": "http://rightsstatements.org/vocab/InC-NC/1.0/",
+  "url": "https://digitalcollections.library.cmu.edu/node/393398"
+ },
+ "c": {
+  "autor": "Courtesy of the Carnegie Mellon University Archives",
+  "licencia": "con derechos, solo uso no comercial",
+  "urlLicencia": "http://rightsstatements.org/vocab/InC-NC/1.0/",
+  "url": "https://digitalcollections.library.cmu.edu/node/393403"
+ },
+ "a": {
+  "autor": "Courtesy of the Carnegie Mellon University Archives",
+  "licencia": "con derechos, solo uso no comercial",
+  "urlLicencia": "http://rightsstatements.org/vocab/InC-NC/1.0/",
+  "url": "https://digitalcollections.library.cmu.edu/node/393404"
+ }
+}

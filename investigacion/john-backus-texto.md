@@ -1,85 +1,97 @@
 # John Backus: texto del perfil
 
-Escrito el 2026-12-25. Las fuentes de cada dato están en `john-backus.md`.
+Reescrito el 2026-12-25 a partir de su entrevista de 2006. Las fuentes están en `john-backus.md`.
 
 ## 1. Entrada
 
 **John Backus**
 Premio Turing 1977
 
-Ganó el Turing por dirigir el equipo que creó Fortran, el primer lenguaje de programación que se usó en todas partes. Su motivo, según él: era perezoso y quería trabajar menos.
+Era perezoso y no quería escribir tanto. Así nació Fortran, el primer lenguaje de programación que usó todo el mundo.
 
-## 2. El peor alumno
+## 2. Una placa a medida
 
-John Backus nació el 3 de diciembre de 1924 en Filadelfia. No era buen estudiante. En la universidad empezó química y lo expulsaron antes de un año porque casi no iba a clase.
+En la universidad lo echaron por no ir a clase. En la guerra, el ejército lo puso a trabajar en un hospital de Atlantic City. Dormía en un hotel de lujo, frente al mar.
 
-Llegó la guerra y lo llamaron al ejército. En un examen sacó una nota tan alta que lo mandaron a estudiar ingeniería, y después medicina.
+Allí los médicos se fijaron en el bulto que tenía en la cabeza. Era un tumor de hueso. Se lo quitaron y taparon el hueco con una placa de metal.
 
-Trabajaba en un hospital cuando alguien se fijó en el bulto que tenía en la cabeza. Era un tumor de hueso. Se lo quitaron y le pusieron una placa de metal. No le gustó cómo quedaba. En otro hospital le pusieron otra, diseñada por él.
+La placa se hundía. Así que fue a otro hospital y **se hizo la suya él mismo**, con una prensa.
 
-La medicina la dejó a los nueve meses. «Solo había que memorizar».
+Empezó medicina y la dejó. «Solo había que memorizar».
 
 ## 3. Agujeros en las mangas
 
-Se fue a Nueva York sin saber qué hacer. Quería construirse un buen equipo de música, así que aprendió a arreglar radios. Allí descubrió que le gustaban las matemáticas.
+En 1950 paseaba por Nueva York sin trabajo. En un escaparate de la calle 57 vio una máquina que llenaba la sala entera. Entró y preguntó si lo contratarían.
 
-Un día de 1950, recién graduado, paseaba por la calle 57. En el escaparate de IBM había una máquina que llenaba una sala entera, con columnas negras y cientos de interruptores. Entró a mirar y preguntó si le darían trabajo.
+«Suba a ver al jefe». «No, no. **Tengo agujeros en las mangas**».
 
-«Suba a ver al jefe», le dijeron. «No, no. Tengo agujeros en las mangas», contestó.
+Lo subieron igual. El jefe le puso un acertijo, John lo resolvió y salió con trabajo.
 
-Subió. El jefe le puso un acertijo, John lo resolvió y lo contrataron en el momento.
+## 4. Un fallo cada tres minutos
 
-## 4. Tres minutos sin errores
+Tenía la máquina para él solo durante meses. Fallaba cada tres minutos, y había que averiguar cómo seguir. A veces se le caían piezas en marcha.
 
-Aquella máquina se equivocaba cada tres minutos. Había que pararla, entender qué había pasado y volver a empezar.
+Su primer encargo fue calcular **dónde está la Luna**. Hay que sumar unas mil ondas, una sobre otra.
 
-Programarla era aún peor. Había que escribir, una por una, órdenes diminutas: trae este número, súmale aquel, guárdalo allí. Para una fórmula sencilla hacían falta muchas.
+## 5. Cómo evitar el trabajo
 
-John hizo la cuenta: la mitad de lo que costaba tener un ordenador se iba en programarlo. En 1953 escribió a su jefe con una idea. ¿Y si la máquina tradujera las fórmulas ella misma?
+Las máquinas solo entendían órdenes diminutas: trae esto, súmale aquello, guárdalo allí. Escribirlas costaba tanto como la propia máquina.
 
-Le dijo que sí.
+John propuso que **la máquina tradujera las fórmulas ella sola**. Muchos decían que no se podía.
 
-## 5. Seis meses más, lo que le dio el Turing
+## 6. El truco del trasto
 
-John Backus ganó el Premio Turing de 1977 **por sus aportaciones profundas y duraderas al diseño de lenguajes de programación, sobre todo por Fortran, y por una forma exacta de describirlos**.
+También quería una máquina nueva que hiciera mejor las cuentas. En las reuniones nadie le hacía caso: solo hablaban de otra pieza, un tambor.
 
-Reunió a un grupo pequeño y muy joven. Cuando alguien preguntaba cuánto faltaba, respondían: «Seis meses». Lo repitieron durante unos tres años.
+Entonces dedicó una hora a inventar un diseño absurdo. Habría hecho falta una tonelada de piezas.
 
-Lo pasaban en grande. Jugaban tanto al ajedrez en la hora de comer que el trabajo principal de John, decía, era interrumpir las partidas.
+«No hace falta todo eso», saltó Gene Amdahl. «Es fácil». **Y lo diseñó.**
 
-En 1957 enviaron una caja de tarjetas perforadas a un cliente, sin instrucciones. El cliente adivinó qué era, la metió en su máquina y funcionó.
+## 7. Faltan seis meses
 
-1. **Se escribía como se piensa.** «X = A + B * C» en lugar de una lista de órdenes.
-2. **Era rápido.** Casi nadie creía que una máquina pudiera traducir tan bien como un experto. Lo hacía.
+Eran unos ocho, casi todos de menos de treinta años, en un quinto piso. Cada vez que alguien preguntaba cuándo acabarían, la respuesta era la misma: **seis meses**.
 
-De pronto, un científico podía programar sin ser programador.
+«Mi trabajo principal era interrumpir las partidas de ajedrez de la hora de comer». Si no, no paraban nunca.
 
-## 6. Un papel al que nadie hizo caso
+## 8. Una caja sin instrucciones
 
-Un lenguaje necesita reglas claras, como la gramática. Hasta entonces se explicaban con frases y ejemplos, y cada uno las entendía a su manera.
+En 1957 enviaron Fortran a su primer cliente. Era una caja de tarjetas con agujeros. No llevaba ni una nota.
 
-En 1959, John inventó una forma de escribirlas en unas pocas líneas exactas. Llegó tan justo a la reunión que llevó las copias él mismo y las repartió. Nadie les hizo caso.
+El cliente pensó que debía de ser aquello. Metió las tarjetas en la máquina, probó un programa pequeño y **funcionó**. Luego tardó meses en volver a funcionar.
 
-Bueno, uno sí: Peter Naur. Las usó y las mejoró para describir otro lenguaje, Algol 60. Hoy se llama forma de Backus-Naur, y casi todos los lenguajes se describen con ella o con una pariente.
+## 9. El Premio Turing de 1977
 
-## 7. El discurso contra sí mismo
+Se lo dieron por Fortran y por una forma exacta de escribir las reglas de un lenguaje. Antes, programar era cosa de especialistas. Con Fortran, un científico podía escribir su fórmula y ya está.
 
-Al recoger el Turing hizo algo inesperado. En vez de celebrar Fortran, lo criticó. Dijo que los lenguajes engordaban sin mejorar y que todos, también el suyo, obligaban a pensar paso a paso, como la máquina.
+## 10. El papel que nadie leyó
 
-Propuso otra forma: construir programas combinando piezas, como en las matemáticas. Su lenguaje nuevo no triunfó. La idea, sí: animó a mucha gente a investigar por ese camino.
+Las reglas de los lenguajes se explicaban con frases, y cada uno entendía una cosa. John encontró cómo escribirlas en unas pocas líneas.
 
-Hablaba con naturalidad de lo que no le había salido bien. Se jubiló en 1991 y murió el 17 de marzo de 2007.
+Llevó las copias a una reunión y las repartió. **Nadie les hizo caso. Salvo uno**: Peter Naur, que las mejoró. Hoy llevan el nombre de los dos.
 
-## 8. Dónde lo encuentras hoy
+## 11. Profesor sin clases
 
-- **En el tiempo que hará mañana.** Muchos modelos que predicen el clima siguen escritos en Fortran.
-- **En los superordenadores.** Se los sigue poniendo a prueba con programas nacidos en ese lenguaje.
-- **En cualquier lenguaje.** Todos tienen un traductor como el que hizo su equipo.
-- **En el cielo.** El asteroide 6830 se llama Johnbackus.
+Berkeley lo invitó un año como profesor. No dio ni una clase. «Quedaron tan contentos que me invitaron otro año». Tampoco dio ninguna.
 
-## 9. Para seguir
+Tenía una obsesión: demostrar que **cuatro colores bastan** para cualquier mapa, sin que dos vecinos se repitan. Le dedicó años y no lo consiguió. En 1976 lo lograron otros.
 
-- **Su consejo:** busca cómo evitar el trabajo pesado. «Fue lo que me movió en casi todo lo que hice».
-- **Otros premios:** la Medalla Nacional de Ciencias (1975) y el Premio Charles Stark Draper (1993).
-- **Para leerlo:** «¿Se puede liberar la programación del estilo de Von Neumann?», su discurso del Turing.
-- **También en Legado Turing:** Peter Naur, el que sí leyó el papel; Frances Allen, que enseñó Fortran a los científicos de IBM; y John Cocke, que mejoró los traductores.
+## 12. El discurso contra sí mismo
+
+Al recoger el premio no presumió de Fortran. Dijo que los lenguajes, también el suyo, engordaban sin mejorar.
+
+Propuso otra cosa: **di qué quieres, no cómo hacerlo**. Junta piezas pequeñas y ya está.
+
+No llegó a funcionar del todo. Aun así, a los 81 años era lo que más orgullo le daba. Murió en 2007.
+
+## 13. Todos los días
+
+- **Miras el tiempo.** Muchos programas que predicen la lluvia siguen escritos en Fortran.
+- **Usas una hoja de cálculo.** Escribes la fórmula y la máquina hace el resto.
+- **Buscas en el móvil.** Dices qué quieres. Cómo encontrarlo es cosa suya.
+
+## 14. Para seguir
+
+- **El que sí leyó el papel.** <a href="/peter-naur">Peter Naur</a>, Premio Turing 2005.
+- **La que enseñó Fortran.** <a href="/frances-allen">Frances Allen</a> entró en IBM para enseñárselo a los científicos.
+- **La entrevista.** Con Grady Booch, en 2006. <a href="https://archive.computerhistory.org/resources/access/text/2013/05/102657970-05-01-acc.pdf" target="_blank" rel="noopener">En el museo de la informática</a>.
+- **El discurso.** <a href="https://doi.org/10.1145/359576.359579" target="_blank" rel="noopener">¿Se puede liberar la programación?</a>, 1978.

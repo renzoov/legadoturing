@@ -1,0 +1,80 @@
+{
+ "retrato": {
+  "autor": "Stanford University News Service",
+  "licencia": "con derechos, uso no comercial con crédito",
+  "urlLicencia": "",
+  "url": "https://en.wikipedia.org/wiki/File:Robert_W._Floyd.jpg"
+ },
+ "cable": {
+  "autor": "Alex Proimos",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Climb_Up_-_Half_Dome_-_Yosemite_National_Park_(7617874892).jpg"
+ },
+ "dome": {
+  "autor": "xiquinhosilva",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Half_Dome_-_55282036968.jpg"
+ },
+ "hoover": {
+  "autor": "King of Hearts",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hoover_Tower_Stanford_January_2013.jpg"
+ },
+ "harper": {
+  "autor": "Richie D.",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Harper_Library,_interior,_University_of_Chicago.jpg"
+ },
+ "bmw": {
+  "autor": "Allen Watkin",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:BMW_2002_(1973)_(2218102235).jpg"
+ },
+ "sobres": {
+  "autor": "Martin Vorel",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Stack_of_Envelopes_by_Martin_Vorel.jpeg"
+ },
+ "nudo": {
+  "autor": "El Grafo",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Autobahnkreuz_K%C3%B6ln-Nord.jpg"
+ },
+ "tavli": {
+  "autor": "Nikos Kitsakis",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Greek_Coffee_next_to_a_board_of_Tavli.jpg"
+ },
+ "joshua": {
+  "autor": "Hannah Schwalbe, Parque Nacional Joshua Tree",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Hikers_and_Climbers_at_Joshua_Tree_National_Park.jpg"
+ },
+ "sagan": {
+  "autor": "Kenneth C. Zirkel",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Astronomer_Carl_Sagan_in_1987,_crop.jpg"
+ },
+ "lang": {
+  "autor": "Share Bear",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:207_-_Live_Lobsters.JPG"
+ },
+ "knuth": {
+  "autor": "autor desconocido",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Donald_Knuth_1965.png"
+ }
+}

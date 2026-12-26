@@ -1,0 +1,160 @@
+---
+// Las fotos y el nombre son tablas: un solo signo de APL las mueve enteras.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer'; import Signo from '../perfiles/ive/Signo.astro'; import Tabla from '../perfiles/ive/Tabla.astro';
+import '../perfiles/ive/ive.css'; import creditos from '../assets/ive/creditos.json';
+import ken from '../assets/ive/ken.webp'; import arthur from '../assets/ive/arthur.webp'; import bola from '../assets/ive/bola.webp'; import mcm from '../assets/ive/mcm.webp'; import ruedas from '../assets/ive/ruedas.webp'; import maquina from '../assets/ive/maquina.webp'; import trigo from '../assets/ive/trigo.webp'; import leroy from '../assets/ive/leroy.webp'; import avion from '../assets/ive/avion.webp'; import pisa from '../assets/ive/pisa.webp'; import escuela from '../assets/ive/escuela.webp'; import aula from '../assets/ive/aula.webp'; import azucar from '../assets/ive/azucar.webp';
+const { lema, secciones: S, fuentes } = leer('kenneth-e-iverson', ['Dos manos', 'Un libro', 'Universidad', 'Un signo', 'Turing', 'Azúcar', 'Librito', 'Encima', 'La tabla', 'Primos', 'Holanda', 'Pruébalo', 'Pisa', 'Una tarde', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] })), hoy = lista(S[14].bloques[0]), mas = lista(S[15].bloques[0]);
+const ops: [string, string][] = [['⌽', 'Del revés'], ['⊖', 'Arriba y abajo'], ['1⌽', 'Correr'], ['⍉', 'De lado'], ['⍋', 'Ordenar']];
+const nombres: Record<string, string> = { ken: 'Ken Iverson, recortado de una foto con Roger Hui', arthur: 'Ken Iverson y Arthur Whitney en Nueva York, 1989', bola: 'Bola de letras de una máquina IBM Selectric', mcm: 'Ordenador MCM/70 con teclado de APL, 1974', ruedas: 'Rueda y bolas de letras para APL', maquina: 'Terminal IBM 2741', trigo: 'Trigo cerca de Standard, Alberta, hacia 1920', leroy: 'Plantilla Leroy para dibujar letras', avion: 'Un hidroavión Catalina', pisa: 'La torre de Pisa en agosto de 1975', escuela: 'Escuela de una sola clase, Fond du Lac', aula: 'Un aula universitaria', azucar: 'Terrones de azúcar' };
+const teclas = [...'+-×÷*|⌈⌊=≠<>≤≥∧∨!⍳⍴⌽⊖⍉⍋⍒/\\⌿∘.,←¯()[]\''];
+const ejemplos: [string, string][] = [['3×4+5', 'La cuenta de arriba'], ["⌽'ROMA'", 'Una palabra al revés'], ['+/⍳100', 'Sumar del 1 al 100'], ['(⍳9)∘.×⍳9', 'La tabla de multiplicar'], ['×/⍳10', 'Factorial de 10'], ['(2=+⌿0=(⍳30)∘.|⍳30)/⍳30', 'Los primos']];
+---
+<Base titulo="Kenneth E. Iverson" descripcion="Kenneth E. Iverson, Premio Turing 1979: inventó APL, un lenguaje donde un solo signo hace el trabajo de muchas líneas." imagen="/og/kenneth-e-iverson.jpg" color="#0b5a3c">
+  <Fragment slot="cabeza"><Font cssVariable="--letra-ive-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-ive-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="iver"><Marco g={por('Kenneth E. Iverson')}>
+
+  <section id="entrada" class="i-ini">
+    <figure data-persona class="i-ken"><img src={ken.src} width={ken.width} height={ken.height} alt="Ken Iverson sonríe, con gafas, traje gris y corbata" fetchpriority="high" /></figure>
+    <h1 aria-label="Kenneth E. Iverson"><span class="nom" aria-hidden="true">{[...'KENNETHIVERSON'].map((l, i) => <i style={`--x:${i % 7};--y:${Math.floor(i / 7)}`}>{l}</i>)}</span></h1>
+    <div class="i-ops" role="group" aria-label="Signos que mueven su nombre">{ops.map(([s, n]) => <button type="button" data-op={s}><Signo s={s} /><span>{n}</span></button>)}<button type="button" class="i-dev" disabled>Como estaba</button></div>
+    <div class="i-ini-t"><p class="premio">Premio Turing 1979</p><p class="lema" set:html={lema} /></div>
+  </section>
+
+  <section class="i-man" id="p1">
+    <h2 set:html={S[0].titulo} /><div class="i-man-a gr" set:html={S[0].bloques[0]} /><Tabla f={escuela} c="i-esc" alt="Pupitres de madera en una escuela antigua de una sola clase" op="⌽" que="Poner al revés" pie="Una escuela de una sola clase, como la suya." /><div class="i-man-b gr" set:html={S[0].bloques[1]} />
+    <div class="piz"><canvas aria-label="Pizarra: dibuja con una mano y la otra copia en espejo" role="img"></canvas><p>Escribe en un lado. La otra mano te copia.</p><button type="button">Borrar</button></div>
+  </section>
+
+  <section class="i-lib" id="p2"><Tabla f={trigo} c="i-tri" alt="Un campo inmenso con montones de trigo segado" op="⊖" que="Dar la vuelta a" pie="Trigo en Alberta, hacia 1920." pos="50% 70%" /><h2 set:html={S[1].titulo} /><div class="i-lib-a" set:html={S[1].bloques[0]} /><div class="i-lib-b gr" set:html={S[1].bloques[1]} /></section>
+
+  <section class="i-avi" id="p3"><Tabla f={avion} c="i-cat" alt="Un hidroavión Catalina vuela entre nubes" op="1⌽" que="Correr" n={10} /><h2 set:html={S[2].titulo} /><div class="i-avi-a" set:html={S[2].bloques[0]} /><div class="i-avi-b gr" set:html={S[2].bloques[1]} /></section>
+
+  <section class="i-sig" id="p4">
+    <h2 set:html={S[3].titulo} /><div class="i-sig-a" set:html={S[3].bloques[0]} /><div class="i-sig-b gr" set:html={S[3].bloques[1]} />
+    <div class="cue"><div class="cue-o" role="group" aria-label="Elige el signo">{[['+', 'Sumar'], ['×', 'Multiplicar'], ['⌈', 'El mayor'], ['⌊', 'El menor'], ['-', 'Restar']].map(([s, n], i) => <button type="button" data-f={s} aria-pressed={i ? 'false' : 'true'}><span class="par"><Signo s={s} /><Signo s="/" /></span>{n}</button>)}</div><div class="cue-f"></div><p class="cue-p" aria-live="polite"></p><div class="cue-c"><p>En otros lenguajes:</p><pre>{`total = 0\npara cada número de la lista:\n    total = total + número`}</pre><p>En APL:</p><p class="cue-a"></p></div></div>
+  </section>
+
+  <section class="i-pre" id="p5"><figure class="i-aul"><img src={aula.src} width={aula.width} height={aula.height} alt="Un aula vacía con filas de asientos y una pizarra enorme" loading="lazy" /></figure><h2 set:html={S[4].titulo} /><div class="i-pre-a gr" set:html={S[4].bloques[0]} /><div class="i-pre-b" set:html={S[4].bloques[1]} /></section>
+
+  <section class="i-azu" id="p6"><Tabla f={azucar} c="i-ter" alt="Terrones de azúcar apilados sobre fondo negro" op="⍋" que="Ordenar de oscuro a claro" n={12} pos="50% 30%" /><h2 set:html={S[5].titulo} /><div class="i-azu-a gr" set:html={S[5].bloques[0]} /><div class="i-azu-b" set:html={S[5].bloques[1]} /></section>
+
+  <section class="i-bro" id="p7">
+    <h2 set:html={S[6].titulo} /><div class="i-bro-a gr" set:html={S[6].bloques[0]} /><figure class="i-ler"><img src={leroy.src} width={leroy.width} height={leroy.height} alt="Regla con letras grabadas y un brazo para seguirlas con la pluma" loading="lazy" /><figcaption>Una plantilla Leroy. Con algo así dibujó Jean los signos.</figcaption></figure><div class="i-bro-b" set:html={S[6].bloques[1]} />
+    <div class="i-bro-c gr" set:html={S[6].bloques[2]} />
+    <div class="man"><div class="man-g"></div><div><p aria-live="polite">Hay una mancha de tinta. ¿La ves?</p><button type="button">Otra página</button></div></div>
+  </section>
+
+  <section class="i-bol" id="p8">
+    <figure class="i-bola"><img src={bola.src} width={bola.width} height={bola.height} alt="Bola metálica con letras en relieve" loading="lazy" /></figure><h2 set:html={S[7].titulo} /><div class="i-bol-a gr" set:html={S[7].bloques[0]} /><div class="i-bol-b" set:html={S[7].bloques[1]} />
+    <div class="gol"><div class="gol-p"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="uno" /><path class="dos" /></svg></div><div class="gol-m"><p aria-live="polite">Golpea dos signos, uno encima del otro.</p><div class="gol-t">{[...'○□∆∇∧∨⊤⊥F.|-\\/~*∘÷\'L'].map((s) => <button type="button" data-s={s} aria-label={`Golpear ${s}`}><Signo s={s} /></button>)}</div><p class="gol-n">Signos encontrados: <b>0</b> de 15</p></div></div>
+    <Tabla f={maquina} c="i-maq" alt="Terminal IBM 2741: una máquina de escribir beis" op="⌽" que="Poner al revés" pie="IBM 2741: máquina de escribir y terminal de ordenador." /><Tabla f={ruedas} c="i-rue" alt="Una rueda de letras negra y dos bolas metálicas" op="⍉" que="Girar" pie="Rueda y bolas para APL." />
+  </section>
+
+  <section class="i-tab" id="p9">
+    <h2 set:html={S[8].titulo} /><div class="i-tab-a gr" set:html={S[8].bloques[0]} /><div class="i-tab-b" set:html={S[8].bloques[1]} />
+    <div class="mes"><div class="mes-l"></div><div class="mes-m"><div class="mes-o" role="group" aria-label="Signos para la foto">{ops.map(([s, n]) => <button type="button" data-op={s}><Signo s={s} /><span>{n}</span></button>)}</div><div class="mes-f" role="group" aria-label="Foto">{[['Escuela', escuela.src], ['Trigo', trigo.src], ['Azúcar', azucar.src]].map(([n, s], i) => <button type="button" data-s={s} aria-pressed={i ? 'false' : 'true'}>{n}</button>)}</div><div><label for="i-n">Cuadros por lado: <b>12</b></label><input id="i-n" type="range" min="2" max="24" value="12" /></div><p class="mes-e" aria-live="polite"></p><button type="button" class="mes-d">Como estaba</button></div></div>
+  </section>
+
+  <section class="i-pri" id="p10">
+    <h2 set:html={S[9].titulo} /><div class="i-pri-a gr" set:html={S[9].bloques[0]} />
+    <p class="pri-l" aria-label="(2=+⌿0=(⍳n)∘.|⍳n)/⍳n" role="img"></p>
+    <div class="pri"><div class="pri-g" aria-hidden="true"></div><div class="pri-m"><label for="i-p">Buscar hasta el <b>12</b></label><input id="i-p" type="range" min="6" max="40" value="12" /><p aria-live="polite"></p><button type="button">Siguiente paso</button></div></div>
+  </section>
+
+  <section class="i-hol" id="p11"><h2 set:html={S[10].titulo} /><div class="i-hol-a" set:html={S[10].bloques[0]} /><div class="i-hol-b gr" set:html={S[10].bloques[1]} />
+    <div class="par-l"><div class="par-e" aria-hidden="true"></div><label for="i-q">Escribe paréntesis dentro de paréntesis</label><input id="i-q" type="text" value="(2×(3+(4-(1÷5))))+(6×7)" maxlength="40" autocomplete="off" spellcheck="false" /><p aria-live="polite"></p></div></section>
+
+  <section class="i-con" id="p12">
+    <h2 set:html={S[11].titulo} /><div class="i-con-a gr" set:html={S[11].bloques[0]} /><Tabla f={mcm} c="i-mcm" alt="Teclado de los años setenta con los signos de APL en las teclas" op="⊖" que="Dar la vuelta a" pie="Un teclado con signos de APL, de 1974." pos="50% 60%" /><div class="i-con-b" set:html={S[11].bloques[1]} />
+    <div class="con"><div class="con-r" role="log" aria-live="polite"></div><form><label for="i-c" class="sr">Escribe en APL</label><input id="i-c" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="3×4+5" /><button type="submit">Calcular</button></form><div class="con-t" role="group" aria-label="Teclado de APL">{teclas.map((t) => <button type="button" data-t={t}>{t}</button>)}</div><div class="con-j"><p>O prueba uno de estos:</p>{ejemplos.map(([e, n]) => <button type="button" data-e={e}>{n}</button>)}</div></div>
+  </section>
+
+  <section class="i-pis" id="p13"><h2 set:html={S[12].titulo} /><div class="i-pis-a gr" set:html={S[12].bloques[0]} /><Tabla f={pisa} c="i-tor" alt="La torre de Pisa inclinada, con turistas en la hierba" op="⊖" que="Dar la vuelta a" pie="La torre ese mismo año, 1975." n={9} /></section>
+
+  <section class="i-una" id="p14"><figure class="i-art"><img src={arthur.src} width={arthur.width} height={arthur.height} alt="Ken Iverson, con chaqueta verde azulada, y Arthur Whitney, en mangas de camisa" loading="lazy" /><figcaption>Ken Iverson y Arthur Whitney, agosto de 1989.</figcaption></figure><h2 set:html={S[13].titulo} /><div class="i-una-a" set:html={S[13].bloques[0]} /><div class="i-una-b gr" set:html={S[13].bloques[1]} /></section>
+
+  <section class="i-hoy" id="p15">
+    <h2 set:html={S[14].titulo} />
+    <div><div class="caj k1"><div class="k1-l">{[12, 5, 8, 20].map((n) => <button type="button" aria-label="Cambiar este número">{n}</button>)}</div><p><span class="par"><Signo s="+" /><Signo s="/" /></span><b aria-live="polite">45</b></p></div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div><div class="caj k2"><div class="k2-g" aria-hidden="true"></div><label for="i-l">Sumar <b>0</b> a todos</label><input id="i-l" type="range" min="-120" max="120" value="0" /></div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div><div class="caj k3"><div class="k3-t"><div>{[1, 2, 3, 4].map((n) => <button type="button" aria-label="Cambiar este número">{n}</button>)}</div><span>×</span><div>{[2, 0, 1, 2].map((n) => <button type="button" aria-label="Cambiar este número">{n}</button>)}</div></div><div class="k3-r" aria-live="polite"></div></div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="i-seg" id="p16"><h2 set:html={S[15].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { apl, ENCIMA, G, mover, pinta, profundidad, type T } from '../perfiles/ive/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)], es = (n: number) => n.toLocaleString('es', { maximumFractionDigits: 4, useGrouping: true }).replace('-', '−');
+  const sg = (s: string) => `<svg class="sg" viewBox="0 0 100 100" aria-hidden="true"><path d="${G[s]}"/></svg>`, signos = (t: string) => [...t].map((c) => (G[c] && !/[FELy'.!]/.test(c) ? sg(c) : c === ' ' ? '&nbsp;' : c.replace('&', '&amp;').replace('<', '&lt;'))).join('');
+  const alVer = (q: string, f: () => void) => { const o = new IntersectionObserver((e) => { if (e[0].isIntersecting) { o.disconnect(); f(); } }, { rootMargin: '0px 0px -18% 0px' }); o.observe($(q)); };
+  const marca = (l: HTMLElement[], b: HTMLElement) => l.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+
+  // Portada: el nombre es una tabla de 2 × 7
+  { const nom = $('.nom'), le = $$('.nom i'), dev = $<HTMLButtonElement>('.i-dev'), base = le.map((_, i) => i); let st: [number[], number, number] = [base, 2, 7];
+    const pon = () => { const [f, , c] = st; nom.classList.toggle('alto', c === 2); f.forEach((k, i) => { le[k].style.setProperty('--x', String(i % c)); le[k].style.setProperty('--y', String(Math.floor(i / c))); le[k].style.transitionDelay = quieto ? '' : `${i * 22}ms`; }); dev.disabled = f.every((k, i) => k === i) && c === 7; };
+    $$('.i-ops button[data-op]').forEach((b) => b.addEventListener('click', () => { st = mover(b.dataset.op!, ...st, (n) => 'KENNETHIVERSON'.charCodeAt(n)); pon(); })); dev.addEventListener('click', () => { st = [base, 2, 7]; pon(); }); }
+
+  // Fotos en cuadros: al pulsar el signo se parten, se mueven y se quedan así hasta volver a pulsar
+  const luces = (im: HTMLImageElement, n: number) => { const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d')!; x.drawImage(im, 0, 0, n, n); const d = x.getImageData(0, 0, n, n).data; return Array.from({ length: n * n }, (_, i) => d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11); };
+  const parte = (caja: HTMLElement, im: HTMLImageElement, n: number) => { const W = caja.clientWidth, H = caja.clientHeight, e = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * e, h = im.naturalHeight * e, p = getComputedStyle(im).objectPosition.split(' ').map((v) => parseFloat(v) / 100), ox = (W - w) * p[0], oy = (H - h) * p[1], g = document.createElement('div'); g.className = 'cua'; for (let i = 0; i < n * n; i++) { const t = document.createElement('i'), x = i % n, y = Math.floor(i / n); t.style.cssText = `width:${W / n + 0.7}px;height:${H / n + 0.7}px;background-image:url("${im.currentSrc || im.src}");background-size:${w}px ${h}px;background-position:${ox - (x * W) / n}px ${oy - (y * H) / n}px;transform:translate(${(x * W) / n}px,${(y * H) / n}px)`; g.append(t); } caja.append(g); return g; };
+  const lleva = (g: Element, f: number[], n: number, W: number, H: number, fin?: () => void) => { const h = [...g.children] as HTMLElement[], a = f.map((k) => h[k]); gsap.to(a, { x: (i: number) => ((i % n) * W) / n, y: (i: number) => (Math.floor(i / n) * H) / n, duration: quieto ? 0 : 0.75, ease: 'power3.inOut', stagger: quieto ? 0 : { amount: 0.45 }, overwrite: true, onComplete: fin }); };
+  $$('.tab').forEach((t) => { const im = t.querySelector('img')!, b = t.querySelector('button')!, n = +t.dataset.n!, id = Array.from({ length: n * n }, (_, i) => i); let g: HTMLElement | null = null, si = false;
+    b.addEventListener('click', () => { if (!im.complete || !im.naturalWidth) return; const W = t.clientWidth, H = t.clientHeight; si = !si; b.setAttribute('aria-pressed', String(si)); g ??= parte(t, im, n); const mia = g; if (si) { const l = t.dataset.op === '⍋' ? luces(im, n) : []; lleva(mia, mover(t.dataset.op!, id, n, n, (k) => l[k])[0], n, W, H); } else lleva(mia, id, n, W, H, () => { if (!si) { mia.remove(); g = null; } }); });
+    addEventListener('resize', () => { if (g) { g.remove(); g = null; si = false; b.setAttribute('aria-pressed', 'false'); } }); });
+
+  // Pizarra a dos manos
+  { const c = $<HTMLCanvasElement>('.piz canvas'), x = c.getContext('2d')!; let W = 0, H = 0, a: number[] | null = null, id = 0;
+    const mide = () => { W = c.clientWidth; H = c.clientHeight; const d = Math.min(2, devicePixelRatio); c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); x.lineCap = 'round'; x.lineJoin = 'round'; }, limpia = () => { cancelAnimationFrame(id); x.clearRect(0, 0, W, H); };
+    const raya = (p: number[], q: number[]) => { x.lineWidth = Math.max(5, W / 190); for (const m of [0, 1]) { x.strokeStyle = m ? '#ffc233' : '#fff'; x.beginPath(); x.moveTo(m ? W - p[0] : p[0], p[1]); x.lineTo(m ? W - q[0] : q[0], q[1]); x.stroke(); } };
+    const ala = (t: number) => { const r = Math.exp(Math.cos(t)) - 2 * Math.cos(4 * t) - Math.sin(t / 12) ** 5, e = Math.min(W / 8.2, H / 7.4); return [W / 2 - Math.abs(r * Math.sin(t)) * e, H * 0.56 - r * Math.cos(t) * e]; };
+    mide(); alVer('.piz', () => { let t = 0; const paso = () => { for (let i = 0; i < 5; i++) { raya(ala(t), ala(t + 0.03)); t += 0.03; } if (t < Math.PI) id = requestAnimationFrame(paso); }; if (quieto) while (t < Math.PI) { raya(ala(t), ala(t + 0.03)); t += 0.03; } else paso(); });
+    const xy = (e: PointerEvent) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }; c.addEventListener('pointerdown', (e) => { cancelAnimationFrame(id); a = xy(e); raya(a, a); c.setPointerCapture(e.pointerId); }); c.addEventListener('pointermove', (e) => { if (a) { const b = xy(e); raya(a, b); a = b; } }); for (const v of ['pointerup', 'pointercancel']) c.addEventListener(v, () => (a = null)); $('.piz button').addEventListener('click', limpia); let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== w0) { w0 = innerWidth; mide(); } }); }
+
+  // +/ : el signo se mete entre los números
+  { const l = [3, 1, 4, 1, 5, 9]; let f = '+'; const fi = $('.cue-f'), p = $('.cue-p'), bo = $$('.cue-o button');
+    const pon = (anima = true) => { const v = apl(`${f}/${l.join(' ')}`).d[0] as number; fi.innerHTML = l.map((n, i) => `${i ? `<i>${sg(f)}</i>` : ''}<button type="button" data-i="${i}" aria-label="Cambiar el ${n}">${n}</button>`).join(''); p.innerHTML = `<b>${es(v)}</b>${f === '-' ? ' Empieza por la derecha: 5 − 9, y así hasta el principio.'.replace('5 − 9', `${l[4]} − ${l[5]}`) : ' Toca un número para cambiarlo.'}`; $('.cue-a').innerHTML = `${sg(f)}${sg('/')}&nbsp;lista`; if (anima && !quieto) gsap.from('.cue-f i', { y: -90, opacity: 0, duration: 0.45, stagger: 0.07, ease: 'bounce.out', clearProps: 'transform,opacity' }); };
+    const cod = $('.cue-c pre'), otros: Record<string, string> = { '+': cod.textContent!, '×': 'total = 1\npara cada número de la lista:\n    total = total × número', '⌈': 'mayor = primer número\npara cada número de la lista:\n    si número > mayor:\n        mayor = número', '⌊': 'menor = primer número\npara cada número de la lista:\n    si número < menor:\n        menor = número', '-': 'total = 0\npara cada número, desde el final:\n    total = número - total' };
+    bo.forEach((b) => b.addEventListener('click', () => { f = b.dataset.f!; marca(bo, b); cod.textContent = otros[f]; pon(); })); fi.addEventListener('click', (e) => { const b = (e.target as Element).closest('button'); if (b) { const i = +b.dataset.i!; l[i] = (l[i] % 9) + 1; pon(false); fi.querySelectorAll<HTMLElement>('button')[i].focus(); } }); pon(false); alVer('.cue-f', () => pon()); }
+
+  // La mancha de tinta
+  { const g = $('.man-g'), p = $('.man p'), L = ['⌽', '⍉', '⌈', '⌊', '∆', '∧', '∨', '⊥', '⊤', '∘', '=', '○']; const nueva = () => { const m = 8 + Math.floor(Math.random() * 60); g.innerHTML = Array.from({ length: 72 }, (_, i) => { const y = i === m || Math.random() < 0.3; return `<button type="button" aria-label="Signo ${i + 1}" ${i === m ? 'data-m' : ''}><svg class="sg" viewBox="0 0 100 100"><path d="${G[y ? 'y' : L[Math.floor(Math.random() * L.length)]]}"/>${y ? '<path d="M24 12H72M60 4L72 12L60 20" style="stroke-width:5"/>' : ''}${i === m ? '<circle class="mch" cx="52" cy="26" r="6"/>' : ''}</svg></button>`; }).join(''); p.textContent = 'Hay una mancha de tinta. ¿La ves?'; };
+    g.addEventListener('click', (e) => { const b = (e.target as Element).closest('button'); if (!b) return; if (b.hasAttribute('data-m')) { b.classList.add('si'); p.textContent = '¡Esa es! No significa nada: solo es tinta.'; } else { b.classList.add('no'); p.textContent = 'Ese signo está limpio. Busca un puntito debajo de una flecha.'; } }); $('.man div button[type=button]:not([aria-label])').addEventListener('click', nueva); nueva(); }
+
+  // Golpear un signo encima de otro
+  { const u = $('.gol .uno'), d = $('.gol .dos'), p = $('.gol-m p'), n = $('.gol-n b'), vi = new Set<string>(); let a = '';
+    const golpe = (el: Element) => { if (!quieto) gsap.fromTo(el, { scale: 1.7, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 0.2, ease: 'power4.in', onComplete: () => { gsap.fromTo('.gol-p svg', { y: 7 }, { y: 0, duration: 0.25 }); } }); };
+    const da = (s: string) => { if (!a) { a = s; u.setAttribute('d', G[s]); d.setAttribute('d', ''); golpe(u); p.textContent = 'Vuelve atrás y golpea otro encima.'; return; } const r = ENCIMA[a + s] || ENCIMA[s + a]; d.setAttribute('d', G[s]); golpe(d); if (r) { vi.add(r[0]); n.textContent = String(vi.size); p.textContent = r[1]; } else p.textContent = a === s ? 'El mismo dos veces: solo gastas tinta.' : 'Eso no existe en APL. Prueba otra pareja.'; a = ''; };
+    $$('.gol-t button').forEach((b) => b.addEventListener('click', () => da(b.dataset.s!))); u.setAttribute('d', G['○']); d.setAttribute('d', G['|']); }
+
+  // La tabla entera
+  { const caja = $('.mes-l'), r = $<HTMLInputElement>('#i-n'), e = $('.mes-e'), im = new Image(), fo = $$('.mes-f button'); let g: HTMLElement | null = null, n = 12, f: number[] = [], he: string[] = [], l: number[] = [];
+    const monta = () => { if (!im.naturalWidth) return; n = +r.value; $('label[for=i-n] b').textContent = String(n); caja.querySelector('.cua')?.remove(); im.style.objectPosition = '50% 40%'; g = parte(caja, im, n); f = Array.from({ length: n * n }, (_, i) => i); he = []; l = luces(im, n); di(); }, di = () => { e.innerHTML = he.length ? `<span>${he.slice(-7).reverse().map((s) => (s === '1⌽' ? `1${sg('⌽')}` : sg(s))).join(' ')} foto</span>` : 'Pulsa un signo.'; };
+    im.addEventListener('load', monta); caja.append(im); im.alt = 'Foto partida en cuadros'; const carga = (s: string) => { im.src = s; }; new IntersectionObserver((q, o) => { if (q[0].isIntersecting) { o.disconnect(); carga(fo[0].dataset.s!); } }, { rootMargin: '600px' }).observe(caja);
+    r.addEventListener('input', monta); fo.forEach((b) => b.addEventListener('click', () => { marca(fo, b); carga(b.dataset.s!); })); $$('.mes-o button').forEach((b) => b.addEventListener('click', () => { if (!g) return; const o = b.dataset.op!; f = mover(o, f, n, n, (k) => l[k])[0]; he.push(o); di(); lleva(g, f, n, caja.clientWidth, caja.clientHeight); })); $('.mes-d').addEventListener('click', () => { if (!g) return; f = f.map((_, i) => i); he = []; di(); lleva(g, f, n, caja.clientWidth, caja.clientHeight); }); let w0 = innerWidth; addEventListener('resize', () => { if (innerWidth !== w0) { w0 = innerWidth; monta(); } }); }
+
+  // Los primos, paso a paso
+  { const g = $('.pri-g'), r = $<HTMLInputElement>('#i-p'), p = $('.pri-m p'), b = $('.pri-m button'), li = $('.pri-l'); let k = 0; const trozos: [string, number][] = [['(', 9], ['2=', 4], ['+⌿', 3], ['0=', 2], ['(⍳n)∘.|⍳n', 1], [')/⍳n', 4]]; li.innerHTML = trozos.map(([t, q]) => `<span data-q="${q}">${signos(t)}</span>`).join('');
+    const pon = () => { const n = +r.value, S = apl(`(⍳${n})∘.|⍳${n}`).d as number[], ce = g.clientWidth / n, num = ce >= (innerWidth < 861 ? 24 : 34), su = apl(`+⌿0=(⍳${n})∘.|⍳${n}`).d as number[]; $('label[for=i-p] b').textContent = String(n); g.style.setProperty('--n', String(n)); g.dataset.k = String(k); g.classList.toggle('mudo', !num);
+      const c = (v: string | number, cl = '') => `<i class="${cl}">${num ? v : ''}</i>`; let h = Array.from({ length: n }, (_, i) => c(i + 1, 'cab' + (k > 2 && su[i] === 2 ? ' pr' : ''))).join(''); for (let i = 0; i < n * n; i++) h += c(k > 0 ? S[i] : S[i], (S[i] === 0 ? 'ce' : '') + (k > 2 && su[i % n] === 2 ? ' pr' : '')); h += su.map((x) => c(k > 1 ? x : '', 'pie' + (k > 1 && x === 2 ? ' pr' : ''))).join(''); g.innerHTML = h;
+      const pr = su.flatMap((x, i) => (x === 2 ? [i + 1] : [])); p.innerHTML = [`Arriba van los números. Cada casilla dice <b>cuánto sobra</b> al dividir.`, `Donde sobra <b>cero</b>, la división es exacta.`, `Se cuentan los ceros de cada columna: son <b>los divisores</b>.`, `Quedan las columnas con dos: <b>${pr.join(', ')}</b>.`][k]; b.textContent = k === 3 ? 'Empezar otra vez' : 'Siguiente paso'; li.querySelectorAll<HTMLElement>('span').forEach((s) => s.classList.toggle('on', +s.dataset.q! === k + 1 || (k === 3 && s.dataset.q === '9'))); };
+    r.addEventListener('input', pon); b.addEventListener('click', () => { k = (k + 1) % 4; pon(); }); addEventListener('resize', pon); pon(); }
+
+  // Paréntesis: cada nivel sube un piso
+  { const i = $<HTMLInputElement>('#i-q'), e = $('.par-e'), p = $('.par-l p'); const pon = () => { const t = i.value, d = profundidad(t), m = Math.max(0, ...d), ab = [...t].filter((c) => c === '(').length, ce = [...t].filter((c) => c === ')').length; e.style.setProperty('--l', String(Math.max(12, t.length))); e.innerHTML = [...t].map((c, j) => `<i style="--d:${Math.max(0, d[j])}"><b>${c === ' ' ? '&nbsp;' : signos(c)}</b></i>`).join(''); p.textContent = ab !== ce ? `Hay ${ab} que ${ab === 1 ? 'abre' : 'abren'} y ${ce} que ${ce === 1 ? 'cierra' : 'cierran'}. No cuadran.` : m ? `${m} ${m === 1 ? 'nivel' : 'niveles'}.` : 'Sin paréntesis no hay nada que medir.'; }; i.addEventListener('input', pon); pon(); }
+
+  // La máquina de APL
+  { const i = $<HTMLInputElement>('#i-c'), r = $('.con-r'), v: Record<string, T> = {}; const corre = (t: string) => { const q = document.createElement('div'), x = document.createElement('p'), y = document.createElement('pre'); x.innerHTML = signos(t); try { y.textContent = pinta(apl(t, v)); } catch (e) { y.textContent = (e as Error).message; y.className = 'mal'; } q.append(x, y); r.append(q); while (r.children.length > 12) r.firstChild!.remove(); r.scrollTop = r.scrollHeight; if (!quieto) gsap.from(q, { opacity: 0, y: 24, duration: 0.3 }); };
+    $('.con form').addEventListener('submit', (e) => { e.preventDefault(); corre(i.value); i.select(); }); $$('.con-t button').forEach((b) => { const t = b.dataset.t!; if (G[t] && !".!'".includes(t)) { b.innerHTML = sg(t); b.setAttribute('aria-label', t); } b.addEventListener('click', () => { const a = i.selectionStart ?? i.value.length, z = i.selectionEnd ?? a; i.setRangeText(t, a, z, 'end'); if (matchMedia('(hover: hover)').matches) i.focus(); }); }); $$('.con-j button').forEach((b) => b.addEventListener('click', () => { i.value = b.dataset.e!; corre(i.value); })); corre('3×4+5'); corre("⌽'ROMA'"); }
+
+  // Todos los días
+  { const b = $$('.k1 .k1-l button'), t = $('.k1 b'); b.forEach((x) => x.addEventListener('click', () => { x.textContent = String((+x.textContent! + 7) % 31); t.textContent = es(b.reduce((s, y) => s + +y.textContent!, 0)); })); }
+  { const g = $('.k2-g'), r = $<HTMLInputElement>('#i-l'), D = [...'0011110001111110110110111111111111011011110000110111111000111100'].map((x, i) => (x === '1' ? 150 : 60) + ((i * 37) % 23)); const pon = () => { const s = +r.value; $('label[for=i-l] b').textContent = es(s); g.innerHTML = D.map((x) => { const v = Math.max(0, Math.min(255, x + s)); return `<i style="background:rgb(${v},${v},${v})"></i>`; }).join(''); }; r.addEventListener('input', pon); pon(); }
+  { const m = $$('.k3-t > div').map((d) => [...d.querySelectorAll('button')]), r = $('.k3-r'); const pon = () => { const [A, B] = m.map((l) => l.map((x) => x.textContent).join(' ')); r.innerHTML = apl(`(2 2⍴${A})+.×2 2⍴${B}`).d.map((x) => `<i>${x}</i>`).join(''); }; m.flat().forEach((x) => x.addEventListener('click', () => { x.textContent = String((+x.textContent! + 1) % 10); pon(); })); pon(); }
+</script>

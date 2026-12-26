@@ -1,0 +1,92 @@
+{
+ "b": {
+  "autor": "Andrej Bauer",
+  "licencia": "CC BY-SA 2.5 si",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.5/si/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Scott_Dana_small.jpg"
+ },
+ "c": {
+  "autor": "orcmid",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2012-06-15_Dana_Scott_on_Turing_and_%CE%BB.jpg"
+ },
+ "a": {
+  "autor": "George Bergman",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dana_Scott_2015.jpg"
+ },
+ "res2": {
+  "autor": "autor sin indicar",
+  "licencia": "CC BY-SA 2.5",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Helmholtz_resonator.jpg"
+ },
+ "res": {
+  "autor": "Andy Dingley",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Helmholtz_resonators_(Hunterian_museum).jpg"
+ },
+ "pento": {
+  "autor": "Bonč",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pentomino12tiles.jpg"
+ },
+ "escuela": {
+  "autor": "Carol M. Highsmith",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:This_one-room_schoolhouse_in_Pine_Grove,_California,_is_now_the_Red_Schoolhouse,_a_live-music_venue_LCCN2013634002.tif"
+ },
+ "granero": {
+  "autor": "Carol M. Highsmith",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:An_old_hay_barn_on_the_outskirts_of_Susanville,_seat_of_Lassen_County,_California_LCCN2013631205.tif"
+ },
+ "clar2": {
+  "autor": "Gisbert König",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:5_hohe_Klarinetten.jpg"
+ },
+ "clar": {
+  "autor": "Gisbert König",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:3_Klarinetten_Boehm.jpg"
+ },
+ "brahms": {
+  "autor": "estudio Adèle, Viena",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Johannes_Brahms_-_Compositeur_-_Buste,_3-4_%C3%A0_g._-_btv1b10219293f.jpg"
+ },
+ "calle": {
+  "autor": "Vvlasenko",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Merton_Street._Oxford,_UK.jpg"
+ },
+ "merton": {
+  "autor": "Julian Herzog",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Merton_College_Oxford_2018_01.jpg"
+ },
+ "ferry": {
+  "autor": "Pacific Novelty Company",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Key_Route_Pier_postcard_(3).jpg"
+ },
+ "pom": {
+  "autor": "Apomerene",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:James_Pomerene_IAS_machine.jpg"
+ }
+}

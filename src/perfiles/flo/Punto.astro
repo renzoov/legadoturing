@@ -1,0 +1,9 @@
+---
+// Una foto que se dibuja en el navegador con puntos de un solo color. El botón enseña la foto de verdad. Con «normal», la foto tal cual.
+interface Props { f: { src: string; width: number; height: number }; alt: string; c: string; pie?: string; pos?: string; luz?: number; azul?: boolean; ya?: boolean; normal?: boolean }
+const { f, alt, c, pie, pos = '50% 50%', luz = 1, azul = false, ya = false, normal = false } = Astro.props;
+---
+{normal ? <figure class={`fo ${c}`}><div class="pt-m"><img src={f.src} width={f.width} height={f.height} {alt} style={`object-position:${pos}`} loading="lazy" /></div>{pie && <figcaption>{pie}</figcaption>}</figure> : <figure class={`pt ${c}`} data-luz={luz} data-azul={azul ? '' : undefined} data-pos={pos}>
+  <div class="pt-m"><img src={f.src} width={f.width} height={f.height} {alt} style={`object-position:${pos}`} loading={ya ? 'eager' : 'lazy'} fetchpriority={ya ? 'high' : undefined} /><canvas aria-hidden="true"></canvas><button type="button" class="pt-b" aria-pressed="false" aria-label="Ver la foto sin puntos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h4v4H3zM10 3h4v4h-4zM17 3h4v4h-4zM3 10h4v4H3zM17 10h4v4h-4zM3 17h4v4H3zM10 17h4v4h-4zM17 17h4v4h-4z" /></svg></button></div>
+  {pie && <figcaption>{pie}</figcaption>}
+</figure>}

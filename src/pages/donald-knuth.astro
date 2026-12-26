@@ -1,31 +1,115 @@
 ---
-// Donald Knuth, la lámina botánica: un árbol binario dibujado como una planta. Con cada nivel se dobla el número de hojas.
-import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores';
-import Cuerpo from '../perfiles/knuth/Cuerpo.astro'; import Foto from '../perfiles/knuth/Foto.astro'; import Fuentes from '../perfiles/knuth/Fuentes.astro'; import Creditos from '../perfiles/knuth/Creditos.astro'; import { LEMA, SECCIONES } from '../perfiles/knuth/texto'; import retrato from '../assets/knuth/retrato.webp';
+// Donald Knuth, la lámina botánica: un árbol binario le brota de la cabeza y crece por la página. Los títulos usan Computer Modern, la letra que él diseñó.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import '../perfiles/knuth/knuth.css';
+import LetraS from '../perfiles/knuth/LetraS.astro'; import Busqueda from '../perfiles/knuth/Busqueda.astro'; import Foto from '../perfiles/knuth/Foto.astro'; import Fuentes from '../perfiles/knuth/Fuentes.astro'; import Creditos from '../perfiles/knuth/Creditos.astro'; import { LEMA, SECCIONES as S } from '../perfiles/knuth/texto'; import retrato from '../assets/knuth/knuth-2011.webp';
+import azulM from '../assets/knuth/marmol-azul.webp'; import ocreM from '../assets/knuth/marmol-ocre.webp'; import rojoM from '../assets/knuth/marmol-rojo.webp'; import verdeM from '../assets/knuth/marmol-verde.webp';
 const azar = (s: number) => () => (s = (s * 16807) % 2147483647) / 2147483647;
 const arbol = (niveles: number, semilla: number, largo = 100) => { const r = azar(semilla), ramas: string[] = Array(niveles + 1).fill(''), hojas: string[] = []; const crece = (x: number, y: number, a: number, l: number, n: number) => { const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l, c = (r() - 0.5) * l * 0.35; ramas[niveles - n] += (`<path d="M${x.toFixed(1)} ${y.toFixed(1)}Q${((x + x2) / 2 + c).toFixed(1)} ${((y + y2) / 2 + c).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke-width="${(0.5 + n ** 1.55 * 0.17).toFixed(2)}"/>`); if (!n) { const g = (a * 180) / Math.PI; hojas.push(`<path transform="translate(${x2.toFixed(1)} ${y2.toFixed(1)}) rotate(${g.toFixed(0)}) scale(${(0.8 + r() * 0.5).toFixed(2)})" d="M0 0C4-5 10-5 15 0C10 5 4 5 0 0M0 0H12"/>`); return; } const ab = 0.3 + r() * 0.2; crece(x2, y2, a - ab, l * (0.76 + r() * 0.1), n - 1); crece(x2, y2, a + ab, l * (0.76 + r() * 0.1), n - 1); }; crece(0, 0, -Math.PI / 2, largo, niveles); return `<g class="ramas">${ramas.map((r, n) => `<g data-n="${n}">${r}</g>`).join('')}</g><g class="hojas">${hojas.join('')}</g>`; };
-const g = por('Donald Knuth');
-const rom = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+const g = por('Donald Knuth'), LETRAS = [...'ZIEGLERSGIANTBAR'];
+const TOMOS = [['1', rojoM], ['2', azulM], ['3', verdeM], ['4A', ocreM], ['4B', rojoM], ['5'], ['6'], ['7']] as [string, ImageMetadata?][];
+const hoy = [...S[5].bloques[0].matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/\.$/, ''), d: m[2] })), mas = [...S[7].bloques[0].matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/:$/, ''), d: m[2] }));
+const mania = S[6].bloques.map((b) => { const m = b.match(/^<p><b>(.*?)<\/b>\s*(.*)<\/p>$/); return m ? { t: m[1].replace(/\.$/, ''), d: m[2] } : { t: '', d: b }; });
+const [mitos, ...metodos] = S[4].bloques[3].split('<ul>');
 ---
-<Base titulo="Donald Knuth" descripcion="Donald Knuth, Premio Turing 1974: convirtió la programación en algo que se puede medir y escribió los libros que la explican." imagen="/og/donald-knuth.jpg" color="#f1efdd">
-  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-knuth-titulo" preload={[{ style: 'normal' }]} /><Font cssVariable="--letra-knuth-texto" preload={[{ style: 'normal' }]} /></Fragment>
-  <div class="botanica"><Marco g={g}>
-  <section class="lam0" id="entrada"><div class="izq-b"><p class="an">Premio Turing 1974</p><h1>Donald<br /><em>Knuth</em></h1><div class="pres"><figure><img data-persona style={`background:url(${g.cara!.src}) center/cover`} fetchpriority="high" decoding="sync" src={retrato.src} width={retrato.width} height={retrato.height} alt="Retrato de Donald Knuth en 2011" /></figure><p class="lema" set:html={LEMA} /></div></div><div class="arb"><svg viewBox="-330 -480 660 490" aria-hidden="true" set:html={arbol(8, 77)} /><div class="ctl"><label>Niveles <b class="niv">8</b><input type="range" min="0" max="8" value="8" /></label><p role="status">Con <b class="hoj">256</b> hojas, bastan <b class="pas">8</b> decisiones para llegar a cualquiera.</p></div></div><script is:inline>/* El árbol empieza sin hojas desde el primer dibujado, para que no parpadee */ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const a = document.querySelector('.arb'); a.classList.add('cero'); a.querySelector('input').value = 0; a.querySelector('.niv').textContent = a.querySelector('.pas').textContent = '0'; a.querySelector('.hoj').textContent = '1'; }</script></section>
-  {SECCIONES.map((s, i) => <section id={s.id} class={`lam l${i % 4}`}><div class="plancha"><p class="num-l">Lámina {rom[i]}</p><Foto i={i} /><svg viewBox="-190 -250 380 255" aria-hidden="true" set:html={arbol(5, 31 + i * 97, 62)} /></div><div class="t"><h2>{s.titulo}</h2><Cuerpo i={i} una /></div></section>)}
+<Base titulo="Donald Knuth" descripcion="Donald Knuth, Premio Turing 1974: convirtió la programación en algo que se puede medir y escribió los libros que la explican." imagen="/og/donald-knuth.jpg" color="#f3eeda">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-knuth-texto" preload={[{ style: 'normal' }]} /></Fragment>
+  <div class="knu"><Marco g={g}>
+
+  <section class="k-ini" id="entrada">
+    <div class="k-ini-t"><p class="premio">Premio Turing 1974</p><h1>Donald Knuth</h1><p class="lema" set:html={LEMA} />
+      <div class="ctl"><label>Niveles <b class="niv">8</b><input type="range" min="0" max="8" value="8" /></label><p role="status">Con <b class="hoj">256</b> hojas, bastan <b class="pas">8</b> decisiones para llegar a cualquiera.</p></div></div>
+    <div class="brota"><svg viewBox="-330 -470 660 480" aria-hidden="true" set:html={arbol(8, 77)} /><div class="retrato" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Donald Knuth sonríe, con gafas y un cuello rojo" /></div></div>
+  </section>
+
+  <section class="k-inf" id="p1">
+    <h2 set:html={S[0].titulo} />
+    <div class="k-inf-a gr" set:html={S[0].bloques[0]} /><Foto i={0} /><div class="k-inf-b" set:html={S[0].bloques[1]} />
+    <div class="k-inf-d"><Foto i={0} n={1} /></div><div class="k-inf-c gr" set:html={S[0].bloques[2]} />
+    <form class="juego"><p class="fichas" aria-label="Letras de Ziegler's Giant Bar">{LETRAS.map((l, i) => <i class:list={{ sep: i === 8 || i === 13 }} data-l={l}>{l}</i>)}</p><div><label for="k-pal">Prueba tú: escribe una palabra con esas letras</label><input id="k-pal" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16" placeholder="tigre" /><button type="submit">Apuntar</button></div><p class="juez" aria-live="polite">El jurado tenía 2.500 palabras. Donald, 4.500. Tú, <b>0</b>.</p></form>
+    <div class="k-inf-e" set:html={S[0].bloques[3]} />
+  </section>
+
+  <section class="k-cri" id="p2">
+    <div class="ventana"><Foto i={1} /></div>
+    <h2 set:html={S[1].titulo} />
+    <div class="k-cri-a" set:html={S[1].bloques[0]} /><div class="k-cri-b" set:html={S[1].bloques[1]} />
+    <div class="k-cri-c gr" set:html={S[1].bloques[2]} /><Foto i={1} n={1} />
+    <form class="fact"><label for="k-num">Como su programa: escribe un número y sale en factores</label><div><input id="k-num" type="text" inputmode="numeric" maxlength="12" value="1974" /><button type="submit">Partir</button></div><output for="k-num" aria-live="polite">2 × 3 × 7 × 47</output></form>
+    <div class="k-cri-d" set:html={S[1].bloques[3]} />
+  </section>
+
+  <section class="k-enc" id="p3">
+    <h2 set:html={S[2].titulo} />
+    <Foto i={2} n={1} /><div class="k-enc-a" set:html={S[2].bloques[0]} />
+    <Foto i={2} n={2} /><div class="k-enc-b gr" set:html={S[2].bloques[1]} />
+    <div class="estante" role="img" aria-label="Siete tomos previstos: publicados el 1, el 2, el 3 y dos partes del 4. Faltan el resto del 4, el 5, el 6 y el 7">{TOMOS.map(([n, m]) => <span class:list={{ falta: !m }} style={m && `--m:url(${m.src})`}><b>{n}</b></span>)}</div>
+    <div class="k-enc-c gr" set:html={S[2].bloques[2]} /><Foto i={2} />
+  </section>
+
+  <section class="k-tar" id="p4">
+    <h2 set:html={S[3].titulo} /><div class="k-tar-a gr" set:html={S[3].bloques[0]} />
+    <div class="mide"><Busqueda /></div>
+    <Foto i={3} n={1} /><div class="k-tar-b"><div set:html={S[3].bloques[1]} /><div set:html={S[3].bloques[2]} /></div>
+    <div class="k-tar-c" set:html={S[3].bloques[3]} /><Foto i={3} />
+  </section>
+
+  <section class="k-let" id="p5">
+    <Foto i={4} /><h2 set:html={S[4].titulo} />
+    <div class="k-let-a gr" set:html={S[4].bloques[0]} /><Foto i={4} n={1} /><div class="k-let-b" set:html={S[4].bloques[1]} />
+    <div class="k-let-c gr" set:html={S[4].bloques[2]} /><div class="k-let-s"><LetraS /></div>
+    <p class="cmu">Los títulos de esta página usan Computer Modern, la letra que él creó.</p>
+    <div class="k-let-m"><div set:html={mitos} /><Fragment set:html={`<ul>${metodos.join('<ul>')}`} /></div>
+  </section>
+
+  <section class="k-hoy" id="p6">
+    <h2 set:html={S[5].titulo} />
+    <div class="h-tex"><div class="hoja" aria-hidden="true"><i></i><i></i><b>∑ <sup>n</sup>/<sub>2</sub> = x²</b><i></i><i></i><i></i></div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div class="h-nav"><div class="navega"><p class="demo">Un párrafo bien repartido no deja nunca una palabra sola al final. Cansa menos la vista y se lee mejor.</p></div><button type="button" aria-pressed="false">Repartir las líneas</button><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div class="h-rap"><Foto i={5} n={1} /><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+    <Foto i={5} />
+  </section>
+
+  <section class="k-man" id="p7">
+    <h2 set:html={S[6].titulo} />
+    <div class="m0"><h3>{mania[0].t}</h3><p set:html={mania[0].d} /></div>
+    <div class="m1"><h3>{mania[1].t}</h3><p set:html={mania[1].d} /></div><Foto i={6} />
+    <Foto i={6} n={1} /><div class="m2"><h3>{mania[2].t}</h3><p set:html={mania[2].d} /></div>
+    <div class="m3"><h3 set:html={mania[3].t} /><p set:html={mania[3].d} /></div>
+    <div class="m4"><h3>{mania[4].t}</h3><p set:html={mania[4].d} /></div>
+    <div class="m5 gr" set:html={mania[5].d} />
+  </section>
+
+  <section class="k-seg" id="p8">
+    <Foto i={7} /><div class="k-seg-t"><h2 set:html={S[7].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d.replace('Alan Perlis', '<a href="/alan-perlis">Alan Perlis</a>').replace('Edward Feigenbaum', '<a href="/edward-feigenbaum">Edward Feigenbaum</a>')} /></li>)}</ul></div><Foto i={7} n={1} />
+    <svg class="pie-a" viewBox="-190 -262 380 265" aria-hidden="true" set:html={arbol(6, 128, 62)} />
+  </section>
+
   <div slot="fuentes" class="refs"><Fuentes /><Creditos /></div></Marco></div>
 </Base>
 <script>
   import { gsap, quieto } from '../lib/movimiento';
-  const a = document.querySelector('.arb')!, i = a.querySelector('input')!, ps = [...a.querySelectorAll<SVGGElement>('.ramas > g')], hs = a.querySelector<SVGGElement>('.hojas')!;
-  const pinta = () => { const n = +i.value; ps.forEach((p) => { p.style.opacity = +p.dataset.n! <= n ? '1' : '0.07'; }); hs.style.opacity = n === 8 ? '1' : '0.05'; a.querySelector('.niv')!.textContent = a.querySelector('.pas')!.textContent = String(n); a.querySelector('.hoj')!.textContent = String(2 ** n); }; i.addEventListener('input', pinta);
-  if (!quieto) { const o = { n: 0 }; i.value = '0'; pinta(); a.classList.remove('cero'); const t = gsap.to(o, { n: 8, duration: 2.2, ease: 'none', delay: 0.55, onUpdate: () => { if (+i.value !== Math.floor(o.n)) { i.value = String(Math.floor(o.n)); pinta(); } } }); i.addEventListener('pointerdown', () => t.kill()); document.querySelectorAll('.plancha > svg').forEach((s) => gsap.from(s, { clipPath: 'inset(100% 0 0 0)', duration: 1.5, ease: 'power1.out', scrollTrigger: { trigger: s, start: 'top bottom' } })); }
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
+
+  // El árbol de la portada: con cada nivel se dobla el número de hojas
+  const i = $<HTMLInputElement>('.ctl input'), ps = $$<SVGGElement>('.brota .ramas > g'), hs = $<SVGGElement>('.brota .hojas');
+  const pinta = () => { const n = +i.value; ps.forEach((p) => { p.style.opacity = +p.dataset.n! <= n ? '1' : '0'; }); hs.style.opacity = n === 8 ? '1' : '0'; $('.niv').textContent = $('.pas').textContent = String(n); $('.hoj').textContent = String(2 ** n); }; i.addEventListener('input', pinta);
+  if (!quieto) { const o = { n: 0 }; i.value = '0'; pinta(); const t = gsap.to(o, { n: 8, duration: 2, ease: 'none', delay: 0.5, onUpdate: () => { if (+i.value !== Math.floor(o.n)) { i.value = String(Math.floor(o.n)); pinta(); } } }); i.addEventListener('pointerdown', () => t.kill()); i.addEventListener('keydown', () => t.kill()); }
+
+  // El concurso: ¿salen las letras?
+  const pal = $<HTMLInputElement>('#k-pal'), fi = $$('.fichas i'), juez = $('.juez'), dichas = new Set<string>(), limpia = (s: string) => s.toUpperCase().replace(/[ÁÀÂÄ]/g, 'A').replace(/[ÉÈÊË]/g, 'E').replace(/[ÍÌÎÏ]/g, 'I').replace(/[ÓÒÔÖ]/g, 'O').replace(/[ÚÙÛÜ]/g, 'U').replace(/[^A-ZÑ]/g, '');
+  const usa = (p: string) => { const libres = [...fi]; let falta = ''; const puestas: HTMLElement[] = []; for (const l of p) { const k = libres.findIndex((f) => f.dataset.l === l); if (k < 0) falta ||= l; else puestas.push(libres.splice(k, 1)[0]); } fi.forEach((f) => f.classList.toggle('usada', puestas.includes(f))); return falta; };
+  pal.addEventListener('input', () => usa(limpia(pal.value)));
+  $('.juego').addEventListener('submit', (e) => { e.preventDefault(); const p = limpia(pal.value), falta = usa(p); if (p.length < 2) { juez.textContent = 'Escribe al menos dos letras.'; return; } if (falta) { juez.textContent = `Con «${p.toLowerCase()}» no se puede: falta otra ${falta}.`; return; } if (dichas.has(p)) { juez.textContent = `«${p.toLowerCase()}» ya estaba.`; return; } dichas.add(p); juez.textContent = `Las letras de «${p.toLowerCase()}» salen. Llevas ${dichas.size}. Te faltan ${(4500 - dichas.size).toLocaleString('es', { useGrouping: 'always' } as Intl.NumberFormatOptions)} para alcanzar a Donald.`; pal.value = ''; });
+
+  // Factores, como su primer programa
+  const num = $<HTMLInputElement>('#k-num'), sale = $('.fact output');
+  $('.fact').addEventListener('submit', (e) => { e.preventDefault(); let n = Number(num.value.replace(/\D/g, '')); if (!(n > 1)) { sale.textContent = 'Escribe un número mayor que 1.'; return; } const f: number[] = []; for (let d = 2; d * d <= n; d += d === 2 ? 1 : 2) while (n % d === 0) { f.push(d); n /= d; } if (n > 1) f.push(n); sale.textContent = f.length === 1 ? `${f[0]} es primo: no se puede partir.` : f.join(' × '); });
+
+  // Repartir las líneas de un párrafo
+  const nb = $<HTMLButtonElement>('.h-nav button'); nb.addEventListener('click', () => { const s = $('.demo').classList.toggle('bien'); nb.setAttribute('aria-pressed', String(s)); nb.textContent = s ? 'Dejarlo como antes' : 'Repartir las líneas'; });
+
+  if (!quieto) {
+    gsap.from('.estante span:not(.falta)', { yPercent: 40, opacity: 0, duration: 0.5, stagger: 0.12, ease: 'power2.out', scrollTrigger: { trigger: '.estante', start: 'top 80%' } });
+    gsap.from('.pie-a .ramas > g', { opacity: 0, duration: 0.3, stagger: 0.18, scrollTrigger: { trigger: '.pie-a', start: 'top 90%' } }); gsap.from('.pie-a .hojas', { opacity: 0, delay: 1.3, duration: 0.4, scrollTrigger: { trigger: '.pie-a', start: 'top 90%' } });
+  }
 </script>
-<style is:global>
-  .botanica .b + .b { margin-top: .9em; } .botanica .b ul { margin-top: .5em; display: grid; gap: .5em; } .botanica .b a { text-decoration: underline; } .botanica .pieza, .botanica .fk { margin: 1.4em 0; } .fk img { display: block; width: 100%; height: auto; } .fk .marco-f { overflow: hidden; } .fk figcaption { font-size: .86em; line-height: 1.35; margin-top: .6em; } .refs { flex: 1 1 560px; }
-  .botanica { --p-fondo: #f1efdd; --p-texto: #1f3a2a; --p-acento: #1f5a3c; --p-sobre-acento: #fff; --p-suave: #dfe0c3; --p-titulo: var(--letra-knuth-titulo), serif; --s-tinta: #1f3a2a; --s-papel: #f1efdd; --s-punto: #a84a22; --s-guia: #bcc09a; background: #f1efdd; color: #1f3a2a; }
-  .botanica main { font: 400 clamp(19px, 1.36vw, 25px)/1.48 var(--letra-knuth-texto), serif; } .botanica h1, .botanica h2 { font-family: var(--letra-knuth-titulo), serif; font-weight: 500; letter-spacing: -.02em; } .ramas path { fill: none; stroke: #3a4a2c; stroke-linecap: round; } .arb .ramas > g { transition: opacity .35s; } .hojas path { fill: #6f9a55; stroke: #1f4a2e; stroke-width: .6; } .hojas path:nth-child(5n) { fill: #c98a35; } .hojas path:nth-child(7n) { fill: #a84a22; } .hojas path:nth-child(3n) { fill: #48794a; } .hojas { transition: opacity .5s; } .cero .ramas > g:not([data-n='0']) { opacity: .07; } .cero .hojas { opacity: .05; }
-  .lam0 { min-height: calc(100vh - 60px); display: grid; grid-template-columns: .9fr 1.1fr; padding: 24px clamp(16px, 5vw, 90px) 20px; gap: 30px; align-items: center; } .lam0 h1 { font-size: clamp(76px, min(10.4vw, 19vh), 200px); line-height: .76; } .lam0 h1 em { padding-left: .5em; color: #a84a22; font-weight: 500; } .an { font-size: 1.15em; font-style: italic; margin-bottom: 16px; } .pres { display: flex; align-items: center; gap: clamp(18px, 2vw, 40px); margin-top: 26px; } .pres figure { margin: 0; flex: none; width: clamp(170px, min(18vw, 38vh), 420px); border: 1px solid; padding: 7px; } .pres img { display: block; width: 100%; aspect-ratio: 1; height: auto; } .lam0 .lema { font-size: 1.1em; max-width: 18em; } .arb { display: flex; flex-direction: column; height: 100%; } .arb svg { flex: 1; min-height: 0; width: 100%; max-height: calc(100vh - 196px); } .ctl { border-top: 1px solid; padding-top: 10px; } .ctl label { display: flex; gap: 14px; align-items: center; } .ctl input { flex: 1; accent-color: #a84a22; min-height: 32px; } .ctl p { font-style: italic; } .ctl b { color: #a84a22; font-size: 1.25em; }
-  .lam { display: grid; grid-template-columns: .85fr 1fr; gap: clamp(30px, 6vw, 110px); padding: clamp(40px, 5vw, 90px) clamp(16px, 6vw, 110px); background: var(--b); --s-papel: var(--b); } .lam:nth-of-type(even) .plancha { order: 2; } .l0 { --b: #e3e6c9; } .l1 { --b: #f6e4cf; } .l2 { --b: #f1efdd; } .l3 { --b: #dbe6dc; } .plancha { position: sticky; top: 80px; transition: top .3s; align-self: start; border: 1px solid; outline: 1px solid; outline-offset: 5px; padding: 18px 22px 0; text-align: center; } [data-sin-barra] .plancha { top: 26px; } .num-l { font: italic 500 1.6em/1 var(--letra-knuth-titulo); } .botanica .plancha .fk { margin: 12px 0 0; } .plancha .fk img { max-height: 40vh; object-fit: cover; object-position: 50% 20%; } .plancha figcaption { font-style: italic; } .plancha svg { height: 19vh; width: 100%; display: block; } .lam h2 { font-size: clamp(42px, 4.9vw, 92px); line-height: .94; margin-bottom: .45em; } .botanica .otra-f .marco-f { border: 1px solid; padding: 7px; }
-  @keyframes brota { from { opacity: 0; translate: 0 12px; } } @keyframes marco { from { border-color: transparent; } } .lam0 :is(.an, h1, .lema) { animation: brota .4s .2s both cubic-bezier(.2, .7, .3, 1); } .lam0 .lema { animation-delay: .28s; } .pres figure { animation: marco .3s .4s both; }
-  @media (max-width: 860px) { .lam0, .lam { grid-template-columns: minmax(0, 1fr); } .lam .plancha { position: static; order: 0 !important; } .pres { flex-direction: column; align-items: flex-start; } .pres figure { width: min(100%, 44vh); } .arb svg { max-height: 330px; } }
-</style>

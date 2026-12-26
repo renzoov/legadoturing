@@ -1,83 +1,100 @@
 # Richard Karp: texto del perfil
 
-Escrito el 2026-12-25. Las fuentes de cada dato están en `richard-m-karp.md`.
+Reescrito el 2026-12-25. Las fuentes están en `richard-m-karp.md`.
 
 ## 1. Entrada
 
 **Richard Karp**
 Premio Turing 1985
 
-Ganó el Turing por sus métodos para resolver problemas y por demostrar que veintiuno muy distintos, de llenar una mochila a trazar una ruta, son igual de difíciles. Si cae uno, caen todos.
+Demostró que veintiún problemas famosos eran **el mismo con distinto disfraz**. Si alguien resuelve bien uno, caen todos.
 
 ## 2. Círculos perfectos
 
-Richard Karp nació el 3 de enero de 1935 en Boston. Era el mayor de cuatro hermanos. Su padre daba matemáticas en un colegio y dibujaba en la pizarra círculos casi perfectos, a pulso. El niño quiso tener esa presencia delante de una clase.
+Richard nació en Boston en 1935. Su padre daba clase de matemáticas y dibujaba en la pizarra **círculos casi perfectos, a pulso**.
 
-Su madre fue sacando asignaturas de la universidad por las tardes y se graduó en Harvard a los 57 años. Fue el día más orgulloso de su vida.
+El niño lo miraba con la boca abierta. Él también quería estar así delante de una clase. Prueba tú.
 
-Richard multiplicaba números de cuatro cifras de cabeza para divertir a sus amigos. En el instituto descubrió la geometría y se enamoró. Fingía estar enfermo para quedarse en casa resolviendo problemas.
+## 3. El más torpe de la clase
 
-En cambio, era un desastre con las manos. Todavía pide ayuda para cambiar una bombilla.
+De cabeza multiplicaba números de cuatro cifras. Con las manos era **un desastre**. Aún pide ayuda para cambiar una bombilla.
 
-## 3. «Joven, métete en los datos»
-
-En Harvard coincidió con compañeros brillantísimos. Uno ganaría la Medalla Fields. Otro, el Nobel. «Solo sabía que eran mucho mejores que yo».
-
-No quería ser matemático puro, y todavía no existía la carrera de informática. Fue su madre quien le dio la pista: «Joven, métete en el procesamiento de datos».
-
-Se quedó en el laboratorio de cálculo. Años después, al recibir un doctorado honorífico, lo presentó un antiguo compañero de prácticas. No salía de su asombro: Richard había sido el más torpe de toda la clase.
+Su madre, que se graduó en Harvard a los 57 años, le dijo: «Joven, métete en el **procesamiento de datos**». Le hizo caso.
 
 ## 4. El viajante
 
-En 1959 entró en IBM. Era el trabajo soñado: casi todo el tiempo podía investigar lo que quisiera.
+Un vendedor visita ocho ciudades y vuelve a casa. ¿Cuál es **el camino más corto**?
 
-Con Michael Held atacó un problema famoso. Un viajante tiene que visitar varias ciudades y volver a casa. ¿Cuál es la ruta más corta?
+En IBM, Richard y Michael Held fueron un tiempo los campeones del mundo de este problema. Traza tu ruta.
 
-Parece fácil. Pero cada ciudad nueva multiplica las rutas posibles. Durante un tiempo, dice, fueron los campeones del mundo de ese problema. «Perdimos el puesto muy pronto».
+## 5. Una hora de coche
 
-También viajaba él. Cada día iba al laboratorio en coche con un vecino, Michael Rabin, otro futuro premio Turing. Hablaban tanto de su trabajo que aquellos trayectos fueron otra escuela.
+Iba al trabajo con un vecino, Michael Rabin, que también ganaría el Turing. Más de una hora al día **hablando de ideas**.
 
-## 5. Veintiún problemas en un árbol, lo que le dio el Turing
+Dicen que el paisaje es precioso. Richard no lo sabe: iba **pensando en lo que Michael le contaba**.
 
-Richard Karp ganó el Premio Turing de 1985 **por sus aportaciones a la teoría de los algoritmos, sobre todo a la de los problemas NP-completos**.
+## 6. El mismo problema, otro disfraz
 
-En 1971 leyó un artículo de Stephen Cook, a quien Berkeley había dejado marchar. Decía que un problema de lógica era tan difícil como cualquier otro de una familia enorme.
+Colorear un mapa. Hacer un horario. Sentar a la familia en una boda. Parecen cosas distintas.
 
-Richard pensó en sus rutas, sus horarios y sus mochilas. ¿Y si también fueran de esa familia? Fue disfrazando unos de otros, como quien injerta ramas en un árbol. Al terminar tenía veintiuno.
+Cambia de disfraz y mira: **la solución no se mueve**. En 1971, un artículo de Stephen Cook le dio la pista. Richard empezó a probar trajes.
 
-1. **Son equivalentes.** Un método rápido para uno daría un método rápido para todos.
-2. **Nadie lo ha encontrado.** Por eso, si tu problema está en el árbol, no pierdas años buscando la solución perfecta. Busca una bastante buena.
+## 7. El Premio Turing de 1985
 
-Hoy el árbol tiene miles de ramas, de la física a la biología. Y todos los siguen llamando con el nombre que él les puso: P y NP.
+Se lo dieron por sus métodos para resolver problemas y por esta lista: **veintiún problemas iguales por dentro**. Hoy hay miles, en física, en biología, en las fábricas.
 
-## 6. Cada clase, un «Rey Lear»
+Nadie conoce una forma rápida de resolverlos siempre. Si el tuyo está en la familia, **no busques la solución perfecta**. Busca una buena.
 
-En 1968 se había mudado a Berkeley, en plena época de protestas. Él se define como un mirón. Cuando cerraban el campus, daba clase en su casa. Una vez tuvo que sacar de la cárcel a su mejor amigo, detenido en una marcha.
+## 8. El mirón
 
-Se tomaba las clases muy en serio. Demasiado, dice: preparaba cada una como si tuviera que representar «El rey Lear».
+Llegó a Berkeley en 1968, en plenas protestas. Él miraba. Cuando cerraban el campus, daba clase **en su casa**. Una vez sacó de la cárcel a su mejor amigo.
 
-Sus alumnos lo agradecían. Aquel niño que admiraba a su padre delante de la pizarra ya tenía su propia pizarra.
+Años después volvió Mario Savio, el héroe de aquellas protestas. Richard dio permiso a sus setenta alumnos para ir a oírlo. **Se levantó uno.**
 
-## 7. Casi siempre es bastante
+## 9. Cada clase, un «Rey Lear»
 
-Haber demostrado que algo es muy difícil le dejó una espina. ¿Y ahora qué hacemos?
+Preparaba cada clase como si fuera a representar **«El rey Lear»**.
 
-Buscó salidas. Una fue mirar el caso normal en vez del peor: hay problemas terribles que casi siempre se dejan resolver. Otra, lanzar monedas: dejar que el método tome decisiones al azar.
+Su receta para enseñar bien tiene tres partes: «**Preparación, preparación, preparación**».
 
-Con Rabin inventó así una forma de buscar un texto dentro de otro. En vez de comparar letra por letra, compara un número que resume cada trozo.
+## 10. La nota
 
-Más tarde se metió en la biología, para ayudar a leer genes. En 2012, con 77, fundó en Berkeley un instituto dedicado a la teoría de la computación.
+Dos alumnos no entregaron ni un ejercicio. Tampoco el examen. Estaban ocupados con un problema dificilísimo. Richard les puso **la nota más baja que no los echaba**.
 
-## 8. Dónde lo encuentras hoy
+Lo resolvieron. Veinte años después les dijo que **se la cambiaba por un sobresaliente**. Uno de ellos, Silvio Micali, también ganó el Turing.
 
-- **En los repartos.** Las empresas de paquetería usan rutas bastante buenas, no perfectas, por lo que él demostró.
-- **En los detectores de copias.** Comparan resúmenes de trozos de texto con ideas como la suya y la de Rabin.
-- **En las redes.** Con Jack Edmonds encontró un método para saber cuánto puede pasar por una red de tuberías, cables o carreteras.
-- **En cualquier carrera de informática.** Los veintiún problemas siguen en los libros.
+## 11. ¡Michael, te sobra eso!
 
-## 9. Para seguir
+Rabin fue a Berkeley con un método nuevo para buscar una palabra en un texto enorme. En vez de comparar letras, comparaba **huellas**: un número por cada trozo.
 
-- **Su consejo:** busca un punto de apoyo. A él no le interesaba una teoría si no podía unirla con algo más.
-- **Otros premios:** la Medalla Nacional de Ciencias, la Medalla Benjamin Franklin (2004) y el Premio Kioto (2008).
-- **Para leerlo:** «Reducibility Among Combinatorial Problems» (1972), el artículo del árbol.
-- **También en Legado Turing:** Stephen Cook, que plantó la semilla; Michael Rabin, su compañero de coche; y John Hopcroft, con quien resolvió otro problema, el de formar parejas.
+Richard gritó que sobraba una parte. Rabin lo pensó. Tenía razón. Hoy se llama el método de **Rabin y Karp**.
+
+## 12. El laberinto sin memoria
+
+Estás en un laberinto y no recuerdas nada. En cada cruce eliges **a suerte**. ¿Encontrarás el tesoro?
+
+Richard y sus colegas demostraron que sí, y en un tiempo razonable. A veces, **una moneda al aire** es un buen plan.
+
+## 13. Cupido
+
+En 1985 organizó un año entero de charlas. Encargó el programa semanal a dos jóvenes, Éva Tardos y David Shmoys.
+
+Les tocó trabajar juntos. Acabaron **viviendo juntos**. Richard presume de haber hecho de Cupido.
+
+## 14. Alumno otra vez
+
+Con casi sesenta años se puso a estudiar biología. Iba por los laboratorios **como un aprendiz**, preguntando a los jóvenes.
+
+Luego esos jóvenes le pedían cartas de recomendación. «No estaba claro **quién era el maestro** y quién el alumno».
+
+## 15. Todos los días
+
+- **Tus paquetes.** La ruta del reparto es el problema del viajante. Se busca una buena, no la perfecta.
+- **Dos montones iguales.** Repartir justo parece fácil. También es de la familia.
+- **Las copias.** Los programas que cazan trabajos copiados comparan huellas de texto.
+
+## 16. Para seguir
+
+- **Quien le dio la pista.** <a href="/stephen-cook">Stephen Cook</a> encontró el primero de la familia.
+- **Su compañero de coche.** <a href="/michael-o-rabin">Michael Rabin</a>.
+- **Su vida, contada por él.** <a href="https://amturing.acm.org/pdf/KarpTuringTranscript.pdf" target="_blank" rel="noopener">La entrevista completa</a>, en inglés.

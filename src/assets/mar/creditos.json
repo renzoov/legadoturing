@@ -1,0 +1,100 @@
+{
+ "biblioteca": {
+  "autor": "C. C. Pierce",
+  "licencia": "dominio público",
+  "urlLicencia": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Interior_view_of_the_Pomona_Public_Library,_ca.1900_(CHS-5274).jpg",
+  "nombre": "La biblioteca pública de Pomona, hacia 1900"
+ },
+ "neuronas": {
+  "autor": "Stephen J Smith",
+  "licencia": "CC BY 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brainbow_(Smith_2007).jpg",
+  "nombre": "Neuronas de ratón en colores"
+ },
+ "suelo": {
+  "autor": "NASA/JPL-Caltech/Dejasu",
+  "licencia": "dominio público",
+  "urlLicencia": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Ingenuity_spotted_by_perseverance_on_mars_02.jpg",
+  "nombre": "El suelo de Marte"
+ },
+ "retrato": {
+  "autor": "Renatokeshet",
+  "licencia": "GFDL",
+  "urlLicencia": "https://www.gnu.org/licenses/fdl-1.3.html",
+  "url": "https://commons.wikimedia.org/wiki/File:Bob_Tarjan.jpg",
+  "nombre": "Robert Tarjan"
+ },
+ "marte": {
+  "autor": "NASA/USGS",
+  "licencia": "dominio público",
+  "urlLicencia": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:PlanetMars-VallesMarineris-VikingOrbiter-1980.jpg",
+  "nombre": "Marte"
+ },
+ "pauling": {
+  "autor": "Nobel Foundation",
+  "licencia": "dominio público",
+  "urlLicencia": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Linus_Pauling_1962.jpg",
+  "nombre": "Linus Pauling, 1962"
+ },
+ "gardner": {
+  "autor": "Konrad Jacobs, Erlangen",
+  "licencia": "CC BY-SA 2.0 de",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+  "url": "https://commons.wikimedia.org/wiki/File:Martin_Gardner.jpeg",
+  "nombre": "Martin Gardner"
+ },
+ "asteroide": {
+  "autor": "NASA/JPL",
+  "licencia": "dominio público",
+  "urlLicencia": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:243_Ida_large.jpg",
+  "nombre": "El asteroide Ida"
+ },
+ "hopcroft": {
+  "autor": "Pavel.mavrin",
+  "licencia": "dominio público",
+  "urlLicencia": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Hopcrofg_(cropped2).jpg",
+  "nombre": "John Hopcroft"
+ },
+ "mustang": {
+  "autor": "Kroelleboelle",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:1965_Ford_Mustang_2D_Hardtop_Front.jpg",
+  "nombre": "Un Ford Mustang de 1965"
+ },
+ "cornell": {
+  "autor": "sach1tb",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Cornell_University,_Ho_Plaza_and_Sage_Hall.jpg",
+  "nombre": "La Universidad de Cornell"
+ },
+ "princeton": {
+  "autor": "cultivar413",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Pyne_Hall,_Princeton_University.jpg",
+  "nombre": "La Universidad de Princeton"
+ },
+ "bici": {
+  "autor": "齐健",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Left_side_of_Flying_Pigeon.jpg",
+  "nombre": "Una bicicleta"
+ },
+ "mccarthy": {
+  "autor": "null0",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg",
+  "nombre": "John McCarthy"
+ }
+}

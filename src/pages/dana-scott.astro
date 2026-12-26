@@ -1,0 +1,125 @@
+---
+// Las esferas de latón de Helmholtz: cada una responde a una nota. Latón, vino, azul noche y ondas entre secciones.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import '../perfiles/sco/sco.css'; import creditos from '../assets/sco/creditos.json';
+import retrato from '../assets/sco/a.webp'; import rie from '../assets/sco/b.webp'; import camisa from '../assets/sco/c.webp'; import brahms from '../assets/sco/brahms.webp'; import calle from '../assets/sco/calle.webp'; import clar from '../assets/sco/clar.webp'; import clar2 from '../assets/sco/clar2.webp'; import escuela from '../assets/sco/escuela.webp'; import ferry from '../assets/sco/ferry.webp'; import granero from '../assets/sco/granero.webp'; import merton from '../assets/sco/merton.webp'; import pento from '../assets/sco/pento.webp'; import pom from '../assets/sco/pom.webp'; import res from '../assets/sco/res.webp'; import res2 from '../assets/sco/res2.webp';
+const { lema, secciones: S, fuentes } = leer('dana-scott', ['Ferry', 'Pueblos', 'Clarinete', 'Biblioteca', 'Pesadillas', 'Tarski', 'Pentominós', 'Turing', 'Significado', 'Irene', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] })), hoy = lista(S[10].bloques[0]), mas = lista(S[11].bloques[0]);
+const nombres: Record<string, string> = { a: 'Dana Scott en Berkeley, 2015', b: 'Dana Scott', c: 'Dana Scott en un homenaje a Turing, 2012', brahms: 'Johannes Brahms', calle: 'Merton Street, Oxford', clar: 'Tres clarinetes', clar2: 'Cinco clarinetes agudos', escuela: 'Escuela de una sola clase en Pine Grove, California', ferry: 'Muelle de los ferris de la bahía de San Francisco', granero: 'Granero a las afueras de Susanville', merton: 'Merton College, Oxford', pento: 'Las doce piezas', pom: 'James Pomerene con un tubo de memoria', res: 'Resonadores de Helmholtz, Glasgow', res2: 'Resonador de Helmholtz' };
+const NOT = ['La', 'La#', 'Si', 'Do', 'Do#', 'Re', 'Re#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La'], BOL = [[0, 23], [4, 18], [7, 14], [12, 11]];
+---
+<Base titulo="Dana Scott" descripcion="Dana Scott, Premio Turing 1976: se preguntó qué significa un programa y encontró las matemáticas para responder." imagen="/og/dana-scott.jpg" color="#f3e3bd">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-sco-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-sco-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="scot"><Marco g={por('Dana Scott')}>
+
+  <section id="entrada" class="o-ini">
+    <div class="o-ini-t"><p class="premio">Premio Turing 1976</p><h1>Dana Scott</h1><p class="lema" set:html={lema} /></div>
+    <div class="esfera" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Dana Scott, mayor, con gafas, camisa de cuadros y chaqueta de cuero" /></div>
+    <div class="bolas">{BOL.map(([k, w]) => <button type="button" data-k={k} style={`--w:${w}`} aria-label={`Hacer sonar un ${NOT[k]}`}></button>)}<p>Tócalas: cada esfera tiene su nota.</p></div>
+  </section>
+
+  <section class="o-fer" id="p1"><img class="ferry" src={ferry.src} width={ferry.width} height={ferry.height} alt="Postal de un muelle con ferris, tranvías y la bahía de San Francisco" loading="lazy" /><h2 set:html={S[0].titulo} /><div class="o-fer-a gr" set:html={S[0].bloques[0]} /><div class="o-fer-b" set:html={S[0].bloques[1]} /></section>
+
+  <section class="o-pue" id="p2">
+    <figure class="gran"><img src={granero.src} width={granero.width} height={granero.height} alt="Granero viejo en un campo seco, con montañas al fondo" loading="lazy" /><figcaption>Un granero de Susanville.</figcaption></figure>
+    <h2 set:html={S[1].titulo} /><div class="o-pue-a gr" set:html={S[1].bloques[0]} /><figure class="esc"><img src={escuela.src} width={escuela.width} height={escuela.height} alt="Escuela roja de madera con un campanario pequeño" loading="lazy" /><figcaption>Una escuela de una sola clase, en otro pueblo de California.</figcaption></figure><div class="o-pue-b gr" set:html={S[1].bloques[1]} /><div class="o-pue-c" set:html={S[1].bloques[2]} />
+  </section>
+
+  <section class="o-cla" id="p3">
+    <img class="clar" src={clar.src} width={clar.width} height={clar.height} alt="Tres clarinetes de tamaños distintos sobre fondo gris" loading="lazy" /><h2 set:html={S[2].titulo} /><div class="o-cla-a gr" set:html={S[2].bloques[0]} /><div class="o-cla-b gr" set:html={S[2].bloques[1]} />
+    <div class="mez"><div class="mez-c"><svg viewBox="0 0 1000 260" preserveAspectRatio="none" role="img" aria-label="La onda que resulta de sumar las capas"><path /></svg></div><div class="capas">{[1, 2, 3, 4, 5, 6].map((n) => <label>Capa {n}<input type="range" min="0" max="100" value={n === 1 ? 100 : 0} /></label>)}</div><div class="mez-b"><button type="button" class="suena">Escuchar</button>{['Flauta', 'Clarinete', 'Violín'].map((n) => <button type="button" class="pre" data-p={n}>{n}</button>)}</div><p class="mez-p" aria-live="polite">Una sola capa: un sonido liso, como un silbido.</p></div>
+    <div class="o-cla-c" set:html={S[2].bloques[2]} />
+  </section>
+
+  <section class="o-bib" id="p4">
+    <h2 set:html={S[3].titulo} /><div class="o-bib-a gr" set:html={S[3].bloques[0]} /><figure class="reso"><img src={res.src} width={res.width} height={res.height} alt="Nueve esferas de latón de tamaños distintos, cada una con su boquilla" loading="lazy" /><figcaption>Resonadores de Helmholtz, en un museo de Glasgow.</figcaption></figure><div class="o-bib-b gr" set:html={S[3].bloques[1]} />
+    <div class="tecl"><div class="tcs">{NOT.map((n, k) => <button type="button" class:list={{ ne: n.includes('#') }} data-k={k} aria-label={`${n.replace('#', ' sostenido')}, ${Math.round(220 * 2 ** (k / 12))} hercios`} style={`--h:${2 ** (k / 12)}`}><span>{n}</span></button>)}</div><p aria-live="polite">Toca una tecla.</p></div>
+    <div class="o-bib-c" set:html={S[3].bloques[2]} />
+  </section>
+
+  <section class="o-pes" id="p5">
+    <h2 set:html={S[4].titulo} /><div class="o-pes-a gr" set:html={S[4].bloques[0]} />
+    <div class="mon"><ul><li><b class="S">S</b> coge tres. Da el primero al tercero, y el segundo al tercero: lo copia.</li><li><b class="K">K</b> coge dos. Devuelve el primero y se come el otro.</li><li><b class="I">I</b> coge uno y lo devuelve igual.</li></ul><div class="mon-d"><div class="expr" aria-live="polite"></div><p></p><div class="mon-b"><button type="button" class="muerde">Dar un mordisco</button><button type="button" class="otra">Otra fila</button></div></div></div>
+    <div class="o-pes-b" set:html={S[4].bloques[1]} />
+  </section>
+
+  <section class="o-tar" id="p6">
+    <figure class="cam"><img src={camisa.src} width={camisa.width} height={camisa.height} alt="Dana Scott, serio, con camisa granate y corbata de dibujos" loading="lazy" /></figure><h2 set:html={S[5].titulo} /><div class="o-tar-a gr" set:html={S[5].bloques[0]} /><div class="o-tar-b gr" set:html={S[5].bloques[1]} />
+    <div class="carre"><svg viewBox="0 0 1000 300" aria-hidden="true"><path class="col" d="M0 210C150 110 280 190 420 150S700 60 1000 170V300H0Z" /><path class="via" d="M0 300C200 240 380 262 540 236S820 190 1000 226V262C820 226 690 262 560 276S260 292 180 300Z" /><g class="coche"><path d="M-74-14C-74-30-62-36-46-38L-30-66Q-26-72-16-72H22Q32-72 38-64L54-40C70-38 80-32 80-14Z" /><path class="vid" d="M-26-42L-16-60H0V-42ZM8-42V-60H22L36-42Z" /><circle cx="-42" cy="-12" r="15" /><circle cx="48" cy="-12" r="15" /></g></svg><div class="o-tar-c" set:html={S[5].bloques[2]} /><button type="button" class="gira">Girarse a explicarle algo</button></div>
+  </section>
+
+  <section class="o-pen" id="p7">
+    <figure class="pome"><img src={pom.src} width={pom.width} height={pom.height} alt="Un ingeniero con pipa y camisa estampada sostiene un tubo de memoria junto a la máquina" loading="lazy" /><figcaption>James Pomerene, ingeniero de la máquina, con uno de los tubos. Foto coloreada.</figcaption></figure>
+    <h2 set:html={S[6].titulo} /><div class="o-pen-a gr" set:html={S[6].bloques[0]} /><div class="o-pen-b gr" set:html={S[6].bloques[1]} />
+    <div class="rom"><svg viewBox="0 0 8 8" role="img" aria-label="Tablero de ocho por ocho con un hueco en el centro"></svg><div><p class="hora">3:00</p><p class="rom-p" aria-live="polite">Doce piezas, ningún hueco libre.</p><button type="button" class="arr">Que lo intente</button><button type="button" class="una">Una jugada</button></div></div>
+    <div class="o-pen-c" set:html={S[6].bloques[2]} /><img class="pento" src={pento.src} width={pento.width} height={pento.height} alt="Doce piezas rojas de cinco cuadros sobre una mesa" loading="lazy" />
+  </section>
+
+  <section class="o-pre" id="p8"><h2 set:html={S[7].titulo} /><div class="o-pre-a gr" set:html={S[7].bloques[0]} /><div class="o-pre-b" set:html={S[7].bloques[1]} /><figure class="rie"><img src={rie.src} width={rie.width} height={rie.height} alt="Dana Scott sonríe, con una camisa de cuadros rosa" loading="lazy" /></figure></section>
+
+  <section class="o-sig" id="p9">
+    <img class="calle" src={calle.src} width={calle.width} height={calle.height} alt="Calle empedrada de Oxford bajo un cielo de nubes" loading="lazy" /><h2 set:html={S[8].titulo} /><div class="o-sig-a gr" set:html={S[8].bloques[0]} /><div class="o-sig-b" set:html={S[8].bloques[1]} /><div class="o-sig-c gr" set:html={S[8].bloques[2]} />
+    <div class="fun"><p class="gr">Este programa dice: «si es 0, responde 1; si no, multiplícalo por lo que respondas al número anterior».</p><label for="o-vue">Vueltas: <b>0</b></label><input id="o-vue" type="range" min="0" max="7" value="0" /><ol>{[0, 1, 2, 3, 4, 5, 6].map((n) => <li><span>{n}</span><b>?</b></li>)}</ol><p class="fun-p" aria-live="polite"></p></div>
+  </section>
+
+  <section class="o-ire" id="p10">
+    <figure class="brah"><img src={brahms.src} width={brahms.width} height={brahms.height} alt="Retrato antiguo de Brahms joven, con los brazos cruzados" loading="lazy" /><figcaption>Johannes Brahms, el del gusto desafortunado.</figcaption></figure><h2 set:html={S[9].titulo} /><div class="o-ire-a gr" set:html={S[9].bloques[0]} /><div class="o-ire-b" set:html={S[9].bloques[1]} /><div class="o-ire-c gr" set:html={S[9].bloques[2]} />
+    <img class="mert" src={merton.src} width={merton.width} height={merton.height} alt="Merton College de Oxford, con su torre y un cielo oscuro" loading="lazy" /><div class="o-ire-d gr" set:html={S[9].bloques[3]} />
+  </section>
+
+  <section class="o-hoy" id="p11">
+    <h2 set:html={S[10].titulo} />
+    <div class="z1"><div class="voz" aria-hidden="true">{Array.from({ length: 13 }, (_, i) => <i style={`--i:${i}`}></i>)}</div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div class="z2"><div class="sud"><p>Solo valen 1, 2, 3 y 4, sin repetir en fila ni columna.</p><div>{[1, 0, 3, 4, 3, 4, 0, 2, 2, 1, 4, 0, 4, 3, 2, 1].map((n, i) => (n ? <i>{n}</i> : <button type="button" data-i={i} aria-label="Casilla vacía">?</button>))}</div></div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div class="z3"><div class="igu"><p>¿Hacen lo mismo?</p><code>doble de n</code><code>n + n</code><button type="button">Comprobar</button><p class="igu-p" aria-live="polite">&nbsp;</p></div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="o-seg" id="p12"><div><h2 set:html={S[11].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></div><img class="uno" src={res2.src} width={res2.width} height={res2.height} alt="Una esfera de latón con su boquilla" loading="lazy" /></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).filter(([k]) => k !== 'clar2').map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { busca, largoDe, muerde, nota, onda, sabe, type Ex, type Paso } from '../perfiles/sco/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)], es = (n: number, d = 0) => n.toFixed(d).replace('.', ',');
+
+  // Sonido: solo cuando alguien toca algo
+  let ctx: AudioContext | null = null; const toca = (hz: number, ar = [1], s = 1.1) => { ctx ??= new AudioContext(); ctx.resume(); const t = ctx.currentTime, g = ctx.createGain(), T = ar.reduce((a, b) => a + b, 0) || 1; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22, t + 0.03); g.gain.setValueAtTime(0.22, t + s * 0.6); g.gain.linearRampToValueAtTime(0, t + s); g.connect(ctx.destination); ar.forEach((a, k) => { if (!a) return; const o = ctx!.createOscillator(), v = ctx!.createGain(); o.frequency.value = hz * (k + 1); v.gain.value = a / T; o.connect(v).connect(g); o.start(t); o.stop(t + s); }); };
+  $$('.bolas button').forEach((b) => b.addEventListener('click', () => { toca(nota(+b.dataset.k!), [1, 0.06], 1.6); if (!quieto) gsap.fromTo(b, { x: -5 }, { x: 0, duration: 1.1, ease: 'elastic.out(1.6, 0.12)' }); }));
+
+  // Las capas de un sonido
+  const cp = $$<HTMLInputElement>('.capas input'), ph = $('.mez svg path'), mp = $('.mez-p'), PRE: Record<string, [number[], string]> = { Flauta: [[100, 28, 10, 3, 0, 0], 'Casi todo es la primera capa. Por eso la flauta suena lisa.'], Clarinete: [[100, 4, 72, 6, 46, 8], 'Suenan la 1, la 3 y la 5. Las pares casi no están: eso es un clarinete.'], Violín: [[100, 58, 42, 33, 26, 22], 'Todas las capas, cada vez más flojas. Da una onda con picos.'] };
+  const mez = () => cp.map((c) => +c.value / 100), dib = (t?: string) => { const a = mez(), M = Math.max(0.6, ...Array.from({ length: 200 }, (_, i) => Math.abs(onda(a, i / 200 * Math.PI * 2)))); ph.setAttribute('d', 'M' + Array.from({ length: 401 }, (_, i) => `${i * 2.5} ${(130 - onda(a, i / 400 * Math.PI * 6) / M * 112).toFixed(1)}`).join('L')); const n = a.filter((x) => x > 0.02).length; mp.textContent = t ?? (n === 0 ? 'Silencio.' : n === 1 ? 'Una sola capa: un sonido liso, como un silbido.' : `${n} capas sumadas.`); }; cp.forEach((c) => c.addEventListener('input', () => dib())); dib();
+  $('.suena').addEventListener('click', () => toca(233, mez(), 1.4)); $$('.pre').forEach((b) => b.addEventListener('click', () => { const [v, t] = PRE[b.dataset.p!]; cp.forEach((c, i) => { c.value = String(v[i]); }); dib(t); toca(233, mez(), 1.4); }));
+
+  // Doce pasos iguales
+  const tp = $('.tecl p'), tc = $$('.tcs button'); tc.forEach((b) => b.addEventListener('click', () => { const k = +b.dataset.k!; toca(nota(k), [1, 0.4, 0.2], 0.9); tc.forEach((x) => x.classList.toggle('on', x === b)); tp.textContent = k === 0 ? 'La: el aire vibra 220 veces por segundo.' : k === 12 ? 'Otro La: 440 veces. Justo el doble. Por eso se llaman igual.' : `${b.textContent}: ${es(nota(k))} veces por segundo. ${k === 1 ? 'Cada tecla multiplica por 1,0595.' : `Has multiplicado ${k} veces por 1,0595.`}`; }));
+
+  // Las piezas que muerden
+  const FILAS: [Ex, string][] = [[['K', '🍎', '🍐'], 'K se comerá la pera.'], [['S', 'K', 'K', '🍎'], 'Tres letras que juntas hacen lo mismo que una I.'], [['S', ['K', ['S', 'I']], 'K', '🍎', '🍐'], 'Esta fila cambia el orden de las frutas.'], [['S', 'I', 'I', ['S', 'I', 'I']], 'Cuidado con esta.']], ex = $('.expr'), xp = $('.mon-d > p'), xb = $<HTMLButtonElement>('.muerde'); let fi = 0, ac: Ex = FILAS[0][0], bo = 0;
+  const ht = (e: Ex): string => (typeof e === 'string' ? `<b class="${/[SKI]/.test(e) ? e : 'fr'}">${e}</b>` : e.map((x) => (typeof x === 'string' ? ht(x) : `<i>${ht(x)}</i>`)).join('')); const fila = () => { [ac] = FILAS[fi]; bo = 0; ex.innerHTML = ht(ac); xp.textContent = FILAS[fi][1]; xb.disabled = false; };
+  xb.addEventListener('click', () => { const n = muerde(ac); if (n) { ac = n; bo++; ex.innerHTML = ht(ac); if (!quieto) gsap.from(ex.querySelectorAll('b'), { scale: 0.5, duration: 0.3, stagger: 0.015, ease: 'back.out(3)' }); } const f = muerde(ac), g = largoDe(ac); if (!f) { xb.disabled = true; xp.textContent = `Ya no queda nada que morder. ${bo} ${bo === 1 ? 'mordisco' : 'mordiscos'}.`; } else if (bo > 19 && g > 8) { xb.disabled = true; xp.textContent = `Tras ${bo} mordiscos hay ${g} piezas y siguen creciendo. No para nunca. Dulces sueños.`; } else xp.textContent = `Mordisco ${bo}. Hay ${g} piezas.`; }); $('.otra').addEventListener('click', () => { fi = (fi + 1) % 4; fila(); }); fila();
+
+  // Gödel en el coche
+  const co = $('.coche'); co.setAttribute('transform', 'translate(300 262) rotate(-4)'); $('.gira').addEventListener('click', () => { if (!quieto) gsap.timeline().to(co, { attr: { transform: 'translate(420 292) rotate(16)' }, duration: 0.45, ease: 'power1.in' }).to(co, { attr: { transform: 'translate(560 246) rotate(-12)' }, duration: 0.4 }).to(co, { attr: { transform: 'translate(300 262) rotate(-4)' }, duration: 1.1, ease: 'power2.inOut' }); const b = $('.o-tar-c'); if (!quieto) gsap.fromTo(b, { x: -10 }, { x: 0, duration: 0.8, ease: 'elastic.out(1.4, 0.15)' }); });
+
+  // El rompecabezas de las tres de la madrugada
+  const ro = $('.rom svg'), rp = $('.rom-p'), ho = $('.hora'), arr = $<HTMLButtonElement>('.arr'), una = $<HTMLButtonElement>('.una'), COL = ['#d9a62e', '#b5283c', '#7fb4cf', '#f2a58c', '#3f6f8f', '#f3e3bd', '#8f5a12', '#e2683f', '#a9c7a0', '#6d2338', '#cfe3ee', '#5c8a6b'], ORD = ['7 9 4 0 5 6 8 1 11 2 10 3', '4 5 8 11 0 6 9 7 3 2 1 10', '11 0 7 8 6 1 2 3 4 10 5 9', '3 5 9 1 8 4 6 10 0 7 11 2'];
+  let oi = 0, gen: Generator<Paso> | null = null, ju = 0, at = 0, max = 0, id = 0; const pin = (t: number[]) => { ro.innerHTML = t.map((v, i) => (v === -2 ? '' : `<rect x="${(i & 7) + 0.02}" y="${(i >> 3) + 0.02}" width=".96" height=".96" rx=".12" fill="${v < 0 ? '#26365c' : COL[v]}"/>`)).join(''); }, vac = Array.from({ length: 64 }, (_, i) => ([27, 28, 35, 36].includes(i) ? -2 : -1)); pin(vac);
+  const uno = () => { gen ??= busca(ORD[oi].split(' ').map(Number)); const r = gen.next(); if (r.done) return true; const p = r.value; if (!p.lleno) { if (p.pone) ju++; else at++; } const h = (p.t.filter((v) => v >= 0).length) / 5; max = Math.max(max, h); pin(p.t); const m = Math.floor((ju + at) / 6); ho.textContent = `3:${String(Math.min(59, m)).padStart(2, '0')}`; if (p.lleno) { rp.textContent = `¡Encaja! ${ju} piezas puestas y ${at} quitadas. Es una de las 65.`; return true; } rp.textContent = `${h} piezas en el tablero. Ha vuelto atrás ${at} ${at === 1 ? 'vez' : 'veces'}.`; return false; };
+  const cero = () => { gen = null; ju = at = max = 0; oi = (oi + 1) % 4; }, parar = () => { clearInterval(id); id = 0; arr.textContent = 'Que siga'; }; let hecho = false;
+  arr.addEventListener('click', () => { if (id) { parar(); return; } if (hecho) { cero(); hecho = false; } if (quieto) { while (!uno()); hecho = true; arr.textContent = 'Buscar otra'; return; } arr.textContent = 'Parar'; id = window.setInterval(() => { if (uno()) { parar(); hecho = true; arr.textContent = 'Buscar otra'; } }, 28); }); una.addEventListener('click', () => { if (id) parar(); if (hecho) { cero(); hecho = false; } if (uno()) { hecho = true; arr.textContent = 'Buscar otra'; } });
+
+  // Un programa se conoce poco a poco
+  const vu = $<HTMLInputElement>('#o-vue'), vl = $('.fun label b'), vc = $$('.fun li'), vp = $('.fun-p'); const fun = () => { const v = +vu.value; vl.textContent = String(v); vc.forEach((c, n) => { const r = sabe(v, n); c.querySelector('b')!.textContent = r === null ? '?' : String(r); c.classList.toggle('ya', r !== null); }); vp.textContent = v === 0 ? 'Aún no sabemos nada de él.' : v === 7 ? 'Si sigues sin parar, lo sabes todo. Eso es lo que significa el programa.' : `Ya sabemos qué responde a ${v === 1 ? 'un número' : `${v} números`}. Lo que sabíamos antes no cambia.`; }; vu.addEventListener('input', fun); fun();
+
+  // Hoy
+  const SOL: Record<string, string> = { 1: '2', 6: '1', 11: '3' }; $$('.sud button').forEach((b) => b.addEventListener('click', () => { const n = String((Number(b.textContent) || 0) % 4 + 1); b.textContent = n; b.classList.toggle('ok', SOL[b.dataset.i!] === n); $('.sud').classList.toggle('fin', $$('.sud .ok').length === 3); }));
+  $('.igu button').addEventListener('click', () => { $('.igu-p').textContent = 'Sí. Distintas palabras, el mismo significado.'; $('.igu').classList.add('si'); });
+
+  if (!quieto) { gsap.from('.esfera', { scale: 0.7, opacity: 0, duration: 1.1, ease: 'elastic.out(1, 0.6)' }); gsap.from('.bolas button', { y: -220, opacity: 0, duration: 0.9, stagger: 0.09, ease: 'bounce.out', delay: 0.2, clearProps: 'transform,opacity' });
+    gsap.from('.uno', { rotate: -18, transformOrigin: '50% 0', duration: 2.4, ease: 'elastic.out(1.4, 0.2)', scrollTrigger: { trigger: '.uno', start: 'top 80%' } }); }
+</script>

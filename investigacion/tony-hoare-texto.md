@@ -1,98 +1,101 @@
 # Tony Hoare: texto del perfil
 
-Escrito el 2026-12-25. Las fuentes de cada dato están en `tony-hoare.md`.
+Reescrito el 2026-12-25. Las fuentes están en `tony-hoare.md`.
 
 ## 1. Entrada
 
 **Tony Hoare**
 Premio Turing 1980
 
-Ganó el Turing por enseñar a definir y diseñar lenguajes de programación con la exactitud de las matemáticas. También inventó una de las formas más rápidas de ordenar una lista. Había estudiado latín, griego y filosofía.
+Enseñó a definir los lenguajes de programación **con la exactitud de las matemáticas**. Y a no fiarse de lo complicado.
 
-## 2. De Ceilán a los clásicos
+## 2. Leopardos en la excursión
 
-Charles Antony Richard Hoare nació el 11 de enero de 1934 en Colombo, en la actual Sri Lanka, que entonces era colonia británica. Su abuelo materno cultivaba té.
+Nació en 1934 en Colombo, en la actual Sri Lanka. El director de su colegio los llevaba en un autobús viejo a ver animales. Había elefantes, osos, búfalos y **leopardos**.
 
-En casa lo llamaban Antony. Usó Tony casi toda la vida, pero no lo hizo oficial hasta jubilarse. La reina lo había nombrado caballero y pensó que «sir Tony» sonaba mejor que «sir Antony».
-
-Estudió en Oxford lo que allí llaman «Greats»: latín, griego, historia y filosofía. Le atrapó la lógica. Quería saber cuándo un razonamiento es seguro del todo.
-
-En el servicio militar tenía un tío capitán de la Marina que le ayudó a entrar en un curso. No era de barcos. Era de ruso.
+De mayor estudió en Oxford. No ciencias: **latín, griego y filosofía**. En la mili le tocó aprender ruso, y ese ruso lo llevó a Moscú.
 
 ## 3. Un sofá en Moscú
 
-Gracias a ese ruso consiguió una beca en la Universidad de Moscú. Allí trabajó en un problema muy nuevo: que un ordenador tradujera de un idioma a otro.
+En 1959 quería que un ordenador tradujera del ruso. Para eso había que ordenar palabras, y muy deprisa. Lo pensó **en el sofá de su cuarto**.
 
-Para traducir una frase había que ordenar sus palabras y buscarlas después en un diccionario enorme. ¿Cómo se ordenan muy deprisa?
+Su idea: elige una. Pon las menores a un lado y las mayores al otro. **Repite con cada montón.**
 
-Lo pensó en el sofá de su habitación. La primera idea fue ir cambiando parejas vecinas. Demasiado lento. La segunda le gustó más: elegir un elemento y repartir los demás en dos montones, los menores a un lado y los mayores al otro. Después, repetir lo mismo con cada montón.
+## 4. «Te apuesto seis peniques»
 
-Escribió la primera parte. No supo cómo llevar la cuenta de los montones que quedaban pendientes. Tendría que esperar.
+De vuelta en Inglaterra le pidieron programar un método para ordenar. Lo hizo y dijo, con timidez, que creía conocer **uno más rápido**.
 
-## 4. Una apuesta de seis peniques
+Su jefe le apostó seis peniques a que no. **Perdió el jefe.** El método se llama Quicksort, y se sigue usando.
 
-En 1960 volvió a Inglaterra y entró en Elliott Brothers, que fabricaba ordenadores pequeños. Su jefe le encargó programar un método para ordenar que ya existía.
+## 5. «Peter, ven aquí»
 
-Tony lo hizo y, al entregarlo, dijo: «Creo que conozco una manera más rápida». «Te apuesto seis peniques a que no», contestó el jefe. Tony se la explicó. Ganó la moneda.
+En 1961 fue a un curso en Brighton. En vez de hacer el ejercicio, escribió Quicksort en un papel y se lo enseñó al profesor.
 
-La pieza que faltaba la encontró en un curso, leyendo cómo funcionaba un lenguaje nuevo, Algol 60: un programa podía llamarse a sí mismo. Escribió el suyo allí mismo y se lo enseñó con timidez a uno de los profesores. Lo miró, lo volvió a mirar y llamó a otro: «Peter, ven aquí».
+El profesor lo miró. Lo volvió a mirar. Y llamó a otro: «**Peter, ven aquí**». Era Peter Naur, que también ganaría el Turing.
 
-Lo llamó Quicksort. Cuando le preguntaban si echaba de menos no tener un doctorado, decía que Quicksort había sido un buen sustituto.
+## 6. Dos letras por segundo
 
-## 5. Si, haz, entonces: lo que le dio el Turing
+Luego vino el desastre. Su equipo prometió un sistema enorme. Llegó tarde, y leía los programas a **dos letras por segundo**. El anterior leía mil.
 
-Tony Hoare ganó el Premio Turing de 1980 **por sus aportaciones fundamentales a la definición y el diseño de los lenguajes de programación**.
+Lo mejoraron: cuatro letras. Ocho. No había nada que hacer. Tiraron a la basura el trabajo de **más de treinta años de una persona**.
 
-Casi todo el mundo prueba un programa así: lo ejecuta y mira si falla. Tony quería algo más firme. Un puente no se comprueba solo pasando camiones por encima; antes se calcula.
+## 7. «¿Sabes qué falló?»
 
-En 1969 propuso describir cada trozo de programa con tres partes:
+Creía que lo iban a despedir. Le dijeron: «Tú nos metiste en este lío. **Tú nos vas a sacar**».
 
-1. **Si...** Lo que tiene que ser verdad antes de empezar.
-2. **Haz...** El programa.
-3. **Entonces...** Lo que será verdad al terminar.
+El jefe más alto de todos entró gritando, porque siempre gritaba: «¿Sabes qué falló? Dejas que tus programadores hagan **cosas que tú no entiendes**». Tony pensó que ese hombre no sabía nada. Luego vio que tenía toda la razón.
 
-Con ese trío y unas pocas reglas se puede demostrar que un programa hace lo que promete, como se demuestra un teorema. Se llama «lógica de Hoare».
+## 8. Si, haz, entonces
 
-## 6. Cinco filósofos con hambre
+Un programa se suele probar a ver si falla. Tony quería **demostrar** que no falla. Escribió el primer borrador de noche, en Viena, en papel de cartas del Hotel Imperial.
 
-A veces muchos programas trabajan a la vez y se estorban. Hay un cuento famoso para explicarlo. La idea fue de Edsger Dijkstra, y Tony le dio la forma con la que se conoce hoy.
+Cada trozo de programa lleva tres partes: **si** esto es verdad y **haces** esto, **entonces** esto otro será verdad. Se llama lógica de Hoare.
 
-Cinco filósofos se sientan a una mesa redonda. Hay un plato de espaguetis para cada uno y un solo tenedor entre cada dos platos. Para comer hacen falta dos tenedores.
+## 9. El Premio Turing de 1980
 
-Todos cogen a la vez el de su izquierda. Todos esperan el de su derecha. Nadie lo suelta. Se mueren de hambre con la comida delante.
+Se lo dieron por sus aportaciones a **la definición y el diseño de los lenguajes de programación**.
 
-Tony buscó cómo organizar programas para que eso no pase, y en 1978 publicó una manera de hacerlo: que no compartan nada y se manden mensajes. La usan hoy lenguajes como Go.
+En su discurso no presumió. Contó sus fracasos, porque de ellos había aprendido más. «Además, son mucho más divertidos de oír», dijo.
 
-## 7. «Mi error de mil millones de dólares»
+## 10. Cinco filósofos con hambre
 
-En 1965 diseñaba un lenguaje y le tentó una idea muy cómoda: permitir que una referencia no apuntara a nada. La llamó «null».
+Cinco filósofos, cinco platos de espaguetis y solo **cinco tenedores**. Para comer hacen falta dos. El problema es de Edsger Dijkstra; el cuento, como se conoce hoy, es de Tony.
 
-Era tan fácil de poner que la puso. Desde entonces, millones de programas se han cerrado de golpe al buscar algo donde no había nada.
+Si todos cogen a la vez el de su izquierda, nadie suelta y nadie come. **A los programas les pasa igual.**
 
-En 2009 pidió perdón en público: «Lo llamo mi error de mil millones de dólares». Pocas personas con tantos premios han contado un fallo así, delante de todos.
+## 11. El error de mil millones
 
-También se equivocó, decía, en algo más. Creyó que las empresas correrían a demostrar sus programas. No pasó. Con los años lo reconoció sin problema.
+En 1965 inventó una forma de decir «aquí no hay nada». La llamó *null*. Era tan fácil de poner que **no se pudo resistir**.
 
-## 8. Belfast, Oxford y Cambridge
+Desde entonces, muchísimos programas se cierran de golpe al buscar algo donde no hay nada. En 2009 pidió perdón: «Lo llamo mi error de mil millones de dólares».
 
-En 1968 se fue de la empresa a dar clases en Belfast. Allí escribió sus trabajos más conocidos, en años muy duros para la ciudad.
+## 12. El emperador y sus trajes
 
-En 1977 volvió a Oxford como profesor de informática. Todavía le imponía un poco.
+Su discurso acaba con un cuento. Un emperador se pone los trajes nuevos **encima de los viejos**. Un sastre le aconseja quitar capas. Nadie le hace caso.
 
-Se jubiló de Oxford y, en vez de descansar, se marchó a Cambridge, al laboratorio de Microsoft. Al fundador de aquel centro solo le importaba una cosa al contratar: que la persona quisiera cambiar el mundo. «Puede que yo quisiera», decía.
+Tony hablaba de los lenguajes, cada vez más cargados. Quita tú las telas.
 
-Se había casado en 1962 con Jill Pym, que programaba con él en Elliott. Tuvieron tres hijos. Murió el 5 de marzo de 2026, a los 92 años.
+## 13. Dos formas de diseñar
 
-## 9. Dónde lo encuentras hoy
+Una es hacerlo tan sencillo que se vea que no tiene fallos. La otra, tan complicado que **no se vean los fallos**.
 
-- **Cuando ordenas una lista.** Muchos lenguajes usan Quicksort, o un pariente suyo, para ordenar.
-- **En los programas que no pueden fallar.** Trenes, aviones y chips se comprueban con ideas que vienen de su lógica.
-- **En los lenguajes modernos.** Algunos, como Rust, Kotlin o Swift, obligan a tener en cuenta que puede no haber nada, para no repetir su error.
-- **En los servidores.** Miles de tareas trabajan a la vez mandándose mensajes.
+«La primera es mucho más difícil», decía. En cada lado hay un hilo roto. Búscalos.
 
-## 10. Para seguir
+## 14. Un buen año
 
-- **Su consejo:** hay dos formas de diseñar un programa. Una es hacerlo tan sencillo que esté claro que no tiene fallos. La otra, tan complicado que no se vean. La primera es mucho más difícil.
-- **Otros premios:** el Premio Kioto (2000) y la Medalla John von Neumann del IEEE (2011).
-- **Para leerlo:** «The Emperor's Old Clothes», su discurso del Turing, donde cuenta sus fracasos con humor.
-- **También en Legado Turing:** Edsger Dijkstra y Peter Naur, sus profesores en aquel curso; Niklaus Wirth, con quien diseñó un lenguaje; y Robert Floyd, que abrió el camino.
+En 2000 ya tenía 66 años y empezaba en un trabajo nuevo, en Cambridge. Ese año conoció al presidente de China, al emperador de Japón y a la reina de Inglaterra.
+
+Ella lo nombró caballero. Era **la misma reina de las monedas de seis peniques**. Entonces cambió su nombre de forma oficial: «sir Tony» le sonaba mejor que «sir Antony». Murió en marzo de 2026, a los 92 años.
+
+## 15. Todos los días
+
+- **Ordenas una lista.** Muchos programas usan Quicksort o un pariente suyo.
+- **Se cierra una aplicación.** A veces es su error: buscó algo donde no había nada.
+- **Subes a un avión.** Parte de sus programas se comprueba con ideas que vienen de su lógica.
+
+## 16. Para seguir
+
+- **El que abrió el camino.** <a href="/robert-w-floyd">Robert Floyd</a>, Premio Turing 1978.
+- **Sus amigos.** <a href="/edsger-w-dijkstra">Edsger Dijkstra</a>, <a href="/niklaus-wirth">Niklaus Wirth</a> y <a href="/peter-naur">Peter Naur</a>.
+- **Su discurso.** <a href="https://doi.org/10.1145/358549.358561" target="_blank" rel="noopener">The Emperor's Old Clothes</a>, 1981.
+- **Su vida, contada por él.** <a href="https://amturing.acm.org/pdf/HoareTuringTranscript.pdf" target="_blank" rel="noopener">Entrevista de 2015</a>, en inglés.

@@ -1,0 +1,156 @@
+---
+// Papel continuo de impresora: los mapas de radar hechos con letras fueron su primera pista de que una máquina podía pensar. Su retrato, mitad foto y mitad letras.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import { barrido, BARCO, ESCALERA, SUMA } from '../perfiles/new/codigo'; import letras from '../perfiles/new/retrato.json'; import '../perfiles/new/new.css'; import creditos from '../assets/new/creditos.json';
+import retrato from '../assets/new/b.webp'; import mesa from '../assets/new/a.webp'; import teclado from '../assets/new/c.webp'; import papel from '../assets/new/d.webp'; import ajedrez from '../assets/new/ajedrez.webp'; import bikini from '../assets/new/baker.webp'; import bikini2 from '../assets/new/baker2.webp'; import botones from '../assets/new/botones.webp'; import john from '../assets/new/john.webp'; import john2 from '../assets/new/john2.webp'; import lowell from '../assets/new/lowell.webp'; import nieve from '../assets/new/nieve.webp'; import pm from '../assets/new/pm.webp'; import porta from '../assets/new/porta.webp'; import radar from '../assets/new/radar.webp'; import rand from '../assets/new/rand2.webp'; import russell from '../assets/new/russell.webp';
+const { lema, secciones: S, fuentes } = leer('allen-newell', ['Montaña', 'Bikini', 'Radar', 'Una tarde', 'Tarjetas', 'Guardería', 'Acertijo', 'Turing', 'Desvíos', 'Noche', 'Soar', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] })), premio = lista(S[7].bloques[1]), hoy = lista(S[11].bloques[0]), mas = lista(S[12].bloques[0]);
+const nombres: Record<string, string> = { b: 'Allen Newell hacia 1975', a: 'Newell en su despacho, hacia 1985', c: 'Newell al teclado, hacia 1985', d: 'Newell en su mesa, hacia 1985', ajedrez: 'Problema de ajedrez, 1890', baker: 'La prueba Baker, Bikini, 1946', baker2: 'La nube de la prueba Baker, 1946', botones: 'Teclas del ordenador JOHNNIAC', john: 'El ordenador JOHNNIAC', john2: 'JOHNNIAC de cerca', lowell: 'El instituto Lowell, 1917', nieve: 'Casa de troncos en Mammoth Lakes', pm: 'Uno más uno en Principia Mathematica', porta: 'El portaaviones USS Carl Vinson', radar: 'Consola de radar SAGE', rand2: 'La sede de RAND en Santa Mónica', russell: 'Bertrand Russell en Nueva York, 1950' };
+const LT = [{ q: 'Hija 1', d: 'Busco una regla ya sabida', r: 'Si «A o A», entonces A' }, { q: 'Hija 2', d: 'Cambio la letra', r: 'Si «no P o no P», entonces no P' }, { q: 'Hijo', d: 'Lo digo de otra forma', r: '«No P o no P» es «si P, entonces no P»' }, { q: 'Estudiante', d: 'Miro si es lo que buscamos', r: 'Si «si P, entonces no P», entonces no P' }];
+const nb = (t: string) => t.replace(/ /g, '\u00a0');
+---
+<Base titulo="Allen Newell" descripcion="Allen Newell, Premio Turing 1975: hizo programas que resuelven problemas como las personas para entender cómo pensamos." imagen="/og/allen-newell.jpg" color="#f2f5ea">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-new-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-new-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="newe"><Marco g={por('Allen Newell')}>
+
+  <section id="entrada" class="n-ini">
+    <div class="n-ini-t"><p class="premio">Premio Turing 1975</p><h1>Allen Newell</h1><p class="lema" set:html={lema} />
+      <label class="corre">Foto<input type="range" min="0" max="100" value="50" aria-label="Cuánto del retrato es foto y cuánto letras" />Letras</label></div>
+    <div class="impreso" data-persona style="--c:50%"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Allen Newell hacia 1975, con gafas, chaqueta y corbata" /><svg viewBox="0 0 708 1036" aria-hidden="true"><rect width="708" height="1036" />{letras.map((l, i) => <text x="0" y={(i + 0.82) * 1036 / letras.length} textLength="708" lengthAdjust="spacingAndGlyphs">{nb(l)}</text>)}</svg><i></i></div>
+  </section>
+
+  <section class="n-mon" id="p1">
+    <img class="fondo" src={nieve.src} width={nieve.width} height={nieve.height} alt="Casa de troncos entre pinos, con el suelo cubierto de nieve" loading="lazy" /><small>Una casa de troncos en la misma sierra. No es la suya.</small>
+    <h2 set:html={S[0].titulo} /><div class="n-mon-a gr" set:html={S[0].bloques[0]} /><div class="n-mon-b gr" set:html={S[0].bloques[1]} />
+    <figure class="low"><img src={lowell.src} width={lowell.width} height={lowell.height} alt="Edificio de ladrillo del instituto Lowell" loading="lazy" /><figcaption>El instituto Lowell.</figcaption></figure><div class="n-mon-c" set:html={S[0].bloques[2]} />
+  </section>
+
+  <section class="n-bik" id="p2">
+    <div class="bomba"><img src={bikini.src} width={bikini.width} height={bikini.height} alt="La nube de una explosión atómica cubre la laguna de Bikini, con palmeras delante" loading="lazy" /><svg viewBox="0 0 1900 993" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{[90, 180, 290, 420, 570, 740].map((r, i) => <g class="curva"><path d={`M${950 - r * 1.25} ${600 + r * 0.05}C${950 - r * 1.2} ${600 - r * 0.7} ${950 + r * 0.3} ${600 - r * 0.8} ${950 + r} ${600 - r * 0.3}S${950 + r * 0.9} ${600 + r * 0.55} ${950 - r * 0.1} ${600 + r * 0.5}S${950 - r * 1.3} ${600 + r * 0.45} ${950 - r * 1.25} ${600 + r * 0.05}Z`} /><text x={950 + r} y={594 - r * 0.3}>{6 - i}</text></g>)}</svg><button type="button" aria-pressed="false">Dibujar el mapa invisible</button></div>
+    <h2 set:html={S[1].titulo} /><div class="n-bik-a gr" set:html={S[1].bloques[0]} /><div class="n-bik-b gr" set:html={S[1].bloques[1]} />
+    <div class="n-bik-c" set:html={S[1].bloques[2]} /><figure class="nube"><img src={bikini2.src} width={bikini2.width} height={bikini2.height} alt="La misma nube vista desde más lejos, sobre el mar" loading="lazy" /><figcaption>Bikini, 25 de julio de 1946.</figcaption></figure>
+  </section>
+
+  <section class="n-rad" id="p3">
+    <h2 set:html={S[2].titulo} /><div class="n-rad-a gr" set:html={S[2].bloques[0]} /><figure class="con"><img src={radar.src} width={radar.width} height={radar.height} alt="Consola de radar gris con una pantalla redonda amarilla" loading="lazy" /><figcaption>Un radar de aquellos años.</figcaption></figure><div class="n-rad-b" set:html={S[2].bloques[1]} />
+    <div class="n-rad-c gr" set:html={S[2].bloques[2]} />
+    <div class="hoja"><pre aria-hidden="true">{barrido(0).join('\n')}</pre><div class="hoja-m"><button type="button">Imprimir 30 segundos después</button><p aria-live="polite">Barrido 1. Cada letra es un avión. La + es la estación.</p></div></div>
+    <figure class="sede"><img src={rand.src} width={rand.width} height={rand.height} alt="Fachada de la sede de RAND" loading="lazy" /><figcaption>La sede actual de RAND, en Santa Mónica.</figcaption></figure><div class="n-rad-d" set:html={S[2].bloques[3]} />
+  </section>
+
+  <section class="n-tar" id="p4">
+    <h2 set:html={S[3].titulo} /><div class="n-tar-a gr" set:html={S[3].bloques[0]} /><div class="n-tar-b gr" set:html={S[3].bloques[1]} />
+    <div class="esfera" aria-hidden="true"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" />{Array.from({ length: 12 }, (_, i) => <path d="M200 24V52" transform={`rotate(${i * 30} 200 200)`} />)}<path class="arco" pathLength="100" d="M200 80A120 120 0 1 1 199.9 80" /><path class="aguja" d="M200 200V74" /></svg><span>doce horas</span></div>
+    <div class="n-tar-c" set:html={S[3].bloques[2]} /><img class="jaque" src={ajedrez.src} width={ajedrez.width} height={ajedrez.height} alt="Tablero de ajedrez impreso en 1890, con las piezas a medio juego" loading="lazy" /><div class="n-tar-d" set:html={S[3].bloques[3]} />
+  </section>
+
+  <section class="n-fam" id="p5">
+    <h2 set:html={S[4].titulo} /><div class="n-fam-a gr" set:html={S[4].bloques[0]} /><div class="n-fam-b gr" set:html={S[4].bloques[1]} />
+    <div class="mesa"><p class="busca">Hay que demostrar esto: <b>si de P se saca que no P, entonces P es falso.</b></p><ol>{LT.map((c) => <li><span class="ficha"><span class="del"><b>{c.q}</b>{c.d}</span><span class="tras">{c.r}</span></span></li>)}</ol><button type="button">Dar la vuelta a la primera</button><p class="dice" aria-live="polite">Cuatro personas, una tarjeta cada una.</p></div>
+    <figure class="joh"><img src={john.src} width={john.width} height={john.height} alt="El ordenador JOHNNIAC, un armario grande con cristales y una consola verde" loading="lazy" /><figcaption>JOHNNIAC, el ordenador donde por fin funcionó.</figcaption></figure><div class="n-fam-c gr" set:html={S[4].bloques[2]} />
+    <figure class="rus"><img src={russell.src} width={russell.width} height={russell.height} alt="Bertrand Russell habla ante varios micrófonos" loading="lazy" /><figcaption>Russell en Nueva York, 1950.</figcaption></figure><div class="n-fam-d gr" set:html={S[4].bloques[3]} /><figure class="uno"><img src={pm.src} width={pm.width} height={pm.height} alt="Líneas de símbolos lógicos impresas en un libro antiguo" loading="lazy" /><figcaption>Así demuestra el libro que 1 + 1 = 2.</figcaption></figure>
+  </section>
+
+  <section class="n-gua" id="p6">
+    <h2 set:html={S[5].titulo} /><div class="n-gua-a gr" set:html={S[5].bloques[0]} /><div class="n-gua-b gr" set:html={S[5].bloques[1]} /><div class="n-gua-c" set:html={S[5].bloques[2]} />
+    <div class="esc"><ol aria-hidden="true">{ESCALERA.map((e, i) => <li style={`--i:${i}`}><b>{e.cosa}</b></li>)}</ol><div class="esc-p"><p class="preg" aria-live="polite">{ESCALERA[0].p}</p><div class="ops"></div><p class="nota" aria-live="polite"></p></div></div>
+  </section>
+
+  <section class="n-ace" id="p7">
+    <img class="teclas" src={botones.src} width={botones.width} height={botones.height} alt="Teclas redondas con números, de cerca" loading="lazy" />
+    <h2 set:html={S[6].titulo} /><div class="n-ace-a gr" set:html={S[6].bloques[0]} /><div class="n-ace-b" set:html={S[6].bloques[1]} />
+    <div class="suma"><div class="cuenta">{SUMA.map((p, f) => <div class:list={{ res: f === 2 }}>{f === 1 && <i>+</i>}{[...p].map((l, i) => <button type="button" data-l={l} data-c={i} aria-label={`Letra ${l}`}><b>{l}</b><small>{l}</small></button>)}</div>)}</div>
+      <div class="cifras">{Array.from({ length: 10 }, (_, i) => <button type="button" data-n={i}>{i}</button>)}</div><div class="suma-m"><button type="button" class="pista">¿Qué pensaría alguien ahora?</button><button type="button" class="limpia">Empezar otra vez</button></div><p class="voz" aria-live="polite">Toca una letra y luego una cifra.</p></div>
+    <div class="n-ace-c" set:html={S[6].bloques[2]} />
+  </section>
+
+  <section class="n-pre" id="p8">
+    <figure class="des"><img src={mesa.src} width={mesa.width} height={mesa.height} alt="Newell en su despacho, en mangas de camisa y con corbata negra" loading="lazy" /></figure>
+    <h2 set:html={S[7].titulo} /><div class="n-pre-a gr" set:html={S[7].bloques[0]} />
+    <ul>{premio.map((p) => <li><h3>{p.t}</h3><p set:html={p.d} /></li>)}</ul>
+  </section>
+
+  <section class="n-des" id="p9">
+    <h2 set:html={S[8].titulo} /><div class="n-des-a gr" set:html={S[8].bloques[0]} /><figure class="tec"><img src={teclado.src} width={teclado.width} height={teclado.height} alt="Newell sonríe mientras escribe en un ordenador" loading="lazy" /></figure><div class="n-des-b" set:html={S[8].bloques[1]} />
+    <div class="barco"><img src={porta.src} width={porta.width} height={porta.height} alt="Un helicóptero pasa delante de un portaaviones gris" loading="lazy" /><div class="n-des-c gr" set:html={S[8].bloques[2]} /></div>
+    <div class="tactil"><p class="ruta">USS Carl Vinson</p><div class="botes">{Object.keys(BARCO).map((k) => <button type="button">{k}</button>)}</div><p class="res" aria-live="polite">Toca y baja por los menús. Es un ejemplo nuestro.</p></div>
+  </section>
+
+  <section class="n-noc" id="p10">
+    <h2 set:html={S[9].titulo} />
+    <div class="horas" role="img" aria-label="Simon trabaja de día. Newell, desde las ocho de la tarde hasta casi el amanecer">{[['Simon', 6, 22], ['Newell', 20, 29]].map(([n, a, b]) => <div style={`--a:${(+a - 6) / 24};--b:${(+b - 6) / 24}`}><b>{n}</b><i></i></div>)}<ol aria-hidden="true">{[6, 12, 18, 24].map((h) => <li>{h}</li>)}</ol></div>
+    <div class="n-noc-a gr" set:html={S[9].bloques[0]} /><figure class="pasillo"><img src={john2.src} width={john2.width} height={john2.height} alt="Los armarios del JOHNNIAC, en penumbra, con sus luces y botones" loading="lazy" /></figure><div class="n-noc-b gr" set:html={S[9].bloques[1]} /><div class="n-noc-c" set:html={S[9].bloques[2]} />
+  </section>
+
+  <section class="n-soa" id="p11">
+    <h2 set:html={S[10].titulo} /><figure class="fin"><img src={papel.src} width={papel.width} height={papel.height} alt="Newell en su mesa, con un papel entre las manos" loading="lazy" /></figure>
+    <div class="n-soa-a gr" set:html={S[10].bloques[0]} /><div class="n-soa-b gr" set:html={S[10].bloques[1]} /><div class="n-soa-c" set:html={S[10].bloques[2]} />
+  </section>
+
+  <section class="n-hoy" id="p12">
+    <h2 set:html={S[11].titulo} />
+    <div class="h1"><div class="tiro"><button type="button" aria-label="Botón grande">Toca</button><p aria-live="polite">Seis toques. Mide lo que tardas.</p></div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div class="h2"><div class="menus" aria-hidden="true"><span>Ajustes</span><span>Pantalla</span><span>Brillo</span></div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div class="h3"><div class="cadena"><div class="esl"><i>pan</i><i>leche</i></div><div class="cad-m"><button type="button" class="mete">Añadir</button><button type="button" class="saca">Quitar</button></div></div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="n-seg" id="p13"><h2 set:html={S[12].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { BARCO, BARRIDOS, barrido, cercano, columnas, ESCALERA, PISTAS, SOL, type Menu } from '../perfiles/new/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)];
+
+  // La portada: mitad foto, mitad letras
+  const imp = $('.impreso'), corre = $<HTMLInputElement>('.corre input'); let mio = false; const parte = (v: number) => imp.style.setProperty('--c', `${100 - v}%`); corre.addEventListener('input', () => { mio = true; parte(+corre.value); });
+
+  // El mapa que no se ve
+  const bom = $('.bomba'), bb = $('.bomba button'); bb.addEventListener('click', () => { const s = bom.classList.toggle('si'); bb.setAttribute('aria-pressed', String(s)); bb.textContent = s ? 'Quitar el mapa' : 'Dibujar el mapa invisible'; if (s && !quieto) gsap.fromTo('.curva', { opacity: 0, scale: 0.6, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.14, ease: 'power2.out' }); });
+
+  // El radar: la impresora escribe línea a línea
+  const pre = $('.hoja pre'), hb = $<HTMLButtonElement>('.hoja button'), hp = $('.hoja p'); let t = 0;
+  hb.addEventListener('click', () => { t = (t + 1) % BARRIDOS; const ls = barrido(t), viejo = pre.textContent!.split('\n'), fin = () => { hb.disabled = false; hp.textContent = t === BARRIDOS - 1 ? `Barrido ${t + 1}, el último. El más cercano es el avión ${cercano(t)}.` : `Barrido ${t + 1}. El más cercano a la estación es el avión ${cercano(t)}.`; hb.textContent = t === BARRIDOS - 1 ? 'Volver al primero' : 'Imprimir 30 segundos después'; };
+    if (quieto) { pre.textContent = ls.join('\n'); fin(); return; } hb.disabled = true; let k = 0; const r = setInterval(() => { k++; pre.textContent = [...ls.slice(0, k), ...viejo.slice(k)].join('\n'); if (k >= ls.length) { clearInterval(r); fin(); } }, 45); });
+
+  // Cuatro personas que hacen de programa
+  const fichas = $$('.ficha'), fb = $<HTMLButtonElement>('.mesa button'), fd = $('.dice'); let f = 0;
+  fb.addEventListener('click', () => { if (f === fichas.length) { f = 0; fichas.forEach((x) => x.classList.remove('gira')); fb.textContent = 'Dar la vuelta a la primera'; fd.textContent = 'Cuatro personas, una tarjeta cada una.'; return; } fichas[f++].classList.add('gira'); fb.textContent = f === fichas.length ? 'Repetir' : 'Pasar a la siguiente'; fd.textContent = f === fichas.length ? 'Demostrado. Nadie entendía el conjunto, y el conjunto lo hizo.' : `Tarjeta ${f} de 4.`; });
+
+  // La escalera: baja hasta algo que sí puedes hacer y vuelve a subir
+  const pel = $$('.esc li'), preg = $('.preg'), ops = $('.ops'), nota = $('.nota'); let e = 0;
+  const pide = () => { pel.forEach((p, i) => { p.className = i < e ? 'mal' : i === e ? 'aqui' : ''; }); preg.textContent = ESCALERA[e].p; const o = [ESCALERA[e].ok, ...ESCALERA[e].no], k = e % 3; ops.replaceChildren(...[...o.slice(k), ...o.slice(0, k)].map((x) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = x; b.onclick = () => elige(x); return b; })); };
+  const elige = (x: string) => { if (x !== ESCALERA[e].ok) { nota.textContent = ESCALERA[e].mal; return; } nota.textContent = ''; e++; if (e < ESCALERA.length) { pide(); ops.querySelector('button')!.focus({ preventScroll: true }); return; } ops.replaceChildren(); preg.textContent = 'Llamar sí puedes. Y todo lo demás se resuelve de vuelta.'; const orden = [...pel].reverse(); orden.forEach((p, i) => setTimeout(() => { p.className = 'bien'; if (i === orden.length - 1) { preg.textContent = 'El niño está en la guardería.'; const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Otra vez'; b.onclick = () => { e = 0; pide(); }; ops.replaceChildren(b); } }, quieto ? 0 : 450 * (i + 1))); }; pide();
+
+  // DONALD + GERALD = ROBERT
+  const cas = $$('.cuenta button'), cif = $$<HTMLButtonElement>('.cifras button'), voz = $('.voz'); let v: Record<string, number> = { D: 5 }, sel = '';
+  const pinta = () => { const co = columnas(v); cas.forEach((c) => { const l = c.dataset.l!; c.querySelector('b')!.textContent = l in v ? String(v[l]) : l; c.classList.toggle('puesta', l in v); c.classList.toggle('sel', l === sel); const s = co[+c.dataset.c!]; c.classList.toggle('ok', s > 0); c.classList.toggle('no', s < 0); c.setAttribute('aria-label', `Letra ${l}${l in v ? `, vale ${v[l]}` : ''}`); }); const u = Object.values(v); cif.forEach((c) => { c.disabled = u.includes(+c.dataset.n!); }); if (co.every((x) => x > 0)) voz.textContent = '526.485 más 197.485 son 723.970. Solo hay una solución, y la tienes.'; else if (co.some((x) => x < 0)) voz.textContent = 'La columna en rojo no sale. Cambia una de sus letras.'; };
+  cas.forEach((c) => c.addEventListener('click', () => { const l = c.dataset.l!; if (l === 'D') { voz.textContent = 'La D es un 5. Eso lo dan.'; return; } if (l in v) { delete v[l]; } sel = l; voz.textContent = `¿Qué cifra es la ${l}?`; pinta(); }));
+  cif.forEach((c) => c.addEventListener('click', () => { if (!sel) { voz.textContent = 'Primero toca una letra.'; return; } v[sel] = +c.dataset.n!; voz.textContent = `${sel} vale ${c.dataset.n}.`; sel = ''; pinta(); }));
+  $('.pista').addEventListener('click', () => { const mal = Object.keys(v).filter((l) => v[l] !== SOL[l]); mal.forEach((l) => delete v[l]); const p = PISTAS.find(([l]) => !(l in v)); sel = ''; if (p) { v[p[0]] = SOL[p[0]]; pinta(); voz.textContent = (mal.length ? 'He quitado lo que no cuadraba. ' : '') + p[1] + (Object.keys(v).length === 10 ? ' ¡Sale!' : ''); } });
+  $('.limpia').addEventListener('click', () => { v = { D: 5 }; sel = ''; pinta(); voz.textContent = 'Toca una letra y luego una cifra.'; }); pinta();
+
+  // Los menús del barco
+  const botes = $('.botes'), ruta = $('.ruta'), res = $('.tactil .res'); let cam: string[] = [];
+  const baja = (foco = false) => { let m: Menu | string = BARCO; for (const c of cam) m = (m as Menu)[c]; ruta.textContent = ['USS Carl Vinson', ...cam].join(' › '); const hoja = typeof m === 'string'; res.textContent = hoja ? (m as string) : cam.length ? '' : 'Toca y baja por los menús. Es un ejemplo nuestro.'; const op = [...(hoja ? [] : Object.keys(m)), ...(cam.length ? ['Volver'] : [])]; botes.replaceChildren(...op.map((o) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; if (o === 'Volver') b.className = 'atras'; b.onclick = () => { if (o === 'Volver') cam.pop(); else cam.push(o); baja(true); }; return b; })); if (foco) botes.querySelector('button')!.focus({ preventScroll: true }); }; baja();
+
+  // El botón grande y el pequeño: seis toques, tres de cada
+  const tiro = $('.tiro'), tb = $<HTMLButtonElement>('.tiro button'), tp = $('.tiro p'); let k = 0, ini = 0; const tm = [[], []] as number[][], LUG = [[8, 10], [66, 52], [20, 58], [78, 12], [12, 30], [70, 34]];
+  const sitio = () => { const g = k % 2 === 0; tb.classList.toggle('peque', !g); tb.textContent = g ? 'Toca' : ''; tb.setAttribute('aria-label', g ? 'Botón grande' : 'Botón pequeño'); tb.style.left = `${Math.min(LUG[k % 6][0], g ? 56 : 86)}%`; tb.style.top = `${LUG[k % 6][1]}%`; }; sitio();
+  tb.addEventListener('click', () => { const n = performance.now(); if (k > 0) tm[k % 2].push(n - ini); ini = n; k++; if (k <= 6) { tp.textContent = k === 1 ? 'Sigue al botón.' : `${7 - k} más.`; sitio(); if (k < 7) return; } const me = (a: number[]) => (a.reduce((x, y) => x + y, 0) / a.length / 1000).toFixed(2).replace('.', ','); tp.textContent = `Grande: ${me(tm[0])} segundos. Pequeño: ${me(tm[1])}.`; k = 0; tm[0] = []; tm[1] = []; sitio(); });
+
+  // Una lista que crece
+  const esl = $('.esl'), COSAS = ['café', 'arroz', 'queso', 'uvas'], saca = $<HTMLButtonElement>('.saca'), mete = $<HTMLButtonElement>('.mete'), cuenta = () => { saca.disabled = esl.children.length < 1; mete.disabled = esl.children.length > 5; };
+  mete.addEventListener('click', () => { const hay = [...esl.children].map((x) => x.textContent), i = document.createElement('i'); i.textContent = ['pan', 'leche', ...COSAS].find((c) => !hay.includes(c))!; esl.append(i); if (!quieto) gsap.from(i, { scale: 0, duration: 0.3 }); cuenta(); }); saca.addEventListener('click', () => { esl.children[Math.floor(esl.children.length / 2)]?.remove(); cuenta(); });
+
+  if (!quieto) {
+    const c = { v: 4 }; gsap.to(c, { v: 50, duration: 1.8, delay: 0.3, ease: 'power2.inOut', onUpdate: () => { if (!mio) { parte(c.v); corre.value = String(c.v); } } });
+    gsap.from('.esfera .arco', { strokeDashoffset: 100, ease: 'none', scrollTrigger: { trigger: '.esfera', start: 'top 80%', end: 'bottom 40%', scrub: 0.5 } }); gsap.fromTo('.esfera .aguja', { rotate: 0, svgOrigin: '200 200' }, { rotate: 360, ease: 'none', scrollTrigger: { trigger: '.esfera', start: 'top 80%', end: 'bottom 40%', scrub: 0.5 } });
+    gsap.from('.horas i', { scaleX: 0, transformOrigin: '0 50%', duration: 1, stagger: 0.4, scrollTrigger: { trigger: '.horas', start: 'top 75%' } });
+    gsap.from('.menus span', { x: -40, opacity: 0, duration: 0.4, stagger: 0.25, scrollTrigger: { trigger: '.menus', start: 'top 80%' } });
+  }
+</script>

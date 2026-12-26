@@ -1,47 +1,140 @@
 ---
-// La cena de los filósofos: cinco platos, cinco tenedores y nadie come.
-import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/hoa/Marca.astro'; import Montones from '../perfiles/hoa/Montones.astro';
-import fotos from '../perfiles/hoa/fotos.json'; import credito from '../perfiles/hoa/credito.json'; import retrato from '../assets/hoa/retrato.webp';
-const slug = 'tony-hoare', cortos = ['Ceilán', 'El sofá', 'La apuesta', 'El Turing', 'La cena', 'Su error', 'Oxford', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
-const pos = (g: number, r: number) => { const a = (g * Math.PI) / 180; return [430 + Math.cos(a) * 300 * r, 262 + Math.sin(a) * 132 * r]; };
-const S = [0, 1, 2, 3, 4].map((k) => ({ k, g: -90 + 72 * k })), ropa = ['#7d93b8', '#c9a13b', '#8aa06a', '#a56a86', '#d08a5a'];
-const gente = S.map((s) => ({ ...s, p: pos(s.g, s.g > 0 && s.g < 180 ? 1.2 : 1.13), del: s.g > 0 && s.g < 180 }));
+// Telas cosidas: su discurso acaba con un emperador enterrado en trajes. Fotos en retales, costuras y una moneda de seis peniques por botón.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer'; import Zig from '../perfiles/hoa/Zig.astro'; import { PROGS } from '../perfiles/hoa/codigo';
+import '../perfiles/hoa/hoa.css'; import creditos from '../assets/hoa/creditos.json';
+import retrato from '../assets/hoa/retrato.webp'; import joven from '../assets/hoa/joven.webp'; import leopardo from '../assets/hoa/leopardo.webp'; import cara from '../assets/hoa/cara.webp'; import cruz from '../assets/hoa/cruz.webp'; import sala from '../assets/hoa/sala.webp'; import lector from '../assets/hoa/lector.webp'; import hotel from '../assets/hoa/hotel.webp'; import moscu from '../assets/hoa/moscu.webp'; import espagueti from '../assets/hoa/espagueti.webp'; import merton from '../assets/hoa/merton.webp'; import naur from '../assets/hoa/naur.webp'; import telas from '../assets/hoa/telas.webp'; import viejas from '../assets/hoa/viejas.webp'; import marco from '../assets/hoa/marco.webp';
+const { lema, secciones: S, fuentes } = leer('tony-hoare', ['Leopardos', 'Moscú', 'La apuesta', 'Peter', 'Dos letras', 'Qué falló', 'Si, haz', 'Turing', 'Filósofos', 'El error', 'El emperador', 'Dos formas', 'Un buen año', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] })), hoy = lista(S[13].bloques[0]), mas = lista(S[14].bloques[0]);
+const nombres: Record<string, string> = { retrato: 'Tony Hoare en 2011', joven: 'Tony Hoare en Zúrich, 1994', leopardo: 'Leopardo en el parque de Yala, Sri Lanka', cara: 'Seis peniques, cara', cruz: 'Seis peniques, cruz', sala: 'Demostración de un ordenador en Helsinki, 1960', lector: 'Lector de cinta de papel de un Elliott 803', hotel: 'Hotel Imperial, Viena', moscu: 'Moscú en 1959, con la universidad al fondo', espagueti: 'Espaguetis', merton: 'Merton College, Oxford', naur: 'Peter Naur', telas: 'Retales de tela', viejas: 'Muestras de tela del siglo XVIII', marco: 'Un marco vacío' };
+const TIPOS = ['raya', 'cuadro', 'espiga', 'gallo', 'lunar'], COL = ['azul', 'verde', 'teja', 'ocre', 'agua'];
+const tiras = [9, 3, 14, 6, 1, 12, 16, 5, 10, 2, 15, 7, 13, 4, 11, 8];
+const fotos = [leopardo, hotel, moscu, telas, merton, espagueti, cruz];
 ---
-<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Tony Hoare" dir="hoa" clase="hoa" color="#f7e3d6" Marca={Marca} piezas={[{ i: 1, j: 2, C: Montones }]}
-  reparto={['per', 'dos', 'dos vuelta', 'dos', 'dos vuelta', 'dos', 'per', 'dos', 'dos vuelta']}
-  descripcion="Tony Hoare, Premio Turing 1980: definió los lenguajes de programación con exactitud matemática e inventó Quicksort.">
-  <section class="ent h0a" id="entrada">
-    <div class="lam"><svg viewBox="0 -14 860 480" role="img" aria-label="Cinco filósofos alrededor de una mesa, con cinco platos de espaguetis y cinco tenedores">
-      {gente.filter((q) => !q.del).map(({ k, p }) => <g class="fil5" data-f={k} transform={`translate(${p[0]} ${p[1] - 62})`}><path style={`fill:${ropa[k]}`} d="M-60 104Q-58 10 0 8Q58 10 60 104Z" /><circle class="pl" cy="-18" r="29" /><path class="ba" d="M-27 -12Q-24 34 0 38Q24 34 27 -12Q14 2 0 -4Q-14 2 -27 -12Z" /><path class="oj" d="M-14 -22H-6M6 -22H14" /></g>)}
-      <path class="can" d="M84 262V284A346 162 0 0 0 776 284V262Z" /><ellipse class="mes" cx="430" cy="262" rx="346" ry="162" />
-      {S.map(({ k, g }) => { const [x, y] = pos(g, 0.72); return <g transform={`translate(${x} ${y})`}><ellipse class="pla" rx="62" ry="29" /><ellipse class="bor" rx="46" ry="20" /><g class="esp" data-f={k}><path d="M-36 2Q-30 -16 -8 -13Q10 -24 26 -11Q42 -4 32 7Q16 17 -4 13Q-30 17 -36 2Z" /><path class="hi" d="M-28 1Q-14 -13 2 -3T28 0M-20 8Q-4 -4 10 6T26 4M-14 -8Q4 -16 18 -7" /></g></g>; })}
-      {S.map(({ k, g }) => { const [x, y] = pos(g + 36, 0.72); return <g class="ten" data-t={k} transform={`translate(${x} ${y})`}><g class="gi"><path d="M0 31V-6M-8 -28V-15Q-8 -6 0 -6Q8 -6 8 -15V-28M0 -28V-6" /></g></g>; })}
-      {gente.filter((q) => q.del).map(({ k, p }) => <g class="fil5" data-f={k} transform={`translate(${p[0]} ${p[1] - 14})`}><path style={`fill:${ropa[k]}`} d="M-66 92Q-64 22 0 18Q64 22 66 92Z" /><circle class="ba" cy="-8" r="31" /></g>)}</svg>
-      <div class="ju"><p role="status"></p><button class="acc" type="button">Que coman</button></div></div>
-    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="Tony Hoare, con gafas y barba blanca" /><div><p class="an">Premio Turing 1980</p><h1>Tony<br />Hoare</h1></div><p class="lema" set:html={lema} /></div>
-    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23V12M7 1V7Q7 12 12 12Q17 12 17 7V1M12 1V12" /></svg></Indice>
+<Base titulo="Tony Hoare" descripcion="Tony Hoare, Premio Turing 1980: enseñó a definir los lenguajes de programación con la exactitud de las matemáticas. También inventó Quicksort." imagen="/og/tony-hoare.jpg" color="#0f5c63">
+  <Fragment slot="cabeza"><Font cssVariable="--letra-hoa-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-hoa-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="hoar"><Marco g={por('Tony Hoare')}>
+
+  <section id="entrada" class="h-ini">
+    <div class="tela raya h-ini-r" aria-hidden="true"></div>
+    <div data-persona class="h-ret"><Zig f={retrato} c="h-ret-f" alt="Tony Hoare, con barba blanca, gafas y corbata, mira de frente" pos="50% 20%" ya /></div>
+    <div class="h-ini-t"><p class="premio">Premio Turing 1980</p><h1>Tony<br />Hoare</h1><p class="lema" set:html={lema} /></div>
+    <button type="button" class="mon" aria-label="Lanzar la moneda de seis peniques"><span><img src={cruz.src} width="640" height="640" alt="" /><img src={cara.src} width="640" height="640" alt="" /></span></button><p class="mon-p" aria-live="polite">Seis peniques. Lánzala.</p>
   </section>
-</Perfil>
+
+  <section class="h-leo" id="p1"><Zig f={leopardo} c="h-leo-f" alt="Un leopardo camina entre la maleza" pie="Un leopardo en Yala, donde iban de excursión." pos="50% 55%" /><h2 set:html={S[0].titulo} /><div class="h-leo-a gr" set:html={S[0].bloques[0]} /><Zig f={merton} c="h-mer" alt="Edificio antiguo de piedra detrás de un jardín" pie="Merton College, en Oxford. Su padre también estudió allí." /><div class="h-leo-b gr" set:html={S[0].bloques[1]} /></section>
+
+  <section class="h-mos" id="p2">
+    <Zig f={moscu} c="h-mos-f" alt="Un puente sobre el río y, al fondo, la torre de la universidad de Moscú" pie="Moscú, 1959. Al fondo, la universidad." /><h2 set:html={S[1].titulo} /><div class="h-mos-a" set:html={S[1].bloques[0]} /><div class="h-mos-b gr" set:html={S[1].bloques[1]} />
+    <div class="tend"><div class="tend-c" role="group" aria-label="Dieciséis telas: elige una para repartir">{tiras.map((n, i) => <button type="button" data-n={n} class={`tela ${TIPOS[n % 5]} ${COL[(n * 2) % 5]}`} style={`--n:${n};--i:${i}`} aria-label={`Tela de largo ${n}`}><i style={`background-image:url(${cruz.src})`}></i></button>)}</div><div class="tend-m"><p aria-live="polite">Toca una tela. Las más cortas irán a su izquierda y las más largas a su derecha.</p><button type="button" class="tend-a">Que siga sola</button><button type="button" class="tend-b">Mezclar</button></div></div>
+  </section>
+
+  <section class="h-apu" id="p3">
+    <h2 set:html={S[2].titulo} /><div class="h-apu-a gr" set:html={S[2].bloques[0]} /><div class="h-apu-b gr" set:html={S[2].bloques[1]} /><figure class="h-pen"><img src={cruz.src} width="640" height="640" alt="Cruz de una moneda de seis peniques de 1962, con flores" loading="lazy" /></figure>
+    <div class="carr"><label for="h-n">Palabras por ordenar: <b>100</b></label><input id="h-n" type="range" min="1" max="4" step="0.05" value="2" /><div class="car-l"><p>Cambiando vecinas</p><div><i class="tela raya ocre"></i></div><b class="car-v"></b></div><div class="car-l"><p>Con Quicksort</p><div><i class="tela cuadro verde"></i></div><b class="car-q"></b></div><p class="car-p" aria-live="polite"></p></div>
+  </section>
+
+  <section class="h-pet" id="p4"><Zig f={naur} c="h-nau" alt="Peter Naur, con barba blanca, habla con un micrófono en la mano" pie="Peter Naur, muchos años después." /><h2 set:html={S[3].titulo} /><div class="h-pet-a" set:html={S[3].bloques[0]} /><div class="h-pet-b gr" set:html={S[3].bloques[1]} /></section>
+
+  <section class="h-des" id="p5">
+    <h2 set:html={S[4].titulo} /><div class="h-des-a gr" set:html={S[4].bloques[0]} /><Zig f={sala} c="h-sal" alt="Un ingeniero de traje mira un ordenador grande como un armario" pie="Así eran entonces: demostración en Helsinki, 1960." pos="50% 30%" /><div class="h-des-b" set:html={S[4].bloques[1]} /><Zig f={lector} c="h-lec" alt="Lector de cinta de papel, beis" pie="Los programas entraban en cinta de papel." />
+    <div class="lee"><div class="lee-v" role="group" aria-label="Velocidad del sistema nuevo">{[2, 4, 8].map((v, i) => <button type="button" data-v={v} aria-pressed={i ? 'false' : 'true'}>{v} letras por segundo</button>)}</div><div class="lee-c"><div><h3>El nuevo</h3><pre aria-hidden="true"></pre></div><div><h3>El de antes</h3><pre aria-hidden="true"></pre></div></div><p aria-live="polite">El de antes: mil letras por segundo.</p><button type="button" class="lee-b">Leer el programa</button></div>
+  </section>
+
+  <section class="h-fal" id="p6"><div class="tela gallo h-fal-t" aria-hidden="true"></div><div class="h-fal-c"><h2 set:html={S[5].titulo} /><div class="gr" set:html={S[5].bloques[0]} /><div set:html={S[5].bloques[1]} /></div></section>
+
+  <section class="h-tri" id="p7">
+    <Zig f={hotel} c="h-hot" alt="Fachada amarilla del Hotel Imperial de Viena" pie="Hotel Imperial, Viena." /><h2 set:html={S[6].titulo} /><div class="h-tri-a" set:html={S[6].bloques[0]} /><div class="h-tri-b gr" set:html={S[6].bloques[1]} />
+    <div class="tres"><div class="tre-e" role="group" aria-label="Programa">{PROGS.map((p, i) => <button type="button" aria-pressed={i ? 'false' : 'true'}>{p.haz}</button>)}</div><div class="tre-f"><div class="tela raya azul"><small>Si</small><p class="tre-s"></p></div><div class="tela cuadro teja"><small>haz</small><p class="tre-h"></p></div><div class="tela espiga verde"><small>entonces</small><p class="tre-t"></p></div></div><label for="h-k">Mueve la condición hasta que sea la justa</label><input id="h-k" type="range" min="0" max="20" value="3" /><div class="tre-g" aria-hidden="true"></div><p class="tre-p" aria-live="polite"></p></div>
+  </section>
+
+  <section class="h-pre" id="p8"><Zig f={joven} c="h-jov" alt="Tony Hoare da una charla en 1994, con chaqueta de cuadros" pie="Tony Hoare en 1994." pos="50% 20%" /><h2 set:html={S[7].titulo} /><div class="h-pre-a gr" set:html={S[7].bloques[0]} /><div class="h-pre-b" set:html={S[7].bloques[1]} /></section>
+
+  <section class="h-fil" id="p9">
+    <h2 set:html={S[8].titulo} /><div class="h-fil-a gr" set:html={S[8].bloques[0]} /><Zig f={espagueti} c="h-esp" alt="Un plato de espaguetis con tomate y un tenedor" /><div class="h-fil-b" set:html={S[8].bloques[1]} />
+    <div class="mesa"><svg viewBox="-300 -300 600 600" role="img" aria-label="Mesa redonda con cinco filósofos y cinco tenedores"></svg><div class="mes-m"><p aria-live="polite"></p><button type="button" class="mes-a" aria-pressed="true">Todos, primero el de la izquierda</button><button type="button" class="mes-b" aria-pressed="false">Uno, primero el de la derecha</button><p class="mes-n">Platos comidos: <b>0</b></p></div></div>
+  </section>
+
+  <section class="h-nul" id="p10">
+    <Zig f={marco} c="h-mar" alt="Un marco colgado en la pared, sin foto dentro" pos="50% 60%" /><h2 set:html={S[9].titulo} /><div class="h-nul-a gr" set:html={S[9].bloques[0]} /><div class="h-nul-b" set:html={S[9].bloques[1]} />
+    <div class="nada"><p>Ocho marcos. Uno está vacío. Ábrelos.</p><div class="nad-g">{Array.from({ length: 8 }, (_, i) => <button type="button" class={`tela ${TIPOS[i % 5]} ${COL[(i + 1) % 5]}`} aria-label={`Marco ${i + 1}`}><span></span></button>)}</div><label class="nad-l"><input type="checkbox" />Mirar antes si hay algo</label><p class="nad-p" aria-live="polite"></p><div class="nad-x" role="alert" hidden><b>El programa se ha cerrado</b><p>Buscó algo donde no había nada.</p><button type="button">Abrirlo otra vez</button></div><script type="application/json" set:html={JSON.stringify(fotos.map((f) => f.src))} /></div>
+  </section>
+
+  <section class="h-emp" id="p11">
+    <h2 set:html={S[10].titulo} /><div class="h-emp-a gr" set:html={S[10].bloques[0]} /><Zig f={telas} c="h-tel" alt="Un montón de retales de colores sobre una mesa" /><div class="h-emp-b" set:html={S[10].bloques[1]} />
+    <div class="capas"><div class="cap-g" aria-hidden="true"></div><div><p aria-live="polite">El emperador está ahí debajo.</p><button type="button">Quitar una tela</button></div></div>
+  </section>
+
+  <section class="h-dos" id="p12"><h2 set:html={S[11].titulo} /><div class="h-dos-a gr" set:html={S[11].bloques[0]} /><div class="h-dos-b" set:html={S[11].bloques[1]} /><div class="hilos hil-s"><h3>Sencillo</h3><svg viewBox="0 0 600 460" role="group" aria-label="Seis hilos rectos, uno roto"></svg><p aria-live="polite">¿Cuál está roto?</p></div><div class="hilos hil-c"><h3>Complicado</h3><svg viewBox="0 0 600 460" role="group" aria-label="Muchos hilos enredados, uno roto"></svg><p aria-live="polite">¿Y aquí?</p></div></section>
+
+  <section class="h-ano" id="p13"><figure class="h-rei"><img src={cara.src} width="640" height="640" alt="Cara de una moneda de seis peniques de 1962, con el perfil de Isabel II" loading="lazy" /></figure><h2 set:html={S[12].titulo} /><div class="h-ano-a gr" set:html={S[12].bloques[0]} /><div class="h-ano-b gr" set:html={S[12].bloques[1]} /></section>
+
+  <section class="h-hoy" id="p14">
+    <h2 set:html={S[13].titulo} />
+    <div><div class="caj k1"><ol>{['Zoe', 'Ana', 'Luis', 'Eva', 'Pau'].map((n) => <li>{n}</li>)}</ol><button type="button">Ordenar</button></div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div><div class="caj k2"><div class="k2-v"><b>Mis fotos</b><span></span></div><button type="button">Abrir la última</button></div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div><div class="caj k3"><ul>{['Tren bajado', 'Pista libre', 'Velocidad justa'].map((t) => <li><label><input type="checkbox" />{t}</label></li>)}</ul><p aria-live="polite">Si se cumple todo, haz: aterrizar.</p></div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="h-seg" id="p15"><div class="h-seg-t"><h2 set:html={S[14].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></div><Zig f={viejas} c="h-vie" alt="Hoja antigua con retales pegados y notas a mano" pie="Muestras de tela del siglo XVIII." /></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).filter(([k]) => nombres[k]).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
 <script>
-  import { gsap, quieto } from '../lib/movimiento';
-  const pos = (g: number, r: number) => { const a = (g * Math.PI) / 180; return { x: 430 + Math.cos(a) * 300 * r, y: 262 + Math.sin(a) * 132 * r }; };
-  const T = [0, 1, 2, 3, 4].map((k) => document.querySelector<SVGGElement>(`.ten[data-t="${k}"]`)!), P = [0, 1, 2, 3, 4].map((k) => document.querySelector<SVGGElement>(`.esp[data-f="${k}"]`)!), est = document.querySelector('.h0a .ju p')!, bot = document.querySelector<HTMLButtonElement>('.h0a .acc')!;
-  const d = quieto ? 0 : 0.5, casa = (k: number) => pos(-54 + 72 * k, 0.72); let fase = 0;
-  // El tenedor k está a la izquierda del filósofo k y a la derecha del k+1
-const lado = [1, 1, -1, -1, 1], junto = (k: number, m: number) => { const p = pos(-90 + 72 * k, 0.72); return { x: p.x + 78 * m, y: p.y }; }, izq = (k: number) => junto(k, lado[k]), der = (k: number) => junto(k, -lado[k]);
-  const di = (t: string, b: string) => { est.textContent = t; bot.textContent = b; };
-  di('Para comer hacen falta dos tenedores. Hay cinco filósofos y cinco tenedores.', 'Que coman');
-  bot.addEventListener('click', () => { fase = (fase + 1) % 3; bot.disabled = true; const l = gsap.timeline({ onComplete: () => { bot.disabled = false; } });
-    if (fase === 1) { T.forEach((t, k) => l.to(t, { ...izq(k), duration: d }, k * 0.08)); di('Cada uno coge el de su izquierda y espera el otro. Nadie lo suelta. Nadie come.', 'Cambiar una regla'); }
-    else if (fase === 2) { di('Uno empieza por el de la derecha. Con eso basta: van comiendo todos.', 'Servir otra vez'); l.to(T[4], { ...casa(4), duration: d });
-      [0, 1, 2, 3, 4].forEach((k) => { const r = (k + 4) % 5; l.to(T[k], { ...izq(k), duration: d }).to(T[r], { ...der(k), duration: d }, '<').to(P[k], { scale: 0.12, transformOrigin: '50% 50%', duration: d * 1.4 }).to(T[r], { ...casa(r), duration: d * 0.7 }).to(T[k], { ...casa(k), duration: d * 0.7 }, '<'); }); }
-    else { P.forEach((p) => l.to(p, { scale: 1, duration: d }, 0)); di('Para comer hacen falta dos tenedores. Hay cinco filósofos y cinco tenedores.', 'Que coman'); } });
+  import { gsap, quieto } from '../lib/movimiento'; import { mesa, mira, montones, paso, PROGS, reparte, vecinos } from '../perfiles/hoa/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)], es = (n: number) => Math.round(n).toLocaleString('es', { useGrouping: true });
+  const marca = (l: HTMLElement[], b: HTMLElement) => l.forEach((x) => x.setAttribute('aria-pressed', String(x === b))), TIPOS = ['raya', 'cuadro', 'espiga', 'gallo', 'lunar'], COL = ['azul', 'verde', 'teja', 'ocre', 'agua'];
+  const baraja = <T extends unknown>(l: T[]) => { const r = [...l]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+  // Repite algo mientras la caja se vea
+  const mientras = (q: string, ms: number, f: () => void) => { let id = 0; new IntersectionObserver((e) => { clearInterval(id); if (e[0].isIntersecting) id = window.setInterval(f, ms); }).observe($(q)); };
+
+  // La moneda de la portada
+  { const b = $('.mon'), s = $('.mon span'), p = $('.mon-p'); let g = 0; b.addEventListener('click', () => { const c = Math.random() < 0.5; g += 1080 + ((g / 180) % 2 === (c ? 1 : 0) ? 0 : 180); gsap.to(s, { rotateY: g, duration: quieto ? 0 : 1.3, ease: 'power3.out' }); if (!quieto) gsap.fromTo(b, { y: 0 }, { y: -90, duration: 0.45, yoyo: true, repeat: 1, ease: 'power2.out' }); p.textContent = (g / 180) % 2 ? 'Cara: la reina Isabel II.' : 'Cruz: seis peniques.'; }); }
+
+  // Repartir en dos montones
+  { const c = $('.tend-c'), b = $$('.tend-c button'), p = $('.tend-m p'), au = $('.tend-a'); let l = b.map((x) => +x.dataset.n!), f = l.map(() => false), n = 0, id = 0; const el = new Map(b.map((x) => [+x.dataset.n!, x]));
+    const pon = () => l.forEach((v, i) => { const e = el.get(v)!; e.style.setProperty('--i', String(i)); e.classList.toggle('fija', f[i]); }), para = () => { clearInterval(id); id = 0; au.textContent = 'Que siga sola'; };
+    const da = (i: number) => { if (f[i]) return; const r = reparte(l, f, i); l = r.l; f = r.f; n += r.c; pon(); if (f.every(Boolean)) { para(); p.textContent = `Ordenadas con ${n} comparaciones. Cambiando vecinas harían falta ${vecinos(16)}.`; } else p.textContent = `La de la moneda ya está en su sitio. Ahora, un montón a cada lado. Comparaciones: ${n}.`; };
+    c.addEventListener('click', (e) => { const x = (e.target as Element).closest('button'); if (x) { para(); da(l.indexOf(+x.dataset.n!)); } }); au.addEventListener('click', () => { if (id) return para(); if (f.every(Boolean)) mezcla(); au.textContent = 'Parar'; const t = () => { const u = f.flatMap((x, i) => (x ? [] : [i])); if (u.length) da(u[Math.floor(Math.random() * u.length)]); }; id = window.setInterval(t, 1100); t(); });
+    const mezcla = () => { para(); l = baraja(l); f = l.map(() => false); n = 0; pon(); p.textContent = 'Toca una tela. Las más cortas irán a su izquierda y las más largas a su derecha.'; }; $('.tend-b').addEventListener('click', mezcla); }
+
+  // La apuesta, en números
+  { const r = $<HTMLInputElement>('#h-n'), t = (s: number) => (s < 90 ? `${s < 10 ? s.toLocaleString('es', { maximumFractionDigits: 1 }) : es(s)} segundos` : s < 5400 ? `${es(s / 60)} minutos` : `${es(s / 3600)} horas`); const pon = () => { const n = Math.round(10 ** +r.value), v = vecinos(n), q = montones(Array.from({ length: n }, (_, i) => (i * 7919 + 13) % 104729)).c; $('label[for=h-n] b').textContent = es(n); $('.car-v').textContent = t(v / 1000); $('.car-q').textContent = t(q / 1000); $('.car-l:nth-of-type(2) i, .car-l i').style.width = '100%'; $('.car-q').previousElementSibling!.querySelector('i')!.style.width = `max(6px, ${(q / v) * 100}%)`; $('.car-p').innerHTML = `Con mil comparaciones por segundo, Quicksort va <b>${es(v / q)} veces</b> más rápido.`; }; r.addEventListener('input', pon); pon(); }
+
+  // Dos letras por segundo
+  { const [a, z] = $$('.lee pre'), bs = $$('.lee-v button'), b = $('.lee-b'), p = $('.lee > p'), T = `begin\n  procedure partir(A, desde, hasta);\n    integer array A;\n  begin\n    elegir una pieza;\n    pasar las menores a la izquierda;\n    pasar las mayores a la derecha;\n  end;\n  procedure ordenar(A, desde, hasta);\n  if desde < hasta then\n  begin\n    partir(A, desde, hasta);\n    ordenar(el primer montón);\n    ordenar(el segundo montón);\n  end;\n  leer(lista);\n  ordenar(lista, 1, n);\n  escribir(lista);\nend`; let v = 2, id = 0;
+    const lee = () => { cancelAnimationFrame(id); const t0 = performance.now(); b.textContent = 'Empezar otra vez'; p.textContent = `El programa tiene ${T.length} letras.`; let dicho = false; const f = () => { const s = (performance.now() - t0) / 1000, n = Math.min(T.length, Math.floor(s * v)); a.textContent = T.slice(0, n) + (n < T.length ? '▌' : ''); z.textContent = T.slice(0, Math.floor(s * 1000)); if (!dicho && s > 1.4) { dicho = true; const q = T.length / v; p.textContent = `El de antes ya ha acabado. Al nuevo le quedan ${q > 90 ? `casi ${Math.ceil(q / 60)} minutos` : `${Math.round(q)} segundos`}.`; } if (n < T.length) id = requestAnimationFrame(f); }; f(); };
+    b.addEventListener('click', lee); bs.forEach((x) => x.addEventListener('click', () => { v = +x.dataset.v!; marca(bs, x); lee(); })); new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); if (!quieto) lee(); } }, { threshold: 0.4 }).observe($('.lee-c')); }
+
+  // Si, haz, entonces
+  { const bs = $$('.tre-e button'), r = $<HTMLInputElement>('#h-k'), g = $('.tre-g'); let i = 0; const pon = () => { const P = PROGS[i], k = +r.value, m = mira(P, k), mal = m.filter((x) => x.entra && !x.ok), fuera = m.filter((x) => !x.entra && x.ok); $('.tre-s').textContent = P.si.replace('{k}', String(k)); $('.tre-h').textContent = P.haz.toLowerCase(); $('.tre-t').textContent = P.fin; g.innerHTML = m.map((x) => `<i class="${x.entra ? (x.ok ? 'ok' : 'mal') : ''}"><b>${x.x}</b><b>${x.y}</b></i>`).join(''); $('.tre-p').textContent = mal.length ? `No vale. Si empiezas con ${mal[0].x}, sale ${mal[0].y}.` : fuera.length ? `Es verdad siempre. Pero pides de más: con ${fuera[0].x} también funciona.` : 'Demostrado. Es la condición justa: ni más ni menos.'; }; bs.forEach((b, j) => b.addEventListener('click', () => { i = j; marca(bs, b); pon(); })); r.addEventListener('input', pon); pon(); }
+
+  // La cena de los filósofos
+  { const s = $('.mesa svg'), p = $('.mes-m p'), n = $('.mes-n b'), a = $('.mes-a'), b = $('.mes-b'); let m = mesa(false), roto = 0; const xy = (g: number, r: number) => [Math.sin((g * Math.PI) / 180) * r, -Math.cos((g * Math.PI) / 180) * r];
+    s.innerHTML = '<circle r="196" class="mt"/><circle r="180" class="mc"/>' + Array.from({ length: 5 }, (_, i) => { const [x, y] = xy(i * 72, 246), [u, w] = xy(i * 72, 128); return `<g class="fi" data-i="${i}"><circle cx="${u}" cy="${w}" r="42" class="pl"/><path class="sp" d="M${u - 20} ${w + 4}c6-24 34-24 38-4s-30 22-28 4 22-14 18 2"/><circle cx="${x}" cy="${y}" r="44" class="ca"/><circle cx="${x - 14}" cy="${y - 6}" r="4" class="oj"/><circle cx="${x + 14}" cy="${y - 6}" r="4" class="oj"/><path class="bo" d=""/></g>`; }).join('') + Array.from({ length: 5 }, (_, i) => `<g class="te" data-t="${i}"><path d="M0-30V30M-8-30V-14Q-8-6 0-6T8-14V-30"/></g>`).join('');
+    const fi = $$<SVGGElement>('.mesa .fi'), te = $$<SVGGElement>('.mesa .te'); const pon = () => { fi.forEach((g, i) => { const e = m.est[i].e, [x, y] = xy(i * 72, 246); g.setAttribute('class', `fi ${e}`); g.querySelector('.bo')!.setAttribute('d', e === 'come' ? `M${x - 13} ${y + 10}q13 18 26 0` : e === 'espera' ? `M${x - 12} ${y + 20}q12 -12 24 0` : `M${x - 10} ${y + 15}h20`); }); te.forEach((g, t) => { const d = m.ten[t], de = t * 72 - 36, ang = d === null ? de : d === t ? d * 72 - 21 : d * 72 + 21, [x, y] = xy(ang, d === null ? 128 : 136); gsap.to(g, { x, y, rotation: ang, duration: quieto ? 0 : 0.45, transformOrigin: '50% 50%', overwrite: true }); }); n.textContent = es(m.est.reduce((q, x) => q + x.c, 0)); };
+    const nueva = (z: boolean) => { m = mesa(z); roto = 0; marca([a, b], z ? b : a); p.textContent = 'Los filósofos piensan. Pronto tendrán hambre.'; pon(); }; a.addEventListener('click', () => nueva(false)); b.addEventListener('click', () => nueva(true)); nueva(false);
+    mientras('.mesa', 1000, () => { if (roto > 1) return; const f = paso(m); pon(); if (f) { roto++; p.textContent = 'Todos tienen un tenedor. Todos esperan el otro. Nadie come, para siempre.'; } else p.textContent = m.est.some((x) => x.e === 'come') ? 'Unos comen y otros esperan. Pero a todos les llega el turno.' : 'Tienen hambre. Cada uno coge un tenedor.'; }); }
+
+  // Buscar donde no hay nada
+  { const c = $('.nada'), b = $$('.nad-g button'), ck = $<HTMLInputElement>('.nad-l input'), p = $('.nad-p'), x = $('.nad-x'), F = JSON.parse(c.querySelector('script')!.textContent!) as string[]; let v = 0, h = 0;
+    const nueva = () => { v = 2 + Math.floor(Math.random() * 6); h = 0; const f = baraja(F); let k = 0; b.forEach((e, i) => { e.className = e.className.replace(/ (si|nada0)/g, ''); e.disabled = false; e.dataset.f = i === v ? '' : f[k++]; e.querySelector('span')!.style.backgroundImage = ''; }); x.hidden = true; p.textContent = ''; };
+    b.forEach((e, i) => e.addEventListener('click', () => { e.disabled = true; if (i !== v) { h++; e.classList.add('si'); e.querySelector('span')!.style.backgroundImage = `url(${e.dataset.f})`; p.textContent = `Hay foto. Llevas ${h}.`; } else if (ck.checked) { e.classList.add('nada0'); p.textContent = 'Aquí no hay nada. Y no pasa nada: sigue abriendo.'; } else { x.hidden = false; if (!quieto) gsap.fromTo(x, { x: -14 }, { x: 0, duration: 0.5, ease: 'elastic.out(1.4, .25)' }); x.querySelector('button')!.focus({ preventScroll: true }); } })); x.querySelector('button')!.addEventListener('click', () => { nueva(); b[0].focus({ preventScroll: true }); }); nueva(); }
+
+  // Las capas del emperador
+  { const g = $('.cap-g'), p = $('.capas p'), b = $('.capas button'), N = 18; const monta = () => { g.innerHTML = '<div class="suelo"></div>' + Array.from({ length: N }, (_, i) => { const e = 1 - i * 0.026, h = 40 + ((i * 37) % 28); return `<i class="tela ${TIPOS[(i * 3) % 5]} ${COL[(i * 2 + 1) % 5]}" style="width:${46 * e + ((i * 13) % 16)}%;height:${h}%;left:${12 + ((i * 29) % 34)}%;bottom:${4 + i * 1.9}%;rotate:${((i * 47) % 64) - 32}deg"></i>`; }).join(''); p.textContent = 'El emperador está ahí debajo.'; b.textContent = 'Quitar una tela'; };
+    b.addEventListener('click', () => { const l = [...g.querySelectorAll('i:not(.va)')] as HTMLElement[]; if (!l.length) return monta(); const t = l.at(-1)!; t.classList.add('va'); const d = l.length % 2 ? 1 : -1; gsap.to(t, { x: d * innerWidth * 0.6, y: -260, rotation: d * 120, opacity: 0, duration: quieto ? 0 : 0.7, ease: 'power2.in', onComplete: () => t.remove() }); const q = l.length - 1; p.textContent = q > 12 ? `Quedan ${q}. ¡Majestad, qué elegancia!` : q > 6 ? `Quedan ${q}. ¿Se oye algo?` : q > 0 ? `${q === 1 ? 'Queda' : 'Quedan'} ${q}. Esto ya se entiende mejor.` : 'No hay nadie. El emperador tenía calor y se fue hace tiempo.'; if (!q) b.textContent = 'Volver a vestirlo'; }); monta(); }
+
+  // El hilo roto
+  { const col = ['#1a2340', '#0f5c63', '#b5431f', '#8a5f0c', '#1c7a6c']; const hace = (q: string, n: number, lio: boolean) => { const s = $(`${q} svg`), p = $(`${q} p`); let t0 = 0, ok = false, fallos = 0; const roto = 1 + Math.floor(Math.random() * (n - 2)), R = () => Math.random();
+      s.innerHTML = Array.from({ length: n }, (_, i) => { const y = lio ? 14 + R() * 430 : 60 + i * 68, z = lio ? 14 + R() * 430 : y, d = lio ? `M0 ${y}C${120 + R() * 420} ${R() * 560 - 50} ${R() * 480} ${R() * 560 - 50} 600 ${z}` : `M0 ${y}H600`; return `<g data-i="${i}" ${lio ? '' : `tabindex="0" role="button" aria-label="Hilo ${i + 1}"`}><path class="hz" d="${d}"/><path class="hi" pathLength="1000" d="${d}" stroke="${col[i % 5]}" ${i === roto ? `stroke-dasharray="${lio ? '470 22 508' : '560 34 406'}"` : ''}/></g>`; }).join('');
+      new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { t0 = performance.now(); o.disconnect(); } }, { threshold: 0.6 }).observe(s); const da = (g: Element | null) => { if (!g || ok) return; if (+(g as HTMLElement).dataset.i! === roto) { ok = true; g.classList.add('si'); s.classList.add('fin'); p.textContent = `¡Ese es! Has tardado ${((q) => (q === 1 ? '1 segundo' : `${q} segundos`))(Math.max(1, Math.round((performance.now() - t0) / 1000)))}${lio ? ', y solo había uno' : ''}.`; } else { fallos++; p.textContent = lio && fallos > 3 ? 'Ese no. Difícil, ¿verdad? Eso decía Tony.' : 'Ese está entero.'; } }; s.addEventListener('click', (e) => da((e.target as Element).closest('g'))); s.addEventListener('keydown', (e) => { const k = e as KeyboardEvent; if (k.key === 'Enter' || k.key === ' ') { e.preventDefault(); da((e.target as Element).closest('g')); } }); }; hace('.hil-s', 6, false); hace('.hil-c', 34, true); }
+
+  // Todos los días
+  { const o = $('.k1 ol'), b = $('.k1 button'); b.addEventListener('click', () => { const l = [...o.children] as HTMLElement[], y = l.map((x) => x.offsetTop), or = b.textContent === 'Ordenar', s = or ? [...l].sort((p, q) => p.textContent!.localeCompare(q.textContent!)) : baraja(l); o.append(...s); if (!quieto) s.forEach((x) => gsap.from(x, { y: y[l.indexOf(x)] - x.offsetTop, duration: 0.6, ease: 'power3.inOut' })); b.textContent = or ? 'Desordenar' : 'Ordenar'; }); }
+  { const v = $('.k2-v'), b = $('.k2 button'); b.addEventListener('click', () => { const c = v.classList.toggle('cae'); v.querySelector('span')!.textContent = c ? 'La aplicación se ha cerrado.' : ''; b.textContent = c ? 'Volver a abrirla' : 'Abrir la última'; }); }
+  { const c = $$<HTMLInputElement>('.k3 input'), p = $('.k3 p'); c.forEach((x) => x.addEventListener('change', () => { const n = c.filter((y) => y.checked).length; p.textContent = n === 3 ? 'Entonces: avión en tierra.' : n ? `Faltan ${3 - n}. Todavía no.`.replace('Faltan 1', 'Falta 1') : 'Si se cumple todo, haz: aterrizar.'; p.classList.toggle('si', n === 3); })); }
 </script>
-<style is:global>
-  .hoa { --p-fondo: #f7e3d6; --p-texto: #4a2a22; --p-acento: #a8321a; --p-sobre-acento: #fff; --p-suave: #ebcdbb; --b0: #f7e3d6; --b1: #f8efd9; --b2: #e6e9d6; --b3: #f3d8c9; --ent: 1.3fr .7fr; } .hoa main { font-size: clamp(17px, 1.1vw, 21px); line-height: 1.5; } .hoa .ent h1 { font-size: clamp(46px, min(5.4vw, 11.5vh), 112px); line-height: 1; } .hoa .qu { gap: 8px; } .hoa .qu img { height: clamp(140px, 25vh, 320px); } .hoa h2 { font-size: clamp(34px, 4.2vw, 82px); line-height: 1.08; }
-  .h0a svg * { stroke-linejoin: round; stroke-linecap: round; } .fil5 path, .fil5 circle { stroke: #4a2a22; stroke-width: 2; } .fil5 .pl { fill: #f3cfae; } .fil5 .ba { fill: #fffaf0; } .fil5 .oj { stroke-width: 3; }
-  .mes { fill: #fffaf0; stroke: #4a2a22; stroke-width: 2; } .can { fill: #e2c3a6; stroke: #4a2a22; stroke-width: 2; } .pla { fill: #fff; stroke: #4a2a22; stroke-width: 1.8; } .bor { fill: none; stroke: #a8321a; stroke-width: 1.2; } .esp path { fill: #f0c65a; stroke: #4a2a22; stroke-width: 1.6; } .esp .hi { fill: none; stroke: #a8741e; } .ten path { fill: none; stroke: #4a2a22; stroke-width: 3.4; }
-  .hoa .ju p { flex: 1; } .hoa .acc { flex: none; } .hoa .acc:disabled { opacity: .55; cursor: default; }
-  .hoa .indice svg { width: 17px; } .hoa .indice path { fill: none; stroke: #a8321a; stroke-width: 2; stroke-linecap: round; }
-  .hoa .mrc ellipse { fill: #fffaf0; stroke: currentColor; stroke-width: 1.4; } .hoa .mrc .ms { fill: none; } .hoa .mrc .fi { fill: #f0c65a; } .hoa .mrc .aq ellipse { stroke-width: 2.6; } .hoa .mrc .aq .fi { fill: #b8391f; }
-</style>

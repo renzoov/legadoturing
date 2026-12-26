@@ -1,0 +1,86 @@
+{
+ "a": {
+  "autor": "Andrej Bauer",
+  "licencia": "CC BY-SA 2.5 si",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.5/si/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Michael_O._Rabin_2004.jpg"
+ },
+ "dibujo": {
+  "autor": "autor desconocido",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Drawing_class_with_Yitzchak_Syrkin_at_the_Hebrew_Reali_School,_Haifa,_1920.jpg"
+ },
+ "quimica": {
+  "autor": "autor desconocido",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Chemistry_class_at_the_Hebrew_Reali_School,_Haifa,_1936_(155).jpg"
+ },
+ "biblio": {
+  "autor": "autor sin indicar",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:The_school_library_at_the_Hebrew_Reali_School,_Haifa,_1930_(126).jpg"
+ },
+ "breslau": {
+  "autor": "Oskar van Hout",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Breslau_und_Umgebung_011.jpg"
+ },
+ "patio": {
+  "autor": "autor sin indicar",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Gymnastic_performance_at_the_school_yard,_the_Hebrew_Reali_School,_Haifa,_1938_(138).jpg"
+ },
+ "evans": {
+  "autor": "Roger469",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Berkeley_-_California_-_Campus_-_Evans_Hall_-_1978.jpg"
+ },
+ "tal": {
+  "autor": "טל רבין",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tal_Rabin.jpg"
+ },
+ "ascensor": {
+  "autor": "Pil56",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Mit-old-elevator-panel.jpg"
+ },
+ "leeu": {
+  "autor": "Ernest Board, Wellcome Collection",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Leeuwenhoek_with_his_microscope._Oil_painting_by_Ernest_Boar_Wellcome_V0018134.jpg"
+ },
+ "tipis2": {
+  "autor": "Beinecke Library",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tribal_camp_of_the_Blackfeet_Indians._39.jpg"
+ },
+ "dado2": {
+  "autor": "Mark Hardie from Edinburgh, Scotland",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_Dice_(1001040398).jpg"
+ },
+ "dado3": {
+  "autor": "Conall from Downpatrick, Northern Ireland",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_spun_die_(explored)_-_Flickr_-_conall...jpg"
+ },
+ "dado1": {
+  "autor": "PierreSelim",
+  "licencia": "CC BY 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dice_-_1-2-4-5-6.jpg"
+ }
+}

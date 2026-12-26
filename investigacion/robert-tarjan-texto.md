@@ -1,78 +1,98 @@
 # Robert Tarjan: texto del perfil
 
-Escrito el 2026-12-25. Las fuentes de cada dato están en `robert-tarjan.md`.
+Reescrito el 2026-12-25. Las fuentes están en `robert-tarjan.md`.
 
 ## 1. Entrada
 
 **Robert Tarjan**
-Premio Turing 1986, junto a John Hopcroft
+Premio Turing 1986, con John Hopcroft
 
-Ganó el Turing por inventar maneras muy rápidas y elegantes de ordenar y recorrer la información. Una de ellas se arregla sola: lo que más usas, sube.
+Inventó formas de guardar la información para **encontrarla enseguida**. Una de ellas se ordena sola.
 
-## 2. El primero en llegar a Marte
+## 2. El primero en Marte
 
-Robert Tarjan nació el 30 de abril de 1948 en Pomona, en California. Con unos seis años, su madre lo llevó a la biblioteca pública. Se leyó la ciencia ficción y decidió su futuro: sería la primera persona en pisar Marte.
+Bob nació en California en 1948. Con unos seis años, su madre lo llevó a la **biblioteca pública**. Se leyó la ciencia ficción.
 
-Su padre, un médico húngaro, dirigía un hospital para personas con discapacidad intelectual, y la familia vivía dentro del recinto. Por casa pasaba de vez en cuando Linus Pauling, premio Nobel. Bob le ganaba a juegos que se inventaba él mismo. «Eran juegos rarísimos y él no se sabía las reglas».
+Lo tuvo claro: él sería **la primera persona en pisar Marte**.
 
-En la biblioteca encontró también los juegos matemáticos de Martin Gardner. Marte empezó a quedar lejos.
+## 3. Ganarle a un Nobel
 
-## 3. Un asteroide y muchas tarjetas
+A su casa iba a veces Linus Pauling, **premio Nobel de Química**. Bob lo retaba a juegos que se inventaba él.
 
-En el instituto trabajó en el hospital haciendo cuentas con máquinas de tarjetas perforadas. Un verano fue a un curso de astronomía. En seis semanas tenían que fotografiar un asteroide y calcular su órbita con calculadoras mecánicas.
+Ganaba siempre. «Eran juegos rarísimos y **él no se sabía las reglas**». Juega contra Bob.
 
-También les dejaron usar un ordenador de verdad. Fue la revelación.
+## 4. El punto que se mueve
 
-Al volver intentó resolver con el ordenador del hospital un problema famoso: si bastan cuatro colores para pintar cualquier mapa. No pudo. Diez años después otros lo consiguieron con la misma idea y una máquina mucho mayor.
+Un verano, en un curso, tuvo que cazar un **asteroide**. Haces dos fotos del cielo. Las estrellas siguen en su sitio. El asteroide, no.
 
-## 4. Un año contra la pared
+Luego había que calcular su camino con **máquinas de escribir números**. ¿Lo ves tú?
 
-En Stanford, el profesor John McCarthy propuso un ejercicio: un programa que dijera si un dibujo de puntos y líneas se puede hacer sin cruces. Toda la clase tropezó. Solo funcionó el de Bob.
+## 5. Un año contra la pared
 
-Quería uno mucho más rápido. Llegó de visita John Hopcroft y les tocó compartir despacho. John pensaba como ingeniero. Bob, como matemático. Aun así, fue «un año dándome cabezazos contra la pared».
+En Stanford, el profesor John McCarthy puso un ejercicio endiablado: decir si un dibujo se puede hacer **sin cruzar líneas**. Solo funcionó el programa de Bob.
 
-De pronto, encajó. «Los engranajes se mueven y todo se coloca de otra manera».
+Quiso hacerlo mucho más rápido, con John Hopcroft. Fue un año «**dándome cabezazos contra la pared**». Hasta que un día todo encajó.
 
-Se doctoró en poco más de dos años. En pleno invierno cruzó el país en un Mustang rojo para dar clase en Cornell, en el estado de Nueva York. Era de California. «¿Qué es esto blanco que cae del cielo?».
+## 6. ¿Qué es esto blanco?
 
-## 5. Recorrer y guardar, lo que le dio el Turing
+Fue a trabajar a Cornell en pleno invierno. Cruzó el país en su **Mustang rojo**. Era de California y nunca había conducido así: «¿**Qué es esto blanco** que cae del cielo?».
 
-Robert Tarjan ganó el Premio Turing de 1986, con John Hopcroft, **por sus logros fundamentales en el diseño y el análisis de algoritmos y de estructuras de datos**.
+Aguantó año y medio. El día que se fue, en mayo, **nevaba otra vez**.
 
-1. **Recorrer.** Cómo visitar una red sin perderse. Sigue un camino hasta el final, vuelve y prueba el siguiente. Bob sacó de esa idea tan simple respuestas a muchas preguntas, como qué partes de una red se quedarían aisladas si se corta un cable.
-2. **Guardar.** Cómo colocar los datos para encontrarlos deprisa. A veces, un orden mejor vale más que un ordenador más rápido.
-3. **Demostrar.** No le basta con que un método parezca rápido. Quiere probar cuánto tarda, siempre.
+## 7. El Premio Turing de 1986
 
-Le gustan las cosas sencillas. Un buen método, dice, tiene que ser simple, bonito y útil de verdad.
+Se lo dieron con John Hopcroft por crear **métodos rápidos y buenas formas de guardar datos**, y por demostrar que lo son.
 
-## 6. Lo que usas, sube
+Bob tenía **38 años**. Su regla: el método tiene que ser sencillo. Lo difícil puede ser demostrar que funciona, porque eso **solo se hace una vez**.
 
-En los años ochenta, con su antiguo alumno Danny Sleator, pensó en algo que hace mucha gente: dejar encima de la mesa lo último que ha usado. Seguramente lo volverá a necesitar.
+## 8. Juntar mundos
 
-¿Se puede hacer lo mismo con un árbol de datos? Cada vez que buscas algo, el árbol se retuerce un poco y lo sube arriba del todo. Nadie lo ordena. Se adapta solo.
+Hay diez mundos sueltos y vas abriendo caminos entre ellos. ¿Se puede ir **de uno a otro**?
 
-Lo llamaron árbol biselado. En 1999 les dio otro premio.
+El truco es corto: cada grupo tiene **un jefe**. Si dos mundos tienen el mismo jefe, están conectados.
 
-Sospecharon algo muy atrevido: que ningún otro árbol puede ganarle por mucho, ni siquiera uno que conociera el futuro. Han pasado unos cuarenta años y nadie ha podido demostrarlo ni desmentirlo. Es su problema favorito.
+## 9. Un número de locos
 
-## 7. Limpiar la cabeza
+El truco parecía tardar siempre lo mismo. Bob demostró que **no del todo**: tarda un poquito más cuando hay más mundos.
 
-Investigar así «da un poco de miedo», dice, porque nunca sabes si lo que buscas existe. Su receta: tener varios problemas a la vez, dejar uno cuando se atasca y salir a correr o a montar en bici. La cabeza sigue trabajando sola.
+¿Cuánto más? Depende de una función que crece **tan despacio** que, con todo lo que hay en el universo, no pasa de 4. Al revés, crece así.
 
-Lleva desde 1985 en Princeton, y siempre ha tenido un pie en la empresa.
+## 10. Lo que usas, sube
 
-En la familia no es el único que juega bien. Su hermano pequeño, James, es gran maestro de ajedrez.
+Piensa en tu mesa. Lo último que has usado está **encima**. Seguramente lo volverás a usar.
 
-## 8. Dónde lo encuentras hoy
+Con su antiguo alumno Danny Sleator demostró que ese desorden es **buenísimo**. Casi tan bueno como si supieras el futuro. Pide libros.
 
-- **En los mapas del móvil.** Con Michael Fredman inventó una estructura que acelera, sobre el papel, el cálculo de la ruta más corta.
-- **En los programas.** Los compiladores usan sus métodos para saber qué partes de un programa dependen de otras.
-- **En las redes sociales.** Los grupos de gente conectada se encuentran con algoritmos como los suyos.
-- **En la memoria.** La idea de tener a mano lo último que has usado está en todos los ordenadores.
+## 11. El árbol que se ordena solo
 
-## 9. Para seguir
+Hicieron lo mismo con un árbol de datos. Buscas algo y **sube arriba del todo**. De paso, el resto se coloca mejor. Nadie lo ordena.
 
-- **Su consejo:** hay que estar dispuesto a sufrir un poco, alejarse del problema y volver.
-- **Otros premios:** fue la primera persona en ganar el Premio Nevanlinna (1982), que se entrega junto a las Medallas Fields. En 1999 recibió el Paris Kanellakis, con Sleator.
-- **Para leerlo:** «Data Structures and Network Algorithms» (1983), corto y clarísimo.
-- **También en Legado Turing:** John Hopcroft, su compañero de despacho; Robert Floyd, que dirigió su tesis; y Donald Knuth y John McCarthy, sus profesores.
+Creen que ningún otro árbol puede ganarle por mucho. Lleva **unos cuarenta años sin demostrar**. Es su problema favorito.
+
+## 12. Cerebro de ratón
+
+Para otro trabajo inventó un árbol precioso. Al probarlo, uno más tonto iba **igual de rápido**. Una pena.
+
+Años después, un colega que dibuja el **cerebro de un ratón** le contó que lo usaba para seguir las neuronas. También son árboles. «**Nunca se sabe**».
+
+## 13. Un alumno en Los Simpson
+
+Uno de sus mejores alumnos, Jeff Westbrook, dejó la universidad para irse a Hollywood. A **escribir chistes**.
+
+Acabó de guionista en «Futurama» y **«Los Simpson»**. Bob lo cuenta encantado: nunca sabes por dónde tirará un alumno.
+
+## 14. Todos los días
+
+- **Deshacer.** Con otro alumno ideó cómo guardar todas las versiones de algo sin copiarlo entero cada vez.
+- **Los programas.** Las herramientas que convierten código en programas usan sus métodos.
+- **Limpiar la cabeza.** Cuando se atasca, sale a correr o en bici. La cabeza sigue trabajando sola.
+
+## 15. Lo que más le gusta
+
+Compartir problemas. «**Así se resuelven**, y siempre quedan más». A Marte no ha ido. Todavía.
+
+## 16. Para seguir
+
+- **La otra mitad del premio.** <a href="/john-hopcroft">John Hopcroft</a>.
+- **Quien puso el ejercicio.** <a href="/john-mccarthy">John McCarthy</a>.
+- **Su vida, contada por él.** <a href="https://amturing.acm.org/pdf/TarjanTuringTranscript.pdf" target="_blank" rel="noopener">La entrevista completa</a>, en inglés.

@@ -1,0 +1,143 @@
+---
+// El dado: Rabin metió el azar en las cuentas. Caras redondeadas, puntos gigantes y una portada que se puede tirar.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import '../perfiles/rab/rab.css'; import creditos from '../assets/rab/creditos.json';
+import retrato from '../assets/rab/a.webp'; import ascensor from '../assets/rab/ascensor.webp'; import biblio from '../assets/rab/biblio.webp'; import breslau from '../assets/rab/breslau.webp'; import dado1 from '../assets/rab/dado1.webp'; import dado2 from '../assets/rab/dado2.webp'; import dado3 from '../assets/rab/dado3.webp'; import dibujo from '../assets/rab/dibujo.webp'; import evans from '../assets/rab/evans.webp'; import leeu from '../assets/rab/leeu.webp'; import patio from '../assets/rab/patio.webp'; import quimica from '../assets/rab/quimica.webp'; import tal from '../assets/rab/tal.webp'; import tipis from '../assets/rab/tipis2.webp';
+const { lema, secciones: S, fuentes } = leer('michael-o-rabin', ['Pasillo', 'Primos', 'Examen', 'Caminos', 'Turing', 'Espía', 'Árbol', 'Dado', 'Ascensor', 'Secreto', 'Rector', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] })), hoy = lista(S[11].bloques[0]), mas = lista(S[12].bloques[0]);
+const nombres: Record<string, string> = { a: 'Michael Rabin, 2004', ascensor: 'Botones de un ascensor antiguo del MIT', biblio: 'Biblioteca del instituto Reali, 1930', breslau: 'Breslau en una postal', dado1: 'Dados rojos', dado2: 'Dados rojos sobre blanco', dado3: 'Un dado que gira', dibujo: 'Clase de dibujo en el instituto Reali', evans: 'Evans Hall, Berkeley, 1978', leeu: 'Leeuwenhoek con su microscopio, cuadro', patio: 'Gimnasia en el patio del instituto Reali', quimica: 'Clase de química en el instituto Reali, 1936', tal: 'Tal Rabin', tipis2: 'Campamento de los pies negros' };
+const PIP: Record<number, number[]> = { 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+---
+<Base titulo="Michael Rabin" descripcion="Michael Rabin, Premio Turing 1976: máquinas que toman varios caminos a la vez y cuentas que se resuelven tirando un dado." imagen="/og/michael-o-rabin.jpg" color="#ffd3da">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-rab-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-rab-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="rabi"><Marco g={por('Michael O. Rabin')}>
+
+  <section id="entrada" class="b-ini">
+    <div class="b-ini-t"><p class="premio">Premio Turing 1976</p><h1>Michael Rabin</h1><p class="lema" set:html={lema} /><button type="button" class="tira">Tirar el dado</button></div>
+    <div class="mesa"><div class="dadon"><div class="cubo"><div class="car c1" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Michael Rabin, mayor, sonríe con traje oscuro y corbata" /></div>{[2, 3, 4, 5, 6].map((n) => <div class={`car c${n}`} aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i class:list={{ p: PIP[n].includes(i) }}></i>)}</div>)}</div></div></div>
+  </section>
+
+  <section class="b-pas" id="p1">
+    <figure class="bre"><img src={breslau.src} width={breslau.width} height={breslau.height} alt="Calle ancha de Breslau con tranvía, coches y mucha gente" loading="lazy" /><figcaption>Breslau. Hoy es Wrocław, en Polonia.</figcaption></figure>
+    <h2 set:html={S[0].titulo} /><div class="b-pas-a gr" set:html={S[0].bloques[0]} />
+    <figure class="leeu"><img src={leeu.src} width={leeu.width} height={leeu.height} alt="Cuadro de Leeuwenhoek, que mira por su microscopio mientras escribe" loading="lazy" /><figcaption>Leeuwenhoek, uno de los cazadores de microbios del libro.</figcaption></figure><div class="b-pas-b gr" set:html={S[0].bloques[1]} /><div class="b-pas-c gr" set:html={S[0].bloques[2]} />
+    <div class="circ"><svg viewBox="0 0 900 400" role="img" aria-label="Dos círculos unidos por un segmento"><path class="centros" d="M230 210L690 190" /><circle cx="230" cy="210" r="130" /><circle cx="690" cy="190" r="100" /><path class="seg" /><circle class="tir t1" r="19" /><circle class="tir t2" r="19" /></svg><div class="circ-m"><label>Punto rojo<input type="range" min="0" max="359" value="250" /></label><label>Punto azul<input type="range" min="0" max="359" value="100" /></label><p aria-live="polite"></p></div></div>
+    <div class="b-pas-d" set:html={S[0].bloques[3]} />
+  </section>
+
+  <section class="b-car" id="p2">
+    <img class="patio" src={patio.src} width={patio.width} height={patio.height} alt="Decenas de alumnos hacen gimnasia a la vez en un patio" loading="lazy" /><h2 set:html={S[1].titulo} /><div class="b-car-a gr" set:html={S[1].bloques[0]} /><div class="b-car-b gr" set:html={S[1].bloques[1]} />
+    <div class="euc"><p class="gr">Marca los primos que quieras. Se multiplican y se suma 1.</p><div class="fichas">{[2, 3, 5, 7, 11, 13].map((p) => <button type="button" data-p={p} aria-pressed={p < 6 ? 'true' : 'false'}>{p}</button>)}</div><p class="cuenta"></p><p class="nuevo" aria-live="polite"></p></div>
+    <div class="b-car-c" set:html={S[1].bloques[2]} />
+  </section>
+
+  <section class="b-exa" id="p3">
+    <figure class="bib"><img src={biblio.src} width={biblio.width} height={biblio.height} alt="Biblioteca escolar con estanterías hasta el techo y alumnas que leen" loading="lazy" /><figcaption>La biblioteca del instituto Reali de Haifa, en 1930. Fue el suyo.</figcaption></figure>
+    <h2 set:html={S[2].titulo} /><div class="b-exa-a gr" set:html={S[2].bloques[0]} /><div class="b-exa-b gr" set:html={S[2].bloques[1]} /><div class="b-exa-c" set:html={S[2].bloques[2]} />
+  </section>
+
+  <section class="b-dos" id="p4">
+    <h2 set:html={S[3].titulo} /><div class="b-dos-a gr" set:html={S[3].bloques[0]} /><div class="b-dos-b gr" set:html={S[3].bloques[1]} /><div class="b-dos-c" set:html={S[3].bloques[2]} />
+    <div class="maq"><p class="gr">Escribe letras. La máquina se enciende si la <b>tercera por el final</b> es una A.</p><div class="mt"><button type="button" data-l="A">A</button><button type="button" data-l="B">B</button><button type="button" class="limp">Borrar</button><output class="cinta">&nbsp;</output></div>
+      <div class="cas">{['Espera', 'Vi una A', 'Y otra más', 'Final'].map((t, i) => <div class="ca" data-c={i}><i></i><b>{t}</b></div>)}</div><p class="maqd" aria-live="polite"></p></div>
+    <div class="b-dos-d gr" set:html={S[3].bloques[3]} /><div class="creceq"><label>Si miras la letra número <b>3</b> por el final<input type="range" min="1" max="12" value="3" /></label><div class="barras"><p><span>Varios caminos</span><i class="q1"></i><b class="v1"></b></p><p><span>Uno solo</span><i class="q2"></i><b class="v2"></b></p></div></div>
+  </section>
+
+  <section class="b-pre" id="p5"><h2 set:html={S[4].titulo} /><div class="b-pre-a gr" set:html={S[4].bloques[0]} /><div class="b-pre-b" set:html={S[4].bloques[1]} /><img class="d1" src={dado1.src} width={dado1.width} height={dado1.height} alt="Cinco dados rojos transparentes" loading="lazy" /></section>
+
+  <section class="b-esp" id="p6">
+    <h2 set:html={S[5].titulo} /><div class="b-esp-a gr" set:html={S[5].bloques[0]} /><div class="b-esp-b" set:html={S[5].bloques[1]} />
+    <div class="puesto"><svg class="noche" viewBox="0 0 900 420" aria-hidden="true"><circle class="luna" cx="700" cy="96" r="52" /><path class="monte" d="M0 330C160 250 300 300 440 270S760 230 900 300V420H0Z" /><path class="foco" d="M612 176L120 420H470Z" /><g class="torre"><path d="M596 170H716V250H596ZM584 152L656 110L728 152ZM606 250L590 420M706 250L722 420M598 340L716 340M604 300L712 360" /><circle cx="640" cy="196" r="15" /></g><g class="espia"><circle cx="0" cy="-92" r="20" /><path d="M-32 0L-22-64Q0-82 22-64L32 0Z" /><path d="M-34-104H34L20-112Q0-138-20-112Z" /></g></svg>
+      <div class="puesto-t"><p>El espía lleva un número secreto de 4 cifras. El guardia solo sabe esto: <b class="sabe">2420</b></p><label for="b-cla">¿Cuál es tu número?</label><div class="cla"><input id="b-cla" inputmode="numeric" maxlength="4" autocomplete="off" /><button type="button" class="pasa">Pasar</button><button type="button" class="chiva">El espía se lo sabe</button></div><p class="guar" aria-live="polite">El guardia lo eleva al cuadrado y mira las cuatro cifras del centro.</p></div></div>
+    <div class="b-esp-c gr" set:html={S[5].bloques[2]} />
+  </section>
+
+  <section class="b-wig" id="p7">
+    <img class="tipis" src={tipis.src} width={tipis.width} height={tipis.height} alt="Tiendas de los pies negros al atardecer, con humo y un cielo amarillo" loading="lazy" /><h2 set:html={S[6].titulo} /><div class="b-wig-a gr" set:html={S[6].bloques[0]} /><div class="b-wig-b" set:html={S[6].bloques[1]} />
+    <div class="arb"><svg viewBox="0 0 1000 430" role="img" aria-label="Un árbol en el que cada rama se parte en dos"></svg><div class="arb-m"><button type="button" class="mas">Un piso más</button><p aria-live="polite"></p></div></div>
+    <figure class="tal"><img src={tal.src} width={tal.width} height={tal.height} alt="Tal Rabin sonríe, con el pelo rizado y una camiseta negra" loading="lazy" /><figcaption>Tal Rabin, de mayor.</figcaption></figure><div class="b-wig-c gr" set:html={S[6].bloques[2]} />
+  </section>
+
+  <section class="b-pri" id="p8">
+    <h2 set:html={S[7].titulo} /><div class="b-pri-a gr" set:html={S[7].bloques[0]} /><div class="b-pri-b gr" set:html={S[7].bloques[1]} />
+    <div class="test"><label for="b-num">Pon un número, tan largo como quieras</label><textarea id="b-num" rows="3" inputmode="numeric" spellcheck="false">1891</textarea><div class="ej"><button type="button" data-n="1891">1891, un buen impostor</button><button type="button" data-n="170141183460469231731687303715884105727">Uno de 39 cifras</button><button type="button" data-n="cien">Busca uno de 100</button></div><button type="button" class="lanza"><span class="mini"></span>Tirar</button><p class="fallo" aria-live="polite"></p><div class="tiras" aria-hidden="true"></div></div>
+    <img class="d3" src={dado3.src} width={dado3.width} height={dado3.height} alt="Un dado blanco que gira" loading="lazy" /><div class="b-pri-c" set:html={S[7].bloques[2]} />
+  </section>
+
+  <section class="b-asc" id="p9">
+    <img class="evans" src={evans.src} width={evans.width} height={evans.height} alt="Evans Hall, un bloque de hormigón de diez pisos en Berkeley" loading="lazy" /><div class="b-asc-t"><h2 set:html={S[8].titulo} /><div class="gr" set:html={S[8].bloques[0]} /></div><img class="bot" src={ascensor.src} width={ascensor.width} height={ascensor.height} alt="Botones negros de un ascensor antiguo" loading="lazy" /><div class="b-asc-b" set:html={S[8].bloques[1]} /><p class="pie-e">Evans Hall, Berkeley, en 1978.</p>
+  </section>
+
+  <section class="b-sec" id="p10">
+    <h2 set:html={S[9].titulo} /><div class="b-sec-a gr" set:html={S[9].bloques[0]} /><div class="b-sec-b" set:html={S[9].bloques[1]} />
+    <div class="envio"><div class="yo"><b>Yo</b><p>No sé si te ha llegado.</p></div><button type="button" class="manda">Mandar el secreto</button><div class="tu"><b>Tú</b><p aria-live="polite">Aún no tienes nada.</p></div></div>
+    <img class="d2" src={dado2.src} width={dado2.width} height={dado2.height} alt="Dados rojos sobre una mesa blanca" loading="lazy" /><div class="b-sec-c gr" set:html={S[9].bloques[2]} />
+  </section>
+
+  <section class="b-rec" id="p11">
+    <h2 set:html={S[10].titulo} /><div class="reloj" aria-hidden="true"><svg viewBox="0 0 240 420"><path class="corr" d="M82 0H158L166 120H74ZM74 300H166L158 420H82Z" /><circle cx="120" cy="210" r="104" /><circle class="esf" cx="120" cy="210" r="86" />{Array.from({ length: 12 }, (_, i) => <path class="ho" d="M120 134V148" transform={`rotate(${i * 30} 120 210)`} />)}<path class="mh" d="M120 210V166" /><path class="mm" d="M120 210V146" /></svg></div>
+    <div class="b-rec-a gr" set:html={S[10].bloques[0]} /><div class="b-rec-b gr" set:html={S[10].bloques[1]} /><figure class="dib"><img src={dibujo.src} width={dibujo.width} height={dibujo.height} alt="Alumnos dibujan en una clase llena de luz" loading="lazy" /><figcaption>Una clase del instituto Reali, donde estudió.</figcaption></figure><div class="b-rec-c gr" set:html={S[10].bloques[2]} />
+  </section>
+
+  <section class="b-hoy" id="p12">
+    <h2 set:html={S[11].titulo} />
+    <div><div class="cara-h h1"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="aro" d="M30 48V32a20 20 0 0 1 40 0V48" /><rect x="20" y="46" width="60" height="44" rx="10" /></svg></div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div><div class="cara-h h2"><label for="b-hue">Tu clave</label><input id="b-hue" value="1976" maxlength="4" inputmode="numeric" autocomplete="off" /><p>La web guarda: <b></b></p></div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div><div class="cara-h h3"><p>dame un dado y te diré el lado</p><div>{['un', 'dado', 'el'].map((w) => <button type="button">{w}</button>)}</div></div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="b-seg" id="p13"><h2 set:html={S[12].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul><figure class="qui"><img src={quimica.src} width={quimica.width} height={quimica.height} alt="Un profesor explica química en la pizarra a un grupo de alumnos" loading="lazy" /><figcaption>Clase de química en el Reali, 1936.</figcaption></figure></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { azar, factores, medio, pregunta, primoDe, recorre, testigo } from '../perfiles/rab/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)], es = (n: number) => n.toLocaleString('es-ES', { useGrouping: 'always' } as any);
+
+  // El dado de la portada: seis caras, una es Rabin
+  const cubo = $('.cubo'), GI = [[0, 0], [0, -90], [90, 0], [-90, 0], [0, 90], [0, 180]]; let vx = 0, vy = 0, cara = 0;
+  $('.tira').addEventListener('click', () => { let n = Number(azar(6n)); if (n === cara) n = (n + 1) % 6; cara = n; const v = quieto ? 0 : 2; vx = GI[n][0] + 360 * (Math.round(vx / 360) + (v ? 1 : 0)); vy = GI[n][1] + 360 * (Math.round(vy / 360) + v); gsap.to(cubo, { rotateX: vx, rotateY: vy, duration: quieto ? 0 : 1.5, ease: 'power3.out' }); $('.tira').textContent = n ? 'Otra vez' : 'Ha salido Rabin'; });
+
+  // Dos círculos
+  const rg = $$<HTMLInputElement>('.circ input'), seg = $('.seg'), t1 = $('.t1'), t2 = $('.t2'), cd = $('.circ p'), C = [[230, 210, 130], [690, 190, 100]], MIN = Math.hypot(460, 20) - 230;
+  const une = () => { const P = C.map(([x, y, r], i) => { const a = +rg[i].value * Math.PI / 180; return [x + r * Math.cos(a), y + r * Math.sin(a)]; }); [t1, t2].forEach((t, i) => { t.setAttribute('cx', String(P[i][0])); t.setAttribute('cy', String(P[i][1])); }); seg.setAttribute('d', `M${P[0].join(' ')}L${P[1].join(' ')}`); const d = Math.hypot(P[0][0] - P[1][0], P[0][1] - P[1][1]), ok = d < MIN + 1; $('.circ').classList.toggle('ya', ok); cd.textContent = ok ? `Mide ${Math.round(d)}. No hay otro más corto: está en la línea que une los centros.` : `Mide ${Math.round(d)}. Hay uno más corto.`; };
+  rg.forEach((r) => r.addEventListener('input', une)); une();
+  const cs = $<SVGSVGElement>('.circ svg'); [t1, t2].forEach((t, i) => (t as any).addEventListener('pointerdown', (e: PointerEvent) => { e.preventDefault(); const m = (v: PointerEvent) => { const p = new DOMPoint(v.clientX, v.clientY).matrixTransform(cs.getScreenCTM()!.inverse()); rg[i].value = String((Math.round(Math.atan2(p.y - C[i][1], p.x - C[i][0]) * 180 / Math.PI) + 360) % 360); une(); }, f = () => { removeEventListener('pointermove', m); removeEventListener('pointerup', f); removeEventListener('pointercancel', f); }; addEventListener('pointermove', m); addEventListener('pointerup', f); addEventListener('pointercancel', f); }));
+
+  // Euclides
+  const fi = $$('.fichas button'), cu = $('.cuenta'), nu = $('.nuevo'); const euc = () => { const p = fi.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => +b.dataset.p!); if (!p.length) { cu.textContent = 'Marca al menos uno.'; nu.textContent = ''; return; } const n = p.reduce((a, b) => a * b, 1) + 1, f = factores(n); cu.textContent = `${p.join(' × ')} + 1 = ${es(n)}`; nu.textContent = f.length === 1 ? `El ${es(n)} es primo, y no estaba en tu lista.` : `Se divide entre ${es(f[0])}, un primo que no estaba en tu lista.`; }; fi.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); euc(); })); euc();
+
+  // La máquina que toma todos los caminos
+  let cinta = ''; const ci = $('.cinta'), ca = $$('.ca'), md = $('.maqd'); const lee = () => { const s = recorre(cinta), ok = s.includes(3); ci.innerHTML = cinta ? [...cinta].map((c, i) => (i === cinta.length - 3 ? `<b>${c}</b>` : c)).join('') : '&nbsp;'; ca.forEach((c, i) => c.classList.toggle('luz', s.includes(i))); $('.maq').classList.toggle('ok', ok); md.textContent = !cinta ? 'Está en una sola casilla. Prueba con A, B y B.' : `Está en ${s.length === 1 ? 'una casilla' : `${s.length} casillas a la vez`}. ${ok ? 'Un camino ha llegado: vale.' : 'Ningún camino ha llegado.'}`; };
+  $$('.mt [data-l]').forEach((b) => b.addEventListener('click', () => { cinta = (cinta + b.dataset.l).slice(-12); lee(); })); $('.limp').addEventListener('click', () => { cinta = ''; lee(); }); lee();
+  const cr = $<HTMLInputElement>('.creceq input'); const cre = () => { const n = +cr.value; $('.creceq label b').textContent = String(n); $('.v1').textContent = `${n + 1} casillas`; $('.v2').textContent = `${es(2 ** n)} casillas`; const M = Math.max(2 ** n, n + 1); $('.q1').style.scale = `${(n + 1) / M} 1`; $('.q2').style.scale = `${2 ** n / M} 1`; }; cr.addEventListener('input', cre); cre();
+
+  // La contraseña del espía
+  const cl = $<HTMLInputElement>('#b-cla'), gu = $('.guar'), es4 = $('.espia'), SAB = medio(4821); $('.sabe').textContent = SAB; const an = (x: number) => gsap.to(es4, { attr: { transform: `translate(${x} 392)` }, duration: quieto ? 0 : 1.1, ease: 'power2.inOut' }); es4.setAttribute('transform', 'translate(130 392)');
+  const pasa = () => { const v = cl.value.replace(/\D/g, ''); if (v.length !== 4) { gu.textContent = 'Tienen que ser cuatro cifras.'; return; } const n = +v, c = String(n * n).padStart(8, '0'), m = medio(n), ok = m === SAB; gu.innerHTML = `${es(n)} al cuadrado: ${c.slice(0, 2)}<b>${m}</b>${c.slice(6)}. ${ok ? 'Coincide. Pasa.' : `No es ${SAB}. ¡Alto!`}`; an(ok ? 790 : 330); $('.puesto').classList.toggle('no', !ok); }; $('.pasa').addEventListener('click', pasa); cl.addEventListener('keydown', (e) => { if (e.key === 'Enter') pasa(); }); $('.chiva').addEventListener('click', () => { cl.value = '4821'; pasa(); });
+
+  // El árbol de triángulos
+  const as = $('.arb svg'), ap = $('.arb p'), am = $('.mas'); let ni = 2; const arb = () => { let h = ''; const H = 400 / Math.max(ni, 3); for (let l = 0; l < ni; l++) { const n = 2 ** l, w = 1000 / n; for (let i = 0; i < n; i++) { const x = w * (i + 0.5), y = 14 + l * H; h += `<path class="n${l % 3}" d="M${x} ${y}L${x + w / 4} ${y + H}H${x - w / 4}Z"/>`; } } as.innerHTML = h; ap.textContent = `${ni} pisos: ${es(2 ** ni)} puntas abajo.${ni === 8 ? ' Y no se acaba nunca.' : ''}`; am.textContent = ni === 8 ? 'Volver a empezar' : 'Un piso más'; if (!quieto) gsap.from(as.querySelectorAll(`path:nth-last-child(-n+${2 ** (ni - 1)})`), { opacity: 0, y: -18, duration: 0.45, stagger: { amount: 0.25 } }); }; am.addEventListener('click', () => { ni = ni === 8 ? 2 : ni + 1; arb(); }); arb();
+
+  // Primo o impostor
+  const nt = $<HTMLTextAreaElement>('#b-num'), fa = $('.fallo'), ti = $('.tiras'); let vez = 0, act = '', fin = false; const nuevoN = () => { vez = 0; act = ''; fin = false; ti.innerHTML = ''; fa.textContent = 'Tira para elegir un número al azar y preguntarle.'; };
+  const PE = [2, 3, 5, 7, 11, 13, 17, 19]; $('.lanza').addEventListener('click', () => { const t = nt.value.replace(/[\s.]/g, ''); if (!/^\d+$/.test(t) || t.length > 400) { fa.textContent = 'Escribe solo cifras, 400 como mucho.'; return; } if (t !== act) { vez = 0; ti.innerHTML = ''; fin = false; act = t; } const n = BigInt(t); if (n < 5n) { fa.textContent = n === 2n || n === 3n ? 'Es primo. Para ese no hace falta el dado.' : 'No es primo. Para ese no hace falta el dado.'; return; } if (n % 2n === 0n) { fa.textContent = 'Es par, así que no es primo.'; return; } if (fin) { fa.textContent = 'Ya se sabe: no es primo. Prueba otro.'; return; }
+    const a = testigo(n), ok = pregunta(n, a), at = String(a); vez++; const d = document.createElement('i'); d.className = ok ? 'si' : 'no'; ti.append(d); if (!quieto) gsap.from(d, { rotate: 220, scale: 0, duration: 0.5 }); const cual = at.length > 12 ? `uno de ${at.length} cifras` : `el ${es(Number(at))}`; if (!ok) { fin = true; fa.textContent = `Ha salido ${cual}. Responde mal: no es primo, seguro.`; return; } const p = 4 ** vez; fa.textContent = `Ha salido ${cual}. Responde bien. Tras ${vez} ${vez === 1 ? 'tirada' : 'tiradas'}, la prueba engaña como mucho 1 vez de cada ${vez > 19 ? 'billón' : es(p)}.`; });
+  nt.addEventListener('input', nuevoN); $$('.ej button').forEach((b) => b.addEventListener('click', () => { nt.value = b.dataset.n === 'cien' ? String(primoDe(100)) : b.dataset.n!; nuevoN(); })); nuevoN();
+
+  // El secreto a medias
+  const tu = $('.tu'), tp = $('.tu p'); let env = 0, lle = 0; $('.manda').addEventListener('click', () => { env++; const s = azar(2n) === 1n; if (s) lle++; tu.classList.toggle('si', s); tp.textContent = `${s ? 'Me ha llegado: es el 7.' : 'No me ha llegado nada.'} Van ${lle} de ${env}.`; $('.yo p').textContent = 'Lo he mandado. No sé si te ha llegado.'; });
+
+  // Hoy: la clave y el buscador
+  const hu = $<HTMLInputElement>('#b-hue'), hb = $('.h2 p b'); const gua = () => { const v = hu.value.replace(/\D/g, ''); hb.textContent = v ? medio(+v) : 'nada'; }; hu.addEventListener('input', gua); gua();
+  const fr = $('.h3 p'), FR = fr.textContent!; $$('.h3 button').forEach((b) => b.addEventListener('click', () => { fr.innerHTML = FR.replaceAll(new RegExp(`(?<![a-zé])${b.textContent}(?![a-zé])`, 'g'), '<mark>$&</mark>'); }));
+
+  if (!quieto) { gsap.from('.dadon', { rotate: 50, y: -160, opacity: 0, duration: 1.1, ease: 'bounce.out' });
+    gsap.from('.reloj svg', { rotate: 24, y: -140, transformOrigin: '50% 0', duration: 1.1, ease: 'bounce.out', scrollTrigger: { trigger: '.reloj', start: 'top 70%' } });
+    gsap.to('.d3', { rotate: 100, ease: 'none', scrollTrigger: { trigger: '.b-pri', start: 'top bottom', end: 'bottom top', scrub: true } });
+    gsap.from('.d1', { xPercent: 26, rotate: 8, ease: 'power2.out', duration: 1, scrollTrigger: { trigger: '.d1', start: 'top 85%' } }); }
+</script>

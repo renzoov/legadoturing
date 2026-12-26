@@ -1,0 +1,98 @@
+{
+ "joven": {
+  "autor": "Andreas F. Borchert",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tony_Hoare_1994_in_Zurich.jpg"
+ },
+ "retrato": {
+  "autor": "Rama",
+  "licencia": "CC BY-SA 2.0 fr",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Sir_Tony_Hoare_IMG_5125.jpg"
+ },
+ "leopardo": {
+  "autor": "Casey Klebba",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sri-lankan-leopard-yala-casey-klebba.jpg"
+ },
+ "cara": {
+  "autor": "Retroplum",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:British_sixpence_1962_obverse.png"
+ },
+ "lector": {
+  "autor": "Marcin Wichary",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Elliot_803_paper_tape_reader.jpg"
+ },
+ "sala": {
+  "autor": "autor sin indicar",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Datamaskin_demonstreras_1960_(JOKAHBL3E_A06-3).tif"
+ },
+ "cruz": {
+  "autor": "Retroplum",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:British_sixpence_1962_reverse.png"
+ },
+ "hotel": {
+  "autor": "Gugerell",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Wien_01_Hotel_Imperial_a.jpg"
+ },
+ "espagueti": {
+  "autor": "Johnnybam",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Forkful_of_Spaghetti.jpg"
+ },
+ "moscu": {
+  "autor": "Archivo Central de Moscú",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Leninsky_Gory_1959.jpg"
+ },
+ "naur": {
+  "autor": "Eriktj",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Peternaur.JPG"
+ },
+ "transputer": {
+  "autor": "Someone Not Awful",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Transputer.jpg"
+ },
+ "merton": {
+  "autor": "Julian Herzog",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Merton_College_Oxford_2018_02.jpg"
+ },
+ "viejas": {
+  "autor": "John Fanning Watson",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Fabric_Swatches_18th_Century.jpg"
+ },
+ "telas": {
+  "autor": "Thegreatmutata",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Fabric_swatches.jpg"
+ },
+ "marco": {
+  "autor": "Dejan Krsmanovic",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Empty_Picture_Frame_on_the_Wall_(51920214882).jpg"
+ }
+}

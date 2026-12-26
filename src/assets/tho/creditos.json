@@ -1,0 +1,121 @@
+{
+ "retrato": {
+  "autor": "A.C.Diller",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg",
+  "nombre": "Ken Thompson en 2019"
+ },
+ "ajedrez2": {
+  "autor": "Asterisken",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_game_of_chess.jpg",
+  "nombre": "Una partida a medias"
+ },
+ "consola": {
+  "autor": "Marcin Wichary",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:CHM_Artifacts_IBM_Model_7094_console_(2273107469).jpg",
+  "nombre": "Los mandos de un IBM 7094, el modelo que Ken usaba a medianoche"
+ },
+ "bell": {
+  "autor": "Ckaack",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Haupteingang_Nokia_Bell_Labs_Murray_Hill,_NJ.jpg",
+  "nombre": "Los laboratorios Bell de Murray Hill, en una foto de 2020"
+ },
+ "pdp7": {
+  "autor": "Toresbe",
+  "licencia": "CC SA 1.0",
+  "urlLicencia": "http://creativecommons.org/licenses/sa/1.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Pdp7-oslo-2005.jpeg",
+  "nombre": "Un PDP-7 como el que Ken encontró sin usar"
+ },
+ "pdp11": {
+  "autor": "Don DeBold",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:DEC_PDP-11_20_computer_at_the_Computer_History_Museum.jpg",
+  "nombre": "El PDP-11, la máquina a la que Unix se mudó después"
+ },
+ "juntos": {
+  "autor": "Autor desconocido",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Ken_Thompson_and_Dennis_Ritchie--1973.jpg",
+  "nombre": "Ken Thompson, a la izquierda, y Dennis Ritchie"
+ },
+ "diner": {
+  "autor": "Acabashi",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Skyline_Diner_New_Jersey_1978_soft_contrast.jpg",
+  "nombre": "Un restaurante de Nueva Jersey en 1978"
+ },
+ "mantel": {
+  "autor": "autor sin indicar",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:1970_-_Rubes_Restaurant_-_Placemat_-_Allentown_PA.jpg",
+  "nombre": "Un mantel individual de 1970"
+ },
+ "maquinas": {
+  "autor": "Marshall Astor",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chess_computers_at_the_Computer_History_Museum.jpg",
+  "nombre": "Máquinas de ajedrez de los años ochenta en el Computer History Museum"
+ },
+ "placa": {
+  "autor": "Takuya Oikawa",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:ATT_UNIX_System_V_License_Plate.jpeg",
+  "nombre": "Una matrícula de recuerdo de Unix, expuesta en Japón"
+ },
+ "kernighan": {
+  "autor": "A.C.Diller",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Brian_Kernighan_and_Ken_Thompson.jpg",
+  "nombre": "Ken, a la derecha, cuenta su historia a Brian Kernighan en 2019"
+ },
+ "apollo": {
+  "autor": "Infrogmation of New Orleans",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:PinChurch_Feb2016_Apollo.jpg",
+  "nombre": "Un pinball Apollo de Williams"
+ },
+ "bally": {
+  "autor": "Infrogmation of New Orleans",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:PinChurch_Feb2016_Ballyhoo.jpg",
+  "nombre": "Un pinball de mesa antiguo"
+ },
+ "fischer": {
+  "autor": "Ulrich Kohls",
+  "licencia": "CC BY-SA 3.0 de",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-76052-0335,_Schacholympiade,_Tal_(UdSSR)_gegen_Fischer_(USA).jpg",
+  "nombre": "Bobby Fischer y Mijaíl Tal en 1960"
+ },
+ "mig": {
+  "autor": "IrasD",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:MiG-29_cockpit_3.jpg",
+  "nombre": "La cabina de un MiG-29"
+ },
+ "noche": {
+  "autor": "Chris Rycroft",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Campanile_Way_at_night.jpg",
+  "nombre": "El campus de Berkeley de noche"
+ }
+}

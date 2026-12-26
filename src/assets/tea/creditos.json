@@ -1,0 +1,100 @@
+{
+ "retrato": {
+  "autor": "Rama",
+  "licencia": "CC BY-SA 2.0 fr",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Karp_mg_7736.jpg",
+  "nombre": "Richard Karp"
+ },
+ "mascaras": {
+  "autor": "Ronin3a",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Venetian_Masks_2017.jpg",
+  "nombre": "Máscaras en el carnaval de Venecia"
+ },
+ "dama": {
+  "autor": "Ronin3a",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Venetian_Mask_On_Gondole.jpg",
+  "nombre": "Una máscara en góndola"
+ },
+ "laberinto": {
+  "autor": "Petar Milošević",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Arboretum_Vol%C4%8Dji_Potok,_labirint_(Slovenija).jpg",
+  "nombre": "El laberinto del arboreto de Volčji Potok"
+ },
+ "autopista": {
+  "autor": "Dougtone",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Saw_Mill_River_Parkway_-_New_York_-_5608490770.jpg",
+  "nombre": "La autovía de Saw Mill River"
+ },
+ "charla": {
+  "autor": "Sinednov",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Richard_Karp_at_GYSS_19Jan2016.jpg",
+  "nombre": "Richard Karp en 2016, en Singapur"
+ },
+ "escena": {
+  "autor": "Dimitri Tavadze",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:1970;_Shakespeare_%E2%80%93_King_Lear_(2).jpg",
+  "nombre": "Boceto de escenario para «El rey Lear», 1970"
+ },
+ "lear": {
+  "autor": "Минобороны России",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Premiere_of_King_Lear_on_Russian_Army_Theatre_04.jpg",
+  "nombre": "Un actor en «El rey Lear»"
+ },
+ "trajes": {
+  "autor": "Dimitri Tavadze",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:1970;_Shakespeare_%E2%80%93_King_Lear_(4).jpg",
+  "nombre": "Bocetos de trajes para «El rey Lear», 1970"
+ },
+ "rabin": {
+  "autor": "Konrad Jacobs (MFO)",
+  "licencia": "CC BY-SA 2.0 de",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/de/",
+  "url": "https://commons.wikimedia.org/wiki/File:M_O_Rabin.jpg",
+  "nombre": "Michael Rabin"
+ },
+ "cook": {
+  "autor": "Jiří Janíček",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Prof.Cook.jpg",
+  "nombre": "Stephen Cook"
+ },
+ "protestas": {
+  "autor": "Mjlovas",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:MarioSavio.JPG",
+  "nombre": "Mario Savio habla en Berkeley"
+ },
+ "adn": {
+  "autor": "Mariano Avagliano",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Estrazione_DNA_(cropped).jpg",
+  "nombre": "Extracción de ADN"
+ },
+ "reparto": {
+  "autor": "www.routexl.com",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:UPS_van_in_Alkmaar_(27479172832).jpg",
+  "nombre": "Una furgoneta de reparto"
+ }
+}

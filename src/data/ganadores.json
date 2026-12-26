@@ -131,7 +131,13 @@
   "ano": 1975,
   "aporte": "IA y psicología del pensamiento",
   "tema": "IA",
-  "foto": null
+  "foto": {
+   "archivo": "node 393396",
+   "autor": "Carnegie Mellon University Archives",
+   "licencia": "InC-NC (uso no comercial)",
+   "enlace": "https://digitalcollections.library.cmu.edu/node/393396",
+   "local": "allen-newell.jpg"
+  }
  },
  {
   "slug": "herbert-a-simon",
@@ -195,7 +201,13 @@
   "ano": 1978,
   "aporte": "Software fiable y verificación",
   "tema": "Lenguajes",
-  "foto": null
+  "foto": {
+   "archivo": "Robert W. Floyd.jpg",
+   "autor": "Stanford University News Service",
+   "licencia": "con derechos, uso no comercial con crédito",
+   "enlace": "https://en.wikipedia.org/wiki/File:Robert_W._Floyd.jpg",
+   "local": "robert-w-floyd.jpg"
+  }
  },
  {
   "slug": "kenneth-e-iverson",
@@ -231,7 +243,13 @@
   "ano": 1981,
   "aporte": "Teoría y práctica de las bases de datos",
   "tema": "Bases de datos",
-  "foto": null
+  "foto": {
+   "archivo": "TC_b5_f2_103.jpg",
+   "autor": "Cortesía de IBM",
+   "licencia": "con derechos, sin condiciones de uso indicadas",
+   "enlace": "https://www.ibm.com/history/edgar-codd",
+   "local": "edgar-f-codd.jpg"
+  }
  },
  {
   "slug": "stephen-cook",

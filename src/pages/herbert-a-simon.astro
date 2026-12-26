@@ -1,0 +1,148 @@
+---
+// Una hormiga cruza la página: el camino es complicado porque la playa lo es. Arena, mar y piedras.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import { PISOS, PLANETAS } from '../perfiles/sim/codigo'; import '../perfiles/sim/sim.css'; import creditos from '../assets/sim/creditos.json';
+import retrato from '../assets/sim/a.webp'; import habla from '../assets/sim/b.webp'; import oye from '../assets/sim/c.webp'; import dos from '../assets/sim/d.webp'; import conejo from '../assets/sim/conejo.webp'; import conejos from '../assets/sim/conejos.webp'; import fresa from '../assets/sim/fresa.webp'; import horm from '../assets/sim/horm.webp'; import arena from '../assets/sim/horm2.webp'; import kepler from '../assets/sim/kepler.webp'; import oso from '../assets/sim/oso.webp'; import otono from '../assets/sim/otono.webp'; import tab from '../assets/sim/tablero.webp'; import tech from '../assets/sim/tech.webp';
+const { lema, secciones: S, fuentes } = leer('herbert-a-simon', ['Milwaukee', 'Hormiga', 'Decidir', 'Navidad', 'Apuestas', 'Turing', 'Ajedrez', 'Conejos', 'Kepler', 'Nobel', 'Dorothea', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] })), hoy = lista(S[11].bloques[0]), mas = lista(S[12].bloques[0]);
+const nombres: Record<string, string> = { a: 'Herbert Simon', b: 'Simon en Lindau, 1986', c: 'Simon con los auriculares de la traducción, 1986', d: 'Simon habla con un colega, 1986', conejo: 'Conejos en Australia', conejos: 'Conejos alrededor de un charco, Australia', fresa: 'Fresa en Dülmen', horm: 'Hormigas africanas en la arena', horm2: 'Hormigas en la arena', kepler: 'Página de Astronomia nova, de Kepler', oso: 'Huella de oso', otono: 'Otoño en Carnegie Mellon', tablero: 'Tablero de ajedrez', tech: 'Carnegie Tech, 1913' };
+const HORMIGA = 'M0 0C-3-4-10-4-12 0C-10 4-3 4 0 0ZM1-2.6H7V2.6H1ZM8 0C9-3.6 15-3.6 16 0C15 3.6 9 3.6 8 0Z', PATAS = 'M2-2L-3-10M4-2.5L5-11M6-2L12-9M2 2L-3 10M4 2.5L5 11M6 2L12 9M15-2L21-6M15 2L21 6';
+---
+<Base titulo="Herbert Simon" descripcion="Herbert Simon, Premio Turing 1975 y Nobel de Economía: explicó cómo decidimos de verdad y lo probó con programas." imagen="/og/herbert-a-simon.jpg" color="#ecd8b1">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-sim-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-sim-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="simo"><Marco g={por('Herbert A. Simon')}>
+
+  <section id="entrada" class="s-ini">
+    <div class="s-ini-t"><p class="premio">Premio Turing 1975</p><h1>Herbert Simon</h1><p class="lema" set:html={lema} /></div>
+    <div class="duna" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Herbert Simon sonríe a la cámara, de traje y corbata" /></div>
+    <svg class="paseo" viewBox="0 0 1400 260" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1000" d="M-20 150C60 150 70 60 140 70S190 210 270 190 300 90 370 100 410 220 500 200 520 60 610 70 640 180 720 170 770 60 850 80 880 220 970 210 1010 110 1090 120 1130 200 1210 170 1290 60 1430 90" /></svg>
+    <svg class="bicho" viewBox="-16 -14 42 28" aria-hidden="true"><path d={HORMIGA} /><path class="pat" d={PATAS} /></svg>
+  </section>
+
+  <section class="s-mil" id="p1">
+    <h2 set:html={S[0].titulo} /><div class="s-mil-a gr" set:html={S[0].bloques[0]} />
+    <div class="ojo"><svg width="0" height="0" aria-hidden="true"><filter id="s-dal" color-interpolation-filters="linearRGB"><feColorMatrix values="0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0" /></filter></svg><img src={fresa.src} width={fresa.width} height={fresa.height} alt="Una fresa roja a medio madurar entre hojas verdes" loading="lazy" /><button type="button" aria-pressed="false">Mirar sin distinguir rojo y verde</button></div>
+    <div class="s-mil-b gr" set:html={S[0].bloques[1]} /><div class="s-mil-c" set:html={S[0].bloques[2]} />
+  </section>
+
+  <section class="s-hor" id="p2">
+    <img class="arena" src={arena.src} width={arena.width} height={arena.height} alt="Tres hormigas negras sobre arena, junto a unas ramas" loading="lazy" />
+    <h2 set:html={S[1].titulo} /><div class="s-hor-a gr" set:html={S[1].bloques[0]} />
+    <div class="playa"><svg viewBox="0 0 1000 500" role="img" aria-label="Una hormiga cruza la arena rodeando piedras hasta su casa"><path class="hue" /><g class="pie"></g><circle class="casa" cx="940" cy="250" r="34" /><g class="hor"><path d={HORMIGA} /><path class="pat" d={PATAS} /></g></svg><div class="playa-m"><button type="button" class="anda">Que camine</button><button type="button" class="sin">Quitar las piedras</button><p aria-live="polite">Toca la arena para poner piedras.</p></div></div>
+    <div class="s-hor-b" set:html={S[1].bloques[1]} /><div class="s-hor-c gr" set:html={S[1].bloques[2]} />
+  </section>
+
+  <section class="s-bas" id="p3">
+    <h2 set:html={S[2].titulo} /><div class="s-bas-a gr" set:html={S[2].bloques[0]} /><figure class="habla"><img src={habla.src} width={habla.width} height={habla.height} alt="Simon, ya mayor, habla en una rueda de prensa con unos auriculares al cuello" loading="lazy" /></figure>
+    <div class="s-bas-b gr" set:html={S[2].bloques[1]} />
+    <div class="pisos"><p class="pide">Buscas piso. Hay 60 y los ves de uno en uno. <label for="s-lis">¿Con qué nota te conformas?</label></p><div class="lis"><input id="s-lis" type="range" min="5" max="9.7" step="0.1" value="8" /><output>8</output></div><div class="calle" aria-hidden="true">{PISOS.map((n) => <i style={`--h:${n}`}></i>)}</div><p class="sale" aria-live="polite"></p></div>
+    <div class="s-bas-c" set:html={S[2].bloques[2]} />
+  </section>
+
+  <section class="s-nav" id="p4">
+    <figure class="tec"><img src={tech.src} width={tech.width} height={tech.height} alt="Carnegie Tech nevado, sobre una colina con árboles sin hojas" loading="lazy" /><figcaption>Carnegie Tech, en Pittsburgh, en 1913.</figcaption></figure>
+    <h2 set:html={S[3].titulo} /><div class="s-nav-a gr" set:html={S[3].bloques[0]} /><div class="s-nav-b gr" set:html={S[3].bloques[1]} /><div class="s-nav-c" set:html={S[3].bloques[2]} />
+  </section>
+
+  <section class="s-apu" id="p5">
+    <h2 set:html={S[4].titulo} /><div class="s-apu-a gr" set:html={S[4].bloques[0]} />
+    <div class="tiempo" role="img" aria-label="Simon dijo diez años, hasta 1967. El ajedrez tardó cuarenta, hasta 1997"><div class="dijo"><b>Dijo 10 años</b><span>1967</span></div><div class="fue"><b>Fueron 40</b><span>1997</span></div></div>
+    <figure class="oye"><img src={oye.src} width={oye.width} height={oye.height} alt="Simon se ajusta los auriculares con las dos manos" loading="lazy" /><figcaption>En un congreso en Lindau, Alemania, 1986.</figcaption></figure><div class="s-apu-b" set:html={S[4].bloques[1]} /><div class="s-apu-c gr" set:html={S[4].bloques[2]} />
+  </section>
+
+  <section class="s-pre" id="p6"><h2 set:html={S[5].titulo} /><div class="s-pre-a gr" set:html={S[5].bloques[0]} /><div class="s-pre-b" set:html={S[5].bloques[1]} /></section>
+
+  <section class="s-aje" id="p7">
+    <img class="tabf" src={tab.src} width={tab.width} height={tab.height} alt="Tablero de ajedrez visto desde arriba, con sombras largas" loading="lazy" />
+    <h2 set:html={S[6].titulo} /><div class="s-aje-a gr" set:html={S[6].bloques[0]} /><div class="s-aje-b gr" set:html={S[6].bloques[1]} />
+    <div class="memo"><div class="tab" role="group" aria-label="Tablero">{Array.from({ length: 64 }, (_, i) => <button type="button" data-i={i} aria-label={`Casilla ${'abcdefgh'[i % 8]}${8 - Math.floor(i / 8)}`} disabled></button>)}</div><div class="memo-t"><p class="orden" aria-live="polite">Vas a ver una partida durante cinco segundos. Luego toca las casillas donde había una pieza.</p><button type="button" class="ver">Ver el tablero</button></div></div>
+    <div class="s-aje-c" set:html={S[6].bloques[2]} />
+  </section>
+
+  <section class="s-con" id="p8">
+    <h2 set:html={S[7].titulo} /><div class="s-con-a gr" set:html={S[7].bloques[0]} />
+    <div class="charco"><img src={conejos.src} width={conejos.width} height={conejos.height} alt="Decenas de conejos se aprietan alrededor de un charco casi seco" loading="lazy" /></div>
+    <div class="s-con-b gr" set:html={S[7].bloques[1]} /><div class="reparto"><label>Conejos o mensajes: <b>4</b><input type="range" min="1" max="60" value="4" /></label><div class="monton" aria-hidden="true"></div><dl><div><dt>12 lechugas entre todos</dt><dd class="r1"></dd></div><div><dt>Una hora entre todos</dt><dd class="r2"></dd></div></dl></div>
+    <div class="s-con-c" set:html={S[7].bloques[2]} /><figure class="con2"><img src={conejo.src} width={conejo.width} height={conejo.height} alt="Un grupo de conejos bebe sobre tierra roja" loading="lazy" /></figure>
+  </section>
+
+  <section class="s-kep" id="p9">
+    <h2 set:html={S[8].titulo} /><figure class="kep"><img src={kepler.src} width={kepler.width} height={kepler.height} alt="Página de un libro de Kepler con un gran dibujo de órbitas" loading="lazy" /><figcaption>Una página de Kepler, de 1609.</figcaption></figure><div class="s-kep-a gr" set:html={S[8].bloques[0]} /><div class="s-kep-b" set:html={S[8].bloques[1]} />
+    <div class="bacon"><p class="prueba">Distancia</p><ol>{PLANETAS.map(([n]) => <li><b>{n}</b><span><i></i></span><em></em></li>)}</ol><p class="bdice" aria-live="polite"></p><button type="button">Probar otra cosa</button></div>
+    <div class="s-kep-c" set:html={S[8].bloques[2]} />
+  </section>
+
+  <section class="s-nob" id="p10">
+    <h2 set:html={S[9].titulo} /><div class="s-nob-a gr" set:html={S[9].bloques[0]} />
+    <div class="zapa" aria-hidden="true"><svg viewBox="0 0 560 300">{[0, 1].map((k) => <g transform={`translate(${k * 275} ${k * 26})`}><path class="pelo" d="M34 210C20 120 70 40 150 44S262 110 256 200C252 252 208 266 146 266S42 262 34 210Z" /><path class="hueco" d="M92 128C96 84 122 66 148 66S202 84 204 128C180 146 118 146 92 128Z" />{[62, 115, 170, 222].map((x) => <path class="gar" d={`M${x - 14} 236C${x - 16} 262 ${x - 6} 282 ${x} 290C${x + 8} 282 ${x + 16} 262 ${x + 14} 236Z`} />)}</g>)}</svg></div>
+    <div class="s-nob-b" set:html={S[9].bloques[1]} /><div class="s-nob-c" set:html={S[9].bloques[2].replace(/ —/g, '<br>—')} />
+    <div class="huella"><img src={oso.src} width={oso.width} height={oso.height} alt="Huella de oso marcada en el barro" loading="lazy" /><div><div class="s-nob-d gr" set:html={S[9].bloques[3]} /><div class="dedos"><button type="button">Cuatro</button><button type="button">Cinco</button></div><p class="ded" aria-live="polite">Cuéntalos en el barro.</p></div></div>
+  </section>
+
+  <section class="s-dor" id="p11">
+    <img class="oto" src={otono.src} width={otono.width} height={otono.height} alt="Un arce rojo de otoño junto a la entrada de Carnegie Mellon" loading="lazy" />
+    <h2 set:html={S[10].titulo} /><div class="s-dor-a" set:html={S[10].bloques[0]} /><div class="s-dor-b gr" set:html={S[10].bloques[1]} /><figure class="dos"><img src={dos.src} width={dos.width} height={dos.height} alt="Simon escucha a un colega sentado a su lado" loading="lazy" /></figure><div class="s-dor-c gr" set:html={S[10].bloques[2]} />
+  </section>
+
+  <section class="s-hoy" id="p12">
+    <h2 set:html={S[11].titulo} />
+    <div class="y1"><div class="series" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i class:list={{ si: i === 4 }}></i>)}</div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div class="y2"><div class="avisos"><button type="button" class="silen" aria-pressed="false">Silenciar</button><div aria-hidden="true">{Array.from({ length: 9 }, () => <i></i>)}</div></div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div class="y3"><div class="lee"><p>Lees sin mirar cada letra</p><button type="button">Revolver las letras</button></div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="s-seg" id="p13"><img class="horm" src={horm.src} width={horm.width} height={horm.height} alt="Dos hormigas negras en la arena, junto a una planta" loading="lazy" /><div class="s-seg-t"><h2 set:html={S[12].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></div></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { camino, elige, largo, pieza, PIEDRAS, PISOS, PLANETAS, PRUEBAS, revuelto, tablero, type Piedra } from '../perfiles/sim/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)], es = (n: number, d = 1) => n.toFixed(d).replace('.', ',').replace(/,0+$/, '');
+
+  // Daltonismo
+  const ojo = $('.ojo'), ob = $('.ojo button'); ob.addEventListener('click', () => { const s = ojo.classList.toggle('si'); ob.setAttribute('aria-pressed', String(s)); ob.textContent = s ? 'Volver a los colores' : 'Mirar sin distinguir rojo y verde'; });
+
+  // La hormiga: una regla, muchas piedras
+  const pl = $<SVGSVGElement>('.playa svg'), hue = $<SVGPathElement>('.hue'), hor = $('.hor'), pie = $('.pie'), pd = $('.playa p'), anda = $<HTMLButtonElement>('.anda'), sin = $<HTMLButtonElement>('.sin'); let ps: Piedra[] = [...PIEDRAS], tw: any;
+  const pinta = () => { pie.innerHTML = ps.map((s, i) => `<g transform="translate(${s.x} ${s.y}) rotate(${i * 67})"><path d="M${-s.r} 0C${-s.r} ${-s.r * 0.75} ${-s.r * 0.4} ${-s.r} ${s.r * 0.2} ${-s.r * 0.95}S${s.r} ${-s.r * 0.3} ${s.r * 0.96} ${s.r * 0.25} ${s.r * 0.35} ${s.r} ${-s.r * 0.2} ${s.r * 0.94} ${-s.r} ${s.r * 0.6} ${-s.r} 0Z"/></g>`).join(''); sin.disabled = !ps.length; };
+  const pon = (c: { x: number; y: number }[], k: number) => { const i = Math.min(c.length - 1, Math.floor(k)), a = c[i], b = c[Math.min(c.length - 1, i + 2)], g = c[Math.max(0, i - 2)]; hor.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y - g.y, b.x - g.x) * 180 / Math.PI}) scale(1.5)`); hue.setAttribute('d', `M${c.slice(0, i + 1).map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L')}`); };
+  const ve = () => { tw?.kill(); const c = camino(ps), L = largo(c), R = largo(camino([])), fin = () => { const m = Math.round((L / R - 1) * 100), llega = c.at(-1)!.x > 930; pd.textContent = !llega ? 'Se ha atascado. Quita alguna piedra.' : ps.length ? `Ha andado un ${m} % más. La regla es la misma: ir a casa y rodear.` : 'Sin piedras, una línea recta. La hormiga es la misma.'; }; if (quieto) { pon(c, c.length - 1); fin(); return; } pd.textContent = 'Va hacia casa.'; const o = { k: 0 }; tw = gsap.to(o, { k: c.length - 1, duration: c.length / 75, ease: 'none', onUpdate: () => pon(c, o.k), onComplete: fin }); };
+  pinta(); pon(camino(ps), 0); anda.addEventListener('click', ve); sin.addEventListener('click', () => { ps = []; pinta(); ve(); });
+  pl.addEventListener('click', (e) => { const m = pl.getScreenCTM()!.inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m), r = 26 + ((p.x * 7 + p.y * 3) % 22), i = ps.findIndex((s) => Math.hypot(s.x - p.x, s.y - p.y) < s.r); if (i >= 0) { ps.splice(i, 1); pinta(); ve(); return; } if (p.x < 125 || p.x > 875 || p.y < 60 || p.y > 440 || ps.some((s) => Math.hypot(s.x - p.x, s.y - p.y) < s.r + r + 34)) { pd.textContent = 'Ahí no cabe otra piedra.'; return; } if (ps.length > 13) { pd.textContent = 'Ya no caben más.'; return; } ps.push({ x: p.x, y: p.y, r }); pinta(); ve(); });
+  if (!quieto) { const o = new IntersectionObserver((x) => { if (x[0].isIntersecting) { o.disconnect(); if (!tw) ve(); } }, { threshold: 0.6 }); o.observe(pl); }
+
+  // Con qué te conformas
+  const lis = $<HTMLInputElement>('.lis input'), lo = $('.lis output'), cal = $$('.calle i'), sale = $('.sale'), mejor = Math.max(...PISOS), dondeM = PISOS.indexOf(mejor); const mira = () => { const v = +lis.value, r = elige(v); lo.textContent = es(v); cal.forEach((c, i) => { c.className = i < r.i ? 'visto' : i === r.i ? 'mio' : ''; }); sale.textContent = r.i === dondeM ? `Solo te vale el mejor. Has visto ${r.i + 1} pisos para llegar a un ${es(r.n)}.` : `Has visto ${r.i + 1} ${r.i ? 'pisos' : 'piso'} y te quedas con un ${es(r.n)}. El mejor de todos es un ${es(mejor)}, y era el número ${dondeM + 1}.`; }; lis.addEventListener('input', mira); mira();
+
+  // Cinco segundos de ajedrez
+  const cas = $$<HTMLButtonElement>('.tab button'), ord = $('.orden'), ver = $<HTMLButtonElement>('.ver'); let fase = 0, tur = 0; const T = [tablero, revuelto], hechos: number[] = [];
+  const muestra = (t: string[]) => cas.forEach((c, i) => { c.textContent = pieza(t[i]); c.classList.toggle('bl', !!t[i] && t[i] === t[i].toUpperCase()); }), limpia = () => cas.forEach((c) => { c.textContent = ''; c.className = ''; c.setAttribute('aria-pressed', 'false'); });
+  ver.addEventListener('click', () => { if (fase === 0) { limpia(); muestra(T[tur]); ver.disabled = true; let s = 5; ord.textContent = `Mira. ${s}`; const r = setInterval(() => { s--; if (s) { ord.textContent = `Mira. ${s}`; return; } clearInterval(r); limpia(); cas.forEach((c) => { c.disabled = false; }); ver.disabled = false; ver.textContent = 'Comprobar'; ord.textContent = 'Toca las casillas donde había una pieza. Eran 32.'; fase = 1; }, 1000); return; }
+    const t = T[tur], m = cas.filter((c) => c.classList.contains('toca')), ok = m.filter((c) => t[+c.dataset.i!]).length, mal = m.length - ok; hechos[tur] = ok - mal; muestra(t); cas.forEach((c, i) => { c.disabled = true; if (c.classList.contains('toca')) c.classList.add(t[i] ? 'ok' : 'no'); });
+    ord.textContent = `Aciertos: ${ok}. Fallos: ${mal}. ` + (tur ? (hechos[0] > hechos[1] ? 'Al azar te ha costado más, como al maestro.' : 'Esta vez el azar no te ha frenado.') : 'Ahora, las mismas piezas puestas al azar.'); tur = 1 - tur; fase = 0; ver.textContent = tur ? 'Ver el tablero al azar' : 'Otra vez'; });
+  cas.forEach((c) => c.addEventListener('click', () => { const s = c.classList.toggle('toca'); c.setAttribute('aria-pressed', String(s)); ord.textContent = `Llevas ${cas.filter((x) => x.classList.contains('toca')).length} de 32.`; }));
+
+  // Conejos y mensajes
+  const rr = $<HTMLInputElement>('.reparto input'), rb = $('.reparto b'), mon = $('.monton'), r1 = $('.r1'), r2 = $('.r2'); const parte = () => { const n = +rr.value; rb.textContent = String(n); mon.innerHTML = '<svg viewBox="0 0 40 46"><path d="M13 20C6 2 14-2 18 17H22C26-2 34 2 27 20C36 26 35 44 20 44S4 26 13 20Z"/></svg>'.repeat(n); const l = 12 / n; r1.textContent = l >= 1 ? `${es(l)} para cada conejo` : `Una para cada ${es(n / 12)} conejos`; const s = 3600 / n; r2.textContent = s >= 60 ? `${es(s / 60)} ${s === 60 ? 'minuto' : 'minutos'} por mensaje` : `${es(s, 0)} segundos por mensaje`; }; rr.addEventListener('input', parte); parte();
+
+  // BACON busca algo que no cambie
+  const fil = $$('.bacon li'), pn = $('.prueba'), bd = $('.bdice'), bb = $<HTMLButtonElement>('.bacon button'); let k = 0; const calc = () => { const p = PRUEBAS[k], v = PLANETAS.map(([, d, t]) => p.f(d, t)), M = Math.max(...v); pn.textContent = p.n; bd.textContent = p.d; fil.forEach((f, i) => { f.querySelector<HTMLElement>('i')!.style.scale = `${v[i] / (k === 3 ? 1.35 : M)} 1`; f.querySelector('em')!.textContent = es(v[i], 2); }); bb.textContent = k === 3 ? 'Empezar otra vez' : 'Probar otra cosa'; $('.bacon').classList.toggle('ley', k === 3); }; bb.addEventListener('click', () => { k = (k + 1) % 4; calc(); }); calc();
+
+  // Los dedos del oso
+  const ded = $('.ded'); $$('.dedos button').forEach((b, i) => b.addEventListener('click', () => { ded.textContent = i ? 'Cinco en cada pata. A las zapatillas les faltaba uno.' : 'Esos tenían las zapatillas. Mira otra vez el barro.'; }));
+
+  // Avisos y letras
+  const av = $('.avisos'), sb = $('.silen'); sb.addEventListener('click', () => { const s = av.classList.toggle('si'); sb.setAttribute('aria-pressed', String(s)); sb.textContent = s ? 'Volver a avisar' : 'Silenciar'; });
+  const lp = $('.lee p'), lb = $('.lee button'), FR = 'Lees sin mirar cada letra'; let rev = false; lb.addEventListener('click', () => { rev = !rev; lp.textContent = rev ? 'Else ins marir daac tarle' : FR; lb.textContent = rev ? 'Ponerlas en su sitio' : 'Revolver las letras'; });
+
+  const pas = $<SVGPathElement>('.paseo path'), bi = $('.bicho');
+  const sitio = (t: number) => { const L = pas.getTotalLength(), a = pas.getPointAtLength(t * L), m = pas.getScreenCTM()!, b = pas.getPointAtLength(Math.min(L, t * L + 3)), s = $('.s-ini').getBoundingClientRect(), x = a.x * m.a + m.e - s.left, y = a.y * m.d + m.f - s.top; bi.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${Math.atan2((b.y - a.y) * m.d, (b.x - a.x) * m.a) * 180 / Math.PI}deg)`; pas.style.strokeDashoffset = String(1000 - t * 1000); };
+  if (quieto) sitio(0.62); else { const o = { t: 0.02 }; sitio(0.02); gsap.to(o, { t: 0.985, duration: 26, ease: 'none', delay: 0.4, repeat: -1, repeatDelay: 1.5, onUpdate: () => sitio(o.t) });
+    gsap.from('.tiempo > div', { scaleX: 0, transformOrigin: '0 50%', duration: 1.1, stagger: 0.5, ease: 'power2.out', scrollTrigger: { trigger: '.tiempo', start: 'top 75%' } });
+    gsap.from('.zapa g', { y: 60, rotate: (i) => (i ? 9 : -9), opacity: 0, duration: 0.7, stagger: 0.2, ease: 'back.out(1.7)', scrollTrigger: { trigger: '.zapa', start: 'top 75%' } });
+    gsap.from('.duna img', { yPercent: 14, duration: 1.3, ease: 'power3.out' }); }
+</script>

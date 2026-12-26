@@ -1,0 +1,5 @@
+---
+// Una foto que es una tabla: su botón le aplica un signo y mueve los cuadros
+import Signo from './Signo.astro'; interface Props { f: ImageMetadata; c: string; alt: string; op: string; que: string; pie?: string; n?: number; pos?: string } const { f, c, alt, op, que, pie, n = 8, pos = '50% 50%' } = Astro.props;
+---
+<figure class={c}><div class="tab" data-op={op} data-n={n}><img src={f.src} width={f.width} height={f.height} alt={alt} loading="lazy" style={`object-position: ${pos}`} /><button type="button" aria-label={`${que} la foto`} aria-pressed="false"><Signo s={op} /></button></div>{pie && <figcaption>{pie}</figcaption>}</figure>

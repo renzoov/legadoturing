@@ -1,0 +1,92 @@
+{
+ "retrato": {
+  "autor": "cortesía de IBM",
+  "licencia": "con derechos, sin condiciones de uso indicadas",
+  "urlLicencia": "",
+  "url": "https://www.ibm.com/history/edgar-codd"
+ },
+ "tierra": {
+  "autor": "Ole Friele Backer, Archivo Nacional de Noruega",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Norske_flygere_p%C3%A5_u-b%C3%A5tjakt_(fo30141802120025)_(cropped).jpg"
+ },
+ "dentro": {
+  "autor": "Ole Friele Backer, Archivo Nacional de Noruega",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Norske_flygere_p%C3%A5_u-b%C3%A5tjakt_(fo30141802090194).jpg"
+ },
+ "agua": {
+  "autor": "Ole Friele Backer, Archivo Nacional de Noruega",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Norske_flygere_p%C3%A5_u-b%C3%A5tjakt_(fo30141802120006)_(cropped).jpg"
+ },
+ "vuelo": {
+  "autor": "Jerry G Sebastian",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:10_Sqn_(AWM_042259).jpg"
+ },
+ "londres": {
+  "autor": "Steve Knight",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:201_Squadron_RAF_Short_Sunderland_Mk.5_SZ576_moored_on_the_River_Thames_in_the_Pool_of_London_with_The_Tower_of_London_behind._(27404448583).jpg"
+ },
+ "panel": {
+  "autor": "Marek Ślusarczyk",
+  "licencia": "CC BY 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:47_Airport_departures_board_free_photo_-_Melbourne_Airport_timetable_-_Creative_Commons_Attribution.jpg"
+ },
+ "escaparate": {
+  "autor": "Conrad Poirier",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Window_shopping_in_Ottawa.jpg"
+ },
+ "cajon": {
+  "autor": "Michael Holley",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Copyright_Card_Catalog_Drawer.jpg"
+ },
+ "muebles": {
+  "autor": "MarkBuckawicki",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Wooden_Card_Catalog_Furniture.jpg"
+ },
+ "avioneta": {
+  "autor": "Eddie Maloney",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cessna_172_N543ER_(2718872202).jpg"
+ },
+ "exeter": {
+  "autor": "Simon Q",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Exeter_College_Quad.jpg"
+ },
+ "escalera": {
+  "autor": "PlusMinus",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:OldEscalator_in_Macy%27s_NYC.jpg"
+ },
+ "faro": {
+  "autor": "Partonez",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Portland_Bill_Lighthouse_(2).jpg"
+ },
+ "nieve": {
+  "autor": "Iridescenti",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Canadian_Parliament_building,_Ottawa.JPG"
+ }
+}

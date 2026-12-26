@@ -1,76 +1,98 @@
 # John Hopcroft: texto del perfil
 
-Escrito el 2026-12-25. Las fuentes de cada dato están en `john-hopcroft.md`.
+Reescrito el 2026-12-25. Las fuentes están en `john-hopcroft.md`.
 
 ## 1. Entrada
 
 **John Hopcroft**
-Premio Turing 1986, junto a Robert Tarjan
+Premio Turing 1986, con Robert Tarjan
 
-Ganó el Turing por enseñar a diseñar métodos rápidos, y a demostrar que lo son. Uno de ellos sabe, casi de un vistazo, si un enredo de líneas se puede dibujar sin que ninguna se cruce.
+Enseñó a los ordenadores a recorrer un enredo de caminos **sin perderse y sin perder tiempo**.
 
-## 2. ¿Adónde lleva este camino?
+## 2. ¿Adónde va este camino?
 
-John Hopcroft nació el 7 de octubre de 1939 en Seattle. Al otro lado del lago, donde hoy están Microsoft y otras empresas, solo había bosque.
+John nació en Seattle en 1939. Al otro lado del lago, donde hoy está Microsoft, **solo había bosque**.
 
-Le gustaba explorar. «Si había un camino entre los árboles, quería ver adónde iba». Con las calles hacía lo mismo.
+«Si había un camino, quería ver **adónde iba**». Quita la niebla y mira.
 
-Su padre había cruzado a pie la frontera desde Canadá, sin papeles, y cobraba la mitad del salario mínimo. Ninguno de sus padres acabó el instituto. Eran pobres, pero él no lo supo hasta mucho después. Lo que recuerda es que se querían y que decidieron que su hijo iría a la universidad.
+## 3. Camisa blanca y café
 
-Se le daban bien las matemáticas. La historia, no: solo le contaban qué general ganó qué batalla, y no por qué.
+Su padre llegó **andando desde Canadá**, sin papeles. Cobraba la mitad del salario mínimo. Eran pobres, pero John no se enteró hasta mucho después.
 
-## 3. Puertas abiertas
+Más tarde fue conserje. Veía a unos señores con camisa blanca tomando café, y ganaban más que él. Pensó que eran ingenieros eléctricos. «**Deberías ser ingeniero**», le dijo a su hijo.
 
-Quiso hacer el posgrado en la universidad de su ciudad. Le dijeron que no: la suya, pequeña y de jesuitas, no estaba reconocida. Su jefe de estudios le preguntó: «¿Y por qué no lo intentas en Stanford?». Allí lo aceptaron encantados.
+## 4. El tambor
 
-Al terminar, pensaba volver a casa. Un día pasó por delante del despacho de un profesor. Tenía la puerta abierta y hablaba por teléfono. Le hizo un gesto para que entrara y le puso el aparato en la mano: «Habla con él». Era alguien de Princeton que buscaba profesores.
+Su primer trabajo con ordenadores fue arreglar un programa que no iba. No tenía **ni manual**.
 
-Se fue a Princeton. No había publicado ni un artículo.
+La máquina guardaba los números en un **tambor que giraba**. Si ponías uno en mal sitio, tocaba esperar la vuelta entera. Pruébalo.
 
-## 4. Un libro para una carrera que no existía
+## 5. La puerta abierta
 
-En Princeton le encargaron un curso de informática. «¿Y qué se enseña?», preguntó. No había libros. Le dieron cuatro artículos.
+Iba a volver a casa. Pasó por delante de un despacho y un profesor, al teléfono, le hizo señas. «**Habla con él**», dijo, y le dio el aparato.
 
-Tomó apuntes y los convirtió en libro con uno de los que iban a clase, Jeffrey Ullman. Escribirlo era raro: se encontraban con preguntas que nadie había respondido, y tenían que responderlas ellos.
+Era alguien de Princeton que buscaba profesores. Le contrataron con 24 años y **ni un artículo publicado**.
 
-Trataba de las máquinas más simples que existen, los autómatas. Un torno del metro es una: solo recuerda si está abierto o cerrado.
+## 6. Una asignatura sin libro
 
-Después hizo otro, sobre algoritmos, con Ullman y Alfred Aho, que también había ido a aquel curso. Los dos ganaron el Turing en 2020. Varias generaciones han aprendido con esos libros.
+Le pidieron un curso de informática. «¿Y **qué se enseña**?», preguntó. No había libros. Le dieron cuatro artículos.
 
-## 5. Dos en un despacho, lo que le dio el Turing
+Se apuntaron unos seis. Entre ellos, Alfred Aho, Jeffrey Ullman y Brian Kernighan, que luego serían **famosísimos**. Con Ullman convirtió los apuntes en el libro que usó medio mundo.
 
-John Hopcroft ganó el Premio Turing de 1986, con Robert Tarjan, **por sus logros fundamentales en el diseño y el análisis de algoritmos y de estructuras de datos**.
+## 7. La máquina más tonta
 
-En 1970 pasó un año en Stanford y le tocó compartir despacho con un estudiante, Bob Tarjan. Bob llevaba tiempo con un problema: tienes puntos unidos por líneas. ¿Se puede dibujar todo sin cruces?
+El libro empezaba por máquinas muy simples. Un **torno del metro** es una: solo sabe si está cerrado o abierto.
 
-No es un pasatiempo. En un chip, dos cables que se cruzan son un problema.
+Con muchas piezas así se hace casi todo: un ascensor, un semáforo, **el buscador de tu móvil**.
 
-1. **La idea.** Recorrer el dibujo como quien explora un bosque: seguir un camino hasta el final y volver atrás solo cuando no queda más remedio.
-2. **El resultado.** Su método tarda lo mínimo posible: con el doble de líneas, el doble de tiempo.
-3. **La costumbre.** Antes se decía «mi programa tarda tantos segundos», y dependía del ordenador. Ellos ayudaron a medir cómo crece el trabajo cuando crece el problema.
+## 8. Dos en un despacho
 
-John era ingeniero. Bob, matemático. «Hablar con otra persona te hace verlo mucho más claro», dice.
+En 1970 le tocó compartir despacho con un estudiante, **Bob Tarjan**. Bob tenía un enredo entre manos.
 
-## 6. Un folio para el primer ministro
+Hay puntos unidos por líneas. ¿Se puede dibujar todo **sin que se crucen**? Mueve los puntos.
 
-Con más de sesenta años empezó a viajar para ayudar a mejorar universidades: Vietnam, la India, Brasil, Rusia y, sobre todo, China.
+## 9. El Premio Turing de 1986
 
-Allí se convirtió en consejero del primer ministro, que lo invitó a cenar varias veces con su mujer. Dirigió un informe sobre educación con una condición: que cupiera en una página.
+John y Bob resolvieron el enredo explorando, como en el bosque: **sigue un camino hasta el final. Si no hay salida, vuelve atrás** y prueba otro.
 
-Su idea era sencilla: valorar a los profesores por lo bien que enseñan y no por la cantidad de artículos. Se sentaba al fondo de las clases y puntuaba si el profesor estaba cómodo y cuántos estudiantes miraban el teléfono.
+Así nadie pasa dos veces por gusto. Si el dibujo es el doble de grande, tarda **el doble, y no cien veces más**. Ganaron el Turing por crear métodos así y demostrar que son rápidos.
 
-Las clases eran en mandarín. Él no habla mandarín. Sus notas coincidían con las de los expertos que sí lo entendían.
+## 10. Al Polo Sur
 
-## 7. Dónde lo encuentras hoy
+El presidente de Estados Unidos lo puso en el consejo que reparte el dinero de la ciencia. Pasaban por sus manos **miles de millones al año**.
 
-- **En las aulas.** Sus libros, con ediciones nuevas, siguen explicando qué puede hacer una máquina.
-- **En los mapas de transporte.** Un plano se entiende mejor cuantos menos cruces tiene.
-- **En los repartos.** Con Richard Karp creó un método para formar todas las parejas posibles, como personas y trabajos.
-- **En China.** Hay centros de informática con su nombre en Shanghái, Wuhan y Shenzhen.
+También le tocó cuidar de los estadounidenses de la Antártida. Fue hasta el Polo Sur. Estaban a treinta bajo cero, pero hacía sol y no había viento. Dice que **se estaba calentito**.
 
-## 8. Para seguir
+## 11. El edificio sin cerraduras
 
-- **Su consejo:** habla con los demás. Solo en un despacho estás aislado.
-- **Otros premios:** la Medalla John von Neumann del IEEE (2010), con Jeffrey Ullman.
-- **Para leerlo:** «Introducción a la teoría de autómatas, lenguajes y computación», al que muchos llaman «el libro de Cenicienta» por su portada.
-- **También en Legado Turing:** Robert Tarjan, su compañero de despacho; Jeffrey Ullman y Alfred Aho, que fueron a su primer curso; y Richard Karp.
+En Cornell mandó levantar un edificio. Los arquitectos no pusieron cerraduras en la calle. «Quien las quiera, que las pague». **Nadie las pagó**.
+
+Hoy hay estudiantes a cualquier hora de la noche. Es **el sitio favorito** de muchos.
+
+## 12. Un solo folio
+
+El primer ministro de China lo invitó a cenar varias veces. Quería mejorar sus universidades y pidió un informe **de una sola página**.
+
+John lo entendió: «Si le pides diez cosas, no se hace ninguna. Si le pides una, **quizá sí**».
+
+## 13. Clases en chino
+
+Para mejorar las clases, se sentaba a verlas. Eran en chino mandarín. **No entendía ni una palabra**.
+
+Aun así, sus notas coincidían con las de los expertos. Miraba si el profesor estaba a gusto y **cuántos miraban el móvil**. Hazlo tú.
+
+## 14. Todos los días
+
+- **El plano del metro.** Cuantos menos cruces, mejor se entiende.
+- **Los chips.** Dos cables que se cruzan se estorban. Hay que buscarles sitio.
+- **Hacer parejas.** Con Richard Karp inventó una forma rápida de repartir trabajos entre personas.
+
+## 15. Tu turno
+
+Cinco amigos, cinco tareas. Cada uno solo sabe hacer algunas. **¿Trabajan todos?**
+
+## 16. Para seguir
+
+- **Su compañero de despacho.** <a href="/robert-tarjan">Robert Tarjan</a>, la otra mitad del premio.
+- **Con él hizo las parejas.** <a href="/richard-m-karp">Richard Karp</a>.
+- **Su vida, contada por él.** <a href="https://amturing.acm.org/pdf/HopcroftTuringTranscript.pdf" target="_blank" rel="noopener">La entrevista completa</a>, en inglés.

@@ -1,0 +1,80 @@
+{
+ "bola": {
+  "autor": "Scs",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_Selectric_typeball_2.jpg"
+ },
+ "mcm": {
+  "autor": "Nash Gordon",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:MCM_Model_70_microcomputer_1974_APL_keyboard.jpg"
+ },
+ "arthur": {
+  "autor": "Rob Hodgkinson",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:KEI_with_ATW_NY_Aug_1989.png"
+ },
+ "ken": {
+  "autor": "autor sin indicar",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:KEI%26Hui.jpg"
+ },
+ "ruedas": {
+  "autor": "Phil Ryals",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:APL_Greek_characters.jpg"
+ },
+ "maquina": {
+  "autor": "Oscar.nierstrasz",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_2741_Communications_Terminal.jpg"
+ },
+ "trigo": {
+  "autor": "Museo McCord",
+  "licencia": "sin restricciones conocidas",
+  "urlLicencia": "https://www.flickr.com/commons/usage/",
+  "url": "https://commons.wikimedia.org/wiki/File:Wheat_near_Standard,_AB,_about_1920_(2921597109).jpg"
+ },
+ "leroy": {
+  "autor": "Michael L. Umbricht",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Leroy_letter_set.jpg"
+ },
+ "avion": {
+  "autor": "Falcon Photography",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:PBY-A_(27288981805).jpg"
+ },
+ "pisa": {
+  "autor": "wilford peloquin",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:E124_Pisa,_Aug_1975_(51736279083).jpg"
+ },
+ "aula": {
+  "autor": "cogdogblog",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Lecture_Lecture_(6288971).jpg"
+ },
+ "escuela": {
+  "autor": "P. Hughes",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fond_du_Lac_-_Little_Red_Schoolhouse_interior.jpg"
+ },
+ "azucar": {
+  "autor": "Dietmar Rabich",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:W%C3%BCrfelzucker_--_2018_--_3561.jpg"
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "rusia": {
+  "autor": "Tyomitch",
+  "licencia": "uso libre",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Niklaus_Wirth,_UrGU.jpg",
+  "nombre": "Niklaus Wirth en una ciudad rusa"
+ },
+ "liberator": {
+  "autor": "Fuerza Aérea de Estados Unidos",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:XB-24_in_Flight.jpg",
+  "nombre": "Un bombardero Liberator"
+ },
+ "berkeley": {
+  "autor": "Tristan Harward",
+  "licencia": "CC BY-SA 2.5",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.5/",
+  "url": "https://commons.wikimedia.org/wiki/File:CampanileMtTamalpiasSunset-original.jpg",
+  "nombre": "Berkeley al atardecer"
+ },
+ "pascal": {
+  "autor": "copia de un cuadro de François II Quesnel",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Blaise_Pascal_Versailles,_circa_1690.JPG",
+  "nombre": "Blaise Pascal"
+ },
+ "pascalina": {
+  "autor": "Rama",
+  "licencia": "CC BY-SA 3.0 fr",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/fr/",
+  "url": "https://commons.wikimedia.org/wiki/File:Pascaline-CnAM_823-1-IMG_1506-black.jpg",
+  "nombre": "La pascalina"
+ },
+ "lilith": {
+  "autor": "Damien Boureille",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Lilith-Front-View.jpg",
+  "nombre": "El Lilith"
+ },
+ "alto": {
+  "autor": "Bc4040",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Xero_Alto_Computer.jpg",
+  "nombre": "El Alto de Xerox"
+ },
+ "dentro": {
+  "autor": "Damien Boureille",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Lilith-Internal-View.jpg",
+  "nombre": "El Lilith por dentro"
+ },
+ "retrato": {
+  "autor": "orcmid",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:2012-06-16_Turing_100_Programming_Languages_Panel_-_Nikalus_Wirth.jpg",
+  "nombre": "Niklaus Wirth en 2012"
+ },
+ "raton": {
+  "autor": "Vincent Lextrait",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Xerox_Alto_mouse_bottom.jpg",
+  "nombre": "El ratón del Alto"
+ },
+ "hoare": {
+  "autor": "Rama",
+  "licencia": "CC BY-SA 2.0 fr",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/fr/",
+  "url": "https://commons.wikimedia.org/wiki/File:Sir_Tony_Hoare_IMG_5125.jpg",
+  "nombre": "Tony Hoare"
+ },
+ "tren": {
+  "autor": "Liuztre",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:SBB_Historic_Re_4_4_I_10001_bei_M%C3%B6hlin,_2018_(Zuschnitt).jpg",
+  "nombre": "Una locomotora Re 4/4 I"
+ },
+ "zima": {
+  "autor": "Jim Linwood",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Trans-Siberian_Railway_1990._Waiting_For_A_Train_At_Zima.jpg",
+  "nombre": "La estación de Zimá, en 1990"
+ },
+ "nieve": {
+  "autor": "Jim",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Trans-Siberian_Railway_1990._Barabinsk_Station.jpg",
+  "nombre": "La estación de Barabinsk, en 1990"
+ },
+ "caza": {
+  "autor": "Julian Herzog (Website)",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Patrouille_Suisse_Northrop_F-5E_Tiger_II_ILA_Berlin_2016_05.jpg",
+  "nombre": "Cuatro cazas F-5 suizos"
+ },
+ "furgo": {
+  "autor": "Ben30",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:VW_Camper_Van_August_1977_-_Flickr_-_Ben30.jpg",
+  "nombre": "Una furgoneta Volkswagen en los Alpes, en 1977"
+ },
+ "garita": {
+  "autor": "Hans-Rudolf Berner",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:SBB_Historic_-_F_122_01196_001_-_Bahnhof_Winterthur_Stellwerkgebaeude_VII_Bahnseite.jpg",
+  "nombre": "La caseta de señales de Winterthur"
+ }
+}

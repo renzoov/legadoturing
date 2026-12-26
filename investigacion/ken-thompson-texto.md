@@ -1,95 +1,101 @@
 # Ken Thompson: texto del perfil
 
-Aprobado por el usuario el 2026-12-24. Las fuentes de cada dato están en `ken-thompson.md`.
+Reescrito el 2026-12-25 a partir del texto aprobado el 2026-12-24. Las fuentes están en `ken-thompson.md`.
 
 ## 1. Entrada
 
 **Ken Thompson**
-Premio Turing 1983, compartido con Dennis Ritchie
+Premio Turing 1983, con Dennis Ritchie
 
-Ganó el Turing por crear Unix, el sistema operativo cuyas ideas siguen dentro de tu teléfono. Lo empezó porque quería una máquina en la que jugar y trabajar a su gusto.
+Creó **Unix**, el sistema cuyas ideas siguen dentro de tu teléfono. Lo empezó porque quería una máquina para jugar y trabajar a su gusto.
 
-## 2. Un niño que siempre se estaba mudando
+## 2. La ganzúa
 
-Ken Thompson nació en Nueva Orleans, Estados Unidos, el 4 de febrero de 1943. Su padre era de la Marina, y la familia iba detrás de cada destino. Hasta los 20 años, Ken nunca pasó más de uno o dos en el mismo sitio.
+Ken nació en 1943. Su padre era de la Marina, así que la familia **se mudaba cada año o dos**. Los juegos iban con él.
 
-Lo que no cambiaba eran los juegos. En la escuela hacía cuentas en binario, solo con ceros y unos, porque le fascinaba la lógica. También abría con ganzúa las máquinas de pinball para estudiar los esquemas que había dentro.
+De chico abría las máquinas de pinball **con una ganzúa**. No quería el dinero: quería ver los dibujos de los cables. Abre tú una.
 
-En un pueblo de Texas, sus padres jugaban al bridge una vez por semana en un hotel. En el vestíbulo, unos señores mayores jugaban al ajedrez. Ken tenía casi la misma edad que Bobby Fischer, que ya salía en las revistas, y se preguntó por qué él no era tan bueno. Leyó un par de libros, entró en el equipo del colegio y a los seis meses lo dejó.
+## 3. Seis meses de ajedrez
 
-No volvió a competir en persona. Años después lo haría con una máquina.
+En un pueblo de Texas vio a unos señores jugar al ajedrez. Bobby Fischer, que tenía casi su edad, ya salía en las revistas. ¿Por qué él no era tan bueno?
 
-## 3. Las noches de Berkeley
+Leyó un par de libros, entró en el equipo del colegio y **a los seis meses lo dejó**. Volvería años después, con una máquina.
 
-Estudió ingeniería eléctrica en la Universidad de California, en Berkeley. El ordenador ocupaba una sala entera. Ken iba a medianoche, cuando nadie lo usaba.
+## 4. Medianoche
 
-Allí programó un tres en raya en tres dimensiones. Su profesor, Elwyn Berlekamp, era el mejor jugador que conocía, así que lo despertaba a las dos de la madrugada para que jugara contra el programa. El profesor ganaba, y Ken volvía a intentarlo.
+Estudió en Berkeley. El ordenador ocupaba una sala entera, y Ken iba **a medianoche**, cuando estaba libre.
 
-En otro juego no conseguía vencer a un compañero. Hizo el tablero un poco más corto por un lado, sin decir nada. Las pantallas de entonces eran curvas, y el otro tardó un par de derrotas en darse cuenta.
+Hizo un tres en raya en tres dimensiones. **A las dos de la mañana despertaba a su profesor** para que jugara contra el programa. El nuestro tiene cuatro pisos. Te toca.
 
-No buscaba trabajo. Un reclutador de los laboratorios Bell lo persiguió una semana y acabó presentándose en su casa. Ken avisó de que no le interesaba el puesto, pero aceptó la entrevista: era un viaje gratis para ver a sus amigos de la costa este. Al volver tenía una carta con la oferta. Entró en 1966.
+## 5. Un viaje gratis
 
-## 4. Un juego de 75 dólares
+No buscaba trabajo. Un señor de los laboratorios Bell lo persiguió una semana y acabó en la puerta de su casa.
 
-En Bell lo pusieron a trabajar en Multics, un sistema enorme pensado para que muchas personas usaran a la vez el mismo ordenador. Era caro y demasiado complicado. En 1969 la empresa lo abandonó, y Ken se quedó casi sin tarea.
+Ken aceptó la entrevista por una razón: era **un viaje gratis** para ver a sus amigos. Al volver tenía la oferta en el buzón. Entró en 1966.
 
-Así que hizo un juego, *Space Travel*: pilotabas una nave por el sistema solar e intentabas aterrizar en planetas y lunas. Iba a tirones, y cada partida gastaba unos 75 dólares de ordenador.
+## 6. Setenta y cinco dólares
 
-Buscando algo mejor encontró un PDP-7, una máquina ya vieja que casi nadie usaba, con una pantalla excelente. Él y Dennis Ritchie reescribieron el juego entero para ella. Al terminar, Ken conocía aquella máquina por dentro.
+En Bell hizo un juego: pilotabas una nave e intentabas aterrizar en los planetas. Se llamaba *Space Travel*.
 
-Llevaba tiempo dándole vueltas a cómo guardar y ordenar archivos. Calculó que estaba a tres semanas de tener un sistema completo. Justo entonces su mujer, Bonnie, se fue tres semanas a California con el hijo de ambos, que era un bebé. Ken dedicó una semana al editor, otra al traductor de programas y otra al núcleo.
+Iba a tirones, y cada partida gastaba **unos 75 dólares** de ordenador. Aterriza sin arruinarte.
 
-Cuando ella volvió, existía Unix.
+## 7. Tres semanas
 
-## 5. Unix, lo que le dio el Turing
+Para jugar mejor encontró un ordenador viejo que nadie quería, un PDP-7. Al pasar allí el juego, lo aprendió entero.
 
-Ken Thompson y Dennis Ritchie ganaron el Premio Turing de 1983 **por crear Unix** y por las ideas sobre sistemas operativos que demostraron con él.
+Entonces Bonnie, su mujer, se fue **tres semanas** de viaje con el bebé. Ken dedicó una semana a cada pieza que le faltaba.
 
-Un **sistema operativo** es el programa que manda sobre los demás: guarda tus archivos, reparte la memoria y pone en marcha lo que le pides. Sin él, el ordenador no te hace caso.
+## 8. El Premio Turing de 1983
 
-En los años sesenta, muchos eran gigantes, y cada fabricante tenía el suyo. Unix fue lo contrario: tan pequeño que una persona podía leerlo entero y entenderlo.
+Se lo dieron a Dennis Ritchie y a él **por crear Unix**. Un sistema operativo es el programa que manda sobre los demás. Los de entonces eran gigantes. Unix era tan pequeño que **una persona podía leerlo entero**.
 
-Su idea central es sencilla. Cada programa hace una sola cosa, y puedes conectarlos como tubos: lo que sale de uno entra en el siguiente. Uno busca, otro ordena, otro cuenta. Juntos resuelven algo que nadie había previsto. La propuesta era de su compañero Doug McIlroy, que insistió durante años; Ken y los demás la pusieron en marcha en 1972.
+Una vez se despistaron y escribieron los dos el mismo programa de 20 líneas. Ken los comparó: eran iguales, **letra por letra**.
 
-Dennis Ritchie creó el lenguaje **C** a partir de **B**, uno anterior de Ken. En 1973 reescribieron Unix en C, y eso permitió llevarlo después a máquinas de otras marcas. Las copias se mandaban a las universidades por unos 100 dólares, más o menos lo que costaba grabar la cinta.
+## 9. Tubos
 
-Se repartían el trabajo y casi nunca tocaban lo mismo. Solo una vez se despistaron y escribieron los dos el mismo programa de 20 líneas. Ken comparó las dos versiones: coincidían letra por letra.
+La idea de Unix: cada programa hace **una sola cosa**, y los conectas como tubos. Lo que sale de uno entra en el siguiente.
 
-Eso fue lo que premió el Turing: demostrar que un sistema operativo podía ser pequeño, claro y servir en máquinas distintas. Ken tenía 40 años.
+Fue su compañero Doug McIlroy quien insistió durante años. En 1972, Ken y los demás **lo hicieron realidad**.
 
-## 6. Un mantel, una reina y un truco
+## 10. El mantel
 
-**Todas las letras del mundo.** Una noche de septiembre de 1992, cenando en Nueva Jersey con su compañero Rob Pike, Ken resolvió en un mantel individual cómo guardar cualquier alfabeto sin estropear los textos que ya existían. En unos días funcionaba. Se llama **UTF-8**. Pike lamenta no haber guardado el mantel.
+Una noche de 1992, cenando con Rob Pike, Ken resolvió **en un mantel de papel** cómo guardar las letras de todos los idiomas. En unos días funcionaba.
 
-**Belle, la máquina que jugaba al ajedrez.** La construyó con Joe Condon. En 1980 ganó el campeonato mundial de ordenadores, y después fue la primera en alcanzar el nivel de maestro. Cuando Ken quiso llevarla a Moscú, la aduana de Estados Unidos la retuvo por si servía para fabricar armas. Él le dijo a un periodista que solo podría matar a alguien si la tirabas desde un avión. La frase salió en la prensa y le devolvieron la máquina, con una multa de 500 dólares.
+Se llama UTF-8. El mantel no se guardó, y **Pike aún lo lamenta**.
 
-**El truco del discurso.** Al recoger el Turing contó cómo esconder una puerta trasera en un programa sin dejar rastro en su código. La lección: «No puedes fiarte de un código que no hayas creado tú por completo. Sobre todo si viene de empresas que contratan a gente como yo».
+## 11. Belle
 
-**Go.** En 2007, ya en Google, empezó este lenguaje con Rob Pike y Robert Griesemer. La regla era que nada entraba si no convencía a los tres.
+Ken volvió al ajedrez. Con Joe Condon construyó **Belle**, una máquina que solo sabía jugar. En 1980 ganó el campeonato mundial de ordenadores.
 
-*Aviso junto a la pieza interactiva: el premio fue por Unix. UTF-8 y Go llegaron después.*
+Quiso llevarla a Moscú y la aduana se la quitó, por si servía para hacer armas. Ken dijo que solo podía matar a alguien **si la tirabas desde un avión**.
 
-## 7. Dónde lo encuentras hoy
+## 12. El truco
 
-- **En tu teléfono.** Android funciona sobre Linux, un sistema escrito desde cero siguiendo las ideas de Unix. El iPhone y el Mac llevan dentro una parte que desciende del Unix de Berkeley.
-- **En esta página.** La ñ y las tildes que estás leyendo llegan en UTF-8, igual que en el 99 % de las webs.
-- **En la palabra «grep».** Es su programa para buscar texto dentro de archivos. Se lo pidieron un día, dijo que lo pensaría esa noche y lo entregó por la mañana. En realidad ya lo tenía: era una herramienta suya que no había enseñado a nadie.
+Al recoger el Turing contó cómo esconder una **puerta secreta** en un programa sin que nadie la vea al leerlo.
 
-## 8. Lo que hace Ken cuando no programa
+La puerta no está en el programa: está en la herramienta que lo fabrica. «No puedes fiarte de un código que no hayas creado tú por completo».
 
-**Pilotó un caza ruso.** En diciembre de 1994 viajó a Moscú con un compañero de Bell para volar en un MiG-29. Subió a 11.000 metros, rompió la barrera del sonido y le dejaron los mandos para dar una vuelta completa. «Pasó tan rápido que mi mente seguía sentada en la pista», escribió.
+## 13. El caza
 
-**Su contraseña era una jugada de ajedrez.** En 2019, unos aficionados descifraron la que aparecía en un archivo antiguo de Unix. Era `p/q2-q4!`: avanzar dos casillas el peón de la reina.
+En 1994 viajó a Moscú y voló en un **MiG-29**. Subió a 11.000 metros, rompió la barrera del sonido y le dejaron los mandos.
 
-**Solo cambiaría una letra.** Una de las órdenes de Unix se llama `creat`, sin la «e» final. Cuando le preguntaron qué haría distinto si empezara otra vez, respondió: «Escribiría *creat* con e».
+«Pasó tan rápido que **mi mente seguía sentada en la pista**».
 
-**Coleccionaba canciones.** En 1999 llevaba unas 20.000 de una lista de 35.000. Los abogados de Bell le dijeron que lo defenderían, pero que no irían a la cárcel por él.
+## 14. La contraseña
 
-Se jubiló de Bell en 2000 y en 2006 entró en Google. De su trabajo dijo en 1999: «Casi todo lo que he hecho ha sido por interés personal».
+En 2019 unos aficionados descifraron su vieja contraseña de Unix. Eran signos sin sentido… salvo para quien juega al ajedrez.
 
-## 9. Para seguir
+Era **una jugada**: el peón de la dama avanza dos casillas. Hazla y entrarás.
 
-- **Otros premios:** Medalla Richard W. Hamming (1990), Medalla Nacional de Tecnología de Estados Unidos (1998) y Premio Japón (2011), los tres con Dennis Ritchie.
-- **Para leerlo:** su discurso del Turing, «Reflections on Trusting Trust». Son tres páginas.
-- **Para oírlo contar su vida:** entrevista del Computer History Museum, 2024.
-- **También en Legado Turing:** Dennis Ritchie, con quien compartió el premio.
+## 15. Todos los días
+
+- **Tu móvil.** Android funciona sobre Linux, que sigue las ideas de Unix. El iPhone lleva dentro una parte del Unix de Berkeley.
+- **La ñ de esta página.** Llega en UTF-8, como en el 99 % de las webs.
+- **Buscar.** Ken hizo `grep`, un programa que busca palabras. Busca en esta página.
+
+## 16. Para seguir
+
+- **La otra mitad.** <a href="/dennis-ritchie">Dennis Ritchie</a>, su compañero.
+- **Su discurso del Turing.** <a href="https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf" target="_blank" rel="noopener">Reflections on Trusting Trust</a>: tres páginas, en inglés.
+- **El vuelo, contado por él.** <a href="https://plan9.io/cm/cs/who/ken/mig.html" target="_blank" rel="noopener">Ken y el MiG-29</a>, en inglés.
+- **Lo que cambiaría de Unix.** Una orden se llama `creat`. «Escribiría *creat* con e».

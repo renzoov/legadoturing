@@ -1,23 +1,28 @@
 # Dennis Ritchie: investigación
 
-Hecha el 2026-12-24. Texto en `dennis-ritchie-texto.md`, aprobado el mismo día.
+Hecha el 2026-12-24. Texto aprobado ese día y acortado el 2026-12-25 para el diseño nuevo.
 
 ## Fuentes
 
-| Clave | Fuente | Tipo |
-|---|---|---|
-| BIO | [Su biografía en Bell Labs](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/bigbio1st.html) | Primaria: escribe él |
-| CH | [«The Development of the C Language»](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html) | Primaria |
-| LS | [«Labscam»](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/labscam.html) | Primaria |
-| MH | [Entrevista con Michael Mahoney, Princeton](https://ftp.math.utah.edu/pub/mirrors/minnie.tuhs.org/UA_Documentation/OralHistory/transcripts/ritchie.htm) | Primaria |
-| FAM | [Web de sus hermanos: Harvard](https://dmrthesis.net/college-years/), [posgrado](https://dmrthesis.net/grad-school-years/), [vuelta a casa](https://dmrthesis.net/moving-home-starting-work/) | De la familia |
-| CHM | [La tesis perdida, Computer History Museum, 2020](https://computerhistory.org/blog/discovering-dennis-ritchies-lost-dissertation/) | De un historiador |
-| BK | [Kernighan, homenaje de la National Academy of Engineering](https://www.cs.princeton.edu/~bwk/dmr.html) | De un compañero |
-| MC | [Doug McIlroy, discurso del Premio Japón, 2011](http://www.cs.dartmouth.edu/~doug/dmr.pdf) | De un compañero |
-| NYT | [Obituario del New York Times, 13-10-2011](https://cse.sc.edu/~mgv/csce330f16/ritchieObitNYT20111013.pdf) | Prensa |
-| HC | [The Harvard Crimson, 27-5-2013](https://www.thecrimson.com/article/2013/5/27/the_dennis_ritchie_1963) | Prensa |
-| LX | [Linux: lenguaje del núcleo](https://docs.kernel.org/process/programming-language.html) | Oficial |
-| AS | [Asteroide 294727](https://en.wikipedia.org/wiki/294727_Dennisritchie) | Secundaria |
+| Clave | Fuente | Tipo | Qué aporta |
+|---|---|---|---|
+| F1 | [Su biografía en Bell Labs](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/bigbio1st.html) | Primaria | su vida y su trabajo, escritos por él |
+| F2 | [«The Development of the C Language»](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html) | Primaria | cómo B se convirtió en C |
+| F3 | [«Labscam»](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/labscam.html) | Primaria | la broma con Penn y Teller, contada por él |
+| F4 | [«The Evolution of the Unix Time-sharing System»](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html) | Primaria | los comienzos de Unix |
+| F5 | [Entrevista con Michael Mahoney, Princeton](https://ftp.math.utah.edu/pub/mirrors/minnie.tuhs.org/UA_Documentation/OralHistory/transcripts/ritchie.htm) | Primaria | sus años en Bell |
+| F6 | [La web de sus hermanos: Harvard](https://dmrthesis.net/college-years/) | Secundaria | la universidad, las tarjetas y los discos |
+| F7 | [La web de sus hermanos: el posgrado](https://dmrthesis.net/grad-school-years/) | Secundaria | la tesis y Spacewar |
+| F8 | [La web de sus hermanos: la vuelta a casa](https://dmrthesis.net/moving-home-starting-work/) | Secundaria | el ático, el sótano y su horario |
+| F9 | [Computer History Museum, 2020](https://computerhistory.org/blog/discovering-dennis-ritchies-lost-dissertation/) | Secundaria | la tesis perdida |
+| F10 | [Homenaje de Brian Kernighan](https://www.cs.princeton.edu/~bwk/dmr.html) | Secundaria | el libro, los premios y cómo era |
+| F11 | [Discurso de Doug McIlroy, 2011](http://www.cs.dartmouth.edu/~doug/dmr.pdf) | Secundaria | el manual de Unix y su apartado de fallos |
+| F12 | [The New York Times, 2011](https://cse.sc.edu/~mgv/csce330f16/ritchieObitNYT20111013.pdf) | Secundaria | su muerte y la cita sobre las bombas |
+| F13 | [The Harvard Crimson, 2013](https://www.thecrimson.com/article/2013/5/27/the_dennis_ritchie_1963) | Secundaria | los congresos, la corbata y las ratas topo |
+| F14 | [Linux: el lenguaje del núcleo](https://docs.kernel.org/process/programming-language.html) | Secundaria | Linux está escrito en C |
+| F15 | [Wikipedia: asteroide 294727](https://en.wikipedia.org/wiki/294727_Dennisritchie) | Secundaria | el asteroide con su nombre |
+
+Claves antiguas en «De dónde sale cada parte»: BIO, CH, LS y MH son las primarias; FAM, la web de sus hermanos.
 
 La página de la ACM rechazó la consulta. El motivo oficial del premio es el mismo que en `ken-thompson.md`.
 

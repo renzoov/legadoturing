@@ -1,0 +1,138 @@
+---
+// Gris con puntos: la portada, la torre del Turing y el laboratorio se dibujan en vivo; las demás fotos van normales. Puntos con el método de Floyd y Steinberg, en un color por sección.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer'; import Punto from '../perfiles/flo/Punto.astro';
+import '../perfiles/flo/flo.css'; import creditos from '../assets/flo/creditos.json';
+import retrato from '../assets/flo/retrato.webp'; import dome from '../assets/flo/dome.webp'; import cable from '../assets/flo/cable.webp'; import harper from '../assets/flo/harper.webp'; import sagan from '../assets/flo/sagan.webp'; import lang from '../assets/flo/lang.webp'; import joshua from '../assets/flo/joshua.webp'; import knuth from '../assets/flo/knuth.webp'; import hoover from '../assets/flo/hoover.webp'; import nudo from '../assets/flo/nudo.webp'; import sobres from '../assets/flo/sobres.webp'; import tavli from '../assets/flo/tavli.webp'; import bmw from '../assets/flo/bmw.webp';
+const { lema, secciones: S, fuentes } = leer('robert-w-floyd', ['Prodigio', 'Langostas', 'Cruces', 'Demostrar', 'Turing', 'Caminos', 'Exclamaciones', 'Doctor', 'Puntos', 'Backgammon', 'Invitación', 'Tarzán', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] })), hoy = lista(S[12].bloques[0]), mas = lista(S[13].bloques[0]);
+const nombres: Record<string, string> = { retrato: 'Robert W. Floyd, años setenta', dome: 'Half Dome, Yosemite', cable: 'La subida a Half Dome', harper: 'Biblioteca Harper, Universidad de Chicago', sagan: 'Carl Sagan en 1987', lang: 'Langostas vivas de Maine en una caja', joshua: 'Senderistas en Joshua Tree', knuth: 'Donald Knuth en 1965', hoover: 'Hoover Tower, Stanford', nudo: 'Cruce de autopistas en Colonia', sobres: 'Sobres', tavli: 'Backgammon y café', bmw: 'BMW 2002 de 1973' };
+---
+<Base titulo="Robert W. Floyd" descripcion="Robert W. Floyd, Premio Turing 1978: enseñó a demostrar que un programa funciona, como se demuestra un teorema." imagen="/og/robert-w-floyd.jpg" color="#ffffff">
+  <Fragment slot="cabeza"><Font cssVariable="--letra-flo-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-flo-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="floy"><Marco g={por('Robert W. Floyd')}>
+
+  <section id="entrada" class="f-ini">
+    <div class="f-esc"><Punto f={dome} c="f-dom" alt="La montaña Half Dome, en Yosemite, dibujada con puntos azules" pos="50% 30%" luz={1.25} azul ya /></div>
+    <div class="f-ini-t"><p class="premio">Premio Turing 1978</p><h1>Robert W. Floyd</h1><p class="lema" set:html={lema} /></div><p class="f-ini-p">Mueve la luz. Le encantaba caminar por la montaña.</p>
+    <div class="f-yo" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Robert W. Floyd en los años setenta" fetchpriority="high" /></div>
+  </section>
+
+  <section class="f-pro" id="p1"><h2 set:html={S[0].titulo} /><div class="f-pro-a gr" set:html={S[0].bloques[0]} /><Punto normal f={harper} c="f-har" alt="Sala de lectura de piedra con lámparas grandes" pie="Una biblioteca de la Universidad de Chicago." /><div class="f-pro-b" set:html={S[0].bloques[1]} /><Punto normal f={sagan} c="f-sag" alt="Carl Sagan habla ante un micrófono" pie="Carl Sagan, treinta años después." pos="55% 30%" luz={1.5} /></section>
+
+  <section class="f-lan" id="p2"><Punto normal f={lang} c="f-lan-i" alt="Una caja con langostas vivas sobre papel de periódico" luz={1.7} /><h2 set:html={S[1].titulo} /><div class="f-lan-a gr" set:html={S[1].bloques[0]} /><div class="f-lan-b" set:html={S[1].bloques[1]} /><Punto normal f={joshua} c="f-jos" alt="Un grupo camina con mochilas junto a una pared de roca" pie="Joshua Tree, en el desierto de California." luz={1.2} /></section>
+
+  <section class="f-red" id="p3">
+    <h2 set:html={S[2].titulo} /><div class="f-red-a gr" set:html={S[2].bloques[0]} /><div class="f-red-b gr" set:html={S[2].bloques[1]} /><Punto normal f={knuth} c="f-knu" alt="Donald Knuth, joven y con gafas, escribe en una pizarra" pie="Donald Knuth en 1965." pos="30% 40%" />
+    <div class="cru"><svg viewBox="0 0 1200 470" role="group" aria-label="Red de 25 cruces que ordena 9 números"></svg><div class="cru-m"><p aria-live="polite"></p><button type="button" class="cru-a">Otros números</button><button type="button" class="cru-b">Ponerlos todos</button></div></div>
+    <div class="f-red-c" set:html={S[2].bloques[2]} />
+  </section>
+
+  <section class="f-dem" id="p4">
+    <h2 set:html={S[3].titulo} /><div class="f-dem-a gr" set:html={S[3].bloques[0]} /><div class="f-dem-b" set:html={S[3].bloques[1]} />
+    <div class="divi"><div class="div-m"><p class="gr">Este programa reparte caramelos restando una y otra vez.</p><label for="f-x">Caramelos: <b>47</b></label><input id="f-x" type="range" min="10" max="60" value="47" /><label for="f-y">Niños: <b>9</b></label><input id="f-y" type="range" min="5" max="12" value="9" /><button type="button" aria-pressed="false">Meter un error</button><p class="div-p" aria-live="polite"></p></div><div class="div-t"><p>Siempre tiene que ser verdad:<b>total = sobran + rondas × niños</b></p><ol></ol></div></div>
+  </section>
+
+  <section class="f-pre" id="p5"><Punto f={hoover} c="f-hoo" alt="La torre Hoover de Stanford detrás de una palmera" pos="50% 40%" azul luz={1.1} /><h2 set:html={S[4].titulo} /><div class="f-pre-a" set:html={S[4].bloques[0]} /></section>
+
+  <section class="f-cam" id="p6">
+    <h2 set:html={S[5].titulo} /><div class="f-cam-a gr" set:html={S[5].bloques[0]} /><Punto normal f={nudo} c="f-nud" alt="Cruce de dos autopistas visto desde el aire" luz={1.4} />
+    <div class="f-cam-b gr" set:html={S[5].bloques[1]} />
+    <div class="mapa"><svg viewBox="0 0 1200 480" role="group" aria-label="Mapa con las ciudades de su vida"></svg><div class="map-m"><div><label for="f-k">Se puede parar en <b>0</b> ciudades</label><input id="f-k" type="range" min="0" max="8" value="0" /></div><p aria-live="polite"></p></div></div>
+  </section>
+
+  <section class="f-exc" id="p7">
+    <h2 set:html={S[6].titulo} /><div class="f-exc-a gr" set:html={S[6].bloques[0]} /><div class="f-exc-b" set:html={S[6].bloques[1]} /><div class="f-exc-c gr" set:html={S[6].bloques[2]} />
+    <div class="men"><div><label for="f-m">Escríbele a Bob</label><textarea id="f-m" rows="3">¡¡Hola!! ¡¡¡Tengo un algoritmo nuevo!!!</textarea><button type="button">Quitar exclamaciones</button></div><div class="men-n"><b>10</b><p aria-live="polite"></p></div></div>
+  </section>
+
+  <section class="f-doc" id="p8"><Punto normal f={sobres} c="f-sob" alt="Un bloque de sobres blancos" /><h2 set:html={S[7].titulo} /><div class="f-doc-a gr" set:html={S[7].bloques[0]} /><div class="f-doc-b" set:html={S[7].bloques[1]} /><div class="buz"><div class="buz-g" aria-hidden="true">{Array.from({ length: 500 }, () => <i></i>)}</div><div><p class="buz-n"><b>0</b> sobres para el «Dr. Floyd»</p><button type="button">Abrir el buzón</button></div></div></section>
+
+  <section class="f-pun" id="p9">
+    <h2 set:html={S[8].titulo} /><div class="f-pun-a gr" set:html={S[8].bloques[0]} /><div class="f-pun-b" set:html={S[8].bloques[1]} />
+    <div class="labo"><canvas role="img" aria-label="La foto elegida, hecha con puntos negros"></canvas><div class="lab-m"><div class="lab-f">{[['Knuth', knuth.src], ['Montaña', cable.src], ['Langostas', lang.src]].map(([n, s], i) => <button type="button" data-s={s} class:list={{ on: !i }} aria-pressed={i ? 'false' : 'true'}>{n}</button>)}<label class="tuya">Tu foto<input type="file" accept="image/*" /></label></div><div><label for="f-t">Tamaño del punto</label><input id="f-t" type="range" min="2" max="14" value="4" /></div><button type="button" class="rep" aria-pressed="true">Repartir el error: sí</button><p aria-live="polite">Tu foto no sale de tu ordenador.</p></div></div>
+  </section>
+
+  <section class="f-bac" id="p10">
+    <Punto normal f={tavli} c="f-tav" alt="Un tablero de backgammon junto a una taza de café" pos="50% 40%" luz={1.1} /><h2 set:html={S[9].titulo} /><div class="f-bac-a gr" set:html={S[9].bloques[0]} /><div class="f-bac-b" set:html={S[9].bloques[1]} />
+    <div class="tabl"><svg viewBox="0 0 1200 330" role="group" aria-label="Doce casillas: elige dónde está la ficha rival"></svg><div class="tab-m"><p aria-live="polite"></p><button type="button">Tirar los dados</button><span class="dad" aria-hidden="true"><i>⚂</i><i>⚄</i></span></div></div>
+  </section>
+
+  <section class="f-inv" id="p11"><h2 set:html={S[10].titulo} /><div class="f-inv-a gr" set:html={S[10].bloques[0]} /><div class="f-inv-b" set:html={S[10].bloques[1]} /></section>
+
+  <section class="f-tar" id="p12"><Punto normal f={bmw} c="f-bmw" alt="Un BMW blanco de los años setenta en un museo" pos="50% 60%" luz={1.2} pie="Un BMW de aquellos años." /><h2 set:html={S[11].titulo} /><div class="f-tar-a gr" set:html={S[11].bloques[0]} /><p class="matr" aria-hidden="true"><b>TARZÁN</b><span>Mi otro coche es un BMW</span></p><div class="f-tar-b gr" set:html={S[11].bloques[1]} /><Punto normal f={cable} c="f-cab" alt="Gente subiendo por la roca pelada de Half Dome" azul luz={1.1} /></section>
+
+  <section class="f-hoy" id="p13">
+    <h2 set:html={S[12].titulo} />
+    <div><div class="caj k1"><svg viewBox="0 0 300 300" aria-hidden="true"><path class="ca" d="M40 0V300M130 0V300M230 0V300M0 60H300M0 160H300M0 250H300" /><path class="ru" pathLength="1" d="M40 280V160H130V60H230V20" /><circle cx="40" cy="280" r="13" /><circle cx="230" cy="20" r="13" /></svg></div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div><div class="caj k2"><canvas width="100" height="100" aria-hidden="true"></canvas><label for="f-g">Gris: <b>50</b> %</label><input id="f-g" type="range" min="0" max="100" value="50" /></div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div><div class="caj k3"><svg viewBox="0 0 300 190" aria-hidden="true"><path d="M286 92C286 80 268 74 244 74H184L112 8H86L124 74H62L34 44H16L30 92L16 140H34L62 110H124L86 176H112L184 110H244C268 110 286 104 286 92Z" /></svg><p aria-live="polite">Probado 0 veces. ¿Subes?</p><button type="button">Probarlo mil veces</button></div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="f-seg" id="p14"><h2 set:html={S[13].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. {['dome', 'hoover', 'knuth', 'lang'].includes(k) ? 'Recortada y pasada a puntos' : 'Recortada'}.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { atajos, bien, come, divide, falla, puntos, RED, ruta } from '../perfiles/flo/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)], es = (n: number, d = 0) => n.toLocaleString('es', { maximumFractionDigits: d, useGrouping: true });
+  const rgb = (c: string) => { const m = c.match(/[\d.]+/g)!.map(Number); return [m[0], m[1], m[2]]; }, lum = (c: number[]) => c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11, tmp = document.createElement('canvas'), tx = tmp.getContext('2d', { willReadFrequently: true })!;
+
+  // De foto a grises: recorta como object-fit: cover, reparte los tonos de punta a punta y aplica la luz
+  const grises = (im: CanvasImageSource & { naturalWidth?: number; naturalHeight?: number }, w: number, h: number, pos = [0.5, 0.5], luz = 1, azul = false) => { const W = im.naturalWidth!, H = im.naturalHeight!, e = Math.max(w / W, h / H); tmp.width = w; tmp.height = h; tx.drawImage(im, (w - W * e) * pos[0], (h - H * e) * pos[1], W * e, H * e); const d = tx.getImageData(0, 0, w, h).data, g = new Float32Array(w * h), his = new Uint32Array(256); for (let i = 0; i < g.length; i++) { const r = d[i * 4], v = d[i * 4 + 1], b = d[i * 4 + 2]; g[i] = azul ? r * 0.12 + v * 0.23 + b * 0.65 : r * 0.3 + v * 0.59 + b * 0.11; his[g[i] | 0]++; } let lo = 0, hi = 255, s = 0; while ((s += his[lo]) < g.length * 0.01) lo++; s = 0; while ((s += his[hi]) < g.length * 0.01) hi--; for (let i = 0; i < g.length; i++) g[i] = 255 * Math.min(1, Math.max(0, (g[i] - lo) / (hi - lo))) ** (1 / luz); return g; };
+  const tinta = (cv: HTMLCanvasElement, o: Uint8Array, w: number, h: number, c: number[], hasta = h) => { if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } const x = cv.getContext('2d')!, m = x.createImageData(w, h), D = new Uint32Array(m.data.buffer), k = (255 << 24) | (c[2] << 16) | (c[1] << 8) | c[0], n = Math.min(o.length, Math.round(hasta) * w); for (let i = 0; i < n; i++) if (o[i]) D[i] = k; x.putImageData(m, 0, 0); };
+
+  // Cada foto de la página, en puntos
+  const cada = $$('.pt').map((f) => { const im = f.querySelector('img')!, cv = f.querySelector('canvas')!, m = f.querySelector<HTMLElement>('.pt-m')!, b = f.querySelector('button')!, pos = f.dataset.pos!.split(' ').map((x) => parseFloat(x) / 100), luz = +f.dataset.luz!, azul = 'azul' in f.dataset; let g: Float32Array | null = null, o: Uint8Array, w = 0, h = 0, c = [0, 0, 0], inv = false, vista = false;
+    const calc = () => { const p = innerWidth < 861 ? 2 : 3; w = Math.ceil(m.clientWidth / p); h = Math.ceil(m.clientHeight / p); if (!w || !h) return false; cv.style.width = w * p + 'px'; cv.style.height = h * p + 'px'; c = rgb(getComputedStyle(cv).color); inv = lum(c) > 130; g = grises(im, w, h, pos, luz, azul); o = puntos(inv ? g.map((v) => 255 - v) : g, w, h); return true; };
+    const pon = (an: boolean) => { if (!calc()) return; f.classList.add('ya'); if (an && !quieto) { const t = { y: 0 }; gsap.to(t, { y: h, duration: 1, ease: 'none', onUpdate: () => tinta(cv, o, w, h, c, t.y) }); } else tinta(cv, o, w, h, c); };
+    new IntersectionObserver((e, ob) => { if (!e[0].isIntersecting) return; ob.disconnect(); vista = true; if (im.complete && im.naturalWidth) pon(true); else im.addEventListener('load', () => pon(true), { once: true }); }, { rootMargin: '0px 0px -8% 0px' }).observe(m);
+    b.addEventListener('click', () => { const r = f.classList.toggle('real'); b.setAttribute('aria-pressed', String(r)); });
+    return { f, m, re: () => { if (vista && im.complete) pon(false); }, luz: (px: number, py: number) => { if (!g) return; const p = cv.clientWidth / w, x0 = px / p, y0 = py / p, R = w * 0.16, n = new Float32Array(g.length); for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) n[i] = g[i] * 0.82 + 230 * Math.exp(-((x - x0) ** 2 + (y - y0) ** 2) / (R * R)); o = puntos(n, w, h); tinta(cv, o, w, h, c); } }; });
+  let an = innerWidth, tr = 0; addEventListener('resize', () => { if (innerWidth === an) return; an = innerWidth; clearTimeout(tr); tr = window.setTimeout(() => cada.forEach((x) => x.re()), 200); });
+  let pend = false; $('.f-ini').addEventListener('pointermove', (e) => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; const r = cada[0].m.getBoundingClientRect(); cada[0].luz(e.clientX - r.left, e.clientY - r.top); }); });
+
+  // Las secciones se funden unas en otras con puntos
+  { const W = 256, H = 34, P = 5, g = new Float32Array(W * H); for (let i = 0; i < g.length; i++) g[i] = 255 * (1 - (Math.floor(i / W) + 1) / H); const o = puntos(g, W, H), c = document.createElement('canvas'); c.width = W * P; c.height = H * P; const x = c.getContext('2d')!; o.forEach((v, i) => { if (v) x.fillRect((i % W) * P, Math.floor(i / W) * P, P, P); }); $('.floy').style.setProperty('--fun', `url(${c.toDataURL()})`); }
+
+  // La red que ordena 9 números
+  const cs = $('.cru svg'), cp = $('.cru p'), Y = (i: number) => 35 + i * 50, LI: { a: number; b: number; x: number; on: boolean }[] = []; { let x = 95; for (const col of RED) { const sub: [number, number][][] = []; for (const [a, b] of col) { const s = sub.find((l) => l.every(([p, q]) => b < p || a > q)); if (s) s.push([a, b]); else sub.push([[a, b]]); } for (const l of sub) { for (const [a, b] of l) LI.push({ a, b, x, on: true }); x += 46; } x += 24; } const f = 1050 / (x - 95); LI.forEach((l) => { l.x = 95 + (l.x - 95) * f; }); }
+  const TON = ['#2230e0', '#4a3fe0', '#7349d8', '#9a50c6', '#bd55ab', '#d9598c', '#ec5c6c', '#f9614f', '#ff7a3c']; let nu = [7, 3, 9, 1, 8, 4, 2, 6, 5];
+  const red = () => { const v = [...nu], pun = nu.map(() => 60), se: string[] = [], linea = (i: number, x: number) => { se.push(`<path d="M${pun[i]} ${Y(i)}H${x}" stroke="${TON[v[i] - 1]}"/>`); pun[i] = x; }; for (const l of LI) { linea(l.a, l.x); linea(l.b, l.x); if (l.on && v[l.a] > v[l.b]) [v[l.a], v[l.b]] = [v[l.b], v[l.a]]; } v.forEach((_, i) => linea(i, 1140));
+    cs.innerHTML = se.join('') + nu.map((n, i) => `<text x="30" y="${Y(i) + 12}">${n}</text><text x="1170" y="${Y(i) + 12}" class="${v[i] === i + 1 ? '' : 'mal'}">${v[i]}</text>`).join('') + LI.map((l, i) => `<g data-i="${i}" class="${l.on ? '' : 'off'}" tabindex="0" role="button" aria-pressed="${l.on}" aria-label="Cruce ${i + 1}"><path class="zo" d="M${l.x} ${Y(l.a)}V${Y(l.b)}"/><path d="M${l.x} ${Y(l.a)}V${Y(l.b)}"/><circle cx="${l.x}" cy="${Y(l.a)}" r="8"/><circle cx="${l.x}" cy="${Y(l.b)}" r="8"/></g>`).join('');
+    const q = LI.filter((l) => l.on), f = falla(q.map((l) => [l.a, l.b])); cp.textContent = !f ? '25 cruces. Ordena cualquier lista. Toca uno para quitarlo.' : `${q.length} cruces. ${bien(v) ? 'Esta lista ha salido bien, pero otras no.' : 'Ya no ordena.'} Hacen falta todos.`; };
+  const quita = (e: Event) => { const g = (e.target as Element).closest<SVGGElement>('g[data-i]'); if (!g) return; const i = +g.dataset.i!; LI[i].on = !LI[i].on; red(); cs.querySelector<SVGGElement>(`g[data-i="${i}"]`)!.focus({ preventScroll: true }); }; cs.addEventListener('click', quita); cs.addEventListener('keydown', (e) => { if ([' ', 'Enter'].includes((e as KeyboardEvent).key)) { e.preventDefault(); quita(e); } });
+  $('.cru-a').addEventListener('click', () => { nu = nu.map((n) => [Math.random(), n]).sort((a, b) => a[0] - b[0]).map((x) => x[1]); red(); if (!quieto) gsap.from(cs.querySelectorAll(':scope > path'), { opacity: 0, duration: 0.3, stagger: 0.008 }); }); $('.cru-b').addEventListener('click', () => { LI.forEach((l) => { l.on = true; }); red(); }); red();
+
+  // Repartir caramelos sin dejar de decir la verdad
+  const ix = $<HTMLInputElement>('#f-x'), iy = $<HTMLInputElement>('#f-y'), im = $('.div-m button'); let malo = false;
+  const dv = () => { const x = +ix.value, y = +iy.value, s = divide(x, y, malo), f = s.findIndex((p) => !p.ok), u = s[s.length - 1]; $('label[for=f-x] b').textContent = String(x); $('label[for=f-y] b').textContent = String(y); $('.div-t ol').innerHTML = s.map((p) => `<li class="${p.ok ? '' : 'no'}"><b>${x}</b> = ${p.r} + ${p.q} × ${y}<i>${p.ok ? 'verdad' : 'mentira'}</i></li>`).join(''); $('.div-p').textContent = f > 0 ? `Falla en la ronda ${f}. No hay que buscarlo: la frase deja de ser verdad justo ahí.` : malo ? 'El error salta en la ronda 3, y aquí no se llega.' : `${u.q} por niño y ${u.r === 0 ? 'no sobra ninguno' : u.r === 1 ? 'sobra 1' : `sobran ${u.r}`}.`; }; ix.addEventListener('input', dv); iy.addEventListener('input', dv); im.addEventListener('click', () => { malo = !malo; im.textContent = malo ? 'Quitar el error' : 'Meter un error'; im.setAttribute('aria-pressed', String(malo)); dv(); }); dv();
+
+  // Los caminos entre las ciudades de su vida
+  const CI: [string, number, number][] = [['Nueva York', 1010, 205], ['Pittsburgh', 865, 225], ['Chicago', 690, 160], ['Denver', 380, 235], ['Siracusa', 935, 105], ['Boston', 1105, 110], ['Pasadena', 130, 380], ['Stanford', 60, 235]], VI: [number, number, number][] = [[0, 1, 600], [0, 5, 345], [0, 4, 400], [4, 5, 500], [4, 1, 570], [1, 2, 740], [4, 2, 1080], [2, 3, 1615], [3, 7, 2010], [3, 6, 1640], [6, 7, 590]], ms = $('.mapa svg'), mk = $<HTMLInputElement>('#f-k'), mp = $('.map-m p'); let de = 5, a = 7, tu = 0;
+  const mapa = () => { const k = +mk.value, t = atajos(8, VI, k), r = ruta(t, de, a); $('.map-m b').textContent = String(k); ms.innerHTML = VI.map(([x, y]) => `<path class="vi" d="M${CI[x][1]} ${CI[x][2]}L${CI[y][1]} ${CI[y][2]}"/>`).join('') + (r.length ? `<path class="ru" d="M${r.map((i) => `${CI[i][1]} ${CI[i][2]}`).join('L')}"/>` : '') + CI.map(([n, x, y], i) => `<g data-i="${i}" class="${i === de || i === a ? 'ex' : i < k ? 'pa' : ''}" tabindex="0" role="button" aria-label="${n}"><circle class="zo" cx="${x}" cy="${y}" r="42"/><rect x="${x - 14}" y="${y - 14}" width="28" height="28"/><text x="${x}" y="${y + (i === 1 || i === 6 || i === 3 ? 48 : -26)}" text-anchor="${i === 7 || i === 6 ? 'start' : i === 5 ? 'end' : 'middle'}" ${i === 7 || i === 6 ? 'dx="-20"' : i === 5 ? 'dx="40"' : ''}>${n}</text></g>`).join('');
+    mp.textContent = `De ${CI[de][0]} a ${CI[a][0]}: ${r.length ? `${es(t.d[de][a])} km${r.length > 2 ? `, por ${r.slice(1, -1).map((i) => CI[i][0]).join(', ')}` : ', directo'}.` : 'todavía no hay camino.'} ${k ? `Última parada permitida: ${CI[k - 1][0]}.` : 'Solo carreteras directas.'}`; };
+  const toca = (e: Event) => { const g = (e.target as Element).closest<SVGGElement>('g[data-i]'); if (!g) return; const i = +g.dataset.i!; if (i === de || i === a) return; if (tu++ % 2 === 0) de = i; else a = i; mapa(); ms.querySelector<SVGGElement>(`g[data-i="${i}"]`)!.focus({ preventScroll: true }); }; ms.addEventListener('click', toca); ms.addEventListener('keydown', (e) => { if ([' ', 'Enter'].includes((e as KeyboardEvent).key)) { e.preventDefault(); toca(e); } }); mk.addEventListener('input', mapa); mapa();
+
+  // La carta de las exclamaciones
+  const tm = $<HTMLTextAreaElement>('#f-m'), nb = $('.men-n b'), np = $('.men-n p'), men = () => { const n = (tm.value.match(/[!¡]/g) ?? []).length; nb.textContent = String(n); np.textContent = n === 0 ? 'Perfecto. Bob respira tranquilo.' : n < 3 ? 'Bob levanta una ceja.' : n < 7 ? 'Bob: «¡No lo soporto!»' : 'Bob: «¡¡¡Me estoy volviendo loco!!!»'; nb.style.setProperty('--q', String(Math.min(n, 14))); }; tm.addEventListener('input', men); $('.men button').addEventListener('click', () => { tm.value = tm.value.replace(/[!¡]/g, ''); men(); }); men();
+
+  // 500 sobres
+  const bg = $$('.buz-g i'), bn = $('.buz-n'), bb = $('.buz button'); let so = 0; bb.addEventListener('click', () => { if (so === 500) { so = 0; bg.forEach((x) => x.classList.remove('on')); bn.innerHTML = '<b>0</b> sobres para el «Dr. Floyd»'; bb.textContent = 'Abrir el buzón'; return; } const n = Math.min(500, so + 40 + Math.floor(Math.random() * 50)), nue = bg.slice(so, n); nue.forEach((x) => x.classList.add('on')); so = n; if (!quieto) gsap.from(nue, { scale: 0, duration: 0.2, stagger: 0.004 }); bn.innerHTML = so === 500 ? '<b>500</b> sobres. Arizona llama: ya eres doctor.' : `<b>${so}</b> sobres para el «Dr. Floyd»`; if (so === 500) bb.textContent = 'Empezar otra carrera'; });
+
+  // El laboratorio de puntos
+  const lc = $<HTMLCanvasElement>('.labo canvas'), lt = $<HTMLInputElement>('#f-t'), lr = $('.rep'), lb = $$('.lab-f button'); let li: HTMLImageElement | null = null, rp = true; const lab = () => { if (!li) return; const p = +lt.value, w = Math.floor(lc.parentElement!.clientWidth / p), h = Math.floor(lc.clientHeight / p); if (!w || !h) return; tinta(lc, puntos(grises(li, w, h, [0.5, 0.4], 1.15), w, h, rp), w, h, [16, 16, 16]); }, pide = (s: string) => { const i = new Image(); i.onload = () => { li = i; lab(); }; i.src = s; };
+  lb.forEach((b) => b.addEventListener('click', () => { lb.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); pide(b.dataset.s!); })); $<HTMLInputElement>('.tuya input').addEventListener('change', (e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (!f) return; lb.forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); pide(URL.createObjectURL(f)); }); lt.addEventListener('input', lab); lr.addEventListener('click', () => { rp = !rp; lr.textContent = `Repartir el error: ${rp ? 'sí' : 'no'}`; lr.setAttribute('aria-pressed', String(rp)); lab(); }); addEventListener('resize', lab); new IntersectionObserver((e, ob) => { if (e[0].isIntersecting) { ob.disconnect(); pide(lb[0].dataset.s!); } }, { rootMargin: '600px' }).observe(lc);
+
+  // Comer una ficha con dos dados
+  const ts = $('.tabl svg'), tp = $('.tab-m p'), td = $$('.dad i'); let dis = 6; const tab = (x = '') => { ts.innerHTML = Array.from({ length: 13 }, (_, i) => { const c = 60 + i * 90; return `<g data-n="${i}" ${i ? `tabindex="0" role="button" aria-label="A ${i} casillas"` : ''} class="${i % 2 ? 'im' : ''}"><path d="M${c - 45} 320H${c + 45}L${c} 60Z"/><text x="${c}" y="42">${i || ''}</text>${i === 0 ? `<circle class="yo" cx="${c}" cy="276" r="36"/>` : i === dis ? `<circle class="ri" cx="${c}" cy="276" r="36"/>` : ''}</g>`; }).join(''); const n = come(dis); tp.textContent = x || `A ${dis} ${dis === 1 ? 'casilla' : 'casillas'}, la comes en ${n} de 36 tiradas. ${n === 17 ? 'Es la distancia más peligrosa.' : n < 7 ? 'Casi a salvo.' : ''}`; };
+  const elige = (e: Event) => { const g = (e.target as Element).closest<SVGGElement>('g[data-n]'); if (!g || g.dataset.n === '0') return; dis = +g.dataset.n!; tab(); }; ts.addEventListener('click', elige); ts.addEventListener('keydown', (e) => { if ([' ', 'Enter'].includes((e as KeyboardEvent).key)) { e.preventDefault(); elige(e); ts.querySelector<SVGGElement>(`g[data-n="${dis}"]`)!.focus({ preventScroll: true }); } });
+  $('.tab-m button').addEventListener('click', () => { const p = 1 + Math.floor(Math.random() * 6), q = 1 + Math.floor(Math.random() * 6), si = p === q ? [1, 2, 3, 4].some((k) => k * p === dis) : [p, q, p + q].includes(dis); td[0].textContent = '⚀⚁⚂⚃⚄⚅'[p - 1]; td[1].textContent = '⚀⚁⚂⚃⚄⚅'[q - 1]; if (!quieto) gsap.from(td, { rotate: 300, y: -60, duration: 0.6, ease: 'back.out(2)' }); tab(`${p} y ${q}${p === q ? ', doble' : ''}. ${si ? '¡Comida!' : 'Se escapa.'} Era ${come(dis)} de 36.`); }); tab();
+
+  // Hoy
+  const gc = $<HTMLCanvasElement>('.k2 canvas'), gi = $<HTMLInputElement>('#f-g'), gr = () => { $('.k2 b').textContent = gi.value; tinta(gc, puntos(new Float32Array(3600).fill(255 * (1 - +gi.value / 100)), 60, 60), 60, 60, [16, 16, 16]); }; gi.addEventListener('input', gr); gr(); let pr = 0; const kb = $('.k3 button'), kp = $('.k3 p'); kb.addEventListener('click', () => { pr++; if (pr === 4) { kp.textContent = 'Demostrado: hace siempre lo que promete.'; kb.textContent = 'Volver a empezar'; $('.k3').classList.add('si'); } else if (pr > 4) { pr = 0; kp.textContent = 'Probado 0 veces. ¿Subes?'; kb.textContent = 'Probarlo mil veces'; $('.k3').classList.remove('si'); } else { kp.textContent = `Probado ${es(pr * 1000)} veces. ¿Y la siguiente?`; kb.textContent = pr === 3 ? 'Demostrarlo' : 'Otras mil'; } });
+  if (!quieto) gsap.from('.f-ini h1', { y: 60, opacity: 0, duration: 0.7, ease: 'power3.out' });
+</script>

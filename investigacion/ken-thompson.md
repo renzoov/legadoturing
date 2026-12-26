@@ -1,26 +1,28 @@
 # Ken Thompson: investigación
 
-Hecha el 2026-12-24. Texto en `ken-thompson-texto.md`, aprobado el mismo día.
+Hecha el 2026-12-24. Texto en `ken-thompson-texto.md`, aprobado el mismo día y acortado el 2026-12-25.
 
 ## Fuentes
 
-| Clave | Fuente | Tipo |
-|---|---|---|
-| HO | [Historia oral, Computer History Museum, 8-2-2005](https://archive.computerhistory.org/resources/access/text/2013/05/102657921-05-01-acc.pdf) | Primaria: habla él |
-| IE | [Entrevista en *Computer*, IEEE, mayo de 1999](https://www.cs.princeton.edu/courses/archive/spring03/cs333/thompson) | Primaria |
-| DD | [Entrevista en Dr. Dobb's, 18-5-2011](https://web.archive.org/web/2011/http://www.drdobbs.com/open-source/interview-with-ken-thompson/229502480) | Primaria |
-| TL | [Discurso del Turing, «Reflections on Trusting Trust»](https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf) | Primaria |
-| MIG | [Su relato del vuelo en MiG-29](https://plan9.io/cm/cs/who/ken/mig.html) | Primaria |
-| RH | [Ritchie, «The Evolution of the Unix Time-sharing System»](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html) | Primaria |
-| RJ | [Ritchie, «Ken, Unix and Games»](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/ken-games.html) y [Space Travel](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/spacetravel.html) | Primaria |
-| BIO | [Biografía de Bell Labs](https://www.nokia.com/bell-labs/unix-history/thompsonbio.html) | Oficial |
-| UTF | [Correos de Rob Pike sobre UTF-8](https://www.cl.cam.ac.uk/~mgk25/ucs/utf-8-history.txt) | Primaria |
-| BK | [Kernighan en CoRecursive](https://corecursive.com/brian-kernighan-unix-bell-labs1/) y [en Opensource.com](https://opensource.com/article/20/8/unix-history) | De un compañero |
-| GO | [Preguntas de Go](https://go.dev/doc/faq) | Primaria |
-| PW | [Leah Neukirchen, la contraseña de Ken](https://leahneukirchen.org/blog/archive/2019/10/ken-thompson-s-unix-password.html) | De quien participó |
-| W3 | [W3Techs, codificación de las webs](https://w3techs.com/technologies/overview/character_encoding), 24-12-2026: UTF-8, 99,1 % | Medición |
-| AN / AP | [Android: el núcleo](https://source.android.com/docs/core/architecture/kernel) y [Apple: la parte BSD](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/BSD/BSD.html) | Oficiales |
-| WQ / WP | [Wikiquote](https://en.wikiquote.org/wiki/Ken_Thompson) y [Wikipedia](https://en.wikipedia.org/wiki/Ken_Thompson) | Secundarias |
+| Clave | Fuente | Tipo | Qué aporta |
+|---|---|---|---|
+| HO | [Historia oral, Computer History Museum, 2005](https://archive.computerhistory.org/resources/access/text/2013/05/102657921-05-01-acc.pdf) | Primaria | su infancia, Berkeley, Bell y Belle, contados por él |
+| IE | [Entrevista en Computer, 1999](https://www.cs.princeton.edu/courses/archive/spring03/cs333/thompson) | Primaria | Unix, la orden creat y las canciones |
+| DD | [Entrevista en Dr. Dobb’s, 2011](https://web.archive.org/web/2011/http://www.drdobbs.com/open-source/interview-with-ken-thompson/229502480) | Primaria | las copias de Unix y Go |
+| TL | [«Reflections on Trusting Trust», 1984](https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf) | Primaria | el truco del discurso y las veinte líneas |
+| MIG | [Su relato del vuelo en MiG-29](https://plan9.io/cm/cs/who/ken/mig.html) | Primaria | el vuelo en Moscú |
+| RH | [Dennis Ritchie: la evolución de Unix](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/hist.html) | Primaria | los comienzos de Unix y los tubos |
+| RJ | [Dennis Ritchie: «Ken, Unix and Games»](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/ken-games.html) | Primaria | los juegos y Belle |
+| SP | [Dennis Ritchie: «Space Travel»](https://www.nokia.com/bell-labs/about/dennis-m-ritchie/spacetravel.html) | Primaria | el juego de los 75 dólares |
+| BIO | [Biografía de Bell Labs](https://www.nokia.com/bell-labs/unix-history/thompsonbio.html) | Oficial | fechas y premios |
+| UTF | [Correos de Rob Pike sobre UTF-8](https://www.cl.cam.ac.uk/~mgk25/ucs/utf-8-history.txt) | Primaria | la cena y el mantel |
+| BK | [Brian Kernighan en CoRecursive](https://corecursive.com/brian-kernighan-unix-bell-labs1/) | De un compañero | las tres semanas y grep |
+| PW | [Leah Neukirchen: la contraseña de Ken](https://leahneukirchen.org/blog/archive/2019/10/ken-thompson-s-unix-password.html) | De quien participó | la jugada de ajedrez |
+| W3 | [W3Techs: letras de las webs](https://w3techs.com/technologies/overview/character_encoding) | Medición | cuántas webs usan UTF-8 |
+| AN | [Android: el núcleo](https://source.android.com/docs/core/architecture/kernel) | Oficial | Android funciona sobre Linux |
+| AP | [Apple: la parte BSD](https://developer.apple.com/library/archive/documentation/Darwin/Conceptual/KernelProgramming/BSD/BSD.html) | Oficial | el Unix que hay dentro del Mac |
+| WQ | [Wikiquote: Ken Thompson](https://en.wikiquote.org/wiki/Ken_Thompson) | Secundaria | los pinball y la ganzúa |
+| WP | [Wikipedia: Ken Thompson](https://en.wikipedia.org/wiki/Ken_Thompson) | Secundaria | nacimiento y premio |
 
 La historia oral de 2024 (64 páginas) existe, pero el museo no deja descargarla con herramientas automáticas: **no la he leído**. La página de la ACM también rechazó la consulta.
 
@@ -66,4 +68,4 @@ La historia oral de 2024 (64 páginas) existe, pero el museo no deja descargarla
 
 ## Diseño
 
-Elegido el boceto 4, «El mantel», el 2026-12-24. Página: `src/pages/ken-thompson.astro`.
+Rehecho el 2026-12-25: su vida como una máquina de pinball. Página: `src/pages/ken-thompson.astro`.

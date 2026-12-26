@@ -1,0 +1,5 @@
+---
+// Una palabra escrita con banderas de señales de barco
+import { bandera } from './codigo'; interface Props { t: string; c?: string } const { t, c = '' } = Astro.props;
+---
+<span class:list={['bands', c]} aria-hidden="true">{[...t.toUpperCase()].map((x) => <svg viewBox="0 0 60 60" fill="none" data-l={x} set:html={bandera(x)} />)}</span>

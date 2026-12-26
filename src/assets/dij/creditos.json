@@ -1,0 +1,110 @@
+{
+ "a": {
+  "autor": "Hamilton Richards",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Edsger_Wybe_Dijkstra.jpg"
+ },
+ "piz": {
+  "autor": "Andreas F. Borchert",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Edsger_Dijkstra_1994.jpg"
+ },
+ "rot": {
+  "autor": "Spaarnestad",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Een_man_wandelt_langs_de_Delftsevaart_met_op_de_achtergrond_de_Galerijbrug,_Delftsche_Poort_en_Schiekolk_1935_-_1939.jpg"
+ },
+ "edsac": {
+  "autor": "Computer Laboratory, University of Cambridge",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_(12).jpg"
+ },
+ "cobre": {
+  "autor": "PeterFrankfurt",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:X1-Backplane_nach_Abriss_Herbst75.jpg"
+ },
+ "x1": {
+  "autor": "Eric Koch for Anefo",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Prins_Bernhard_opende_computerfabriek_N.V._Electrologica_te_Rijswijk,_de_Prins_t,_Bestanddeelnr_917-1784.jpg"
+ },
+ "mod": {
+  "autor": "PeterFrankfurt",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:X1-Module_nach_Abriss_Herbst75.jpg"
+ },
+ "spa": {
+  "autor": "RobertDiGiorgio",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Freshly_made_spaghetti.jpg"
+ },
+ "the": {
+  "autor": "Wim van Rossem for Anefo",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Bouw_Technische_Hogeschool_te_Eindhoven,_Bestanddeelnr_913-5036.jpg"
+ },
+ "tel": {
+  "autor": "Maksym Kozlenko",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2018-09-22_Yellow_rotary_dial_telephone.jpg"
+ },
+ "pluma": {
+  "autor": "1971markus",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mont_Blanc_Meisterst%C3%BCck_Classique_Mod._145.jpg"
+ },
+ "furgo": {
+  "autor": "Aaron Headly",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:1970_Volkswagen_T2_Westfalia.jpg"
+ },
+ "torre": {
+  "autor": "autor sin indicar",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Main_Building_at_The_University_of_Texas_at_Austin.jpg"
+ },
+ "piano": {
+  "autor": "Fortepan / Konok Tamás",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Musical_instrument,_music,_piano_Fortepan_27853.jpg"
+ },
+ "poste": {
+  "autor": "Pimvantend",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Veghel_klassieke_ANWB_wegwijzer_aan_de_jachthaven.jpg"
+ },
+ "leiden": {
+  "autor": "Jan Goedeljee",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:ErfgoedLeiden_LEI001015286_Rapenburg_nrs_87-73_met_Academiegebouw.jpeg"
+ },
+ "cafe": {
+  "autor": "G.Th. Delemarre",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:203)_-_Amsterdam_-_20016382_-_RCE.jpg"
+ },
+ "texas": {
+  "autor": "Pepper",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:TX_118_near_Terlingua.jpg"
+ }
+}

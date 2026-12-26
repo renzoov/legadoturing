@@ -1,0 +1,5 @@
+---
+// Un signo de APL dibujado con trazos
+import { G } from './codigo'; interface Props { s: string; c?: string } const { s, c } = Astro.props;
+---
+<svg class:list={['sg', c]} viewBox="0 0 100 100" aria-hidden="true"><path d={G[s]} /></svg>

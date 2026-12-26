@@ -1,33 +1,147 @@
 ---
-// Una tarjeta perforada: se escribe una fórmula y aparecen los agujeros de verdad.
-import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/bac/Marca.astro'; import Ordenes from '../perfiles/bac/Ordenes.astro';
-import fotos from '../perfiles/bac/fotos.json'; import credito from '../perfiles/bac/credito.json'; import retrato from '../assets/bac/retrato.webp';
-const slug = 'john-backus', cortos = ['Expulsado', 'Las mangas', 'La máquina', 'El Turing', 'Un papel', 'El discurso', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+// Agujeros: los de sus mangas y los de las tarjetas. Cada sección es una tarjeta de color con la esquina cortada.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer'; import { COD, FILAS } from '../perfiles/bac/codigo';
+import '../perfiles/bac/bac.css'; import creditos from '../assets/bac/creditos.json';
+import retrato from '../assets/bac/a.webp'; import tray from '../assets/bac/tray.webp'; import play from '../assets/bac/play.webp'; import ssec from '../assets/bac/ssec.webp'; import lunaf from '../assets/bac/lunaf.webp'; import ibm from '../assets/bac/ibm704.webp'; import trac from '../assets/bac/trac.webp'; import ajedrez from '../assets/bac/ajedrez.webp'; import cajas from '../assets/bac/cajas.webp'; import avion from '../assets/bac/avion.webp'; import cola from '../assets/bac/cola.webp'; import manual from '../assets/bac/manual.webp'; import naur from '../assets/bac/naur.webp'; import torre from '../assets/bac/torre.webp'; import noche from '../assets/bac/noche.webp'; import mazo from '../assets/bac/mazo.webp'; import nubes from '../assets/bac/nubes.webp'; import tarjeta from '../assets/bac/tarjeta.webp';
+const { lema, secciones: S, fuentes } = leer('john-backus', ['Placa', 'Mangas', 'Luna', 'Fórmulas', 'Trasto', 'Seis meses', 'Caja', 'Turing', 'Papel', 'Colores', 'Discurso', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] })), hoy = lista(S[11].bloques[0]), mas = lista(S[12].bloques[0]);
+const nombres: Record<string, string> = { a: 'John Backus en 1989', tray: 'Hotel Traymore de noche, Atlantic City', play: 'El paseo de Atlantic City', ssec: 'Mesa de mandos de la SSEC', lunaf: 'Luna llena', ibm704: 'IBM 704', trac: 'Gene Amdahl en un tractor, Noruega', ajedrez: 'Piezas de ajedrez', cajas: 'Caja de programas en tarjetas', avion: 'Presentación de un Boeing 367-80', cola: 'Cola de un Boeing 367-80', manual: 'Portada del manual de Fortran', naur: 'Peter Naur', torre: 'Sather Tower, Berkeley', noche: 'Sather Tower de noche', mazo: 'Un programa en tarjetas', nubes: 'Nubes', tarjeta: 'Una línea de Fortran en una tarjeta' };
+const NOM = [...'JOHN BACKUS'], C4 = ['Rojo', 'Amarillo', 'Verde', 'Azul'];
 ---
-<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="John Backus" dir="bac" clase="bac" color="#f0e3c8" Marca={Marca} piezas={[{ i: 3, j: 4, C: Ordenes }]}
-  reparto={['per', 'dos', 'dos vuelta', 'dos', 'dos vuelta', 'dos', 'dos vuelta', 'dos']}
-  descripcion="John Backus, Premio Turing 1977: dirigió el equipo que creó Fortran, el primer lenguaje de programación usado en todas partes.">
-  <section class="ent b0a" id="entrada">
-    <div class="qu"><img data-persona src={retrato.src} width={retrato.width} height={retrato.height} alt="John Backus" /><div><p class="an">Premio Turing 1977</p><h1>John<br />Backus</h1></div><p class="lema" set:html={lema} /></div>
-    <div class="lam"><svg class="tar" viewBox="0 0 860 400" role="img" aria-label="Una tarjeta perforada con la fórmula escrita arriba"><path class="car" d="M48 6H854V394H6V48Z" /><g class="nums"></g><g class="agu"></g><g class="let"></g></svg>
-      <div class="ju"><label for="fo">Escribe una fórmula</label><input id="fo" type="text" maxlength="24" value="X = A + B * C" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button class="acc" type="button">Otra</button></div><p class="pi" role="status"></p></div>
-    <Indice {...{ slug, cortos }}><svg viewBox="0 0 26 20" aria-hidden="true"><path d="M6 1H25V19H1V6Z" /><path class="z" d="M8 6V10M13 11V15M18 6V10" /></svg></Indice>
+<Base titulo="John Backus" descripcion="John Backus, Premio Turing 1977: dirigió el equipo que creó Fortran, el primer lenguaje de programación que usó todo el mundo." imagen="/og/john-backus.jpg" color="#e2383f">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-bac-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-bac-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <div class="bak"><Marco g={por('John Backus')}>
+
+  <section id="entrada" class="b-ini"><div class="tarj">
+    <div class="b-ini-t"><p class="premio">Premio Turing 1977</p><h1>John<br />Backus</h1><p class="lema" set:html={lema} /></div>
+    <div class="ventana" data-persona><img src={retrato.src} width={retrato.width} height={retrato.height} alt="John Backus, mayor, con gafas, traje oscuro y corbata" /></div>
+    <svg class="perfo" viewBox="0 0 880 330" role="img" aria-label="Su nombre escrito en agujeros, como en una tarjeta">{NOM.map((l, c) => <g transform={`translate(${c * 80 + 40})`}><text y="26">{l}</text>{FILAS.map((f, r) => (COD[l].includes(f) ? <rect class="si" x="-13" y={40 + r * 24} width="26" height="19" rx="3" /> : <text class="no" y={56 + r * 24}>{+f < 10 ? f : '·'}</text>))}</g>)}</svg>
+  </div></section>
+
+  <section class="b-pla" id="p1">
+    <img class="hotel" src={tray.src} width={tray.width} height={tray.height} alt="Postal nocturna de un hotel enorme con las ventanas encendidas frente al paseo marítimo" loading="lazy" /><h2 set:html={S[0].titulo} /><div class="b-pla-a gr" set:html={S[0].bloques[0]} /><div class="b-pla-b gr" set:html={S[0].bloques[1]} /><figure class="paseo"><img src={play.src} width={play.width} height={play.height} alt="Mucha gente con sombreros y sombrillas en el paseo de madera" loading="lazy" /><figcaption>El paseo de Atlantic City, años antes. Al fondo, el hotel.</figcaption></figure><div class="b-pla-c" set:html={S[0].bloques[2]} /><div class="b-pla-d gr" set:html={S[0].bloques[3]} />
   </section>
-</Perfil>
+
+  <section class="b-man" id="p2">
+    <h2 set:html={S[1].titulo} /><div class="b-man-a gr" set:html={S[1].bloques[0]} /><figure class="mesa"><img src={ssec.src} width={ssec.width} height={ssec.height} alt="Mesa de mandos de metal cubierta de interruptores" loading="lazy" /><figcaption>La mesa de mandos de aquella máquina.</figcaption></figure>
+    <div class="b-man-b" set:html={S[1].bloques[1]} /><div class="manga"><svg viewBox="0 0 900 330" aria-hidden="true"><path class="tela" d="M0 26C210 4 520 40 786 70V268C520 300 220 330 0 316Z" /><path class="puno" d="M786 62H868Q880 62 880 74V264Q880 276 868 276H786Z" /><path class="hilo" d="M804 64V274M824 64V274M844 64V274M862 64V274" /></svg>{[[14, 34], [27, 66], [41, 30], [55, 62], [71, 42]].map(([x, y], i) => <button type="button" style={`--x:${x}%;--y:${y}%;--i:${i}`} aria-label="Remendar un agujero"></button>)}</div><p class="man-p" aria-live="polite">Toca los agujeros para remendarlos.</p><div class="b-man-c gr" set:html={S[1].bloques[2]} />
+  </section>
+
+  <section class="b-lun" id="p3">
+    <h2 set:html={S[2].titulo} /><div class="b-lun-a gr" set:html={S[2].bloques[0]} /><div class="b-lun-b gr" set:html={S[2].bloques[1]} />
+    <div class="cielo"><svg viewBox="0 0 1400 340" role="img" aria-label="La Luna calculada y el sitio donde está de verdad"><defs><clipPath id="lc"><circle r="60" /></clipPath></defs><path class="eje" d="M0 170H1400" /><g class="cal"><image href={lunaf.src} x="-63" y="-63" width="126" height="126" clip-path="url(#lc)" /></g><circle class="real" cx="700" cy="170" r="66" /></svg><div class="man-l"><div><label for="b-on">Ondas sumadas: <b>1</b></label><input id="b-on" type="range" min="0" max="14" value="1" /><p class="lu-p" aria-live="polite"></p></div><div class="reloj"><p><b>0:00</b><span>sin fallar</span></p><button type="button">Arrancar</button></div></div></div>
+  </section>
+
+  <section class="b-for" id="p4">
+    <figure class="sala"><img src={ibm.src} width={ibm.width} height={ibm.height} alt="Una mujer sentada en la mesa de un ordenador IBM 704 y un hombre de pie junto a los armarios abiertos" loading="lazy" /><figcaption>Una IBM 704, la máquina para la que se hizo Fortran.</figcaption></figure><h2 set:html={S[3].titulo} /><div class="b-for-a gr" set:html={S[3].bloques[0]} />
+    <div class="trad"><div><label for="b-fo">Escribe una fórmula</label><input id="b-fo" type="text" maxlength="30" value="X = A + B * C" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button type="button">Otra</button><p>Aquí A vale 1, B vale 2, C vale 3, y así.</p><p class="tr-p" aria-live="polite"></p></div><ol></ol></div>
+    <div class="b-for-b" set:html={S[3].bloques[1]} />
+  </section>
+
+  <section class="b-tra" id="p5">
+    <h2 set:html={S[4].titulo} /><div class="b-tra-a gr" set:html={S[4].bloques[0]} /><div class="b-tra-b gr" set:html={S[4].bloques[1]} />
+    <div class="trasto"><svg viewBox="0 0 1000 420" role="img" aria-label="Un montón de piezas"><path class="suelo" d="M0 400H1000" /><g class="pie"></g></svg><div><p class="tz-p" aria-live="polite">Tu diseño pesa 0 kilos.</p><button type="button" class="mas">Añadir otro trasto</button></div></div>
+    <div class="b-tra-c" set:html={S[4].bloques[2]} /><figure class="tractor"><img src={trac.src} width={trac.width} height={trac.height} alt="Gene Amdahl, muy mayor, conduce un tractor gris con una bandera junto a un lago" loading="lazy" /><figcaption>Gene Amdahl, muchos años después, en el pueblo noruego de su familia.</figcaption></figure>
+  </section>
+
+  <section class="b-sei" id="p6">
+    <img class="aje" src={ajedrez.src} width={ajedrez.width} height={ajedrez.height} alt="Piezas de ajedrez blancas y negras" loading="lazy" /><h2 set:html={S[5].titulo} /><div class="b-sei-a gr" set:html={S[5].bloques[0]} />
+    <div class="cale"><p class="mes"><span>enero</span><b>1954</b></p><div><p class="ca-p" aria-live="polite">El equipo acaba de empezar.</p><button type="button">¿Cuánto falta?</button></div></div><div class="b-sei-b" set:html={S[5].bloques[1]} />
+  </section>
+
+  <section class="b-caj" id="p7">
+    <h2 set:html={S[6].titulo} /><div class="b-caj-a gr" set:html={S[6].bloques[0]} /><figure class="caja"><img src={cajas.src} width={cajas.width} height={cajas.height} alt="Caja de cartón llena de tarjetas con nombres escritos a mano" loading="lazy" /><figcaption>Programas en una caja. El de John era solo eso: tarjetas.</figcaption></figure><div class="b-caj-b" set:html={S[6].bloques[1]} />
+    <div class="perf"><svg viewBox="0 0 1220 420" role="img" aria-label="Tarjeta con tu nombre en agujeros"><path class="car" d="M60 4H1216V416H4V60Z" /><g class="fo"></g><g class="ag"></g></svg><div><label for="b-no">Tu nombre, en agujeros</label><input id="b-no" type="text" maxlength="24" value="Fortran" autocomplete="off" spellcheck="false" /><p class="pe-p" aria-live="polite"></p></div></div>
+    <figure class="avi"><img src={avion.src} width={avion.width} height={avion.height} alt="Un avión a reacción sale del hangar rodeado de cientos de personas" loading="lazy" /><figcaption>Los primeros en usarlo fueron los que hacían aviones. Aquí, Boeing enseña uno en 1954.</figcaption></figure>
+  </section>
+
+  <section class="b-pre" id="p8"><figure class="libro"><img src={manual.src} width={manual.width} height={manual.height} alt="Portada marrón con la palabra Fortran y unas teclas rojas" loading="lazy" /></figure><h2 set:html={S[7].titulo} /><div class="b-pre-a" set:html={S[7].bloques[0]} /></section>
+
+  <section class="b-pap" id="p9">
+    <h2 set:html={S[8].titulo} /><div class="b-pap-a gr" set:html={S[8].bloques[0]} />
+    <div class="reg"><dl>{[['frase', 'quién hace qué', '<quién> <hace> <qué>', '<quién> <hace> <qué> porque <frase>'], ['quién', '', 'el gato', 'mi abuela', 'un robot'], ['hace', '', 'esconde', 'pinta', 'persigue'], ['qué', '', 'un paraguas', 'la Luna', 'tres sillas']].map(([n, , ...o]) => <div><dt>{`<${n}>`}</dt><dd>{o.join(' | ')}</dd></div>)}</dl><div class="fra" aria-live="polite"></div><p class="re-p">Toca lo que está entre {"< >"} hasta que solo queden palabras.</p><button type="button">Otra frase</button></div>
+    <figure class="nau"><img src={naur.src} width={naur.width} height={naur.height} alt="Peter Naur, con barba blanca, habla con un micrófono" loading="lazy" /><figcaption>Peter Naur, el que sí lo leyó.</figcaption></figure><div class="b-pap-b" set:html={S[8].bloques[1]} />
+  </section>
+
+  <section class="b-col" id="p10">
+    <figure class="tor"><img src={torre.src} width={torre.width} height={torre.height} alt="La torre del reloj de Berkeley contra el cielo" loading="lazy" /></figure><h2 set:html={S[9].titulo} /><div class="b-col-a gr" set:html={S[9].bloques[0]} /><div class="b-col-b" set:html={S[9].bloques[1]} />
+    <div class="map"><svg viewBox="-.06 -.06 16.12 10.12" role="group" aria-label="Mapa con trece países"></svg><div><div class="tin">{C4.map((c, i) => <button type="button" class:list={['c' + i, { on: !i }]} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={c}></button>)}</div><p class="ma-p" aria-live="polite"></p><button type="button" class="res">Resuélvelo tú</button><button type="button" class="otr">Otro mapa</button></div></div>
+  </section>
+
+  <section class="b-dis" id="p11">
+    <h2 set:html={S[10].titulo} /><div class="b-dis-a gr" set:html={S[10].bloques[0]} /><figure class="maz"><img src={mazo.src} width={mazo.width} height={mazo.height} alt="Un bloque grueso de tarjetas atado con gomas" loading="lazy" /><figcaption>Un solo programa.</figcaption></figure><div class="b-dis-b" set:html={S[10].bloques[1]} />
+    <div class="tubo"><p>Tienes estos números. Junta piezas:</p><div class="pzs">{[['par', 'Quita los impares'], ['cua', 'Multiplica cada uno por sí mismo'], ['ord', 'Ordena'], ['sum', 'Súmalos todos']].map(([k, t]) => <button type="button" data-k={k}>{t}</button>)}<button type="button" class="bor">Empezar de nuevo</button></div><ol aria-live="polite"></ol></div>
+    <div class="b-dis-c gr" set:html={S[10].bloques[2]} /><img class="noc" src={noche.src} width={noche.width} height={noche.height} alt="La torre de Berkeley iluminada de noche" loading="lazy" />
+  </section>
+
+  <section class="b-hoy" id="p12">
+    <h2 set:html={S[11].titulo} />
+    <div class="h1"><div class="nub"><img src={nubes.src} width={nubes.width} height={nubes.height} alt="Nubes blancas en un cielo azul" loading="lazy" /><div class="llu" aria-hidden="true"></div><button type="button">¿Lloverá?</button></div><h3>{hoy[0].t}</h3><p set:html={hoy[0].d} /></div>
+    <div class="h2"><div class="hoj"><label>Pan<input type="number" inputmode="numeric" min="0" max="99" value="2" /></label><label>Leche<input type="number" inputmode="numeric" min="0" max="99" value="3" /></label><p>= Pan + Leche * 2</p><output>8</output></div><h3>{hoy[1].t}</h3><p set:html={hoy[1].d} /></div>
+    <div class="h3"><div class="bus"><label for="b-bu">Buscar</label><input id="b-bu" type="text" value="f" autocomplete="off" spellcheck="false" /><ul></ul></div><h3>{hoy[2].t}</h3><p set:html={hoy[2].d} /></div>
+  </section>
+
+  <section class="b-seg" id="p13"><div><h2 set:html={S[12].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></div><img class="fin" src={cola.src} width={cola.width} height={cola.height} alt="Cola amarilla de un avión con el número 707" loading="lazy" /><img class="tar" src={tarjeta.src} width={tarjeta.width} height={tarjeta.height} alt="Tarjeta perforada con una línea de Fortran, sobre fondo rojo" loading="lazy" /></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{Object.entries(creditos).map(([k, c]) => <li><a href={c.url} target="_blank" rel="noopener">{nombres[k]}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
 <script>
-  // Código Hollerith de las perforadoras IBM 026 (juego de Fortran)
-  const COD: Record<string, string[]> = { '+': ['12'], '-': ['11'], '/': ['0', '1'], '=': ['3', '8'], '*': ['11', '4', '8'], '(': ['0', '4', '8'], ')': ['12', '4', '8'], ',': ['0', '3', '8'], '.': ['12', '3', '8'], ' ': [] };
-  [...'ABCDEFGHI'].forEach((l, k) => { COD[l] = ['12', String(k + 1)]; }); [...'JKLMNOPQR'].forEach((l, k) => { COD[l] = ['11', String(k + 1)]; }); [...'STUVWXYZ'].forEach((l, k) => { COD[l] = ['0', String(k + 2)]; }); [...'0123456789'].forEach((l) => { COD[l] = [l]; });
-  const FIL = ['12', '11', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'], N = 24, x = (c: number) => 62 + c * 32.6, y = (f: number) => 76 + f * 26.2, q = (s: string) => document.querySelector(`.b0a ${s}`)!, inp = q('input') as HTMLInputElement, EJ = ['X = A + B * C', 'AREA = 3.14 * R * R', 'F = 32 + C * 9 / 5', 'V = E / T'];
-  q('.nums').innerHTML = FIL.slice(2).flatMap((f, k) => Array.from({ length: N }, (_, c) => `<text x="${x(c)}" y="${y(k + 2) + 7}">${f}</text>`)).join('');
-  const pon = () => { const t = inp.value.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), L = [...t].map((l) => (l in COD ? l : ' ')); let n = 0; q('.let').innerHTML = L.map((l, c) => `<text x="${x(c)}" y="42">${l}</text>`).join(''); q('.agu').innerHTML = L.flatMap((l, c) => COD[l].map((f) => { n++; return `<rect x="${x(c) - 8}" y="${y(FIL.indexOf(f)) - 11}" width="16" height="22" rx="1.5"/>`; })).join(''); q('.pi').textContent = n ? `${n} agujeros. Con uno mal puesto, había que tirar la tarjeta y empezar otra.` : 'Cada letra es una columna, con uno, dos o tres agujeros.'; };
-  let k = 0; inp.addEventListener('input', pon); q('.acc').addEventListener('click', () => { k = (k + 1) % EJ.length; inp.value = EJ[k]; pon(); }); pon();
+  import { gsap, quieto } from '../lib/movimiento'; import { choques, COD, ejecuta, falla, FILAS, limpia, luna, mapa, MW, pinta, traduce } from '../perfiles/bac/codigo';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string) => [...document.querySelectorAll<T>(q)], es = (n: number, d = 1) => n.toLocaleString('es', { maximumFractionDigits: d }), az = (l: string[]) => l[Math.floor(Math.random() * l.length)];
+
+  // Remendar las mangas
+  const mb = $$<HTMLButtonElement>('.manga button'), mt = $('.man-p'); mb.forEach((b) => b.addEventListener('click', () => { if (b.classList.contains('ok')) return; b.classList.add('ok'); b.setAttribute('aria-label', 'Agujero remendado'); if (!quieto) gsap.fromTo(b, { scale: 1.6 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' }); const n = mb.filter((x) => !x.classList.contains('ok')).length; mt.textContent = n ? `${n === 1 ? 'Queda 1' : `Quedan ${n}`}.` : 'Listo. Ya puedes subir a ver al jefe.'; }));
+
+  // La Luna por ondas y la máquina que falla cada tres minutos
+  const on = $<HTMLInputElement>('#b-on'), ol = $('.cielo label b'), lp = $('.lu-p'), cal = $('.cal'), rj = $('.reloj b'), rs = $('.reloj span'), rb = $<HTMLButtonElement>('.reloj button'); let dia = 3, seg = 0, fa = 0, id = 0;
+  const pl = () => { const n = +on.value, x = Math.max(-640, Math.min(640, (luna(dia, n) - luna(dia, 14)) / 0.52 * 120)); cal.setAttribute('transform', `translate(${(700 + x).toFixed(1)} 170)`); }, tl = () => { const n = +on.value, e = falla(n); ol.textContent = String(n); lp.textContent = n === 14 ? 'Con 14 ondas ya casi no se nota. John tenía que sumar unas mil.' : `El círculo es donde está. ${n ? `Con ${n === 1 ? 'una onda' : `${n} ondas`}` : 'Sin ondas'} te puedes equivocar ${e < 1 ? `en ${es(e)} de su ancho` : `por ${es(e)} lunas de distancia`}.`; pl(); };
+  const paso = (s: number) => { seg = Math.min(180, seg + s); dia += s / 60; rj.textContent = `${Math.floor(seg / 60)}:${String(Math.floor(seg % 60)).padStart(2, '0')}`; pl(); if (seg >= 180) { clearInterval(id); id = 0; fa++; rs.textContent = `¡Fallo! Ya van ${fa}.`; $('.reloj').classList.add('mal'); rb.textContent = 'Volver a arrancar'; rb.disabled = false; } };
+  on.addEventListener('input', tl); tl(); rb.addEventListener('click', () => { seg = 0; $('.reloj').classList.remove('mal'); rs.textContent = 'sin fallar'; if (quieto) { paso(180); return; } rb.disabled = true; rb.textContent = 'Calculando'; id = window.setInterval(() => paso(0.75), 50); });
+
+  // El traductor
+  const fo = $<HTMLInputElement>('#b-fo'), fl = $('.trad ol'), fp = $('.tr-p'), EJ = ['X = A + B * C', 'NOTA = (A + B + C) / 3', 'R = (A + B) * (C + D)', 'F = 32 + C * 9 / 5'], VE = { trae: 'Trae', suma: 'Súmale', resta: 'Réstale', por: 'Multiplica por', entre: 'Divide entre', guarda: 'Guárdalo en' }; let ei = 0;
+  const tra = (an = false) => { try { const o = traduce(fo.value), v = Object.fromEntries([...new Set(o.map((x) => x.que))].filter((q) => /^[A-Z]/.test(q)).map((q) => [q, q.charCodeAt(0) - 64])), r = ejecuta(o, v); fl.innerHTML = o.map((x, i) => `<li><span>${VE[x.op]} <b>${x.que}</b></span><i>${Number.isFinite(r[i]) ? es(r[i], 2) : '¿?'}</i></li>`).join(''); fp.textContent = `Una línea tuya, ${o.length} órdenes para la máquina.`; fo.classList.remove('mal'); if (an && !quieto) gsap.from(fl.children, { x: -40, opacity: 0, duration: 0.35, stagger: 0.07 }); } catch (e) { fp.textContent = (e as Error).message; fo.classList.add('mal'); } };
+  fo.addEventListener('input', () => tra()); $('.trad button').addEventListener('click', () => { ei = (ei + 1) % EJ.length; fo.value = EJ[ei]; tra(true); }); tra();
+
+  // Una tonelada de trastos
+  const tg = $('.pie'), tp = $('.tz-p'), tb = $<HTMLButtonElement>('.mas'), PZ = ['<rect width="150" height="90" rx="8"/><circle class="h" cx="40" cy="45" r="22"/><circle class="h" cx="105" cy="45" r="22"/>', '<circle cx="60" cy="45" r="45"/><circle class="h" cx="60" cy="45" r="16"/>', '<path d="M0 90L50 0H120L160 90Z"/><path class="l" d="M50 60H115"/>', '<rect width="70" height="90" rx="35"/><path class="l" d="M14 30H56M14 52H56"/>', '<rect y="30" width="170" height="60" rx="30"/><path class="l" d="M36 60H134"/>'], XY = [[60, 310], [260, 310], [430, 310], [640, 310], [750, 310], [150, 220], [350, 220], [520, 220], [260, 130], [430, 130]]; let tn = 0;
+  const pone = () => { const [x, y] = XY[tn]; tg.insertAdjacentHTML('beforeend', `<g transform="translate(${x} ${y})"><g class="q q${tn % 4}">${PZ[tn % 5]}</g></g>`); tn++; }; for (let i = 0; i < 4; i++) pone(); tp.textContent = 'Tu diseño ya pesa 400 kilos.';
+  tb.addEventListener('click', () => { if (tn === 10) { tn = 0; tg.innerHTML = ''; tp.textContent = 'Tu diseño pesa 0 kilos.'; tb.textContent = 'Añadir otro trasto'; return; } pone(); if (!quieto) gsap.from(tg.lastElementChild!.firstElementChild, { y: -420, duration: 0.6, ease: 'bounce.out' }); if (tn < 10) { tp.textContent = `Tu diseño pesa ${tn * 100} kilos.${tn === 5 ? ' En la sala se hace el silencio.' : ''}`; return; }
+    tb.disabled = true; tp.textContent = 'Una tonelada. Amdahl no puede más…'; gsap.delayedCall(quieto ? 0 : 1.3, () => { const fin = () => { tg.innerHTML = '<g transform="translate(440 300)"><g class="q q1"><rect width="120" height="100" rx="12"/><path class="l" d="M36 52L54 70L88 30"/></g></g>'; tp.textContent = '«No hace falta todo eso. Es fácil». Y lo diseñó.'; tb.textContent = 'Otra reunión'; tb.disabled = false; }; if (quieto) fin(); else gsap.to(tg.children, { x: (i) => (i % 2 ? 900 : -900), rotate: 60, duration: 0.7, stagger: 0.03, ease: 'power2.in', onComplete: fin }); }); });
+
+  // Seis meses
+  const cs = $('.mes span'), ca = $('.mes b'), cp = $('.ca-p'), cb = $('.cale button'), FE = [['enero', 1954], ['julio', 1954], ['enero', 1955], ['julio', 1955], ['enero', 1956], ['julio', 1956], ['enero', 1957], ['abril', 1957]]; let ci = 0;
+  cb.addEventListener('click', () => { ci = (ci + 1) % 8; [cs.textContent, ca.textContent] = FE[ci].map(String); cp.textContent = ci === 0 ? 'El equipo acaba de empezar.' : ci === 7 ? '¡Ya está! Tres años después.' : ['', 'Seis meses.', 'Seis meses.', 'Seis meses más.', 'Unos seis meses.', 'Seis meses, seguro.', 'Seis meses. Esta vez, sí.'][ci]; cb.textContent = ci === 7 ? 'Empezar otra vez' : '¿Cuánto falta?'; if (!quieto) gsap.fromTo('.mes', { rotateX: -80, transformOrigin: '50% 0' }, { rotateX: 0, duration: 0.5, ease: 'back.out(2)' }); });
+
+  // Tu nombre en agujeros
+  const no = $<HTMLInputElement>('#b-no'), px = (c: number) => 58 + c * 48, py = (r: number) => 84 + r * 27; $('.perf .fo').innerHTML = FILAS.slice(2).flatMap((f, k) => Array.from({ length: 24 }, (_, c) => `<text x="${px(c)}" y="${py(k + 2) + 7}">${f}</text>`)).join('');
+  const per = () => { const L = [...limpia(no.value)]; let n = 0; $('.perf .ag').innerHTML = L.map((l, c) => (l === ' ' ? '' : `<text x="${px(c)}" y="56">${l}</text>`) + COD[l].map((f) => { n++; return `<rect x="${px(c) - 11}" y="${py(FILAS.indexOf(f)) - 11}" width="22" height="22" rx="3"/>`; }).join('')).join(''); $('.pe-p').textContent = n ? `${n} ${n === 1 ? 'agujero' : 'agujeros'}. Cada letra es una columna.` : 'Escribe algo.'; }; no.addEventListener('input', per); per();
+
+  // Frases con reglas
+  const RE: Record<string, () => string> = { frase: () => (Math.random() < 0.6 ? '<quién> <hace> <qué>' : '<quién> <hace> <qué> porque <frase>'), quién: () => az(['el gato', 'mi abuela', 'un robot']), hace: () => az(['esconde', 'pinta', 'persigue']), qué: () => az(['un paraguas', 'la Luna', 'tres sillas']) }, fr = $('.fra'), rp = $('.re-p'); let ft = '<frase>', fk = 0;
+  const pf = () => { let i = 0; fr.innerHTML = ft.replace(/<(\S+?)>|([^<]+)/g, (_, n, t) => (n ? `<button type="button" data-n="${n}" data-i="${i++}">&lt;${n}&gt;</button>` : `<span>${t}</span>`)); rp.textContent = i ? 'Toca lo que está entre < > hasta que solo queden palabras.' : `Frase correcta, en ${fk} pasos. Con sentido, ya es otra cosa.`; };
+  fr.addEventListener('click', (e) => { const b = (e.target as Element).closest('button'); if (!b) return; const k = +b.dataset.i!; let i = 0; fk++; ft = ft.replace(/<(\S+?)>/g, (m, n) => (i++ === k ? RE[n]() : m)); pf(); (fr.querySelector('button') ?? $('.reg > button') as HTMLElement).focus({ preventScroll: true }); }); $('.reg > button').addEventListener('click', () => { ft = '<frase>'; fk = 0; pf(); }); pf();
+
+  // Cuatro colores
+  const ms = $('.map svg'), mp = $('.ma-p'), CO = ['#e2383f', '#ffcf3f', '#4fae7b', '#4c9fd1'], SE = [7, 23, 42, 99]; let mi = 0, M = mapa(SE[0]), cc: number[] = Array(M.n).fill(-1), tu = 0;
+  const hazm = () => { const ln: string[] = []; M.t.forEach((a, p) => { const x = p % MW, y = Math.floor(p / MW); if (x < MW - 1 && M.t[p + 1] !== a) ln.push(`M${x + 1} ${y}v1`); if (M.t[p + MW] !== undefined && M.t[p + MW] !== a) ln.push(`M${x} ${y + 1}h1`); }); ms.innerHTML = Array.from({ length: M.n }, (_, r) => `<g data-r="${r}" tabindex="0" role="button" aria-label="País ${r + 1}">${M.t.map((a, p) => (a === r ? `<rect x="${p % MW - 0.01}" y="${Math.floor(p / MW) - 0.01}" width="1.02" height="1.02"/>` : '')).join('')}</g>`).join('') + `<path class="fr" d="${ln.join('')}M0 0H16V10H0Z"/>`; pm(); };
+  const pm = () => { const k = choques(cc, M.v), malos = new Set(k.flat()), f = cc.filter((c) => c < 0).length; ms.querySelectorAll('g').forEach((g, r) => { g.setAttribute('fill', cc[r] < 0 ? '#fffaf0' : CO[cc[r]]); g.classList.toggle('mal', malos.has(r)); }); mp.textContent = k.length ? 'Dos vecinos tienen el mismo color.' : f === 0 ? '¡Bien! Con cuatro basta. Demostrar que siempre pasa costó más de cien años.' : f === M.n ? 'Elige un color y pinta los 13 países.' : `${f === 1 ? 'Falta 1 país' : `Faltan ${f} países`}.`; };
+  const clica = (e: Event) => { const g = (e.target as Element).closest<SVGGElement>('g[data-r]'); if (!g) return; const r = +g.dataset.r!; cc[r] = cc[r] === tu ? -1 : tu; pm(); }; ms.addEventListener('click', clica); ms.addEventListener('keydown', (e) => { if ([' ', 'Enter'].includes((e as KeyboardEvent).key)) { e.preventDefault(); clica(e); } });
+  $$('.tin button').forEach((b, i, l) => b.addEventListener('click', () => { tu = i; l.forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); })); $('.res').addEventListener('click', () => { cc = pinta(M.n, M.v, 4)!; pm(); }); $('.otr').addEventListener('click', () => { mi = (mi + 1) % 4; M = mapa(SE[mi]); cc = Array(M.n).fill(-1); hazm(); }); hazm();
+
+  // Piezas que se juntan
+  const DA = [5, 2, 8, 3, 6, 1], PI: Record<string, [string, (n: number[]) => number[]]> = { par: ['quita los impares', (n) => n.filter((x) => x % 2 === 0)], cua: ['cada uno por sí mismo', (n) => n.map((x) => x * x)], ord: ['ordena', (n) => [...n].sort((a, b) => a - b)], sum: ['suma todos', (n) => [n.reduce((a, b) => a + b, 0)]] }, to = $('.tubo ol'); let cad: string[] = ['par', 'cua'];
+  const tub = () => { let n = DA; const f = (t: string, v: number[]) => `<li><span>${t}</span><b>${v.map((x) => `<i>${es(x)}</i>`).join('')}</b></li>`; to.innerHTML = f('los números', n) + cad.map((k) => { n = PI[k][1](n); return f(PI[k][0], n); }).join(''); }; $$<HTMLButtonElement>('.pzs button').forEach((b) => b.addEventListener('click', () => { if (b.dataset.k) { if (cad.length === 4) cad = []; cad.push(b.dataset.k); } else cad = []; tub(); if (!quieto && cad.length) gsap.from(to.lastElementChild, { y: -30, opacity: 0, duration: 0.4 }); })); tub();
+
+  // Hoy
+  $('.nub button').addEventListener('click', () => { const l = $('.llu'); l.innerHTML = Array.from({ length: 40 }, () => `<i style="left:${Math.random() * 100}%;animation-delay:${-Math.random()}s"></i>`).join(''); l.classList.toggle('on'); $('.nub button').textContent = l.classList.contains('on') ? 'Sí. Coge paraguas' : '¿Lloverá?'; });
+  const hi = $$<HTMLInputElement>('.hoj input'); hi.forEach((i) => i.addEventListener('input', () => { $('.hoj output').textContent = es((+hi[0].value || 0) + (+hi[1].value || 0) * 2); }));
+  const BU = ['farmacia de guardia', 'fotos de gatos', 'fórmula de la tortilla', 'Fortran', 'agujeros en las mangas', 'mapa con cuatro colores', 'cuándo sale la Luna', 'receta de pan', 'partidas de ajedrez'], bi = $<HTMLInputElement>('#b-bu'), bus = () => { const q = bi.value.trim().toLowerCase(), r = q ? BU.filter((x) => x.toLowerCase().includes(q)).sort((a, b) => a.toLowerCase().indexOf(q) - b.toLowerCase().indexOf(q)).slice(0, 4) : []; $('.bus ul').innerHTML = r.length ? r.map((x) => `<li>${x}</li>`).join('') : `<li>${q ? 'Nada. Prueba con otra letra.' : 'Escribe algo.'}</li>`; }; bi.addEventListener('input', bus); bus();
+
+  if (!quieto) { gsap.from('.perfo .si', { scale: 0, transformOrigin: '50% 50%', duration: 0.25, stagger: 0.05, delay: 0.3 }); gsap.from('.ventana', { clipPath: 'inset(50% 0 50% 0)', duration: 0.8, ease: 'power3.out', clearProps: 'clipPath' });
+    gsap.from('.tar', { x: 220, rotate: 14, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.b-seg', start: 'top 60%' } }); }
 </script>
-<style is:global>
-  .bac { --p-fondo: #f0e3c8; --p-texto: #35302a; --p-acento: #9a3b1f; --p-sobre-acento: #fff; --p-suave: #dfcda6; --b0: #f0e3c8; --b1: #e1e9e4; --b2: #f7ecdf; --b3: #f1d9ca; } .bac .ent h1 { line-height: .9; } .bac .ent .qu { gap: 8px; }
-  .car { fill: #fdf6e3; stroke: #35302a; stroke-width: 1.8; } .tar text { font: 17px ui-monospace, Consolas, monospace; fill: #b9a57c; text-anchor: middle; } .tar .let text { font-size: 24px; fill: #35302a; } .agu rect { fill: #5a4a38; }
-  .bac .ju { justify-content: start; } .bac .ju label { flex: none; } .bac .ju input { flex: 1; min-width: 0; font: 20px ui-monospace, Consolas, monospace; text-transform: uppercase; min-height: 46px; padding: 4px 14px; background: #fffaf0; border: 1.5px solid #35302a; color: inherit; } .bac .ju input:focus-visible { outline: 3px solid var(--p-acento); outline-offset: 2px; } .bac .lam > svg { height: clamp(230px, 54vh, 690px); } .pi { min-height: 1.6em; }
-  .bac .indice svg { width: 22px; } .bac .indice path { fill: #fdf6e3; stroke: #35302a; stroke-width: 1.4; } .bac .indice .z { stroke: #9a3b1f; stroke-width: 2.6; }
-  .bac .mrc .ta { fill: #fdf6e3; stroke: currentColor; stroke-width: 1.4; } .bac .mrc rect { fill: none; stroke: #cbb98f; } .bac .mrc .si { fill: #5a4a38; stroke: none; } .bac .mrc .aq { fill: #b8472a; stroke: none; }
-  @media (max-width: 860px) { .bac .ju label { flex-basis: 100%; } .bac .lam > svg { height: auto; } .tar .nums text { font-size: 20px; } .pi { min-height: 4.6em; } }
-</style>
