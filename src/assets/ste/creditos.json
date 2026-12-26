@@ -1,0 +1,38 @@
+{
+ "cara": {
+  "autor": "Richard Edwin Stearns",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dick_Stearns.jpg"
+ },
+ "pizarra": {
+  "autor": "Colección de Richard Stearns, publicada por Computational Complexity",
+  "licencia": "CC BY-NC 4.0 en el blog",
+  "urlLicencia": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://blog.computationalcomplexity.org/2026/09/"
+ },
+ "trineo": {
+  "autor": "Bain News Service, publisher",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Bobsledders,_ready_to_go,_Caldwell,_N.J._LCCN2014683094.jpg"
+ },
+ "dorm": {
+  "autor": "Carleton College",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:1948DormRoom.jpg"
+ },
+ "aumann": {
+  "autor": "Rama",
+  "licencia": "CC BY-SA 2.0 fr",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Aumann-1080.jpg"
+ },
+ "ge": {
+  "autor": "UpstateNYer",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:GE_Schenectady.JPG"
+ }
+}

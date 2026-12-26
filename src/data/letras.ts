@@ -49,4 +49,6 @@ export const LETRAS: [string, string, string, string[]?, (string | number)[]?][]
   ['min', 'Krona One', 'Hanken Grotesk', ['normal', 'italic'], ['400 700']],
   ['per', 'Abril Fatface', 'Spectral', ['normal', 'italic'], [400, 700]],
   ['gra', 'Radley', 'Vollkorn', ['normal', 'italic'], [400, 700]],
+  ['har', 'Fugaz One', 'Gabarito', ['normal'], ['400 800']],
+  ['ste', 'Grenze Gotisch', 'Andika', ['normal'], [400, 700]],
 ];

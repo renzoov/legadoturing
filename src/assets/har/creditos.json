@@ -1,0 +1,38 @@
+{
+ "cara": {
+  "autor": "Dennis Hamilton from Seattle, Washington, USA",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2012-06-15_Juris_Hartmanis_(35414382405).jpg"
+ },
+ "puerta": {
+  "autor": "Laima Gūtmane (simka)",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lestene_manor%27s_gate.jpg"
+ },
+ "taxi58": {
+  "autor": "CZmarlin — Christopher Ziemnowicz",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:1958_Checker_Standard_series_A8_taxi_at_Hershey_2015_AACA_meet_5of7.jpg"
+ },
+ "tax20": {
+  "autor": "Autor desconocido",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:A_taximeter_that_prints_your_bill_(1920).jpg"
+ },
+ "perfil": {
+  "autor": "Wolfgang Hunscher, Dortmund",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Juris_Hartmanis(2002).jpg"
+ },
+ "pizarra": {
+  "autor": "Colección de Richard Stearns, publicada por Computational Complexity",
+  "licencia": "CC BY-NC 4.0 en el blog",
+  "urlLicencia": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "url": "https://blog.computationalcomplexity.org/2026/09/"
+ }
+}
