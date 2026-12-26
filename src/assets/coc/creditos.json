@@ -1,0 +1,68 @@
+{
+ "retrato": {
+  "autor": "cortesía de IBM",
+  "licencia": "con derechos, sin condiciones de uso indicadas",
+  "urlLicencia": "",
+  "url": "https://www.ibm.com/history/john-cocke"
+ },
+ "prototipo": {
+  "autor": "cortesía de IBM",
+  "licencia": "con derechos, sin condiciones de uso indicadas",
+  "urlLicencia": "",
+  "url": "https://www.ibm.com/history/risc"
+ },
+ "salero": {
+  "autor": "Dubravko Sorić SoraZG on Flickr",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Salt_shaker_on_white_background.jpg"
+ },
+ "yorktown": {
+  "autor": "Simon Greig",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_Yorktown_Heights.jpg"
+ },
+ "cables": {
+  "autor": "Marcin Wichary from San Francisco, Calif.",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_7030_Stretch_(4376986732).jpg"
+ },
+ "stretch": {
+  "autor": "The wub",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_Model_7030_%22Stretch%22_console,_1961,_Computer_History_Museum.jpg"
+ },
+ "maquina": {
+  "autor": "NASA",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_Electronic_Data_Processing_Machine_-_GPN-2000-001881.jpg"
+ },
+ "camisa": {
+  "autor": "Auckland War Memorial Museum",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Shirt,_dress_(AM_2015.38.9-2).jpg"
+ },
+ "duke": {
+  "autor": "Brian Carlson from Overland Park, USA",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel_(351116423).jpg"
+ },
+ "america": {
+  "autor": "Oswald Brierly y T. G. Dutton, National Maritime Museum",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:The_America_Winning_the_Match_at_Cowes,_for_the_Club_Cup_-_August_22nd_1851_RMG_PY8706.tiff"
+ },
+ "allen": {
+  "autor": "Rama",
+  "licencia": "CC BY-SA 2.0 fr",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/fr/",
+  "url": "https://commons.wikimedia.org/wiki/File:Allen_mg_2528-3750K-b.jpg"
+ }
+}

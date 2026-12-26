@@ -1,10 +1,10 @@
 ---
-// La foto llena el sello, teñida con el color de su tema.
-import Cara from './Cara.astro'; import { color, type Ganador } from '../data/ganadores';
+// La foto llena el sello, teñida con su color (ver tono en ganadores.ts).
+import Cara from './Cara.astro'; import { tono, type Ganador } from '../data/ganadores';
 interface Props { g: Ganador }
 const { g } = Astro.props;
 ---
-<a class="tarjeta" href={g.url} style={`--k:var(--c${color(g.tema)})`}><span class="papel"><span class="lam"><Cara g={g} /><i>{g.ano}</i><span class="tx"><b>{g.nombre}</b><small>{g.aporte}</small></span></span></span></a>
+<a class="tarjeta" href={g.url} style={`--k:var(--c${tono(g)})`}><span class="papel"><span class="lam"><Cara g={g} /><i>{g.ano}</i><span class="tx"><b>{g.nombre}</b><small>{g.aporte}</small></span></span></span></a>
 <style>
   .tarjeta { display: block; height: 100%; color: var(--tinta); } .papel { display: block; height: 100%; }
   .lam { position: relative; display: flex; height: 100%; min-height: 310px; background: var(--k); overflow: hidden; }

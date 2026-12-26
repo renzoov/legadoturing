@@ -1,6 +1,6 @@
 ---
 // Perfil provisional: sirve de destino hasta que cada persona tenga su página propia en src/pages.
-import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Cara from '../components/Cara.astro'; import { ganadores, color, type Ganador } from '../data/ganadores';
+import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Cara from '../components/Cara.astro'; import { ganadores, tono, type Ganador } from '../data/ganadores';
 export function getStaticPaths() {
   const propias = Object.keys(import.meta.glob('./*.astro')).map((f) => f.slice(2, -6));
   return ganadores.filter((g) => !propias.includes(g.slug)).map((g) => ({ params: { slug: g.slug }, props: { g } }));
@@ -8,7 +8,7 @@ export function getStaticPaths() {
 const { g } = Astro.props as { g: Ganador };
 ---
 <Base titulo={g.nombre} descripcion={`${g.nombre}, Premio Turing ${g.ano}: ${g.aporte}.`} noindex>
-  <div class="prov" style={`--k:var(--c${color(g.tema)})`}>
+  <div class="prov" style={`--k:var(--c${tono(g)})`}>
     <Marco g={g}><section class="hero" id="entrada"><div><p class="ano">{g.ano}</p><h1>{g.nombre}</h1><p class="ap">{g.aporte}</p><p>Este perfil está en preparación.</p></div><div class="ret" data-persona><Cara g={g} pronto /></div></section></Marco>
   </div>
 </Base>

@@ -1,0 +1,68 @@
+{
+ "retrato": {
+  "autor": "orcmid",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2012-06-15_William_Kahan.jpg"
+ },
+ "calcs": {
+  "autor": "Jamie Cox from Melbourne, USA",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:HP_Calculators.jpg"
+ },
+ "mayor": {
+  "autor": "George Bergman",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:William_Kahan_2008.jpg"
+ },
+ "hp15": {
+  "autor": "Kevincart1",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hewlett_Packard_15C_Standard_Edition.jpg"
+ },
+ "hp12": {
+  "autor": "Pittigrilli",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Financial_Calculator_Hewlett-Packard_HP-12C_built_from_1981,_this_item_was_produced_in_1988.jpg"
+ },
+ "intel": {
+  "autor": "Pauli Rautakorpi",
+  "licencia": "CC BY 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Intel_8087_die.JPG"
+ },
+ "monedas": {
+  "autor": "Yinan Chen",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Gfp-pennies.jpg"
+ },
+ "ferranti": {
+  "autor": "Ferranti Limited",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Large_1984_0535_0001.jpg"
+ },
+ "plaza": {
+  "autor": "Feezo",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sproul_Plaza.jpg"
+ },
+ "caja": {
+  "autor": "Thomas H. Callahan, DPLA",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Handmade_Cigar_Box_Crystal_Radio_with_Headphones_and_Power_Cord_-_DPLA_-_31961e3fb66804ddbc61a6134b273285_(page_23).jpg"
+ },
+ "niagara": {
+  "autor": "Archives of Ontario",
+  "licencia": "Open Government Licence Ontario",
+  "urlLicencia": "https://www.ontario.ca/page/open-government-licence-ontario",
+  "url": "https://commons.wikimedia.org/wiki/File:Niagara_Falls,_Ontario_(I0005492).tif"
+ }
+}

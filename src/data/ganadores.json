@@ -355,7 +355,13 @@
   "ano": 1987,
   "aporte": "Compiladores y arquitectura RISC",
   "tema": "Hardware",
-  "foto": null
+  "foto": {
+   "archivo": "JC-leadspace-super-portrait.jpg",
+   "autor": "Cortesía de IBM",
+   "licencia": "con derechos, sin condiciones de uso indicadas",
+   "enlace": "https://www.ibm.com/history/john-cocke",
+   "local": "john-cocke.jpg"
+  }
  },
  {
   "slug": "ivan-sutherland",

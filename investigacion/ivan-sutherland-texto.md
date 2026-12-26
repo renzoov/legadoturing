@@ -1,85 +1,107 @@
 # Ivan Sutherland: texto del perfil
 
-Escrito el 2026-12-25. Las fuentes de cada dato están en `ivan-sutherland.md`.
+Reescrito el 2026-12-25. Las fuentes están en `ivan-sutherland.md`.
 
 ## 1. Entrada
 
 **Ivan Sutherland**
 Premio Turing 1988
 
-Ganó el Turing por Sketchpad, el primer programa que dejaba dibujar en una pantalla con un lápiz de luz. Lo hizo en 1962, cuando casi todos los ordenadores solo imprimían números.
+Hizo el primer programa para **dibujar en una pantalla**, con un lápiz de luz. Fue en 1962.
 
-## 2. Vacaciones para ver presas
+## 2. Vacaciones en una presa
 
-Ivan Sutherland nació el 16 de mayo de 1938 y se crió cerca de Chicago y de Nueva York. Su padre era un ingeniero neozelandés que amaba las montañas y construía presas. Conocía todas las del mundo de más de treinta metros. En vacaciones, la familia iba a verlas por dentro.
+Ivan nació en Nebraska en 1938. Su padre construía presas y conocía **todas las grandes del mundo**. En vacaciones, la familia iba a verlas. Por dentro.
 
-En el coche jugaban a «Pienso un número»: si lo multiplicas por sí mismo y le sumas dos, da dieciocho. ¿Cuál es? Sin darse cuenta, Ivan aprendió álgebra antes de verla en clase.
+A otros niños los llevaban a la playa.
 
-Un día quiso una tabla de multiplicar gigante. La guardaba debajo de la alfombra del salón para que no se doblara. La tenía casi acabada cuando la persona que limpiaba la encontró y la tiró. «Por suerte, mi madre tenía más papel».
+## 3. Pienso un número
 
-## 3. Un ordenador que contaba hasta tres
+En el coche jugaban a esto: «Pienso un número. Lo multiplico por sí mismo, le sumo dos **y me da dieciocho**. ¿Cuál es?».
 
-Ivan y su hermano mayor, Bert, querían ser radioaficionados. Practicaban morse en una mesa de la entrada. Un cartero vio el aparato y se puso a teclear más rápido que nadie que hubieran oído. Había sido operador de radio en la guerra.
+Así aprendió álgebra **sin darse cuenta**. Juega tú.
 
-Su madre, siempre curiosa, les presentó a Edmund Berkeley, que había construido un ordenador del tamaño de un maletín, Simon. Trabajaba con números del cero al tres. Les dejó llevárselo a casa, y con unos catorce años Ivan le enseñó a dividir.
+## 4. La tabla bajo la alfombra
 
-Berkeley les consiguió otra visita: Claude Shannon, el padre de la teoría de la información. Su madre odiaba conducir, pero los llevó un par de horas en coche. Al final, Ivan hizo una pregunta tan buena que Shannon la recordó durante años.
+Un día quiso hacer una tabla de multiplicar **gigante**. La guardaba debajo de la alfombra del salón para que no se doblara.
 
-## 4. Dibujar con luz, lo que le dio el Turing
+Cuando casi la tenía, la encontró la persona que limpiaba y **la tiró**. «Por suerte, mi madre tenía más papel».
 
-Ivan Sutherland ganó el Premio Turing de 1988 **por sus ideas pioneras en los gráficos por ordenador, empezando por Sketchpad, y por mostrar una manera nueva de entenderse con la máquina: dibujando en vez de escribiendo órdenes**.
+## 5. Contar hasta tres
 
-En el MIT le dejaban usar de noche el TX-2, uno de los ordenadores más potentes de su época. Tenía una pantalla, unos mandos y un lápiz de luz que se había inventado para señalar aviones en el radar. A él se le ocurrió dibujar. En 1963 presentó su tesis, dirigida por Shannon.
+Una amistad de su madre les prestó **Simon**, un ordenador del tamaño de un maletín. Solo sabía contar del cero al tres. Con unos catorce años, Ivan le enseñó **a dividir**.
 
-Sketchpad ya hacía casi todo lo que hoy nos parece normal:
+Luego su madre, que odiaba conducir, lo llevó a ver a un genio, Claude Shannon. Años después, Shannon **dirigió su tesis**.
 
-1. **Estirar.** Marcabas un punto, movías el lápiz y la línea te seguía.
-2. **Corregir.** Le pedías que dos lados fueran iguales o paralelos, y él enderezaba el dibujo.
-3. **Copiar.** Hacías una figura y la repetías cien veces. Si cambiabas la primera, cambiaban todas.
-4. **Acercar y alejar.** Se podía ampliar un detalle como con una lupa.
+## 6. El ordenador, de noche
 
-## 5. Dividir por mil
+En el MIT había una máquina enorme, la **TX-2**. A Ivan se la dejaban por las noches. Tenía una pantalla y un lápiz de luz, pensado para señalar **aviones en el radar**.
 
-Con 26 años y grado de teniente, lo pusieron al frente de la oficina del Gobierno que pagaba la investigación en ordenadores. Tenía quince millones de dólares para repartir.
+Todos la usaban para hacer cuentas. A él se le ocurrió dibujar.
 
-Un compañero le enseñó a no volverse loco. «Compara el presupuesto de la oficina con tu sueldo», le dijo. Salía mil a uno. Así, cada vez que tenía que decidir un gasto, lo dividía por mil. El mayor de todos los proyectos le costaba, según esa cuenta, lo mismo que un coche nuevo. Eso ya sabía pensarlo.
+## 7. Dibujar con luz
 
-## 6. Unas gafas colgadas del techo
+Lo llamó **Sketchpad**. Tocabas la pantalla y la línea te seguía. Si te salía torcida, el programa **la enderezaba**.
 
-En Harvard se propuso algo todavía más raro: que el dibujo rodeara a la persona.
+Copiar, girar, acercarse con una lupa: todo eso ya estaba allí. Dibuja una casa torcida y pídele que la arregle.
 
-**La idea.** Había visto en una empresa de helicópteros un casco con una pantalla que mostraba lo que veía una cámara. ¿Y si, en lugar de una cámara, la imagen la creaba un ordenador?
+## 8. El Premio Turing de 1988
 
-**El aparato.** En 1968, con sus alumnos, construyó unas gafas que mostraban un cubo de líneas flotando en la habitación. Al mover la cabeza, el cubo se quedaba en su sitio y se veía por el otro lado.
+Se lo dieron por sus ideas pioneras en los **gráficos por ordenador**, empezando por Sketchpad.
 
-**El nombre.** Parte del mecanismo colgaba del techo, justo encima de la cabeza. Lo llamaron «la espada de Damocles». Fue uno de los primeros aparatos de realidad virtual.
+Antes, a un ordenador se le escribía y contestaba con números. Ivan enseñó que podíamos entendernos **con dibujos**. Le preguntaron cómo lo hizo todo tan pronto: «Es que **no sabía que era difícil**».
 
-## 7. El profesor en chanclas
+## 9. Dividir por mil
 
-Quería fundar una empresa de gráficos con su amigo David Evans. Pensaban en Boston. La mujer de Evans hizo cuentas: ellos tenían siete hijos y los Sutherland, dos. La empresa se montó en Salt Lake City, en Utah.
+Con 26 años lo pusieron a repartir **quince millones de dólares** del Gobierno para investigar. Daba vértigo.
 
-En su universidad dio clase a un grupo increíble. Alan Kay, que imaginó el ordenador portátil. John Warnock, que fundó Adobe. Jim Clark, que creó Silicon Graphics. Y Edwin Catmull, que acabó haciendo películas en Pixar.
+Un compañero le dio el truco: aquel dinero era mil veces su sueldo. Pues **divídelo todo por mil**. El proyecto más caro se quedaba en lo que cuesta un coche.
 
-El primer día, Catmull vio entrar a alguien en chanclas y pensó que era un alumno hippy. Era Ivan.
+## 10. La espada sobre la cabeza
 
-## 8. Máquinas con patas y chips sin reloj
+Pensó: ¿y si el dibujo **te rodea**? En 1968 montó con sus alumnos unas gafas que enseñaban un cubo flotando en la habitación. Movías la cabeza y lo veías por el otro lado.
 
-Nunca se ha quedado quieto en un tema.
+Pesaban tanto que colgaban del techo. Las llamaron «**la espada de Damocles**».
 
-**La máquina que andaba.** Construyó una de seis patas en la que se podía montar. Cada pata iba casi por su cuenta y hablaba con las demás, como quizá hacen las cucarachas. La palanca de mando venía de un avión de combate.
+## 11. El profesor en chanclas
 
-**Los chips sin reloj.** En casi todos los chips, un reloj marca el paso a todas las piezas. Ivan cree que se puede hacer mejor: que cada parte avance cuando esté lista. Lleva décadas investigándolo, ahora en la Universidad Estatal de Portland, en Oregón, con Marly Roncken.
+Se fue a dar clase a Utah. El primer día, un alumno vio entrar a un tipo **en chanclas** y pensó que era otro estudiante. Era Ivan.
 
-## 9. Dónde lo encuentras hoy
+El alumno, <a href="/edwin-catmull">Edwin Catmull</a>, acabó haciendo películas en Pixar. De aquel grupo salieron también <a href="/alan-kay">Alan Kay</a> y los fundadores de **Adobe** y Silicon Graphics.
 
-- **En cada programa de dibujo.** Estirar, copiar, girar, ampliar: todo eso ya estaba en Sketchpad.
-- **En los planos.** Edificios, coches y piezas se diseñan con programas que respetan medidas y ángulos, como el suyo.
-- **En las gafas de realidad virtual.** Siguen la misma idea: mueves la cabeza y la imagen cambia contigo.
-- **En las películas de animación.** Muchas de las técnicas nacieron en aquel grupo de Utah.
+## 12. Medir un Escarabajo
 
-## 10. Para seguir
+Un día pidió a la clase meter en el ordenador **una cosa de verdad**. Escogieron el coche de su mujer, Marsha: un Volkswagen Escarabajo.
 
-- **Su consejo:** juega con los niños a «Pienso un número». Se lo ha recomendado a mucha gente.
-- **Otros premios:** la Medalla John von Neumann del IEEE (1998) y el Premio Kioto (2012).
-- **Para verlo:** hay grabaciones de Sketchpad de los años sesenta en internet. Merece la pena.
-- **También en Legado Turing:** Alan Kay y Edwin Catmull, que pasaron por sus clases; Marvin Minsky, que estuvo en su tribunal; y Douglas Engelbart, que inventó el ratón en aquellos mismos años.
+Le pintaron puntos por encima y los midieron uno a uno **con una regla**. Solo media carrocería: la otra mitad es igual.
+
+## 13. La máquina que andaba
+
+También construyó una máquina **de seis patas** en la que te podías montar. Cada pata iba casi por su cuenta y hablaba con las demás, como quizá hacen las cucarachas.
+
+La palanca venía de **un avión de combate**. Dale.
+
+## 14. Chips sin reloj
+
+En casi todos los chips, un reloj marca el paso: todos esperan **al más lento**. Ivan lleva décadas con otra idea. Que cada pieza avance cuando esté lista.
+
+Lo investiga en Oregón **con su mujer**, Marly Roncken.
+
+## 15. El hielo fino
+
+Escribió un texto sobre **el valor**. Si crees que el hielo es grueso, cruzarlo no tiene mérito. El valor hace falta cuando sabes que es fino.
+
+Investigar da miedo, decía. Y también: «**Sin la diversión, ninguno seguiríamos**».
+
+## 16. Todos los días
+
+- **Dibujar en la tableta.** Tocar la pantalla y que salga una línea: eso era Sketchpad.
+- **Los planos.** Casas, coches y muebles se diseñan con programas que respetan medidas y ángulos, como el suyo.
+- **La realidad virtual.** Mueves la cabeza y la imagen se mueve contigo.
+
+## 17. Para seguir
+
+- **Quien le dirigió la tesis no tiene Turing, pero su jurado sí.** <a href="/marvin-minsky">Marvin Minsky</a>.
+- **El que inventó el ratón en aquellos años.** <a href="/douglas-engelbart">Douglas Engelbart</a>.
+- **Sobre el valor.** <a href="https://cseweb.ucsd.edu/~wgg/smli_ps-1.pdf" target="_blank" rel="noopener">«Technology and Courage»</a>, en inglés.
+- **Su vida, contada por él.** <a href="https://amturing.acm.org/pdf/SutherlandTuringTranscript.pdf" target="_blank" rel="noopener">La entrevista completa</a>, en inglés.

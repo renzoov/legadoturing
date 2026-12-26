@@ -1,10 +1,10 @@
 ---
 // El hueco del álbum: una hoja llena de sellos y un sitio vacío donde debería estar esta página.
-import Base from '../layouts/Base.astro'; import Menu from '../components/Menu.astro'; import Cara from '../components/Cara.astro'; import { ganadores, color } from '../data/ganadores';
+import Base from '../layouts/Base.astro'; import Menu from '../components/Menu.astro'; import Cara from '../components/Cara.astro'; import { ganadores, tono } from '../data/ganadores';
 const hoja = ganadores.filter((g) => g.cara).slice(0, 27);
 ---
 <Base titulo="Página no encontrada" noindex><Menu />
-  <main id="contenido"><div class="hoja" aria-hidden="true">{hoja.map((g, i) => i === 13 ? <span class="hueco"><b>404</b></span> : <span class="papel" style={`--k:var(--c${color(g.tema)})`}><span class="lam"><Cara g={g} pronto /></span></span>)}</div>
+  <main id="contenido"><div class="hoja" aria-hidden="true">{hoja.map((g, i) => i === 13 ? <span class="hueco"><b>404</b></span> : <span class="papel" style={`--k:var(--c${tono(g)})`}><span class="lam"><Cara g={g} pronto /></span></span>)}</div>
     <div class="msj"><h1>Falta este sello</h1><p>La página que buscas no está en la colección.</p><div class="bts"><a href="/">Volver a la portada</a><button type="button" data-azar={ganadores.map((g) => g.slug).join()}>Conocer a alguien al azar</button></div></div></main>
 </Base>
 <script>

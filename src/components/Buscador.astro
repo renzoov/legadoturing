@@ -1,12 +1,12 @@
 ---
 // Buscador: un icono en el menú que abre una ventana para encontrar a alguien por nombre, tema o año.
-import Cara from './Cara.astro'; import { ganadores, total, color } from '../data/ganadores';
+import Cara from './Cara.astro'; import { ganadores, total, tono } from '../data/ganadores';
 ---
 <button type="button" class="lupa" aria-label="Buscar ganadores" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="M15 15L21 21" /></svg></button>
 <dialog class="buscador" aria-label="Buscar ganadores">
   <form role="search"><input type="search" aria-label="Nombre, tema o año" placeholder="Nombre, tema o año" autocomplete="off" autofocus /><button type="button" class="cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19" /></svg></button></form>
   <p class="cuenta" role="status">{total} ganadores</p>
-  <ul>{ganadores.map((g) => <li data-t={`${g.nombre} ${g.tema} ${g.ano}`}><a href={g.url} style={`--k:var(--c${color(g.tema)})`}><span class="mini"><Cara g={g} /></span><span class="tx"><b>{g.nombre}</b><small>{g.tema}</small></span><i>{g.ano}</i></a></li>)}</ul>
+  <ul>{ganadores.map((g) => <li data-t={`${g.nombre} ${g.tema} ${g.ano}`}><a href={g.url} style={`--k:var(--c${tono(g)})`}><span class="mini"><Cara g={g} /></span><span class="tx"><b>{g.nombre}</b><small>{g.tema}</small></span><i>{g.ano}</i></a></li>)}</ul>
   <p class="nadie" hidden>Nadie coincide. Prueba con un apellido, un tema o un año.</p>
 </dialog>
 <script>

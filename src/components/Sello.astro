@@ -1,10 +1,10 @@
 ---
 // Sello con el retrato en arco: portada e imagen para compartir.
-import Cara from './Cara.astro'; import { color, type Ganador } from '../data/ganadores';
+import Cara from './Cara.astro'; import { color, tono, type Ganador } from '../data/ganadores';
 interface Props { g: Ganador }
 const { g } = Astro.props, k = color(g.tema);
 ---
-<a class="sello papel" href={g.url} data-astro-prefetch style={`--k:var(--c${k})`}><span class="dib"><svg aria-hidden="true"><rect width="100%" height="100%" fill={`url(#p${k})`} /></svg><Cara g={g} pronto /><i>{g.ano}</i></span><b>{g.nombre}</b></a>
+<a class="sello papel" href={g.url} data-astro-prefetch style={`--k:var(--c${tono(g)})`}><span class="dib"><svg aria-hidden="true"><rect width="100%" height="100%" fill={`url(#p${k})`} /></svg><Cara g={g} pronto /><i>{g.ano}</i></span><b>{g.nombre}</b></a>
 <style>
   .sello { display: flex; flex-direction: column; }
   .dib { position: relative; display: block; background: var(--k); overflow: hidden; aspect-ratio: 1; }
