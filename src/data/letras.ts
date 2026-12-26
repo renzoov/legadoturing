@@ -19,6 +19,7 @@ export const LETRAS: [string, string, string, string[]?, (string | number)[]?][]
   ['coc', 'Oleo Script', 'Cabin', ['normal', 'italic'], ['400 700']],
   ['suth', 'Megrim', 'Jost', ['normal', 'italic'], ['400 700']],
   ['kah', 'Michroma', 'Hind', ['normal'], [400, 700]],
+  ['mil', 'Tilt Warp', 'Be Vietnam Pro', ['normal'], [400, 700]],
   ['cor', 'Graduate', 'Familjen Grotesk', ['normal', 'italic'], ['400 700']],
   ['corm', 'Cutive Mono', 'Cutive Mono', ['normal'], [400]],
   ['cod', 'Anton', 'Barlow', ['normal', 'italic'], [400, 700]],

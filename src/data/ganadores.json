@@ -411,7 +411,13 @@
   "ano": 1991,
   "aporte": "LCF, el lenguaje ML y procesos concurrentes",
   "tema": "Lenguajes",
-  "foto": null
+  "foto": {
+   "archivo": "Robin Milner.jpg",
+   "autor": "Universidad de Cambridge",
+   "licencia": "con derechos, uso por confirmar",
+   "enlace": "https://www.cl.cam.ac.uk/archive/rm135/",
+   "local": "robin-milner.jpg"
+  }
  },
  {
   "slug": "butler-lampson",

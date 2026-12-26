@@ -1,0 +1,80 @@
+{
+ "cara": {
+  "autor": "Universidad de Cambridge",
+  "licencia": "uso limitado, permiso por confirmar",
+  "urlLicencia": "",
+  "url": "https://www.cl.cam.ac.uk/archive/rm135/"
+ },
+ "formas": {
+  "autor": "Mvolz",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Shape_sorter.jpg"
+ },
+ "oboe2": {
+  "autor": "Enfo",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:118_Museu_de_la_M%C3%BAsica.jpg"
+ },
+ "cubosd": {
+  "autor": "autor desconocido",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Eimerkette.jpg"
+ },
+ "excava2": {
+  "autor": "Ejército de EE. UU., Archivos Nacionales",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Bulldozers_on_the_Ledo_Road_NARA111-SC-193546cropped.jpg"
+ },
+ "edsac": {
+  "autor": "Computer Laboratory, Universidad de Cambridge",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:EDSAC_(12).jpg"
+ },
+ "capilla": {
+  "autor": "Dmitry Tonkonog",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:20130808_Kings_College_Chapel_01.jpg"
+ },
+ "pegasus": {
+  "autor": "LeoNerd",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Pegasus_computer_front_console.jpg"
+ },
+ "eton": {
+  "autor": "autor desconocido, Archivos Nacionales de EE. UU.",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:%22View_of_classroom_at_Eton_College,_England,_showing_plainess_of_the_furniture_and_names_carved_thereon_by_the..._-_NARA_-_298013.jpg"
+ },
+ "jcmb": {
+  "autor": "Magnus Hagdorn",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:JCMB_view_(34184725325).jpg"
+ },
+ "viento": {
+  "autor": "Gerschel, revista Musica",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Soci%C3%A9t%C3%A9_de_musique_de_chambre_pour_instruments_%C3%A0_vent.png"
+ },
+ "suez": {
+  "autor": "Terry Cliss",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_casillero_-_Ship_entering_Suez_Canal.jpg"
+ },
+ "manos": {
+  "autor": "Anefo, Archivo Nacional de los Países Bajos",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Heren,_handen_schudden,_Bestanddeelnr_903-1692.jpg"
+ }
+}
