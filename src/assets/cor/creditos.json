@@ -1,0 +1,74 @@
+{
+ "corby": {
+  "autor": "Jason Dorfman, MIT CSAIL photographer",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fernando_Corbato.jpg"
+ },
+ "radar": {
+  "autor": "National Museum of the U.S. Navy",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:80-G-700265_(24937406400).jpg"
+ },
+ "pajarita": {
+  "autor": "Striped_bow_tie.jpg: Pete",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bow-tie-colour-isolated.jpg"
+ },
+ "flexo": {
+  "autor": "Nightflyer",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Friden_Flexowriter_NIK_3609.jpg"
+ },
+ "flexo2": {
+  "autor": "ArnoldReinhold",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Friden_Flexowriter_at_CHM.agr.jpg"
+ },
+ "teclas": {
+  "autor": "Douglas W. Jones",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Flexowriter_2201_keyboard.jpg"
+ },
+ "consola": {
+  "autor": "ArnoldReinhold",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_7094_console3.agr.jpg"
+ },
+ "cintas": {
+  "autor": "ArnoldReinhold",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_729_tape_drives.agr.jpg"
+ },
+ "cinta": {
+  "autor": "Marcin Wichary",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_729_restored.jpg"
+ },
+ "sala": {
+  "autor": "NASA Ames / Emerson Shaw",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_7090_computer.jpg"
+ },
+ "gente": {
+  "autor": "SDASM Archives",
+  "licencia": "sin restricciones conocidas",
+  "urlLicencia": "https://www.flickr.com/commons/usage/",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_7090_Computer_Data_Processing_System_being_Used_(23_0003702).jpg"
+ },
+ "ken": {
+  "autor": "autor desconocido",
+  "licencia": "dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Ken_Thompson_and_Dennis_Ritchie--1973.jpg"
+ }
+}
