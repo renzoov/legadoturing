@@ -67,45 +67,46 @@ export default defineConfig({
   build: { format: 'file' },
   trailingSlash: 'never',
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
-  // Las tipografías se descargan al compilar y se sirven desde la propia web
+  // Las tipografías se descargan al compilar y se sirven desde la propia web.
+  // display 'block': mientras llega la letra buena no se enseña otra en su lugar
   fonts: [
-    { provider: fontProviders.google(), name: 'Chakra Petch', cssVariable: '--letra-titulo', weights: [700], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'IBM Plex Sans', cssVariable: '--letra-texto', weights: ['400 700'], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Reenie Beanie', cssVariable: '--letra-mano', weights: [400], styles: ['normal'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Chakra Petch', cssVariable: '--letra-titulo', weights: [700], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'IBM Plex Sans', cssVariable: '--letra-texto', weights: ['400 700'], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Reenie Beanie', cssVariable: '--letra-mano', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
     // Perfil de Donald Knuth
-    { provider: fontProviders.google(), name: 'Cormorant Infant', cssVariable: '--letra-knuth-titulo', weights: [500], styles: ['normal', 'italic'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Crimson Pro', cssVariable: '--letra-knuth-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Cormorant Infant', cssVariable: '--letra-knuth-titulo', weights: [500], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Crimson Pro', cssVariable: '--letra-knuth-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
     // Perfil de Ken Thompson
-    { provider: fontProviders.google(), name: 'Yeseva One', cssVariable: '--letra-ken-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Lora', cssVariable: '--letra-ken-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Courier Prime', cssVariable: '--letra-ken-codigo', weights: [400, 700], styles: ['normal'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Yeseva One', cssVariable: '--letra-ken-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Lora', cssVariable: '--letra-ken-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Courier Prime', cssVariable: '--letra-ken-codigo', weights: [400, 700], styles: ['normal'], subsets: ['latin'], display: 'block' },
     // Perfil de Dennis Ritchie (el código usa la misma letra que Ken)
-    { provider: fontProviders.google(), name: 'Gloock', cssVariable: '--letra-ritchie-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Literata', cssVariable: '--letra-ritchie-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Gloock', cssVariable: '--letra-ritchie-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Literata', cssVariable: '--letra-ritchie-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
     // Perfil de Tim Berners-Lee (el código usa la misma letra que Ken)
-    { provider: fontProviders.google(), name: 'IM Fell Double Pica', cssVariable: '--letra-tim-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Sorts Mill Goudy', cssVariable: '--letra-tim-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'IM Fell Double Pica', cssVariable: '--letra-tim-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Sorts Mill Goudy', cssVariable: '--letra-tim-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
     // Perfil de Vint Cerf
-    { provider: fontProviders.google(), name: 'Gilda Display', cssVariable: '--letra-vint-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Source Serif 4', cssVariable: '--letra-vint-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Gilda Display', cssVariable: '--letra-vint-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Source Serif 4', cssVariable: '--letra-vint-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
     // Perfil de Bob Kahn
-    { provider: fontProviders.google(), name: 'IM Fell DW Pica', cssVariable: '--letra-bob-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Sorts Mill Goudy', cssVariable: '--letra-bob-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'IM Fell DW Pica', cssVariable: '--letra-bob-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Sorts Mill Goudy', cssVariable: '--letra-bob-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
     // Perfil de Bob Metcalfe
-    { provider: fontProviders.google(), name: 'Ibarra Real Nova', cssVariable: '--letra-met-titulo', weights: ['400 700'], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Castoro', cssVariable: '--letra-met-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Ibarra Real Nova', cssVariable: '--letra-met-titulo', weights: ['400 700'], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Castoro', cssVariable: '--letra-met-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
     // Perfil de Whitfield Diffie
-    { provider: fontProviders.google(), name: 'Bona Nova', cssVariable: '--letra-dif-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Gelasio', cssVariable: '--letra-dif-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Bona Nova', cssVariable: '--letra-dif-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Gelasio', cssVariable: '--letra-dif-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
     // Perfil de Martin Hellman
-    { provider: fontProviders.google(), name: 'Abhaya Libre', cssVariable: '--letra-hel-titulo', weights: [700], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'STIX Two Text', cssVariable: '--letra-hel-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Cambo', cssVariable: '--letra-riv-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
-    { provider: fontProviders.google(), name: 'Caladea', cssVariable: '--letra-riv-texto', weights: [400, 700], styles: ['normal', 'italic'], subsets: ['latin'] },
+    { provider: fontProviders.google(), name: 'Abhaya Libre', cssVariable: '--letra-hel-titulo', weights: [700], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'STIX Two Text', cssVariable: '--letra-hel-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Cambo', cssVariable: '--letra-riv-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
+    { provider: fontProviders.google(), name: 'Caladea', cssVariable: '--letra-riv-texto', weights: [400, 700], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
     // Los demás perfiles salen de src/data/letras.ts
     ...LETRAS.flatMap(([dir, titulo, texto, estilos = ['normal', 'italic'], pesos = ['400 700'], pesoTitulo = 400]) => [
-      { provider: fontProviders.google(), name: titulo, cssVariable: `--letra-${dir}-titulo`, weights: [pesoTitulo], styles: ['normal'], subsets: ['latin'] },
-      { provider: fontProviders.google(), name: texto, cssVariable: `--letra-${dir}-texto`, weights: pesos, styles: estilos, subsets: ['latin'] },
+      { provider: fontProviders.google(), name: titulo, cssVariable: `--letra-${dir}-titulo`, weights: [pesoTitulo], styles: ['normal'], subsets: ['latin'], display: 'block' },
+      { provider: fontProviders.google(), name: texto, cssVariable: `--letra-${dir}-texto`, weights: pesos, styles: estilos, subsets: ['latin'], display: 'block' },
     ]),
   ],
   devToolbar: { enabled: false },

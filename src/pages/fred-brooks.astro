@@ -9,7 +9,7 @@ const creditos = ['tabaco', 'mark', 's360', 'consola', 'unc', 'sutherland', 'tec
 const foto = (k: string, alt: string) => ({ src: F[k].src, width: F[k].width, height: F[k].height, alt, loading: 'lazy' as const });
 ---
 <Base titulo="Fred Brooks" descripcion="Fred Brooks, Premio Turing 1999: diseñó ordenadores que se entendían entre ellos y contó por qué añadir gente a un proyecto retrasado lo retrasa más." imagen="/og/fred-brooks.jpg" color="#cdd94c">
-  <Fragment slot="cabeza"><link rel="preload" as="image" href={F.cara.src} fetchpriority="high" /><Font cssVariable="--letra-bro-titulo" preload /><Font cssVariable="--letra-bro-texto" preload /></Fragment>
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={F.cara.src} fetchpriority="high" /><Font cssVariable="--letra-bro-titulo" preload={[{ subset: 'latin' }] as any} /><Font cssVariable="--letra-bro-texto" preload /></Fragment>
   <div class="pf bro"><Marco g={por('Fred Brooks')}>
 
   <section id="entrada" class="k-ini"><div class="tx"><p class="pr">Premio Turing 1999</p><h1>Fred<br />Brooks</h1><p class="lema" set:html={lema} /><div class="gen" aria-hidden="true"></div><div class="mando"><button type="button">Poner más gente</button><p aria-live="polite">El proyecto va tarde. ¿Y si metes a alguien más?</p></div></div><div class="cal"><img src={F.cara.src} width={F.cara.width} height={F.cara.height} alt="Fred Brooks dando una charla, con gafas, chaqueta oscura y corbata roja" fetchpriority="high" /><p class="fal" aria-live="polite"></p></div></section>

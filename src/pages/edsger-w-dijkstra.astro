@@ -13,7 +13,7 @@ const ALTO = 48, CORTE = ['El mejor|de la clase', 'Tres semanas|en Cambridge', '
 const T = CORTE.map((c, i) => { if (c.replace('|', ' ') !== S[i].titulo) throw new Error(`Título ${i} distinto del texto`); return c.replace(/(.*)\|(.*)/, '<i>$1 </i><i>$2</i>'); });
 ---
 <Base titulo="Edsger W. Dijkstra" descripcion="Edsger W. Dijkstra, Premio Turing 1972: el camino más corto entre dos ciudades y la programación bien pensada." imagen="/og/edsger-w-dijkstra.jpg" color="#ffd02e">
-  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-dij-titulo" /><Font cssVariable="--letra-dij-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-dij-titulo" preload /><Font cssVariable="--letra-dij-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
   <div class="dijks"><Marco g={por('Edsger W. Dijkstra')}>
 
   <section id="entrada" class="d-ini">

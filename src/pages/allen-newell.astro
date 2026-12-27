@@ -10,7 +10,7 @@ const LT = [{ q: 'Hija 1', d: 'Busco una regla ya sabida', r: 'Si «A o A», ent
 const nb = (t: string) => t.replace(/ /g, '\u00a0');
 ---
 <Base titulo="Allen Newell" descripcion="Allen Newell, Premio Turing 1975: hizo programas que resuelven problemas como las personas para entender cómo pensamos." imagen="/og/allen-newell.jpg" color="#f2f5ea">
-  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-new-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-new-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={retrato.src} fetchpriority="high" /><Font cssVariable="--letra-new-titulo" preload={[{ subset: 'latin' }] as any} /><Font cssVariable="--letra-new-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
   <div class="newe"><Marco g={por('Allen Newell')}>
 
   <section id="entrada" class="n-ini">

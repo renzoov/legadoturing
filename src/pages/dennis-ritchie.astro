@@ -7,7 +7,7 @@ const { lema, secciones: S, fuentes } = leer('dennis-ritchie', ['Padre', 'Tarjet
 const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2] })), hoy = lista(S[13].bloques[0]), mas = lista(S[14].bloques[0]);
 ---
 <Base titulo="Dennis Ritchie" descripcion="Dennis Ritchie, Premio Turing 1983: creó Unix con Ken Thompson y el lenguaje C, que sigue dentro de casi todo lo que usas." imagen="/og/dennis-ritchie.jpg" color="#cf3a26">
-  <Fragment slot="cabeza"><Font cssVariable="--letra-rit-titulo" preload={[{ style: 'normal' }] as any} /><Font cssVariable="--letra-rit-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
+  <Fragment slot="cabeza"><Font cssVariable="--letra-rit-titulo" preload={[{ subset: 'latin' }] as any} /><Font cssVariable="--letra-rit-texto" preload={[{ style: 'normal' }] as any} /></Fragment>
   <div class="ritc"><Marco g={por('Dennis Ritchie')}>
 
   <section id="entrada" class="d-ini">
