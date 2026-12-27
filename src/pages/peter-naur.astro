@@ -1,0 +1,65 @@
+---
+// La cúpula verde del observatorio de Copenhague: si llueve, se cierra, y él se va a programar.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/naur/naur.css'; import creditos from '../perfiles/naur/fotos.json'; import retrato from '../perfiles/naur/credito.json';
+const F = Object.fromEntries(Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/naur/fotos/*.webp', { eager: true })).map(([k, v]) => [k.split('/').pop()!.slice(0, -5), v.default]));
+const { lema, secciones: S, fuentes } = leer('peter-naur', ['Cometas', 'Cambridge', 'Nemausa', 'El borrador', 'El helado', 'La llamada', 'El GIER', 'Datalogía', 'El programa', 'La mente', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2][0].toUpperCase() + m[2].slice(1) })), hoy = lista(S[10].bloques[0]), mas = lista(S[11].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const f = Object.fromEntries(creditos.map((c) => [c.archivo, { src: F[c.archivo].src, width: F[c.archivo].width, height: F[c.archivo].height, alt: c.alt, loading: 'lazy' as const }]));
+const orb = Array.from({ length: 18 }, (_, i) => { const a = (i / 18) * Math.PI * 2 - 2.6; return [400 + 330 * Math.cos(a), 200 + 150 * Math.sin(a)].map((n) => n.toFixed(1)); });
+---
+<Base titulo="Peter Naur" descripcion="Peter Naur, Premio Turing 2005: definió ALGOL 60 con unas reglas tan claras que cambiaron la forma de describir un lenguaje de programación." imagen="/og/peter-naur.jpg" color="#79c5aa">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={F.cara.src} fetchpriority="high" /><Font cssVariable="--letra-naur-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-naur-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf nau"><Marco g={por('Peter Naur')}>
+  <section id="entrada" class="n-ini"><div class="tx"><p class="pr">Premio Turing 2005</p><h1>Peter<br />Naur</h1><p class="lema" set:html={lema} /></div>
+    <div class="obs"><div class="cup"><img src={F.cara.src} width={F.cara.width} height={F.cara.height} alt="Peter Naur, con barba blanca y gafas, habla con un micrófono en la mano" fetchpriority="high" /><i class="ho iz"></i><i class="ho de"></i></div><div class="tam"><div class="mando"><button type="button">Que llueva</button><p aria-live="polite">Noche despejada en Copenhague.</p></div></div></div><div class="llu" aria-hidden="true"></div></section>
+
+  <section class="n-com" id="p1"><figure class="ob"><img {...f.observatorio} /><figcaption>El observatorio de Copenhague en 1935.</figcaption></figure><h2 set:html={S[0].titulo} /><div class="n-com-a" set:html={junta(0, 0, 1)} /><div class="n-com-b may" set:html={junta(0, 1, 2)} /><div class="orb"><svg viewBox="0 0 800 400" role="img" aria-label="La órbita de un cometa, que se dibuja punto a punto"><circle cx="560" cy="200" r="26" fill="#fff" /><g class="ray">{orb.map(([x, y], i) => { const [u, v] = orb[(i + 1) % 18]; return <path d={`M${x} ${y}L${u} ${v}`} />; })}</g><g class="pun">{orb.map(([x, y]) => <circle cx={x} cy={y} r="9" />)}</g></svg><div class="mando"><button type="button" class="una">Hacer una cuenta</button><button type="button" class="va eds">Dárselo al EDSAC</button><p aria-live="polite">Para seguir un cometa hay que calcularlo punto a punto.</p></div></div><div class="n-com-c" set:html={junta(0, 2)} /></section>
+
+  <section class="n-cam" id="p2"><figure class="ni"><img {...f.niebla} /></figure><h2 set:html={S[1].titulo} /><div class="n-cam-a may" set:html={junta(1, 0, 1)} /><div class="n-cam-b" set:html={junta(1, 1)} /><figure class="ed"><img {...f.edsac} /><figcaption>El EDSAC. Las estanterías están llenas de válvulas.</figcaption></figure></section>
+
+  <section class="n-nem" id="p3"><h2 set:html={S[2].titulo} /><figure class="as"><img {...f.nemausa} /><figcaption>Nemausa, seis veces, fotografiado desde Chile en 2018.</figcaption></figure><div class="n-nem-a" set:html={junta(2, 0, 1)} /><div class="n-nem-b may" set:html={junta(2, 1)} /></section>
+
+  <section class="n-bor" id="p4"><h2 set:html={S[3].titulo} /><div class="n-bor-a" set:html={junta(3, 0, 1)} /><div class="hoj" role="img" aria-label="Dieciocho hojas de papel">{Array.from({ length: 18 }, (_, i) => <i style={`--g:${[-3, 2, -1, 4, -2, 1][i % 6]}deg`}>{i + 1}</i>)}</div><div class="n-bor-b" set:html={junta(3, 1, 2)} /><div class="n-bor-c may" set:html={junta(3, 2)} /></section>
+
+  <section class="n-hel" id="p5"><h2 set:html={S[4].titulo} /><div class="n-hel-a" set:html={junta(4, 0, 1)} /><div class="n-hel-b may" set:html={junta(4, 1, 2)} /><div class="hel"><svg viewBox="0 0 300 620" role="img" aria-label="El helado que vas haciendo"><g class="bo"></g><path d="M78 420H222L150 606Z" fill="#c98b4a" stroke="#12161f" stroke-width="5" stroke-linejoin="round" /><path d="M100 424L176 540M136 424L190 502M200 424L124 540M164 424L110 502" stroke="#12161f" stroke-width="3" /></svg><div><p class="reg"><code>&lt;helado&gt; ::= &lt;bolas&gt; cucurucho</code><code>&lt;bolas&gt; ::= bola | bola &lt;bolas&gt;</code></p><p class="der" aria-live="polite"></p><div class="mando"><button type="button" class="sig">bola &lt;bolas&gt;</button><button type="button" class="va fin">bola</button><p></p></div></div></div><div class="n-hel-c" set:html={junta(4, 2)} /></section>
+
+  <section class="n-tel" id="p6"><figure class="te"><img {...f.telefono} /></figure><h2 set:html={S[5].titulo} /><div class="n-tel-a" set:html={junta(5, 0, 1)} /><div class="n-tel-b may" set:html={junta(5, 1, 2)} /><div class="n-tel-c" set:html={junta(5, 2)} /><div class="rec"><div class="caj"></div><div class="mando"><button type="button" class="mas">Llamarse a sí mismo</button><button type="button" class="va men">Terminar</button><p aria-live="polite">Un procedimiento en marcha.</p></div></div></section>
+
+  <section class="n-gie" id="p7"><figure class="gi"><img {...f.gier} /><figcaption>El GIER, abierto.</figcaption></figure><h2 set:html={S[6].titulo} /><div class="n-gie-a" set:html={junta(6, 0, 1)} /><div class="n-gie-b may" set:html={junta(6, 1)} /><figure class="ci"><img {...f.cinta} /><figcaption>Los programas se guardaban en cintas de papel con agujeros. Estas son de los años setenta.</figcaption></figure></section>
+
+  <section class="n-dat" id="p8"><h2 set:html={S[7].titulo} /><p class="gra" aria-hidden="true">datalogi</p><div class="n-dat-a" set:html={junta(7, 0, 1)} /><div class="n-dat-b may" set:html={junta(7, 1, 2)} /><figure class="ra"><img {...f.radio} /></figure><div class="n-dat-c" set:html={junta(7, 2)} /></section>
+
+  <section class="n-mue" id="p9"><h2 set:html={S[8].titulo} /><div class="n-mue-a may" set:html={junta(8, 0, 1)} /><div class="n-mue-b" set:html={junta(8, 1, 2)} /><div class="equ"><div class="pro"><b>EL PROGRAMA</b><span></span></div><div class="gen">{Array.from({ length: 6 }, (_, i) => <button type="button" aria-label={`Persona ${i + 1}: se va del equipo`}><svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="28" r="20" /><path d="M6 100V84Q6 56 40 56Q74 56 74 84V100Z" /></svg></button>)}</div><p class="est" aria-live="polite">Seis personas lo entienden. Toca una y se irá del equipo.</p><button type="button" class="nue" hidden>Contratar a gente nueva</button></div><div class="n-mue-c" set:html={junta(8, 2)} /></section>
+
+  <section class="n-men" id="p10"><figure class="cu"><img {...f.cupula} /><figcaption>La cúpula del observatorio donde empezó todo.</figcaption></figure><h2 set:html={S[9].titulo} /><div class="n-men-a" set:html={junta(9, 0, 1)} /><div class="n-men-b may" set:html={junta(9, 1, 2)} /><div class="n-men-c" set:html={junta(9, 2)} /></section>
+
+  <section class="n-hoy" id="p11"><h2 set:html={S[10].titulo} /><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="n-seg" id="p12"><h2 set:html={S[11].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{[{ ...retrato, alt: 'Peter Naur en 2008' }, ...creditos].map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.alt}</a>: {c.autor || 'Autor sin indicar'}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)], esp = (m: number) => new Promise((r) => setTimeout(r, quieto ? 0 : m));
+
+  // La lluvia cierra la cúpula
+  { const s = $('.n-ini'), b = $('.tam button'), t = $('.tam p'); b.addEventListener('click', () => { const l = s.classList.toggle('mal'); b.textContent = l ? 'Que despeje' : 'Que llueva'; t.textContent = l ? 'En Cambridge hacía malo. Se fue a programar.' : 'Noche despejada en Copenhague.'; }); }
+
+  // La órbita: cuenta a cuenta, o de una vez
+  { const P = $$('.pun circle'), R = $$('.ray path'), t = $('.orb p'), u = $<HTMLButtonElement>('.una'), e = $<HTMLButtonElement>('.eds'); let n = 0; const pon = (k: number) => { n = k; P.forEach((p, i) => p.classList.toggle('si', i < k)); R.forEach((r, i) => r.classList.toggle('si', i < k - 1 || k === 18)); }; pon(3); u.addEventListener('click', () => { if (n === 18) { pon(1); t.textContent = 'Otro cometa. Vuelta a empezar.'; u.textContent = 'Hacer una cuenta'; e.disabled = false; return; } pon(n + 1); t.textContent = n === 18 ? 'Órbita completa. Y así, cientos de horas.' : `Vas por el punto ${n} de 18.`; if (n === 18) { u.textContent = 'Otro cometa'; e.disabled = true; } }); e.addEventListener('click', async () => { e.disabled = u.disabled = true; while (n < 18) { pon(n + 1); await esp(45); } u.disabled = false; u.textContent = 'Otro cometa'; t.textContent = 'Hecho. Así se enamoró de los ordenadores.'; }); }
+
+  // El helado: dos reglas, y la segunda se usa a sí misma
+  { const C = ['#c92c5e', '#f4ecd8', '#79c5aa', '#6b3f2a', '#f2b8c6'], g = $('.bo'), d = $('.der'), s = $<HTMLButtonElement>('.sig'), f = $<HTMLButtonElement>('.fin'), t = $('.hel .mando p'); let n = 0, fin = false; const pinta = () => { g.innerHTML = Array.from({ length: n }, (_, i) => `<circle cx="150" cy="${372 - (n - 1 - i) * 72}" r="66" fill="${C[i % 5]}" stroke="#12161f" stroke-width="5"/>`).join(''); d.textContent = `${'bola '.repeat(n)}${fin ? '' : '<bolas> '}cucurucho`; s.disabled = fin || n >= 4; f.textContent = fin ? 'Otro helado' : 'bola'; t.textContent = fin ? `Helado correcto, de ${n} ${n === 1 ? 'bola' : 'bolas'}. Ya no queda nada por cambiar.` : n >= 4 ? 'La regla te deja seguir. El cucurucho, no.' : n ? 'Queda un <bolas>. Elige otra vez.' : 'Cambia <bolas> por una de las dos opciones.'; }; s.addEventListener('click', () => { n++; pinta(); }); f.addEventListener('click', () => { if (fin) { n = 0; fin = false; } else { n++; fin = true; } pinta(); }); pinta(); }
+
+  // La recursividad: una caja dentro de otra
+  { const c = $('.caj'), t = $('.rec .mando p'), a = $<HTMLButtonElement>('.mas'), b = $<HTMLButtonElement>('.men'); let n = 1; const pinta = () => { let h = ''; for (let i = n; i > 0; i--) h = `<div><b>${i}</b>${h}</div>`; c.innerHTML = h; a.disabled = n === 7; b.disabled = n === 1; t.textContent = n === 1 ? 'Un procedimiento en marcha.' : n === 7 ? 'Siete, y ninguno ha terminado. Ahora, a cerrar desde dentro.' : `${n} en marcha a la vez, y es el mismo.`; }; a.addEventListener('click', () => { n++; pinta(); }); b.addEventListener('click', () => { n--; pinta(); }); pinta(); }
+
+  // El equipo que se va
+  { const G = $$('.gen button'), t = $('.est'), e = $('.equ'), n = $('.nue'); const T = ['El programa ha muerto. Todavía funciona, pero nadie sabe por qué es así.', 'Queda una persona. Que no se vaya de vacaciones.', 'Quedan dos. Ya hay partes que nadie quiere tocar.', 'Quedan tres.', 'Quedan cuatro.', 'Quedan cinco. No pasa nada.']; G.forEach((g) => g.addEventListener('click', () => { g.classList.add('ido'); (g as HTMLButtonElement).disabled = true; const q = G.filter((x) => !x.classList.contains('ido')).length; t.textContent = T[q]; if (!q) { e.classList.add('mue'); n.hidden = false; } })); n.addEventListener('click', () => { G.forEach((g) => { g.classList.remove('ido'); (g as HTMLButtonElement).disabled = false; }); e.classList.remove('mue'); n.hidden = true; t.textContent = 'Tienen el código y los papeles. Naur decía que eso no basta: tendrán que volver a entenderlo todo.'; }); }
+</script>
