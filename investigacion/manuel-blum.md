@@ -27,10 +27,8 @@ Todas de Wikimedia Commons.
 |---|---|---|
 | [retrato](https://commons.wikimedia.org/wiki/File:Manuel,_Lenore,_and_Avrim_Blum_1973_(re-scanned_B,_borderless).jpg) | George Bergman | CC BY-SA 4.0 |
 | [reloj](https://commons.wikimedia.org/wiki/File:Longines_4_Grand_Prix_pocket_watch_-_clockwork_visible_-_enhanced_resolution_DSF3402-PSMS.jpg) | Franz van Duns | CC BY-SA 4.0 |
-| [caracas](https://commons.wikimedia.org/wiki/File:Stadsgezicht_met_Hotel_Majestica_in_Caracas_in_Venezuela,_Bestanddeelnr_252-8437.jpg) | Willem van de Poll | Dominio público |
 | [bronx](https://commons.wikimedia.org/wiki/File:The_Hub_-_East_149th_Street,_The_Bronx.jpg) | Bebo2good1 | CC BY-SA 4.0 |
 | [mit](https://commons.wikimedia.org/wiki/File:MIT_Building_10_and_the_Great_Dome,_Cambridge_MA.jpg) | John Phelan | CC BY 3.0 |
-| [minsky](https://commons.wikimedia.org/wiki/File:Marvin_Minsky_at_OLPCb_(3x4_cropped).jpg) | The original uploader was Sethwoodworth | CC BY 3.0 |
 | [moneda](https://commons.wikimedia.org/wiki/File:Coin_Toss_(3635981474).jpg) | ICMA Photos | CC BY-SA 2.0 |
 | [goldwasser](https://commons.wikimedia.org/wiki/File:Shafi_Goldwasser.JPG) | Weizmann Institute of Science | Dominio público |
 | [micali](https://commons.wikimedia.org/wiki/File:Silvio_Micali.jpg) | Rguillou228 | CC BY-SA 4.0 |
@@ -38,7 +36,5 @@ Todas de Wikimedia Commons.
 | [captcha](https://commons.wikimedia.org/wiki/File:Modern-captcha.jpg) | BMaurer | Dominio público |
 | [vonahn](https://commons.wikimedia.org/wiki/File:Wikimania_2015_-_Day_2_(18)_(cropped).jpg) | EneasMx | CC BY-SA 4.0 |
 | [familia](https://commons.wikimedia.org/wiki/File:Manuel,_Lenore,_and_Avrim_Blum_1973_(re-scanned_B,_borderless).jpg) | George Bergman | CC BY-SA 4.0 |
-| [cmu](https://commons.wikimedia.org/wiki/File:Carnegie_Mellon_University_as_seen_from_the_Cathedral_of_Learning.jpg) | Dllu | CC BY-SA 4.0 |
 | [perro](https://commons.wikimedia.org/wiki/File:Golden_Retriever_Dukedestiny01_drvd.jpg) | Dukedestiny01.jpg: "Janneke Vreugdenhil" derivative work: Anka Friedrich ([[User talk:Ankaaswe Trix Friedrich|talk]]) | Dominio público |
-| [berkeley](https://commons.wikimedia.org/wiki/File:Berkeley_glade_afternoon.jpg) | Gku | CC BY-SA 3.0 |
 | [lenore](https://commons.wikimedia.org/wiki/File:Lenore_Blum_1998.jpg) | George Bergman | CC BY-SA 4.0 |

@@ -1,0 +1,56 @@
+{
+ "cara": {
+  "autor": "Alex Handy from Oakland, Nmibia",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Douglas_Engelbart_in_2008.jpg"
+ },
+ "raton": {
+  "autor": "This file comes from Science Museum Collections, a website operated by Science Museum Group, a non-departmental public body in the UK. This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing.",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Computer_mouse_prototype_top.jpg"
+ },
+ "abajo": {
+  "autor": "This file comes from Science Museum Collections, a website operated by Science Museum Group, a non-departmental public body in the UK. This tag does not indicate the copyright status of the attached work. A normal copyright tag is still required. See Commons:Licensing.",
+  "licencia": "CC BY 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Computer_mouse_prototype_bottom.jpg"
+ },
+ "ames": {
+  "autor": "NASA",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Aerial_View_of_the_NASA_Ames_Research_Center_-_GPN-2000-001560.jpg"
+ },
+ "plan": {
+  "autor": "Slashme",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:Amsler_compensation_planimeter_612_open.jpg"
+ },
+ "demo": {
+  "autor": "Erik Charlton",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Douglas_Engelbart_and_Rene_Sommer.jpg"
+ },
+ "rat": {
+  "autor": "Michael Hicks from Saint Paul, MN, USA",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Douglas_Engelbart%27s_prototype_mouse,_angled_-_Computer_History_Museum.jpg"
+ },
+ "tec": {
+  "autor": "Michael Hicks from Saint Paul, MN, USA",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:ON-Line_System_(NLS),_SRI_(1960-1970s)_-_three-button_mouse_and_chord_keyboard_-_Computer_History_Museum.jpg"
+ },
+ "ofi": {
+  "autor": "Robert Scoble",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Douglas_Engelbart%27s_office.jpg"
+ }
+}

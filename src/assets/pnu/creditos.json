@@ -1,0 +1,32 @@
+{
+ "cara": {
+  "autor": "David Monniaux",
+  "licencia": "CC BY-SA 1.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/1.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Amir_Pnueli.jpg"
+ },
+ "floc": {
+  "autor": "Dennis Hamilton",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Amir_Pnueli_FLoC_2006.jpg"
+ },
+ "zoom": {
+  "autor": "w:Survey of Palestine",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:16-23-Nahalal-1932.jpg"
+ },
+ "marea": {
+  "autor": "William M. Connolley",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:DSCN1739-thomson-tide-machine.jpg"
+ },
+ "prior": {
+  "autor": "Martin Prior, son of Arthur Prior and copyright holder for this image.",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Arthur_Prior_in_Wakefield_1959_from_son_Martin_Prior.png"
+ }
+}

@@ -1,10 +1,10 @@
-// Letras de los perfiles hechos con src/perfiles/comun: [carpeta, título, texto, estilos del texto]
-export const LETRAS: [string, string, string, string[]?, (string | number)[]?][] = [
+// Letras de los perfiles hechos con src/perfiles/comun: [carpeta, título, texto, estilos del texto, pesos del texto, peso del título]
+export const LETRAS: [string, string, string, string[]?, (string | number)[]?, number?][] = [
   ['sha', 'Alice', 'Lusitana', ['normal'], [400, 700]],
   ['adl', 'Trocchi', 'Neuton', ['normal', 'italic'], [400, 700]],
   ['gol', 'Rozha One', 'Merriweather'],
   ['mic', 'Philosopher', 'Volkhov', ['normal', 'italic'], [400, 700]],
-  ['blu', 'Fjord One', 'Trykker'],
+  ['blu', 'Calistoga', 'Gantari', ['normal'], ['400 700']],
   ['pat', 'BioRhyme', 'Bitter'],
   ['hen', 'Cantata One', 'Sura', ['normal'], [400, 700]],
   ['sut', 'Josefin Slab', 'Zilla Slab', ['normal', 'italic'], [400, 700]],
@@ -31,7 +31,7 @@ export const LETRAS: [string, string, string, string[]?, (string | number)[]?][]
   ['hop', 'Quando', 'Noto Serif'],
   ['tar', 'Simonetta', 'Hahmlet', ['normal'], [400, 700]],
   ['bac', 'Alfa Slab One', 'Atkinson Hyperlegible Next', ['normal', 'italic'], ['400 700']],
-  ['bro', 'Rokkitt', 'Noto Serif Display', ['normal'], [500, 700]],
+  ['bro', 'Bagel Fat One', 'Commissioner', ['normal'], ['400 700']],
   ['all', 'Sanchez', 'PT Serif', ['normal', 'italic'], [400, 700]],
   ['pea', 'Gabriela', 'Newsreader', ['normal', 'italic'], [400, 700]],
   ['wil', 'Bellefair', 'Alegreya', ['normal', 'italic'], ['400 700']],
@@ -48,7 +48,11 @@ export const LETRAS: [string, string, string, string[]?, (string | number)[]?][]
   ['wik', 'Francois One', 'Libre Franklin', ['normal', 'italic'], ['400 700']],
   ['min', 'Krona One', 'Hanken Grotesk', ['normal', 'italic'], ['400 700']],
   ['per', 'Abril Fatface', 'Spectral', ['normal', 'italic'], [400, 700]],
-  ['gra', 'Radley', 'Vollkorn', ['normal', 'italic'], [400, 700]],
+  ['gra', 'Big Shoulders', 'Source Sans 3', ['normal'], ['400 700'], 800],
   ['har', 'Fugaz One', 'Gabarito', ['normal'], ['400 800']],
   ['ste', 'Grenze Gotisch', 'Andika', ['normal'], [400, 700]],
+  ['fei', 'Righteous', 'Epilogue', ['normal'], ['400 800']],
+  ['red', 'Baloo Tammudu 2', 'Mukta', ['normal'], [400, 700], 800],
+  ['pnu', 'Syne', 'Assistant', ['normal'], ['400 700'], 800],
+  ['eng', 'Martian Mono', 'Chivo', ['normal'], ['400 700'], 800],
 ];

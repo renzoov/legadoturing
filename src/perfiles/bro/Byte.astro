@@ -1,8 +1,0 @@
----
-// Con seis bits caben 64 signos: no hay sitio para las minúsculas.
----
-<div class="byt"><p><b>¿Seis bits u ocho?</b> Escribe algo y mira cómo lo guardaría la máquina.</p><input type="text" maxlength="28" value="Hola, señora Redwine" aria-label="Tu texto" autocomplete="off" /><dl><dt>Con seis bits: 64 signos</dt><dd data-a></dd><dt>Con ocho bits: 256 signos</dt><dd data-b></dd></dl></div>
-<script>
-  document.querySelectorAll('.byt').forEach((c) => { const i = c.querySelector('input')!, pon = () => { c.querySelector('[data-a]')!.textContent = i.value.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') || ' '; c.querySelector('[data-b]')!.textContent = i.value || ' '; }; i.addEventListener('input', pon); pon(); });
-</script>
-<style is:global>.byt { border-block: 1.5px solid; padding: 18px 0; display: grid; gap: 14px; } .byt input { width: 100%; font: 400 1.1em var(--texto-p); min-height: 46px; padding: 4px 12px; background: #fff; border: 1.5px solid; color: inherit; } .byt dl { margin: 0; } .byt dd { margin: 2px 0 12px; font: 500 clamp(22px, 1.9vw, 34px)/1.2 var(--p-titulo); overflow-wrap: anywhere; min-height: 1.2em; } .byt [data-a] { color: var(--p-acento); }</style>

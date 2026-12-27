@@ -94,6 +94,6 @@ Su otro hijo, James, no quiso barcos. Le gustaban los ordenadores **desde los tr
 ## 16. Para seguir
 
 - **El que encontró veintiuno.** <a href="/richard-m-karp">Richard Karp</a>, Premio Turing 1985.
-- **Los que empezaron a medir.** <a href="/juris-hartmanis">Juris Hartmanis</a> y <a href="/richard-stearns">Richard Stearns</a>.
+- **Los que empezaron a medir.** <a href="/juris-hartmanis">Juris Hartmanis</a> y <a href="/richard-e-stearns">Richard Stearns</a>.
 - **La pregunta, escrita por él.** <a href="https://www.claymath.org/millennium/p-vs-np/" target="_blank" rel="noopener">El problema P y NP</a>, en inglés.
 - **Su vida, contada por él.** <a href="https://amturing.acm.org/pdf/CookTuringTranscript.pdf" target="_blank" rel="noopener">Entrevista de 2016</a>, en inglés.

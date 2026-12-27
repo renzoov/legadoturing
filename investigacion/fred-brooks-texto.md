@@ -35,7 +35,7 @@ Hubo una gran discusión. ¿Cuánto debía ocupar una letra? Un grupo quería se
 
 Fred eligió ocho. Decía que fue la decisión más importante de su vida, porque creía que los ordenadores servirían también para escribir. Todavía usamos bytes de ocho bits.
 
-## 5. Contar lo que salió mal, lo que le dio el Turing
+## 5. Contar lo que salió mal
 
 Fred Brooks ganó el Premio Turing de 1999 **por sus aportaciones históricas a la arquitectura de ordenadores, a los sistemas operativos y a la ingeniería del software**.
 
@@ -77,4 +77,4 @@ Murió el 17 de noviembre de 2022, a los 91 años.
 - **Su consejo:** «no hay bala de plata». Ningún invento hará, por sí solo, que programar sea fácil.
 - **Otros premios:** la Medalla Nacional de Tecnología (1985), el mismo año que Steve Jobs y Steve Wozniak.
 - **Para leerlo:** «The Mythical Man-Month». Se lee como un libro de historias.
-- **También en Legado Turing:** Ivan Sutherland, el de la ventana; Kenneth Iverson, su profesor, por quien puso nombre a su hijo; y John Cocke, compañero en IBM.
+- **También en Legado Turing:** <a href="/ivan-sutherland">Ivan Sutherland</a>, el de la ventana; <a href="/kenneth-e-iverson">Kenneth Iverson</a>, su profesor, por quien puso nombre a su hijo; y <a href="/john-cocke">John Cocke</a>, compañero en IBM.

@@ -35,7 +35,7 @@ Le encantaban los acertijos, como el de las trece monedas: una pesa distinto y h
 
 Seguía buscando el cerebro. Se leyó los 24 tomos de Freud y después conoció a Warren McCulloch, que había descrito las neuronas como piezas de una máquina lógica. Trabajó en su laboratorio. Hizo la tesis con Marvin Minsky, uno de los padres de la inteligencia artificial, y la terminó en 1964.
 
-## 5. ¿Cuánto cuesta un problema?, lo que le dio el Turing
+## 5. ¿Cuánto cuesta un problema?
 
 Manuel Blum ganó el Premio Turing de 1995 **por sus aportaciones a la teoría de la complejidad, que estudia cuánto cuesta resolver un problema, y por aplicarla a los códigos secretos y a la comprobación de programas**.
 
@@ -91,4 +91,4 @@ Para eso, dice, le ha servido el Turing: para atreverse con un tema que da un po
 - **Su consejo:** no memorices. Entiende lo básico y saca de ahí todo lo demás.
 - **Sus alumnos:** ha dirigido más de 35 tesis. Muchos de aquellos estudiantes son hoy profesores.
 - **Para leerlo:** «Coin Flipping by Telephone», el artículo de la moneda, corto y divertido.
-- **También en Legado Turing:** Leonard Adleman, Shafi Goldwasser y Silvio Micali, sus alumnos; Marvin Minsky, su profesor; y Stephen Cook y Richard Karp, que siguieron midiendo la dificultad.
+- **También en Legado Turing:** <a href="/leonard-adleman">Leonard Adleman</a>, <a href="/shafi-goldwasser">Shafi Goldwasser</a> y <a href="/silvio-micali">Silvio Micali</a>, sus alumnos; <a href="/marvin-minsky">Marvin Minsky</a>, su profesor; y <a href="/stephen-cook">Stephen Cook</a> y <a href="/richard-m-karp">Richard Karp</a>, que siguieron midiendo la dificultad.

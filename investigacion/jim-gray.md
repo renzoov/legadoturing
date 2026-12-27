@@ -32,4 +32,3 @@ Todas de Wikimedia Commons.
 | [velero](https://commons.wikimedia.org/wiki/File:Jim_Gray_on_Tenacious_2006.jpg) | Tony Hey | CC BY-SA 3.0 us |
 | [farallon](https://commons.wikimedia.org/wiki/File:SE_Farallon_Island.jpg) | Jan Roletto | Dominio público |
 | [cajero](https://commons.wikimedia.org/wiki/File:ATM_750x1300.jpg) | Rfc1394 | Dominio público |
-| [thompson](https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg) | A.C.Diller | CC BY-SA 4.0 |

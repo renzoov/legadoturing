@@ -103,8 +103,8 @@ export default defineConfig({
     { provider: fontProviders.google(), name: 'Cambo', cssVariable: '--letra-riv-titulo', weights: [400], styles: ['normal'], subsets: ['latin'] },
     { provider: fontProviders.google(), name: 'Caladea', cssVariable: '--letra-riv-texto', weights: [400, 700], styles: ['normal', 'italic'], subsets: ['latin'] },
     // Los demás perfiles salen de src/data/letras.ts
-    ...LETRAS.flatMap(([dir, titulo, texto, estilos = ['normal', 'italic'], pesos = ['400 700']]) => [
-      { provider: fontProviders.google(), name: titulo, cssVariable: `--letra-${dir}-titulo`, weights: [400], styles: ['normal'], subsets: ['latin'] },
+    ...LETRAS.flatMap(([dir, titulo, texto, estilos = ['normal', 'italic'], pesos = ['400 700'], pesoTitulo = 400]) => [
+      { provider: fontProviders.google(), name: titulo, cssVariable: `--letra-${dir}-titulo`, weights: [pesoTitulo], styles: ['normal'], subsets: ['latin'] },
       { provider: fontProviders.google(), name: texto, cssVariable: `--letra-${dir}-texto`, weights: pesos, styles: estilos, subsets: ['latin'] },
     ]),
   ],

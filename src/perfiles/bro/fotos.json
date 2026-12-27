@@ -24,18 +24,6 @@
   "url": "https://commons.wikimedia.org/wiki/File:Harvard_Mark_I_Computer_-_Left_Segment.jpg"
  },
  {
-  "parte": 1,
-  "orden": 1,
-  "tras": 1,
-  "archivo": "duke",
-  "alt": "Una iglesia alta de piedra",
-  "pie": "La Universidad de Duke.",
-  "autor": "Warren LeMay",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:Duke_Chapel,_West_Campus,_Duke_University,_Durham,_NC_(48960356548).jpg"
- },
- {
   "parte": 2,
   "orden": 0,
   "tras": 2,
@@ -73,18 +61,6 @@
  },
  {
   "parte": 5,
-  "orden": 0,
-  "tras": 1,
-  "archivo": "proteina",
-  "alt": "Un dibujo de una hélice verde con átomos",
-  "pie": "Un trozo de proteína, dibujado por ordenador.",
-  "autor": "Zsolt Bikadi / en:User:Bikadi",
-  "licencia": "CC BY-SA 3.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "url": "https://commons.wikimedia.org/wiki/File:Alpha_helix.png"
- },
- {
-  "parte": 5,
   "orden": 1,
   "tras": 2,
   "archivo": "sutherland",
@@ -106,17 +82,5 @@
   "licencia": "CC BY-SA 3.0",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
   "url": "https://commons.wikimedia.org/wiki/File:QWERTY_keyboard.jpg"
- },
- {
-  "parte": 7,
-  "orden": 0,
-  "tras": 0,
-  "archivo": "iverson",
-  "alt": "Un taco de tarjetas perforadas",
-  "pie": "Un programa en tarjetas, como los de su época.",
-  "autor": "ArnoldReinhold",
-  "licencia": "CC BY-SA 3.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Punched_card_program_deck.agr.jpg"
  }
 ]

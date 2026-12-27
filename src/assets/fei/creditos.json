@@ -1,0 +1,50 @@
+{
+ "cara": {
+  "autor": "orcmid",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2012-06-15_1994_Turing_Laureate_Ed_Feigenbaum.jpg"
+ },
+ "calc": {
+  "autor": "Maksym Kozlenko",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2019-08-04_Mechanical_calculator_2.jpg"
+ },
+ "m701": {
+  "autor": "Dan",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:IBM_701console.jpg"
+ },
+ "mars": {
+  "autor": "\"Roel van der Hoorn (Van der Hoorn)\"",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Mars_Viking_11h016.png"
+ },
+ "led": {
+  "autor": "",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Joshua_Lederberg_lab.jpg"
+ },
+ "dje": {
+  "autor": "Douglas A. Lockard",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Carl_Djerassi_HD2004_AIC_Gold_Medal_crop.JPG"
+ },
+ "ofi": {
+  "autor": "United States Air Force",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:27._Dr._Edward_A._Feigenbaum_1994-1997.jpg"
+ },
+ "duo": {
+  "autor": "Xuthoria",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:AAAI_2025_-_Edward_Feigenbaum,_Raj_Reddy_01_(cropped).jpg"
+ }
+}

@@ -25,7 +25,7 @@ Berkeley estaba lleno de gente que después sería famosa. Ken Thompson pasaba n
 
 En 1969 fue la primera persona en doctorarse en informática allí.
 
-## 4. La misma butaca, lo que le dio el Turing
+## 4. La misma butaca
 
 Jim Gray ganó el Premio Turing de 1998 **por sus aportaciones fundamentales a las bases de datos y al proceso de transacciones, y por dirigir su puesta en marcha en sistemas reales**.
 
@@ -71,4 +71,4 @@ La Guardia Costera buscó durante cuatro días. Después, sus amigos hicieron al
 - **Su consejo:** no gastes la vida en algo que no te interesa. «La vida es demasiado corta».
 - **Una frase suya:** que lo mejor no te impida hacer algo mejor.
 - **Para leerlo:** «Transaction Processing», con Andreas Reuter.
-- **También en Legado Turing:** Edgar Codd, que ideó las tablas; Michael Stonebraker, que las construyó al mismo tiempo en Berkeley; y Ken Thompson, el de las cintas.
+- **También en Legado Turing:** <a href="/edgar-f-codd">Edgar Codd</a>, que ideó las tablas; Michael Stonebraker, que las construyó al mismo tiempo en Berkeley; y <a href="/ken-thompson">Ken Thompson</a>, el de las cintas.
