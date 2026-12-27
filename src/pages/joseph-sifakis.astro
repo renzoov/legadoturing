@@ -1,0 +1,64 @@
+---
+// El laberinto de Cnosos: el ordenador lo recorre entero y encuentra el hilo hasta el toro.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/sif/sif.css'; import creditos from '../perfiles/sif/fotos.json'; import retrato from '../perfiles/sif/credito.json';
+const F = Object.fromEntries(Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/sif/fotos/*.webp', { eager: true })).map(([k, v]) => [k.split('/').pop()!.slice(0, -5), v.default]));
+const { lema, secciones: S, fuentes } = leer('joseph-sifakis', ['Creta', 'Grenoble', 'Kuntzmann', 'La tesis', 'El Turing', 'La moneda', 'El avión', 'Desde el principio', 'Los versos', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2][0].toUpperCase() + m[2].slice(1) })), hoy = lista(S[9].bloques[0]), mas = lista(S[10].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const f = Object.fromEntries(creditos.map((c) => [c.archivo, { src: F[c.archivo].src, width: F[c.archivo].width, height: F[c.archivo].height, alt: c.alt, loading: 'lazy' as const }]));
+---
+<Base titulo="Joseph Sifakis" descripcion="Joseph Sifakis, Premio Turing 2007: enseñó al ordenador a recorrer un programa como un laberinto, sin dejarse un solo pasillo." imagen="/og/joseph-sifakis.jpg" color="#0b5f8a">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={F.cara.src} fetchpriority="high" /><Font cssVariable="--letra-sif-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-sif-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf sif"><Marco g={por('Joseph Sifakis')}>
+  <section id="entrada" class="s-ini"><img class="cara" src={F.cara.src} width={F.cara.width} height={F.cara.height} alt="Joseph Sifakis, con bigote oscuro, pelo gris y bufanda de rayas" fetchpriority="high" />
+    <div class="tx"><p class="pr">Premio Turing 2007, con Edmund Clarke y Allen Emerson</p><h1>Joseph Sifakis</h1><p class="lema" set:html={lema} /></div>
+    <svg class="lab" role="img" aria-label="Un laberinto con un toro escondido"></svg>
+    <div class="mando"><button type="button" class="rec">Recorrerlo entero</button><p aria-live="polite">¿Se puede llegar hasta el toro?</p></div></section>
+
+  <section class="s-cre" id="p1"><figure class="co"><img {...f.colina} /><figcaption>Olivos en Gortina, en el sur de Creta.</figcaption></figure><h2 set:html={S[0].titulo} /><div class="s-cre-a may" set:html={junta(0, 0, 2)} /><div class="exc"><img {...f.codigo} /><canvas width="750" height="690" aria-hidden="true"></canvas></div><div class="lad"><div set:html={junta(0, 2)} /><div class="mando"><button type="button" class="lim">Limpiar toda la piedra</button><p aria-live="polite">Quita la tierra pasando el dedo o el ratón.</p></div></div></section>
+
+  <section class="s-gre" id="p2"><h2 set:html={S[1].titulo} /><div class="s-gre-a" set:html={junta(1, 0, 1)} /><div class="s-gre-b may" set:html={junta(1, 1)} /><figure class="gr"><img {...f.grenoble} /><figcaption>Grenoble, con las cabinas de su teleférico.</figcaption></figure></section>
+
+  <section class="s-pie" id="p3"><figure class="pi"><img {...f.piensa} /></figure><h2 set:html={S[2].titulo} /><div class="s-pie-a may" set:html={junta(2)} /></section>
+
+  <section class="s-tes" id="p4"><h2 set:html={S[3].titulo} /><div class="s-tes-a" set:html={junta(3, 0, 1)} /><div class="s-tes-b may" set:html={junta(3, 1)} /></section>
+
+  <section class="s-pre" id="p5"><h2 set:html={S[4].titulo} /><div class="s-pre-a may" set:html={junta(4, 0, 1)} /><figure class="mi"><img {...f.micro} /></figure><div class="s-pre-b" set:html={junta(4, 1)} /></section>
+
+  <section class="s-mon" id="p6"><figure class="mo"><img {...f.moneda} /></figure><h2 set:html={S[5].titulo} /><div class="s-mon-a may" set:html={junta(5, 0, 1)} /><div class="s-mon-b" set:html={junta(5, 1)} /></section>
+
+  <section class="s-cab" id="p7"><figure class="ca"><img {...f.cabina} /></figure><h2 set:html={S[6].titulo} /><div class="s-cab-a" set:html={junta(6, 0, 1)} /><div class="s-cab-b may" set:html={junta(6, 1)} /></section>
+
+  <section class="s-mej" id="p8"><h2 set:html={S[7].titulo} /><div class="s-mej-a may" set:html={junta(7, 0, 1)} /><div class="s-mej-b" set:html={junta(7, 1)} /><figure class="me"><img {...f.mesa} /></figure></section>
+
+  <section class="s-ver" id="p9"><figure class="pu"><img {...f.puerto} /><figcaption>La fortaleza del puerto de Heraclión, su ciudad.</figcaption></figure><h2 set:html={S[8].titulo} /><div class="s-ver-a may" set:html={junta(8, 0, 1)} /><div class="s-ver-b" set:html={junta(8, 1)} /></section>
+
+  <section class="s-hoy" id="p10"><h2 set:html={S[9].titulo} /><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="s-seg" id="p11"><h2 set:html={S[10].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{[{ ...retrato, alt: 'Retrato de Joseph Sifakis' }, ...creditos].map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.alt}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, esp = (m: number) => new Promise((r) => setTimeout(r, m));
+
+  // El laberinto: se generan los pasillos, se recorren todos a lo ancho y se guarda el hilo
+  { const s = $<SVGSVGElement>('.lab'), b = $<HTMLButtonElement>('.rec'), t = $('.s-ini .mando p'), an = matchMedia('(max-width: 860px)').matches, W = an ? 11 : 24, H = an ? 11 : 9, L = 20, abre = new Set<string>(), cl = (a: number, c: number) => (a < c ? `${a}-${c}` : `${c}-${a}`), vec = (c: number) => { const x = c % W, r: number[] = []; if (x) r.push(c - 1); if (x < W - 1) r.push(c + 1); if (c >= W) r.push(c - W); if (c < W * (H - 1)) r.push(c + W); return r; };
+    let sem = 11; const az = () => (sem = (sem * 48271) % 2147483647) / 2147483647, vis = new Set([0]), pila = [0]; while (pila.length) { const c = pila[pila.length - 1], v = vec(c).filter((n) => !vis.has(n)); if (!v.length) { pila.pop(); continue; } const n = v[Math.floor(az() * v.length)]; abre.add(cl(c, n)); vis.add(n); pila.push(n); }
+    const toro = W * H - 1, cx = (c: number) => (c % W) * L + L / 2, cy = (c: number) => Math.floor(c / W) * L + L / 2; let hilo: number[] = [], fase = 0;
+    const muros = () => { let d = `M0 0H${W * L}V${H * L}H0Z`; for (let c = 0; c < W * H; c++) { const x = c % W, y = Math.floor(c / W); if (x < W - 1 && !abre.has(cl(c, c + 1))) d += `M${(x + 1) * L} ${y * L}v${L}`; if (y < H - 1 && !abre.has(cl(c, c + W))) d += `M${x * L} ${(y + 1) * L}h${L}`; } return d; };
+    s.setAttribute('viewBox', `-3 -3 ${W * L + 6} ${H * L + 6}`); s.innerHTML = `<g class="ce">${Array.from({ length: W * H }, (_, c) => `<rect x="${(c % W) * L}" y="${Math.floor(c / W) * L}" width="${L + 0.4}" height="${L + 0.4}"/>`).join('')}</g><path class="hi"/><path class="mu" d="${muros()}"/><path class="tap"/><circle class="yo" cx="${L / 2}" cy="${L / 2}" r="5.5"/><g class="to" transform="translate(${cx(toro)} ${cy(toro)})"><path d="M-8-7C-8-2-5-2-4-2H4C5-2 8-2 8-7C9-1 7 1 5 1L3 7H-3L-5 1C-7 1-9-1-8-7Z"/></g>`;
+    const R = [...s.querySelectorAll('rect')], hi = $('.hi', s);
+    const anda = async () => { b.disabled = true; R.forEach((r) => r.removeAttribute('class')); hi.setAttribute('d', ''); const de = new Map<number, number>([[0, -1]]), cola = [0]; let i = 0; for (; i < cola.length; i++) { const c = cola[i]; R[c].setAttribute('class', 'v'); for (const n of vec(c)) if (abre.has(cl(c, n)) && !de.has(n)) { de.set(n, c); cola.push(n); } if (!quieto && i % 3 === 0) { t.textContent = `${i + 1} rincones revisados…`; await esp(24); } }
+      if (de.has(toro)) { hilo = []; for (let c = toro; c >= 0; c = de.get(c)!) hilo.unshift(c); hi.setAttribute('d', 'M' + hilo.map((c) => `${cx(c)} ${cy(c)}`).join('L')); t.textContent = `Sí se puede. Revisados ${i} rincones, y este es el hilo: ${hilo.length - 1} pasos.`; b.textContent = 'Tapiar un pasillo'; fase = 1; } else { t.textContent = `Revisados los ${i} rincones a los que se llega, y ninguno lleva al toro. Ahora es seguro.`; b.textContent = 'Quitar el muro'; fase = 3; } b.disabled = false; };
+    b.addEventListener('click', () => { const m = Math.floor(hilo.length * 0.72), a = hilo[m], c = hilo[m + 1]; if (fase === 1) { abre.delete(cl(a, c)); $('.mu', s).setAttribute('d', muros()); const h = Math.abs(a - c) === 1, g = Math.max(a, c), x = (g % W) * L, y = Math.floor(g / W) * L; $('.tap', s).setAttribute('d', h ? `M${x} ${y}v${L}` : `M${x} ${y}h${L}`); hi.setAttribute('d', ''); R.forEach((r) => r.removeAttribute('class')); t.textContent = 'Muro puesto. ¿Bastará? Hay que volver a mirarlo todo.'; b.textContent = 'Recorrerlo otra vez'; fase = 2; } else { if (fase === 3) { abre.add(cl(a, c)); $('.mu', s).setAttribute('d', muros()); $('.tap', s).setAttribute('d', ''); } anda(); } }); }
+
+  // Limpiar la inscripción
+  { const c = $<HTMLCanvasElement>('.exc canvas'), g = c.getContext('2d')!, t = $('.lad .mando p'); g.fillStyle = '#8a5a34'; g.fillRect(0, 0, 750, 690); for (let i = 0; i < 1500; i++) { g.fillStyle = ['#7a4d2b', '#9c6a40', '#6b4224', '#a97a4e'][i % 4]; g.beginPath(); g.arc((i * 197.3) % 750, (i * 91.7) % 690, 2 + (i % 7), 0, 7); g.fill(); } g.globalCompositeOperation = 'destination-out';
+    const borra = (x: number, y: number) => { g.beginPath(); g.arc(x, y, 58, 0, 7); g.fill(); }; borra(250, 200); borra(320, 220); borra(390, 205); c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); borra(((e.clientX - r.left) / r.width) * 750, ((e.clientY - r.top) / r.height) * 690); }); $('.lim').addEventListener('click', () => { c.classList.add('fue'); t.textContent = 'Más de dos mil años a la vista.'; }); }
+</script>

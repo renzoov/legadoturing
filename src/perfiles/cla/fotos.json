@@ -1,0 +1,58 @@
+[
+ {
+  "archivo": "pueblo",
+  "alt": "La calle principal de Smithfield, en Virginia",
+  "autor": "Corvokarasu at English Wikipedia",
+  "licencia": "Public domain",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Smithfield14.jpg"
+ },
+ {
+  "archivo": "harvard",
+  "alt": "Sillas de colores en un patio de Harvard, en otoño",
+  "autor": "Tim Sackton from Somerville, MA",
+  "licencia": "CC BY-SA 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Autumn_Days_in_Harvard_Yard_(4092139642).jpg"
+ },
+ {
+  "archivo": "panel",
+  "alt": "Los botones de un ascensor",
+  "autor": "Eliran t",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Accessibility_Braille_Elevator.jpg"
+ },
+ {
+  "archivo": "pentium",
+  "alt": "Un chip Intel Pentium de los primeros",
+  "autor": "Konstantin Lanzet",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:KL_Intel_Pentium_A80501.jpg"
+ },
+ {
+  "archivo": "gates",
+  "alt": "El edificio de informática de Carnegie Mellon",
+  "autor": "Sdkb",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gates_and_Hillman_Centers,_Carnegie_Mellon_University.jpg"
+ },
+ {
+  "archivo": "frente",
+  "alt": "Edmund Clarke sonríe, en 2006",
+  "autor": "Dennis Hamilton",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Edmund_Clarke_FLoC_2006.jpg"
+ },
+ {
+  "archivo": "escalera",
+  "alt": "Una escalera larga dentro del edificio de Carnegie Mellon",
+  "autor": "Dllu",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Interior_of_Gates_Hillman_Center.jpg"
+ }
+]

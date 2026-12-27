@@ -1,0 +1,61 @@
+---
+// Un árbol de futuros: cada semáforo que enciendes cambia lo que quizá pase y lo que pasará seguro.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/eme/eme.css'; import creditos from '../perfiles/eme/fotos.json'; import retrato from '../perfiles/eme/credito.json';
+const F = Object.fromEntries(Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/eme/fotos/*.webp', { eager: true })).map(([k, v]) => [k.split('/').pop()!.slice(0, -5), v.default]));
+const { lema, secciones: S, fuentes } = leer('e-allen-emerson', ['Dallas', 'La charla', 'El nombre', 'El Turing', 'El árbol', 'El problema', 'Lo igual', 'El cruce', 'Austin', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2][0].toUpperCase() + m[2].slice(1) })), hoy = lista(S[9].bloques[0]), mas = lista(S[10].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const f = Object.fromEntries(creditos.map((c) => [c.archivo, { src: F[c.archivo].src, width: F[c.archivo].width, height: F[c.archivo].height, alt: c.alt, loading: 'lazy' as const }]));
+const N = Array.from({ length: 15 }, (_, i) => { const n = i + 1, d = Math.floor(Math.log2(n)); return { n, d, x: 7 + d * 28.6, y: ((n - 2 ** d + 0.5) / 2 ** d) * 100 }; });
+const casos = ['000', '001', '010', '100', '011', '101', '110', '111'];
+---
+<Base titulo="Allen Emerson" descripcion="Allen Emerson, Premio Turing 2007: dio a los programas un idioma para hablar del futuro, y el ordenador comprueba todos los caminos." imagen="/og/e-allen-emerson.jpg" color="#1a2052">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={F.cara.src} fetchpriority="high" /><Font cssVariable="--letra-eme-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-eme-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf eme"><Marco g={por('E. Allen Emerson')}>
+  <section id="entrada" class="e-ini"><h1>Allen Emerson</h1>
+    <img class="cara" src={F.cara.src} width={F.cara.width} height={F.cara.height} alt="Allen Emerson, con el pelo rizado, barba y una pajarita de cuadros rojos" fetchpriority="high" />
+    <div class="arb" role="group" aria-label="Un árbol de momentos. Pulsa cada semáforo para cambiarlo"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{N.slice(1).map((a) => { const p = N[(a.n >> 1) - 1]; return <path d={`M${p.x} ${p.y}C${p.x + 14} ${p.y} ${a.x - 14} ${a.y} ${a.x} ${a.y}`} />; })}</svg>{N.map((a) => <button type="button" data-n={a.n} aria-pressed="false" aria-label={`Semáforo ${a.n}`} style={`left:${a.x}%;top:${a.y}%`}></button>)}</div>
+    <div class="tx"><p class="pr">Premio Turing 2007, con Edmund Clarke y Joseph Sifakis</p><p class="lema" set:html={lema} /><ul class="fra"><li data-f="q">Quizá se ponga verde</li><li data-f="s">Seguro que se pone verde</li></ul><p class="di" aria-live="polite">Toca los semáforos hasta que el verde sea seguro.</p></div></section>
+
+  <section class="e-dal" id="p1"><h2 set:html={S[0].titulo} /><div class="e-dal-a may" set:html={junta(0, 0, 1)} /><figure class="te"><img {...f.teletipo} /><figcaption>El papel de un teletipo, la pantalla de entonces.</figcaption></figure><div class="e-dal-b" set:html={junta(0, 1)} /></section>
+
+  <section class="e-cha" id="p2"><h2 set:html={S[1].titulo} /><div class="e-cha-a" set:html={junta(1, 0, 1)} /><div class="e-cha-b may" set:html={junta(1, 1)} /></section>
+
+  <section class="e-nom" id="p3"><h2 set:html={S[2].titulo} /><figure class="cl"><img {...f.clarke} /><figcaption>Edmund Clarke, su profesor en Harvard.</figcaption></figure><div class="e-nom-a" set:html={junta(2, 0, 2)} /><div class="e-nom-b may" set:html={junta(2, 2)} /></section>
+
+  <section class="e-pre" id="p4"><h2 set:html={S[3].titulo} /><div class="e-pre-a may" set:html={junta(3, 0, 1)} /><div class="e-pre-b" set:html={junta(3, 1)} /></section>
+
+  <section class="e-arb" id="p5"><h2 set:html={S[4].titulo} /><div class="uno"><svg viewBox="0 0 400 200" role="img" aria-label="El tiempo como una línea"><path d="M24 100H376" />{[24, 141, 259, 376].map((x) => <circle cx={x} cy="100" r="15" />)}</svg><div set:html={junta(4, 0, 1)} /></div><div class="dos"><svg viewBox="0 0 400 200" role="img" aria-label="El tiempo como un árbol"><path d="M24 100C90 100 90 50 141 50S190 25 259 25S320 12 376 12M141 50C190 50 200 75 259 75S320 88 376 88M259 25C310 25 320 37 376 37M259 75C310 75 320 63 376 63M24 100C90 100 90 150 141 150S190 125 259 125S320 112 376 112M141 150C190 150 200 175 259 175S320 188 376 188M259 125C310 125 320 137 376 137M259 175C310 175 320 163 376 163" /><circle cx="24" cy="100" r="15" />{[50, 150].map((y) => <circle cx="141" cy={y} r="13" />)}{[25, 75, 125, 175].map((y) => <circle cx="259" cy={y} r="11" />)}{[12, 37, 63, 88, 112, 137, 163, 188].map((y) => <circle cx="376" cy={y} r="9" />)}</svg><div set:html={junta(4, 1)} /></div></section>
+
+  <section class="e-pro" id="p6"><h2 set:html={S[5].titulo} /><div class="e-pro-a may" set:html={junta(5, 0, 1)} /><div class="mes"><p class="idea">El problema</p>{['¿Tienes un minuto?', 'Reunión a las diez', 'Te llaman por teléfono', 'Hay que firmar esto', '¿Viste mi correo?', 'Otra reunión'].map((t) => <p class="nota" aria-hidden="true">{t}</p>)}</div><div class="mando"><button type="button" class="va int">Interrumpir</button><button type="button" class="paz">Dejarlo trabajar</button><p aria-live="polite">Está concentrado. ¿Le dejas seguir?</p></div><div class="e-pro-b" set:html={junta(5, 1)} /></section>
+
+  <section class="e-igu" id="p7"><h2 set:html={S[6].titulo} /><div class="e-igu-a" set:html={junta(6)} /><div class="cas">{casos.map((c, i) => <div class:list={{ dup: [2, 3, 5, 6].includes(i) }} data-m={[1, 4].includes(i) ? '×3' : null} role="img" aria-label={`${[...c].filter((x) => x === '1').length} de 3 trabajan`}>{[...c].map((x) => <i class:list={{ on: x === '1' }}></i>)}</div>)}</div><div class="mando"><button type="button" class="jun">Juntar los iguales</button><p aria-live="polite">Tres empleados, ocho casos. Rojo: trabaja.</p></div></section>
+
+  <section class="e-cru" id="p8"><figure class="cr"><img {...f.cruce} /></figure><div class="caj"><h2 set:html={S[7].titulo} /><div class="may" set:html={junta(7, 0, 1)} /><div set:html={junta(7, 1)} /></div></section>
+
+  <section class="e-tor" id="p9"><h2 set:html={S[8].titulo} /><figure class="to"><img {...f.torre} /></figure><div class="e-tor-a may" set:html={junta(8, 0, 1)} /><div class="e-tor-b" set:html={junta(8, 1)} /><figure class="fu"><img {...f.fuente} /></figure></section>
+
+  <section class="e-hoy" id="p10"><h2 set:html={S[9].titulo} /><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="e-seg" id="p11"><h2 set:html={S[10].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{[{ ...retrato, alt: 'Retrato de Allen Emerson' }, ...creditos].map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.alt}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+
+  // El árbol: «quizá» pide verde en alguna rama; «seguro», en todas
+  { const B = $$<HTMLButtonElement>('.arb button'), t = $('.di'), v = (n: number) => B[n - 1].getAttribute('aria-pressed') === 'true', seg = (n: number): boolean => v(n) || (n < 8 && seg(2 * n) && seg(2 * n + 1)), rojas = () => { let k = 0; for (let h = 8; h < 16; h++) { let n = h, ok = false; while (n) { ok ||= v(n); n >>= 1; } if (!ok) k++; } return k; };
+    const mira = (habla = true) => { const q = B.some((_, i) => v(i + 1)), s = seg(1), r = rojas(); $('[data-f=q]').classList.toggle('si', q); $('[data-f=s]').classList.toggle('si', s); if (habla) t.textContent = s ? 'Seguro: vayas por donde vayas, encuentras un verde.' : q ? `Quizá. Quedan ${r} ${r === 1 ? 'camino' : 'caminos'} sin ningún verde.` : 'Ningún verde: aquí no se cruza nunca.'; };
+    B.forEach((b) => b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(!v(+b.dataset.n!))); mira(); })); B[9].setAttribute('aria-pressed', 'true'); mira(false); }
+
+  // Interrupciones
+  { const N = $$('.nota'), t = $('.e-pro .mando p'); let n = 0; $('.int').addEventListener('click', () => { if (n < N.length) N[n++].classList.add('ya'); t.textContent = n < N.length ? `${n} ${n === 1 ? 'interrupción' : 'interrupciones'}. ¿Por dónde iba?` : 'Seis interrupciones. El problema ya ni se ve.'; }); $('.paz').addEventListener('click', () => { n = 0; N.forEach((x) => x.classList.remove('ya')); t.textContent = 'Silencio. Ahora sí se puede pensar.'; }); }
+
+  // Juntar los casos iguales
+  { const c = $('.cas'), b = $('.jun'), t = $('.e-igu .mando p'); b.addEventListener('click', () => { const j = c.classList.toggle('jto'); b.textContent = j ? 'Separarlos' : 'Juntar los iguales'; t.textContent = j ? 'De ocho casos a cuatro. Con veinte empleados, de 1.048.576 a solo 21.' : 'Tres empleados, ocho casos. Rojo: trabaja.'; }); }
+</script>

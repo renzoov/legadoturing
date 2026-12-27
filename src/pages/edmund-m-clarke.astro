@@ -1,0 +1,58 @@
+---
+// Un ascensor con un fallo escondido: probando un rato no aparece; revisando todos los casos, sí.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/cla/cla.css'; import creditos from '../perfiles/cla/fotos.json'; import retrato from '../perfiles/cla/credito.json';
+const F = Object.fromEntries(Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/cla/fotos/*.webp', { eager: true })).map(([k, v]) => [k.split('/').pop()!.slice(0, -5), v.default]));
+const { lema, secciones: S, fuentes } = leer('edmund-m-clarke', ['Smithfield', 'Probar', 'Harvard', 'El Turing', 'Contar', 'Pentium', 'Las normas', 'Los alumnos', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2][0].toUpperCase() + m[2].slice(1) })), hoy = lista(S[8].bloques[0]), mas = lista(S[9].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const f = Object.fromEntries(creditos.map((c) => [c.archivo, { src: F[c.archivo].src, width: F[c.archivo].width, height: F[c.archivo].height, alt: c.alt, loading: 'lazy' as const }]));
+---
+<Base titulo="Edmund Clarke" descripcion="Edmund Clarke, Premio Turing 2007: consiguió que un ordenador revise todos los casos posibles de un chip o un programa hasta dar con el fallo." imagen="/og/edmund-m-clarke.jpg" color="#c9ef4d">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={F.cara.src} fetchpriority="high" /><Font cssVariable="--letra-cla-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-cla-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf cla"><Marco g={por('Edmund M. Clarke')}>
+  <section id="entrada" class="c-ini"><div class="tx"><p class="pr">Premio Turing 2007, con Allen Emerson y Joseph Sifakis</p><h1>Edmund<br />Clarke</h1><p class="lema" set:html={lema} /></div>
+    <div class="edi"><div class="hue"><i class="cab" aria-hidden="true"><b></b><b></b></i>{[5, 4, 3, 2, 1].map((n) => <span>{n}</span>)}</div><div class="cas" role="img" aria-label="Los diez casos: cinco plantas, con la puerta cerrada o abierta">{[5, 4, 3, 2, 1].map((n) => <><i data-c={`${n}c`}></i><i data-c={`${n}a`}></i></>)}</div><p class="ley" aria-hidden="true"><span>cerrada</span><span>abierta</span></p></div>
+    <img class="cara" src={F.cara.src} width={F.cara.width} height={F.cara.height} alt="Edmund Clarke, con barba gris, gafas y chaqueta marrón" fetchpriority="high" />
+    <div class="mando"><button type="button" class="va pru">Probar un rato</button><button type="button" class="tod">Revisar todos los casos</button><p aria-live="polite">Este ascensor tiene un fallo. ¿Cómo lo encuentras?</p></div></section>
+
+  <section class="c-smi" id="p1"><figure class="pu"><img {...f.pueblo} /><figcaption>La calle principal de Smithfield.</figcaption></figure><h2 set:html={S[0].titulo} /><div class="c-smi-a may" set:html={junta(0, 0, 1)} /><div class="c-smi-b" set:html={junta(0, 1)} /></section>
+
+  <section class="c-pro" id="p2"><h2 set:html={S[1].titulo} /><div class="c-pro-a may" set:html={junta(1, 0, 1)} /><figure class="pa"><img {...f.panel} /></figure><div class="c-pro-b" set:html={junta(1, 1)} /></section>
+
+  <section class="c-har" id="p3"><figure class="ha"><img {...f.harvard} /><figcaption>Un patio de Harvard, en otoño.</figcaption></figure><h2 set:html={S[2].titulo} /><div class="c-har-a may" set:html={junta(2, 0, 1)} /><div class="c-har-b" set:html={junta(2, 1)} /></section>
+
+  <section class="c-pre" id="p4"><h2 set:html={S[3].titulo} /><div class="c-pre-a may" set:html={junta(3, 0, 1)} /><ol><li><b>1</b><span set:html={S[3].bloques[1]} /></li><li><b>2</b><span set:html={S[3].bloques[2]} /></li></ol></section>
+
+  <section class="c-con" id="p5"><h2 set:html={S[4].titulo} /><div class="c-con-a" set:html={junta(4, 0, 1)} /><div class="int"><div class="fil" aria-hidden="true">{Array.from({ length: 40 }, () => <i></i>)}</div><p class="cuan"><b>2</b><span>casos</span></p><label>Interruptores<input type="range" min="1" max="40" value="1" /></label><p class="dic" aria-live="polite">Con uno, dos casos: encendido o apagado.</p></div><div class="c-con-b may" set:html={junta(4, 1)} /></section>
+
+  <section class="c-pen" id="p6"><figure class="ch"><img {...f.pentium} /></figure><h2 set:html={S[5].titulo} /><div class="c-pen-a may" set:html={junta(5, 0, 1)} /><div class="div"><p>4.195.835 ÷ 3.145.727</p><dl><div><dt>El Pentium</dt><dd class="d1">?</dd></div><div><dt>La respuesta buena</dt><dd class="d2">?</dd></div></dl><button type="button">Dividir</button></div><div class="c-pen-b" set:html={junta(5, 1)} /></section>
+
+  <section class="c-nor" id="p7"><h2 set:html={S[6].titulo} /><div class="c-nor-a" set:html={junta(6, 0, 1)} /><div class="c-nor-b may" set:html={junta(6, 1)} /><figure class="es"><img {...f.escalera} /></figure></section>
+
+  <section class="c-cie" id="p8"><figure class="ga"><img {...f.gates} /><figcaption>El edificio de informática de Carnegie Mellon, en Pittsburgh.</figcaption></figure><figure class="fr"><img {...f.frente} /></figure><h2 set:html={S[7].titulo} /><div class="c-cie-a" set:html={junta(7, 0, 1)} /><div class="c-cie-b may" set:html={junta(7, 1, 2)} /><div class="c-cie-c" set:html={junta(7, 2)} /></section>
+
+  <section class="c-hoy" id="p9"><h2 set:html={S[8].titulo} /><ul>{hoy.map((h, i) => <li><i aria-hidden="true">{3 - i}</i><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="c-seg" id="p10"><h2 set:html={S[9].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{[{ ...retrato, alt: 'Edmund Clarke en 2012' }, ...creditos].map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.alt}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)], esp = (m: number) => new Promise((r) => setTimeout(r, quieto ? 0 : m));
+
+  // El ascensor: probar frente a revisar los diez casos
+  { const e = $('.edi'), t = $('.c-ini .mando p'), p = $<HTMLButtonElement>('.pru'), b = $<HTMLButtonElement>('.tod'), C = $$('.cas i'); let bien = false, v = 0; const ve = (n: number, a: boolean) => { e.style.setProperty('--p', String(n - 1)); e.classList.toggle('ab', a); }, cel = (k: string) => $(`[data-c="${k}"]`), limpia = () => { C.forEach((c) => (c.className = '')); e.classList.remove('mal'); }, traba = (x: boolean) => { p.disabled = b.disabled = x; }; ve(1, false);
+    p.addEventListener('click', async () => { traba(true); limpia(); const R = [['1c', '4c', '4a', '4c', '2c', '2a'], ['1c', '1a', '5c', '5a', '2c'], ['2c', '4c', '4a', '1c', '1a']][v++ % 3]; for (const k of R) { ve(+k[0], k[1] === 'a'); cel(k).className = 'ok'; await esp(420); } t.textContent = `Has visto ${new Set(R).size} casos de 10, y ni rastro del fallo. ¿Te fías?`; traba(false); });
+    b.addEventListener('click', async () => { if (e.classList.contains('mal')) { bien = true; b.textContent = 'Revisar otra vez'; limpia(); ve(1, false); t.textContent = 'Arreglado, dicen. Compruébalo.'; return; } traba(true); limpia(); for (let n = 1; n <= 5; n++) for (const l of ['c', 'a']) { ve(n, l === 'a'); await esp(300); if (!bien && n === 3 && l === 'a') { cel('3a').className = 'no'; e.classList.add('mal'); t.textContent = 'Aquí está: en la tercera planta se mueve con la puerta abierta.'; b.textContent = 'Arreglarlo'; traba(false); return; } cel(n + l).className = 'ok'; } ve(5, false); t.textContent = 'Diez de diez. Ahora sí te puedes subir.'; traba(false); }); }
+
+  // Cada interruptor duplica los casos
+  { const r = $<HTMLInputElement>('.int input'), I = $$('.fil i'), b = $('.cuan b'), t = $('.dic'); r.addEventListener('input', () => { const n = +r.value, k = 2 ** n; I.forEach((x, i) => x.classList.toggle('si', i < n)); b.textContent = k.toLocaleString('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions); const s = k / 1e6; t.textContent = n === 1 ? 'Con uno, dos casos: encendido o apagado.' : s < 1 ? 'Un ordenador que mire un millón por segundo acaba al instante.' : s < 120 ? `A un millón por segundo, ${Math.round(s)} segundos.` : s < 7200 ? `A un millón por segundo, ${Math.round(s / 60)} minutos.` : s < 172800 ? `A un millón por segundo, ${Math.round(s / 3600)} horas.` : `A un millón por segundo, ${Math.round(s / 86400)} días. Y un chip tiene millones de interruptores.`; }); }
+
+  // La división del Pentium
+  { const b = $<HTMLButtonElement>('.div button'); b.addEventListener('click', async () => { b.disabled = true; $('.d1').innerHTML = '1,333<u>739</u>'; await esp(700); $('.d2').innerHTML = '1,333<u>820</u>'; b.textContent = 'No coinciden'; }); }
+</script>
