@@ -60,4 +60,6 @@ export const LETRAS: [string, string, string, string[]?, (string | number)[]?, n
   ['dah', 'Bodoni Moda', 'DM Sans', ['normal'], ['400 700'], 900],
   ['nyg', 'Lilita One', 'Public Sans', ['normal'], ['400 700']],
   ['kay', 'Londrina Solid', 'Reddit Sans', ['normal'], ['400 800'], 900],
+  ['vint', 'Yeseva One', 'Geologica', ['normal'], ['300 700']],
+  ['bob', 'Changa One', 'Golos Text', ['normal'], ['400 700']],
 ];

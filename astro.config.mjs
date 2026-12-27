@@ -86,12 +86,6 @@ export default defineConfig({
     // Perfil de Tim Berners-Lee (el código usa la misma letra que Ken)
     { provider: fontProviders.google(), name: 'IM Fell Double Pica', cssVariable: '--letra-tim-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
     { provider: fontProviders.google(), name: 'Sorts Mill Goudy', cssVariable: '--letra-tim-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
-    // Perfil de Vint Cerf
-    { provider: fontProviders.google(), name: 'Gilda Display', cssVariable: '--letra-vint-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
-    { provider: fontProviders.google(), name: 'Source Serif 4', cssVariable: '--letra-vint-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
-    // Perfil de Bob Kahn
-    { provider: fontProviders.google(), name: 'IM Fell DW Pica', cssVariable: '--letra-bob-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
-    { provider: fontProviders.google(), name: 'Sorts Mill Goudy', cssVariable: '--letra-bob-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
     // Perfil de Bob Metcalfe
     { provider: fontProviders.google(), name: 'Ibarra Real Nova', cssVariable: '--letra-met-titulo', weights: ['400 700'], styles: ['normal'], subsets: ['latin'], display: 'block' },
     { provider: fontProviders.google(), name: 'Castoro', cssVariable: '--letra-met-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
