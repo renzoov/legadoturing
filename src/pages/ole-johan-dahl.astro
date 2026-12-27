@@ -1,0 +1,64 @@
+---
+// Un piano y una mesa de billar: sus dos aficiones. Cada bola es un objeto con vida propia.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/dah/dah.css'; import creditos from '../perfiles/dah/fotos.json'; import retrato from '../perfiles/dah/credito.json';
+const F = Object.fromEntries(Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/dah/fotos/*.webp', { eager: true })).map(([k, v]) => [k.split('/').pop()!.slice(0, -5), v.default]));
+const { lema, secciones: S, fuentes } = leer('ole-johan-dahl', ['Mandal', 'El piano', 'Las bolas', 'Diez años', 'El final', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2][0].toUpperCase() + m[2].slice(1) })), hoy = lista(S[5].bloques[0]), mas = lista(S[6].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('').replace(/Ole-Johan/g, '<span class="nb">$&</span>');
+const foto = (k: string, alt: string) => ({ src: F[k].src, width: F[k].width, height: F[k].height, alt, loading: 'lazy' as const }), NOTAS = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
+---
+<Base titulo="Ole-Johan Dahl" descripcion="Ole-Johan Dahl, Premio Turing 2001: inventó con Kristen Nygaard la programación orientada a objetos. También era un pianista que leía cualquier partitura a la primera." imagen="/og/ole-johan-dahl.jpg" color="#0b6547">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={F.cara.src} fetchpriority="high" /><Font cssVariable="--letra-dah-titulo" preload /><Font cssVariable="--letra-dah-texto" preload /></Fragment>
+  <div class="pf dah"><Marco g={por('Ole-Johan Dahl')}>
+
+  <section id="entrada" class="d-ini"><div class="tx"><p class="pr">Premio Turing 2001, con Kristen Nygaard</p><h1>Ole-Johan<br />Dahl</h1><p class="lema" set:html={lema} /></div><img class="cara" src={F.cara.src} width={F.cara.width} height={F.cara.height} alt="Ole-Johan Dahl sonríe, con gafas de pasta negras y camisa clara" fetchpriority="high" />
+    <div class="tecl" role="group" aria-label="Un piano que suena">{Array.from({ length: 15 }, (_, i) => <button type="button" data-n={[0, 2, 4, 5, 7, 9, 11][i % 7] + 12 * Math.floor(i / 7)} aria-label={`${NOTAS[i % 7]}${i > 6 ? ' agudo' : ''}`}></button>)}{[0, 1, 3, 4, 5, 7, 8, 10, 11, 12].map((i) => <button type="button" class="ne" style={`--i:${i}`} data-n={[0, 2, 4, 5, 7, 9, 11][i % 7] + 12 * Math.floor(i / 7) + 1} aria-label={`${NOTAS[i % 7]} sostenido${i > 6 ? ' agudo' : ''}`}></button>)}</div></section>
+
+  <section class="d-man" id="p1"><figure class="bar"><img {...foto('barco', 'Un barco de pesca en aguas de Mandal')} /><figcaption>Un barco de pesca en Mandal.</figcaption></figure><h2 set:html={S[0].titulo} /><div class="d-man-a" set:html={junta(0, 0, 2)} /><div class="d-man-b may" set:html={junta(0, 2)} /></section>
+
+  <section class="d-pia" id="p2"><h2 set:html={S[1].titulo} /><div class="d-pia-a may" set:html={junta(1, 0, 1)} /><figure class="mar"><img {...foto('marfil', 'Las teclas de un piano, muy de cerca')} /></figure><div class="d-pia-b" set:html={junta(1, 1)} />
+    <div class="vista"><h3>A primera vista</h3><svg viewBox="0 0 600 190" role="img" aria-label="Un pentagrama con una nota"><g stroke="#15130f" stroke-width="3">{[40, 65, 90, 115, 140].map((y) => <path d={`M0 ${y}H600`} />)}</g><g class="nota"><path class="ad" d="M282 165H338" stroke="#15130f" stroke-width="3" /><ellipse cx="310" cy="0" rx="18" ry="12.5" transform="rotate(-18 310 0)" fill="#15130f" /><path class="pl" d="M326 -4V-84" stroke="#15130f" stroke-width="4" /></g></svg><p class="pi" aria-live="polite">¿Qué nota es? La línea de abajo es Mi, y de ahí se sube de una en una: Fa, Sol, La…</p><div class="nots">{NOTAS.map((n) => <button type="button">{n}</button>)}</div></div></section>
+
+  <section class="d-bol" id="p3"><h2 set:html={S[2].titulo} /><div class="d-bol-a may" set:html={junta(2, 0, 1)} /><figure class="tres"><img {...foto('bolas', 'Tres bolas de billar: roja, amarilla y blanca')} /></figure><div class="d-bol-b" set:html={junta(2, 1, 3)} />
+    <div class="mesa" style={`--r:url(${F.roja.src});--a:url(${F.amarilla.src});--b:url(${F.blanca.src})`}><div class="pano" role="group" aria-label="Mesa de billar. Toca una bola para golpearla"></div><div class="ficha"><p class="cla">clase Bola</p><dl><dt>nombre</dt><dd>-</dd><dt>color</dt><dd>-</dd><dt>peso</dt><dd>-</dd><dt>sitio</dt><dd>-</dd></dl><p class="cu" aria-live="polite">Toca una bola: rueda, y aquí ves sus datos.</p></div><div class="mando"><button type="button" class="n1">Crear otra bola</button><button type="button" class="n2">Crear una bola pesada</button><button type="button" class="va n3">Recoger la mesa</button></div></div><div class="d-bol-c may" set:html={junta(2, 3)} /></section>
+
+  <section class="d-die" id="p4"><h2><span aria-hidden="true">10</span>{S[3].titulo}</h2><div class="d-die-a may" set:html={junta(3, 0, 1)} /><div class="d-die-b" set:html={junta(3, 1)} /><figure class="pno"><img {...foto('piano', 'Una persona sentada ante un piano de pared abierto')} /></figure></section>
+
+  <section class="d-ult" id="p5"><figure class="cas"><img {...foto('casa', 'Un edificio moderno de láminas oscuras contra el cielo azul')} /><figcaption>Ole-Johan Dahls hus, en la Universidad de Oslo.</figcaption></figure><h2 set:html={S[4].titulo} /><div class="d-ult-a" set:html={junta(4, 0, 1)} /><div class="d-ult-b may" set:html={junta(4, 1)} /></section>
+
+  <section class="d-hoy" id="p6"><h2 set:html={S[5].titulo} /><ul>{hoy.map((h, i) => <li><img src={F[['roja', 'amarilla', 'blanca'][i]].src} width="520" height="520" alt="" loading="lazy" /><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="d-seg" id="p7"><h2 set:html={S[6].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{[{ ...retrato, alt: 'Retrato de Ole-Johan Dahl' }, ...creditos].map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.alt}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+  const azar = (n: number) => Math.floor(Math.random() * n);
+
+  // Un piano sencillo: tres ondas que se apagan juntas
+  let ac: AudioContext | undefined; const suena = (n: number) => { ac ??= new AudioContext(); void ac.resume(); const t = ac.currentTime, f = 261.63 * 2 ** (n / 12); [[1, 0.24], [2, 0.09], [3, 0.04]].forEach(([k, v]) => { const o = ac!.createOscillator(), g = ac!.createGain(); o.type = k === 1 ? 'triangle' : 'sine'; o.frequency.value = f * k; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5 / k); o.connect(g).connect(ac!.destination); o.start(t); o.stop(t + 1.6 / k); }); };
+  $$('.tecl button').forEach((b) => b.addEventListener('click', () => { suena(+b.dataset.n!); b.classList.add('da'); setTimeout(() => b.classList.remove('da'), 180); }));
+
+  // Leer a primera vista: la nota sale en el pentagrama y tú dices cuál es
+  { const N = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'], g = $('.nota'), t = $('.vista .pi'); let n = 4, racha = 0; const pinta = () => { g.setAttribute('transform', 'translate(0 0)'); $('ellipse', g).setAttribute('transform', `translate(0 ${165 - n * 12.5}) rotate(-18 310 0)`); $('.pl', g).setAttribute('transform', `translate(0 ${165 - n * 12.5})`); $('.ad', g).setAttribute('opacity', n ? '0' : '1'); }; pinta();
+    $$('.nots button').forEach((b, i) => b.addEventListener('click', () => { if (i !== n) { racha = 0; t.textContent = `Esa sería ${N[i]}. Mira otra vez: cuenta desde Mi, la línea de abajo.`; return; } suena([0, 2, 4, 5, 7, 9, 11][n]); racha++; t.textContent = racha === 1 ? `${N[n]}, sí. ¿Y esta?` : racha < 5 ? `${N[n]}. Llevas ${racha} seguidas.` : `${racha} seguidas. Dahl leía muchas a la vez, con las dos manos y sin parar.`; let k = azar(7); if (k === n) k = (k + 3) % 7; n = k; pinta(); })); }
+
+  // La mesa: cada bola guarda sus propios datos, y todas saben hacer lo mismo
+  { class Bola { x = 0; y = 0; vx = 0; vy = 0; r = 0.045; peso = 1; clase = 'Bola'; el = document.createElement('button'); constructor(public nombre: string, public color: string, x: number, y: number) { this.x = x; this.y = y; this.el.type = 'button'; this.el.style.backgroundImage = `var(--${color[0]})`; this.el.setAttribute('aria-label', `Golpear ${nombre}, ${color}`); } rueda(a: number, v: number) { this.vx = Math.cos(a) * v / this.peso; this.vy = Math.sin(a) * v / this.peso; } }
+    class BolaPesada extends Bola { constructor(n: string, c: string, x: number, y: number) { super(n, c, x, y); this.peso = 3; this.r = 0.062; this.clase = 'BolaPesada'; this.el.className = 'pe'; } }
+    const pano = $('.pano'), D = $$('.ficha dd'), cla = $('.ficha .cla'), cu = $('.ficha .cu'), C = ['roja', 'amarilla', 'blanca'], H = 0.5; let B: Bola[] = [], sel: Bola | undefined, corre = false;
+    const pinta = () => { const w = pano.clientWidth; B.forEach((b) => { b.el.style.width = `${b.r * 2 * w}px`; b.el.style.transform = `translate(${(b.x - b.r) * w}px, ${(b.y - b.r) * w}px)`; }); if (sel) { D[0].textContent = sel.nombre; D[1].textContent = sel.color; D[2].textContent = String(sel.peso); D[3].textContent = `${Math.round(sel.x * 100)}, ${Math.round(sel.y * 100)}`; cla.textContent = sel.clase === 'Bola' ? 'clase Bola' : 'clase BolaPesada, hija de Bola'; } };
+    const paso = () => { for (const b of B) { b.x += b.vx; b.y += b.vy; b.vx *= 0.988; b.vy *= 0.988; if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx); } if (b.x > 1 - b.r) { b.x = 1 - b.r; b.vx = -Math.abs(b.vx); } if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy); } if (b.y > H - b.r) { b.y = H - b.r; b.vy = -Math.abs(b.vy); } }
+      for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const a = B[i], b = B[j], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.001, s = a.r + b.r - d; if (s <= 0) continue; const nx = dx / d, ny = dy / d, m = a.peso + b.peso, v = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny; a.x -= nx * s * b.peso / m; a.y -= ny * s * b.peso / m; b.x += nx * s * a.peso / m; b.y += ny * s * a.peso / m; if (v > 0) { a.vx -= 2 * v * b.peso / m * nx; a.vy -= 2 * v * b.peso / m * ny; b.vx += 2 * v * a.peso / m * nx; b.vy += 2 * v * a.peso / m * ny; } } return B.some((b) => Math.hypot(b.vx, b.vy) > 0.0004); };
+    const anda = () => { if (corre) return; if (quieto) { for (let i = 0; i < 400 && paso(); i++); pinta(); return; } corre = true; const f = () => { corre = paso(); pinta(); if (corre) requestAnimationFrame(f); }; f(); };
+    const pon = (b: Bola) => { B.push(b); pano.append(b.el); b.el.addEventListener('click', () => { sel = b; $$('.pano button').forEach((e) => e.classList.toggle('sel', e === b.el)); b.rueda(Math.random() * 6.283, 0.026); cu.textContent = b.peso > 1 ? 'Es una Bola, y además pesa el triple: le cuesta moverse.' : 'Cada bola guarda lo suyo. El peso y el sitio de esta son solo de esta.'; anda(); }); };
+    const nace = (T: typeof Bola) => { if (B.length >= 14) { cu.textContent = 'La mesa está llena. Recógela y empieza otra vez.'; return; } const b = new T(`bola${B.length + 1}`, C[B.length % 3], 0.1 + Math.random() * 0.8, 0.1 + Math.random() * 0.3); pon(b); sel = b; anda(); pinta(); cu.textContent = T === Bola ? `Ya hay ${B.length}. No hemos escrito nada nuevo: la idea de Bola es la misma.` : 'BolaPesada es una clase hija. Lo hereda todo de Bola y solo cambia el peso y el tamaño.'; };
+    const saca = () => { B.forEach((b) => b.el.remove()); B = []; sel = undefined; pon(new Bola('bola1', 'roja', 0.7, 0.25)); pon(new Bola('bola2', 'amarilla', 0.28, 0.16)); pon(new Bola('bola3', 'blanca', 0.24, 0.35)); sel = B[0]; pinta(); }; saca();
+    $('.mesa .n1').addEventListener('click', () => nace(Bola)); $('.mesa .n2').addEventListener('click', () => nace(BolaPesada)); $('.mesa .n3').addEventListener('click', () => { saca(); cu.textContent = 'Tres bolas, como al principio.'; }); addEventListener('resize', pinta); }
+</script>

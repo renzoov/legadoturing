@@ -1,7 +1,8 @@
 // Letras de los perfiles hechos con src/perfiles/comun: [carpeta, título, texto, estilos del texto, pesos del texto, peso del título]
 export const LETRAS: [string, string, string, string[]?, (string | number)[]?, number?][] = [
-  ['sha', 'Alice', 'Lusitana', ['normal'], [400, 700]],
-  ['adl', 'Trocchi', 'Neuton', ['normal', 'italic'], [400, 700]],
+  ['riv', 'Chango', 'Plus Jakarta Sans', ['normal'], ['400 700']],
+  ['sha', 'Bricolage Grotesque', 'Manrope', ['normal'], ['400 700'], 800],
+  ['adl', 'Modak', 'Nunito', ['normal'], ['400 700']],
   ['gol', 'Rozha One', 'Merriweather'],
   ['mic', 'Philosopher', 'Volkhov', ['normal', 'italic'], [400, 700]],
   ['blu', 'Calistoga', 'Gantari', ['normal'], ['400 700']],
@@ -55,4 +56,7 @@ export const LETRAS: [string, string, string, string[]?, (string | number)[]?, n
   ['red', 'Baloo Tammudu 2', 'Mukta', ['normal'], [400, 700], 800],
   ['pnu', 'Syne', 'Assistant', ['normal'], ['400 700'], 800],
   ['eng', 'Martian Mono', 'Chivo', ['normal'], ['400 700'], 800],
+  ['yao', 'Saira Stencil', 'Sora', ['normal'], ['400 700'], 800],
+  ['dah', 'Bodoni Moda', 'DM Sans', ['normal'], ['400 700'], 900],
+  ['nyg', 'Lilita One', 'Public Sans', ['normal'], ['400 700']],
 ];

@@ -1,8 +1,0 @@
----
-// La polimerasa: lee cada letra y escribe su pareja.
----
-<div class="heb"><p><b>Haz de polimerasa.</b> Escribe letras (A, T, C o G) y mira qué hebra fabrica.</p><label>Tu hebra <input value="CATGTC" maxlength="14" autocomplete="off" autocapitalize="characters" spellcheck="false" /></label><p class="heb-s" role="status"></p><p>La A va siempre con la T, y la C con la G. Es el ejemplo que pone Len.</p></div>
-<script>
-  document.querySelectorAll('.heb').forEach((c) => { const i = c.querySelector('input')!, s = c.querySelector('.heb-s')!, P: Record<string, string> = { A: 'T', T: 'A', C: 'G', G: 'C' }; const pon = () => { i.value = i.value.toUpperCase().replace(/[^ATCG]/g, ''); s.textContent = [...i.value].map((l) => P[l]).join('') || '…'; }; i.addEventListener('input', pon); pon(); });
-</script>
-<style is:global>.heb { border-block: 1.5px solid; padding: 18px 0; display: grid; gap: 8px; } .heb input, .heb-s { display: block; font: 400 clamp(30px, 3vw, 54px)/1.2 var(--p-titulo); letter-spacing: .12em; } .heb input { width: 100%; background: #fffaf6; border: 1.5px solid; color: inherit; padding: 4px 12px; min-height: 48px; } .heb-s { color: var(--s-punto); padding-left: 13px; min-height: 1.2em; overflow-wrap: anywhere; }</style>

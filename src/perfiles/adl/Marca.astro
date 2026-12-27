@@ -1,6 +1,0 @@
----
-// Una hebra de ADN con una pareja de letras por parte: las leídas ya están emparejadas.
-const { i, n } = Astro.props as { i: number; n: number };
-const L = 'CATGTCAGTA', C: Record<string, string> = { A: 'T', T: 'A', C: 'G', G: 'C' }, w = 440 / n;
----
-<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 450 92" aria-hidden="true"><path class="h" d="M4 20H446" /><path class="h" d={`M4 72H${(i + 1) * w}`} />{Array.from({ length: n }, (_, k) => <g transform={`translate(${k * w + w / 2 + 4} 0)`} class:list={{ si: k < i, aq: k === i, no: k > i }}><path d="M0 34V58" /><circle cy="20" r="15" /><text y="26">{L[k % 10]}</text>{k <= i && <Fragment><circle class="p" cy="72" r="15" /><text y="78">{C[L[k % 10]]}</text></Fragment>}</g>)}</svg></a>

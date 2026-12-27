@@ -579,7 +579,13 @@
   "ano": 2001,
   "aporte": "Programación orientada a objetos: Simula",
   "tema": "Lenguajes",
-  "foto": null
+  "foto": {
+   "archivo": "ole-johan-dahl-turing.jpg",
+   "autor": "Universidad de Oslo",
+   "licencia": "con derechos, uso por confirmar",
+   "enlace": "https://www.mn.uio.no/ifi/english/about/ole-johan-dahl/",
+   "local": "ole-johan-dahl.jpg"
+  }
  },
  {
   "slug": "kristen-nygaard",

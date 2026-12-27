@@ -21,6 +21,7 @@ Hecha el 2026-12-24. Texto en `adi-shamir-texto.md`.
 | FC | [Resumen de su conferencia Turing](https://financialcryptography.com/mt/archives/000147.html) | Blog | las tres leyes de la seguridad |
 | MT | [MacTutor, biografía de Adleman](https://mathshistory.st-andrews.ac.uk/Biographies/Adleman/) | Secundaria | los 42 intentos |
 | WP | Wikipedia: [Adi Shamir](https://en.wikipedia.org/wiki/Adi_Shamir), [secreto compartido](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing), [criptoanálisis diferencial](https://en.wikipedia.org/wiki/Differential_cryptanalysis), [TWINKLE](https://en.wikipedia.org/wiki/TWINKLE), [Fiat–Shamir](https://en.wikipedia.org/wiki/Fiat%E2%80%93Shamir_heuristic) | Secundaria | el DES, el wifi, TWINKLE y otros premios |
+| VC | [Wikipedia: criptografía visual](https://en.wikipedia.org/wiki/Visual_cryptography) | Secundaria | las dos láminas de 1994, con Moni Naor |
 
 ## De dónde sale cada parte
 
