@@ -33,7 +33,7 @@ export const LETRAS: [string, string, string, string[]?, (string | number)[]?, n
   ['tar', 'Simonetta', 'Hahmlet', ['normal'], [400, 700]],
   ['bac', 'Alfa Slab One', 'Atkinson Hyperlegible Next', ['normal', 'italic'], ['400 700']],
   ['bro', 'Bagel Fat One', 'Commissioner', ['normal'], ['400 700']],
-  ['all', 'Sanchez', 'PT Serif', ['normal', 'italic'], [400, 700]],
+  ['all', 'Poetsen One', 'Inclusive Sans', ['normal'], ['400 700']],
   ['pea', 'Gabriela', 'Newsreader', ['normal', 'italic'], [400, 700]],
   ['wil', 'Bellefair', 'Alegreya', ['normal', 'italic'], ['400 700']],
   ['ham', 'Caprasimo', 'Literata', ['normal', 'italic'], ['400 700']],

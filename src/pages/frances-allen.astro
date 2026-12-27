@@ -1,36 +1,68 @@
 ---
-// Desayuno para seis hermanos: tres mejoras de un compilador, aplicadas a una mañana.
-import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/all/Marca.astro'; import Mapa from '../perfiles/all/Mapa.astro';
-import fotos from '../perfiles/all/fotos.json'; import credito from '../perfiles/all/credito.json'; import retrato from '../assets/all/retrato.webp';
-const slug = 'frances-allen', cortos = ['La escuela', 'Las clases', 'Stretch', 'El Turing', 'El techo', 'El gato', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
-const PASOS = [['fuego', 4, 'Encender el fuego'], ['leche', 2, 'Traer leche'], ['pan', 3, 'Tostar pan'], ['leche2', 2, 'Traer leche otra vez'], ['plato', 2, 'Poner un plato que nadie usa']] as const;
-const D: Record<string, string> = { fuego: 'M12 2C14 8 20 10 20 16A8 8 0 0 1 4 16C4 12 8 11 8 7C10 8 11 10 11 12C13 9 13 5 12 2Z', leche: 'M7 3H16L18 8V22H6V8ZM18 10H22V17H18', leche2: 'M7 3H16L18 8V22H6V8ZM18 10H22V17H18', pan: 'M4 8C1 3 7 2 12 2S23 3 20 8V21H4Z', plato: 'M1 12A11 7 0 0 0 23 12A11 7 0 0 0 1 12M6 12A6 3.4 0 0 0 18 12A6 3.4 0 0 0 6 12' };
+// Un sendero de montaña lleno de vueltas: la misma cima por un camino más corto, como hace un compilador.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/all/all.css'; import creditos from '../perfiles/all/fotos.json'; import retrato from '../perfiles/all/credito.json';
+const F = Object.fromEntries(Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/all/fotos/*.webp', { eager: true })).map(([k, v]) => [k.split('/').pop()!.slice(0, -5), v.default]));
+const { lema, secciones: S, fuentes } = leer('frances-allen', ['La escuela', 'Las clases', 'Stretch', 'Harvest', 'El Turing', 'El techo', 'La montaña', 'El gato', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2][0].toUpperCase() + m[2].slice(1) })), hoy = lista(S[8].bloques[0]), mas = lista(S[9].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const f = Object.fromEntries(creditos.map((c) => [c.archivo, { src: F[c.archivo].src, width: F[c.archivo].width, height: F[c.archivo].height, alt: c.alt, loading: 'lazy' as const }]));
+const curva = (k: number) => { const n = 26, P = Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2, r = (60 + k * 62) * (1 + .13 * Math.sin(a * 3 + 1) + .08 * Math.cos(a * 5 + k * .25)); return [760 + r * 1.35 * Math.cos(a), 210 + r * .92 * Math.sin(a)]; }); return P.map(([x, y], i) => { const [u, v] = P[(i + 1) % n]; return `${i ? '' : `M${((x + P[n - 1][0]) / 2).toFixed(0)} ${((y + P[n - 1][1]) / 2).toFixed(0)}`}Q${x.toFixed(0)} ${y.toFixed(0)} ${((x + u) / 2).toFixed(0)} ${((y + v) / 2).toFixed(0)}`; }).join('') + 'Z'; };
+const LARGO = 'M60 690C150 640 90 540 190 520S330 620 260 660S150 560 250 480S430 560 470 470S330 350 430 330S600 450 640 370S500 240 600 230S720 330 760 210', CORTO = 'M60 690C190 600 270 560 360 500S560 380 640 310S720 250 760 210';
+const PASOS = [['fuego', 'enciende el fuego'], ['leche', 'trae leche'], ['pan', 'tuesta pan'], ['leche2', 'trae leche otra vez'], ['plato', 'pon un plato que nadie usa']];
 ---
-<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Frances Allen" dir="all" clase="fal" color="#dfe9dc" Marca={Marca} piezas={[{ i: 3, j: 3, C: Mapa }]}
-  reparto={['dos', 'dos vuelta', 'per', 'dos vuelta', 'dos', 'per', 'dos', 'dos vuelta']}
-  descripcion="Frances Allen, Premio Turing 2006: enseñó a los compiladores a mejorar los programas. Fue la primera mujer en ganarlo.">
-  <section class="ent a0a" id="entrada">
-    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Frances Allen, sonriente" /><div><p class="an">Premio Turing 2006</p><h1>Frances<br />Allen</h1></div><p class="lema" set:html={lema} /></div>
-    <div class="lam"><p class="ti">Desayuno para seis hermanos</p><div class="des" aria-hidden="true">{Array.from({ length: 7 }, (_, r) => <div class:list={['fi', { ant: r === 0 }]}><span>{r === 0 ? 'Antes' : `${r}.º`}</span><div>{(r === 0 ? PASOS.slice(0, 1) : PASOS).map(([k, m]) => <i class={k} style={`--m:${m}`}><svg viewBox="0 0 24 24"><path d={D[k]} /></svg></i>)}</div></div>)}</div>
-      <ul class="ley">{[['fuego', 'encender el fuego'], ['leche', 'traer leche'], ['pan', 'tostar pan'], ['plato', 'un plato que nadie usa']].map(([k, t]) => <li><i class={k} />{t}</li>)}</ul>
-      <div class="ju"><p role="status"></p><div class="mej" role="group" aria-label="Mejoras"><button type="button" aria-pressed="false" data-m="sacar">Sacar de la vuelta</button><button type="button" aria-pressed="false" data-m="junta">No repetir</button><button type="button" aria-pressed="false" data-m="quita">Quitar lo inútil</button></div></div></div>
-    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={D.pan} /></svg></Indice>
-  </section>
-</Perfil>
+<Base titulo="Frances Allen" descripcion="Frances Allen, Premio Turing 2006: enseñó a los compiladores a mejorar los programas. Fue la primera mujer en ganarlo." imagen="/og/frances-allen.jpg" color="#ffd53d">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={F.cara.src} fetchpriority="high" /><Font cssVariable="--letra-all-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-all-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf fra"><Marco g={por('Frances Allen')}>
+  <section id="entrada" class="f-ini"><svg class="topo" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{Array.from({ length: 13 }, (_, k) => <path d={curva(k)} />)}</svg>
+    <div class="tx"><p class="pr">Premio Turing 2006</p><h1>Frances<br />Allen</h1><p class="lema" set:html={lema} /></div>
+    <div class="sol"><img class="cara" src={F.cara.src} width={F.cara.width} height={F.cara.height} alt="Frances Allen, sonriente, con gafas, pendientes y chaqueta oscura" fetchpriority="high" /></div>
+    <div class="sen"><svg viewBox="0 130 860 600" role="img" aria-label="Un sendero que sube a una cima"><path class="viejo" d={LARGO} /><path class="ruta" d={LARGO} data-largo={LARGO} data-corto={CORTO} /><path d="M760 210V136L812 158L760 180" class="ban" /><circle class="yo" r="17" cx="60" cy="690" /></svg><div class="mando"><button type="button" class="an">Subir</button><button type="button" class="va op" aria-pressed="false">Optimizar</button><p aria-live="polite">Un camino con muchas vueltas.</p></div></div></section>
+
+  <section class="f-esc" id="p1"><figure class="au"><img {...f.aula} /></figure><h2 set:html={S[0].titulo} /><div class="f-esc-a may" set:html={junta(0, 0, 1)} /><figure class="gr"><img {...f.granja} /><figcaption>Una escuela de una sola aula, en el estado de Nueva York.</figcaption></figure><div class="f-esc-b" set:html={junta(0, 1)} /></section>
+
+  <section class="f-cla" id="p2"><h2 set:html={S[1].titulo} /><div class="f-cla-a" set:html={junta(1, 0, 1)} /><figure class="fo"><img {...f.fortran} /></figure><div class="f-cla-b may" set:html={junta(1, 1, 2)} /><div class="f-cla-c" set:html={junta(1, 2)} /></section>
+
+  <section class="f-str" id="p3"><figure class="co"><img {...f.consola} /><figcaption>Fran junto a la consola del Stretch, en un museo, en 2011.</figcaption></figure><h2 set:html={S[2].titulo} /><div class="f-str-a may" set:html={junta(2, 0, 1)} /><div class="tie"><div class="re"><b>El día</b><i class="d"></i></div><div class="re"><b>El cálculo</b><i class="c"></i></div><div class="mando"><button type="button">Predecir el tiempo</button><p aria-live="polite">Son las doce de la noche. ¿Lloverá hoy?</p></div></div><div class="f-str-b" set:html={junta(2, 1)} /></section>
+
+  <section class="f-har" id="p4"><h2 set:html={S[3].titulo} /><figure class="ha"><img {...f.harvest} /></figure><div class="f-har-a" set:html={junta(3, 0, 1)} /><div class="f-har-b may" set:html={junta(3, 1)} /></section>
+
+  <section class="f-opt" id="p5"><h2 set:html={S[4].titulo} /><div class="f-opt-a may" set:html={junta(4, 0, 1)} /><div class="f-opt-b" set:html={junta(4, 1, 3)} />
+    <div class="des"><div><p class="ti">Desayuno para seis hermanos</p><ol class="cod"><li class="fuera"><span>enciende el fuego</span></li><li class="rep"><span>repite 6 veces:</span></li>{PASOS.map(([k, t]) => <li class={`den ${k}`}><span>{t}</span></li>)}</ol></div><div class="cue"><b>30</b><span>pasos</span></div><div class="mej" role="group" aria-label="Mejoras">{[['sacar', 'Sacar de la vuelta', 'Si siempre es igual, se hace una vez.'], ['junta', 'No repetir', 'Si ya lo tienes, úsalo.'], ['quita', 'Quitar lo inútil', 'Si nadie lo usa, no se hace.']].map(([m, t, d]) => <button type="button" aria-pressed="false" data-m={m}>{t}<small>{d}</small></button>)}</div><p class="res" aria-live="polite">¿Qué se puede ahorrar?</p></div><div class="f-opt-c" set:html={junta(4, 3)} /></section>
+
+  <section class="f-tec" id="p6"><button type="button" class="cri" aria-label="Golpear el techo de cristal"><svg viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">{['M600 150L520 60L430 0M600 150L700 80L720 0', 'M600 150L470 200L300 300M520 60L380 90', 'M600 150L760 190L900 300M700 80L880 40L1000 0', 'M470 200L260 170L0 220M760 190L1000 160L1200 230', 'M380 90L200 40L60 0M1000 160L1120 60L1200 30M600 150L620 300'].map((d) => <path d={d} />)}</svg><span aria-live="polite">Dale un golpe</span></button><h2 set:html={S[5].titulo} /><div class="f-tec-a" set:html={junta(5, 0, 1)} /><div class="f-tec-b may" set:html={junta(5, 1, 2)} /><div class="f-tec-c" set:html={junta(5, 2)} /><figure class="ch"><img {...f.charla} /></figure></section>
+
+  <section class="f-mon" id="p7"><figure class="ar"><img {...f.artico} /><figcaption>La isla de Ellesmere, en el Ártico canadiense.</figcaption></figure><h2 set:html={S[6].titulo} /><div class="f-mon-a" set:html={junta(6, 0, 1)} /><div class="f-mon-b" set:html={junta(6, 1)} /></section>
+
+  <section class="f-gat" id="p8"><h2 set:html={S[7].titulo} /><div class="f-gat-a may" set:html={junta(7, 0, 1)} /><div class="gat"><img {...f.gato} /><p class="glo" aria-live="polite">…</p><button type="button">Contarle el secreto</button></div><div class="f-gat-b" set:html={junta(7, 1, 2)} /><div class="f-gat-c" set:html={junta(7, 2)} /></section>
+
+  <section class="f-hoy" id="p9"><h2 set:html={S[8].titulo} /><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="f-seg" id="p10"><figure class="mu"><img {...f.museo} /></figure><h2 set:html={S[9].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{[{ ...retrato, alt: 'Retrato de Frances Allen (aclarado)' }, ...creditos].map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.alt}</a>: {c.autor || 'Autor desconocido'}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
 <script>
-  const d = document.querySelector('.a0a .des')!, st = document.querySelector('.a0a [role=status]')!, B = [...document.querySelectorAll<HTMLButtonElement>('.mej button')];
-  const pon = () => { const on = (m: string) => d.classList.contains(m), min = 78 - (on('sacar') ? 20 : 0) - (on('junta') ? 12 : 0) - (on('quita') ? 12 : 0), n = B.filter((b) => b.getAttribute('aria-pressed') === 'true').length; st.innerHTML = `<b>${min} minutos.</b> ${n === 0 ? 'Seis veces lo mismo. ¿Qué se puede ahorrar?' : n < 3 ? 'El desayuno es el mismo.' : 'El mismo desayuno, en menos de la mitad.'}`; };
-  B.forEach((b) => b.addEventListener('click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); d.classList.toggle(b.dataset.m!, v); pon(); })); pon();
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)], esp = (m: number) => new Promise((r) => setTimeout(r, quieto ? 0 : m));
+
+  // El sendero: misma cima, menos pasos
+  { const r = $<SVGPathElement>('.ruta'), y = $<SVGCircleElement>('.yo'), t = $('.sen p'), a = $<HTMLButtonElement>('.an'), o = $<HTMLButtonElement>('.op'); let v = 0, c = false; const pon = (l: number) => { const p = r.getPointAtLength(l); y.setAttribute('cx', String(p.x)); y.setAttribute('cy', String(p.y)); }, pasos = () => Math.round(r.getTotalLength() / 8);
+    a.addEventListener('click', () => { const yo = ++v, L = r.getTotalLength(), fin = () => { pon(L); t.textContent = c ? `Arriba en ${pasos()} pasos. La misma cima.` : `Arriba, en ${pasos()} pasos. ¿Y si quitas las vueltas?`; }; if (quieto) return fin(); const d = L * 1.25; let u = 0; const paso = (n: number) => { if (yo !== v) return; u ||= n; const k = Math.max(0, Math.min(1, (n - u) / d)); pon(L * k); t.textContent = `${Math.round(pasos() * k)} pasos`; if (k < 1) requestAnimationFrame(paso); else fin(); }; requestAnimationFrame(paso); });
+    o.addEventListener('click', () => { v++; c = !c; o.setAttribute('aria-pressed', String(c)); o.textContent = c ? 'Camino de antes' : 'Optimizar'; r.setAttribute('d', (c ? r.dataset.corto : r.dataset.largo)!); $('.sen').classList.toggle('cor', c); pon(0); t.textContent = c ? `Ahora son ${pasos()} pasos. Prueba a subir.` : 'Un camino con muchas vueltas.'; }); }
+
+  // Predecir el tiempo: 18 horas de cálculo para 24
+  { const b = $<HTMLButtonElement>('.tie button'), t = $('.tie p'), e = $('.tie'); b.addEventListener('click', async () => { b.disabled = true; for (let h = 0; h <= 18; h++) { e.style.setProperty('--h', String(h)); t.textContent = `Son las ${h}:00. Calculando…`; await esp(110); } t.textContent = 'Son las 18:00. Ya está: a las diez de la mañana llovía. Gracias.'; b.disabled = false; }); }
+
+  // Las tres mejoras
+  { const d = $('.des'), n = $('.cue b'), t = $('.res'), B = $$('.mej button'); B.forEach((b) => b.addEventListener('click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(v)); d.classList.toggle(b.dataset.m!, v); const on = (m: string) => d.classList.contains(m), k = 30 - (on('sacar') ? 5 : 0) - (on('junta') ? 6 : 0) - (on('quita') ? 6 : 0); n.textContent = String(k); t.textContent = k === 30 ? '¿Qué se puede ahorrar?' : k === 13 ? 'El mismo desayuno, con menos de la mitad de pasos.' : 'El desayuno sigue siendo el mismo.'; })); }
+
+  // El techo de cristal
+  { const b = $('.cri'), P = $$('.cri path'), t = $('.cri span'); let n = 0; const T = ['Dale un golpe', 'Aguanta. Otro.', 'Ya se nota.', 'Casi.', 'Uno más.', 'Roto. En 1989 fue la primera en recibir el mayor honor de IBM.']; b.addEventListener('click', () => { n = n === 5 ? 0 : n + 1; P.forEach((p, i) => p.classList.toggle('si', i < n)); b.classList.toggle('ro', n === 5); t.textContent = T[n]; }); }
+
+  // El gato sabe guardar un secreto
+  { const g = $('.glo'), T = ['Miau.', '(Te mira.)', '(Bosteza.)', 'No se lo ha dicho a nadie.']; let n = 0; $('.gat button').addEventListener('click', () => { g.textContent = T[n++ % 4]; }); }
 </script>
-<style is:global>
-  .fal { --p-fondo: #dfe9dc; --p-texto: #243b34; --p-acento: #9c3f22; --p-sobre-acento: #fff; --p-suave: #c5d5c2; --b0: #dfe9dc; --b1: #faedcf; --b2: #f4dccd; --b3: #dde8ee; } .fal h1, .fal h2 { font-weight: 400; } .fal .ent h1 { font-size: clamp(46px, 4.7vw, 96px); line-height: 1; }
-  .ti { font: 400 clamp(22px, 1.8vw, 34px)/1.2 var(--p-titulo); } .des { display: grid; gap: clamp(4px, .8vh, 10px); background: #fffdf5; border: 1.5px solid #243b34; padding: 12px 18px; } .fi { display: grid; grid-template-columns: 3.6em 1fr; align-items: center; } .fi > div { display: flex; height: clamp(28px, 5.4vh, 64px); }
-  .des i { width: calc(var(--m) / 13 * 100%); display: grid; place-items: center; border: 1.5px solid #243b34; overflow: hidden; transition: width .6s, opacity .4s, border-width .6s; } .des svg { height: 72%; } .des path { fill: #fffdf5; stroke: #243b34; stroke-width: 1.6; stroke-linejoin: round; } .des i + i { margin-left: -1.5px; }
-  .fuego { background: #e9825c; } .leche, .leche2 { background: #a9c9d6; } .pan { background: #eebf66; } .plato { background: #d9d4c6; }
-  .des .ant i { opacity: 0; } .des.sacar .ant i { opacity: 1; } .des.sacar .fi:not(.ant) .fuego, .des.junta .leche2, .des.quita .plato { width: 0; opacity: 0; border-width: 1.5px 0; }
-  .ley { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0; margin: 0; } .ley i { display: inline-block; width: 16px; height: 16px; border: 1.5px solid #243b34; margin-right: 7px; vertical-align: -2px; }
-  .fal .lam { gap: 10px; } .fal .ju p { flex: 1; min-width: 0; } .mej { display: flex; gap: 8px; flex: none; } .mej button { font: 400 16px var(--texto-p); min-height: 46px; padding: 6px 12px; background: #fffdf5; border: 1.5px solid #243b34; color: inherit; cursor: pointer; } .mej [aria-pressed=true] { background: #243b34; color: #fffdf5; } .mej button:focus-visible { outline: 3px solid var(--p-acento); outline-offset: 2px; }
-  .fal .indice svg { width: 18px; } .fal .indice path { fill: #eebf66; stroke: #243b34; stroke-width: 2; }
-  .fal .mrc rect { fill: none; stroke: currentColor; stroke-width: 1.4; } .fal .mrc .si { opacity: .28; stroke-dasharray: 3 3; } .fal .mrc .aq { fill: #eebf66; }
-  @media (max-width: 860px) { .fal .ju p { flex-basis: 100%; min-height: 3.2em; } .mej { flex: 1 1 100%; flex-wrap: wrap; } .des { padding: 10px; } } @media (prefers-reduced-motion: reduce) { .des i { transition: none; } }
-</style>
