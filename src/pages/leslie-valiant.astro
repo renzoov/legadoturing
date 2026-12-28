@@ -1,0 +1,76 @@
+---
+// Una frutería: la máquina aprende a reconocer una papaya madura probando unas pocas. Papaya, hoja, lima, semilla y crema.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import { por } from '../data/ganadores'; import { leer } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/val/val.css'; import creditos from '../perfiles/val/fotos.json'; import retrato from '../perfiles/val/credito.json';
+const F = Object.fromEntries(Object.entries(import.meta.glob<{ default: ImageMetadata }>('../assets/val/fotos/*.webp', { eager: true })).map(([k, v]) => [k.split('/').pop()!.slice(0, -5), v.default]));
+const { lema, secciones: S, fuentes } = leer('leslie-valiant', ['La botella', 'Cambridge', 'El Turing', '¿En serio?', 'Contar', 'El rodeo', 'Darwin', 'La memoria', 'Hoy', 'Seguir']);
+const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2][0] === '<' ? m[2] : m[2][0].toUpperCase() + m[2].slice(1) })), hoy = lista(S[8].bloques[0]), mas = lista(S[9].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const f = Object.fromEntries(creditos.map((c) => [c.archivo, { src: F[c.archivo].src, width: F[c.archivo].width, height: F[c.archivo].height, alt: c.alt, loading: 'lazy' as const }]));
+---
+<Base titulo="Leslie Valiant" descripcion="Leslie Valiant, Premio Turing 2010: explicó con matemáticas qué significa aprender y cuántos ejemplos hacen falta." imagen="/og/leslie-valiant.jpg" color="#ff8a4c">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={F.cara.src} fetchpriority="high" /><Font cssVariable="--letra-val-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-val-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf val"><Marco g={por('Leslie Valiant')}>
+  <section id="entrada" class="vl-ini">
+    <div class="tx"><p class="pr">Premio Turing 2010</p><h1>Leslie<br />Valiant</h1><p class="lema" set:html={lema} /></div>
+    <div class="oval"><img src={F.cara.src} width={F.cara.width} height={F.cara.height} alt="Leslie Valiant sonríe, con gafas y camisa de rayas" fetchpriority="high" /></div>
+    <div class="caja"><svg viewBox="0 0 640 520" role="img" aria-label="Cien papayas ordenadas: de verdes a naranjas y de duras a blandas"></svg>
+      <div class="mando"><button type="button" class="pru">Probar 5</button><button type="button" class="va ver">Ver la verdad</button><button type="button" class="va otr">Otra caja</button></div><p class="dice" aria-live="polite"></p></div></section>
+
+  <section class="vl-bot" id="p1"><figure class="pl"><img {...f.playa} /><figcaption>La playa de Tynemouth, en el nordeste de Inglaterra.</figcaption></figure><h2 set:html={S[0].titulo} /><div class="vl-bot-a" set:html={junta(0, 0, 2)} /><figure class="ra"><img {...f.radio} /></figure>
+    <div class="ter"><svg viewBox="0 0 700 330" role="img" aria-label="Una botella con un tubo y una gota de agua"><path class="bo" d="M40 90H210Q250 90 250 130V150H680V178H250V200Q250 240 210 240H40Q20 240 20 220V110Q20 90 40 90Z" /><g class="ai"></g><rect class="go" x="300" y="151" width="26" height="26" rx="8" /><g class="re">{Array.from({ length: 9 }, (_, k) => <g><path d={`M${300 + k * 42} 190V${k % 2 ? 204 : 212}`} />{k % 2 === 0 && <text x={300 + k * 42} y="244">{k * 5}°</text>}</g>)}</g></svg><div><label for="cal">Calienta la botella</label><input id="cal" type="range" min="0" max="40" value="15" /><p aria-live="polite"></p></div></div><div class="vl-bot-b may" set:html={junta(0, 2)} /></section>
+
+  <section class="vl-kin" id="p2"><figure class="ki"><img {...f.kings} /></figure><h2 set:html={S[1].titulo} /><div class="vl-kin-a" set:html={junta(1, 0, 1)} /><figure class="ci"><img {...f.cinta} /></figure><div class="vl-kin-b may" set:html={junta(1, 1)} /></section>
+
+  <section class="vl-apr" id="p3"><figure class="pa"><img {...f.papaya} /></figure><h2 set:html={S[2].titulo} /><div class="vl-apr-a may" set:html={junta(2, 0, 1)} /><div class="vl-apr-b" set:html={junta(2, 1, 3)} /><div class="vl-apr-c" set:html={junta(2, 3, 4)} /><div class="vl-apr-d may" set:html={junta(2, 4)} /></section>
+
+  <section class="vl-ser" id="p4"><h2 set:html={S[3].titulo} /><div class="vl-ser-a" set:html={junta(3, 0, 2)} /><div class="vl-ser-b may" set:html={junta(3, 2)} /><figure class="ha"><img {...f.harvard} /><figcaption>El patio de Harvard, donde es profesor desde 1982.</figcaption></figure></section>
+
+  <section class="vl-con" id="p5"><h2 set:html={S[4].titulo} /><div class="vl-con-a" set:html={junta(4, 0, 2)} /><div class="par"><svg viewBox="0 0 1000 330" role="img" aria-label="Trabajadores arriba y puestos abajo, unidos por líneas"></svg><div class="cu"><div><label for="cuantos">Cuántos son: <b></b></label><input id="cuantos" type="range" min="3" max="15" value="5" /></div><dl><div><dt>Encontrar un reparto</dt><dd class="uno"></dd></div><div><dt>Todos los que hay</dt><dd class="tod"></dd></div></dl><p aria-live="polite"></p></div></div><figure class="tr"><img {...f.tren} /></figure><div class="vl-con-b may" set:html={junta(4, 2)} /></section>
+
+  <section class="vl-rod" id="p6"><figure class="at"><img {...f.atasco} /></figure><h2 set:html={S[5].titulo} /><div class="vl-rod-a" set:html={junta(5)} />
+    <div class="pue"><div><p class="ti2">40 coches y 8 puentes</p><p>Por cada puente pasa un coche por minuto. A casi todos les pilla más cerca el del centro. Ir a otro cuesta 4 minutos más.</p></div><div class="fil" role="img" aria-label="Coches en cada uno de los ocho puentes"></div><div class="mando"><button type="button" class="rec">Por el más corto</button><button type="button" class="aza">Por uno al azar</button><p aria-live="polite"></p></div></div></section>
+
+  <section class="vl-dar" id="p7"><figure class="da"><img {...f.darwin} /></figure><h2 set:html={S[6].titulo} /><div class="vl-dar-a" set:html={junta(6)} /><figure class="pi"><img {...f.pinzones} /><figcaption>Los pinzones que Darwin trajo de las Galápagos, en 1845.</figcaption></figure></section>
+
+  <section class="vl-mem" id="p8"><figure class="ne"><img {...f.neurona} /><figcaption>Neuronas vistas al microscopio.</figcaption></figure><h2 set:html={S[7].titulo} /><div class="vl-mem-a may" set:html={junta(7, 0, 1)} /><div class="vl-mem-b" set:html={junta(7, 1)} /></section>
+
+  <section class="vl-hoy" id="p9"><h2 set:html={S[8].titulo} /><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="vl-seg" id="p10"><figure class="se"><img {...f.congreso} /><figcaption>Leslie, ante el micrófono en un congreso.</figcaption></figure><h2 set:html={S[9].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <div slot="fuentes" class="refs">
+    <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
+    <details><summary>Fotos: autores y licencias</summary><ul>{[{ ...retrato, alt: 'Retrato de Leslie Valiant' }, ...creditos].map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.alt}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  </div>
+  </Marco></div>
+</Base>
+<script>
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+
+  // La caja de papayas: la regla verdadera es un rectángulo; la máquina se queda con el menor que contiene las maduras probadas
+  { const s = $<SVGSVGElement>('.caja svg'), t = $('.dice'), W = 640, H = 520, C = 10, N = 100; type P = { x: number; y: number; m: boolean; v: boolean }; let R = [0, 0, 1, 1], L: P[] = [], fin = false;
+    const X = (v: number) => 14 + v * (W - 28), Y = (v: number) => 14 + v * (H - 28), color = (v: number) => `hsl(${100 - v * 76} ${58 + v * 34}% ${40 + v * 15}%)`;
+    const saca = () => { const p = L.filter((q) => q.v && q.m); return p.length ? [Math.min(...p.map((q) => q.x)), Math.min(...p.map((q) => q.y)), Math.max(...p.map((q) => q.x)), Math.max(...p.map((q) => q.y))] : null; };
+    const caja = (r: number[], k: string, m: number) => `<rect class="${k}" x="${X(r[0]) - m}" y="${Y(r[1]) - m}" width="${X(r[2]) - X(r[0]) + 2 * m}" height="${Y(r[3]) - Y(r[1]) + 2 * m}" rx="${m}"/>`;
+    const pinta = () => { const g = saca(); s.innerHTML = (fin ? caja(R, 'ver', 30) : '') + (g ? caja(g, 'cre', 27) : '') + L.map((p, i) => `<g data-i="${i}" class="${p.v ? 'v' : ''}" transform="translate(${X(p.x)} ${Y(p.y)}) rotate(${(i * 37) % 50 - 25})">${p.v ? (p.m ? '<ellipse rx="17" ry="23" fill="#ff8a4c" stroke="#fff4e3" stroke-width="4"/><ellipse rx="6" ry="12" fill="#1c1410"/>' : '<ellipse rx="15" ry="21" fill="#fff4e3" stroke="#1c1410" stroke-width="3"/><path d="M-7-9L7 9M7-9L-7 9" stroke="#1c1410" stroke-width="4"/>') : `<ellipse rx="15" ry="21" fill="${color(p.x)}"/><ellipse cx="-5" cy="-8" rx="3" ry="6" fill="#fff" opacity=".35"/>`}</g>`).join('');
+      const n = L.filter((p) => p.v).length, den = (p: P) => !!g && p.x >= g[0] && p.x <= g[2] && p.y >= g[1] && p.y <= g[3], ok = L.filter((p) => !p.v), a = ok.filter((p) => den(p) === p.m).length; $<HTMLButtonElement>('.pru').disabled = ok.length < 5;
+      t.textContent = !n ? 'Verdes a la izquierda, blandas abajo. Prueba algunas y la máquina buscará la regla.' : !g ? `${n} probadas y ninguna buena. La máquina aún no tiene ni idea.` : ok.length ? `Con ${n} probadas, la máquina acierta ${a} de las ${ok.length} que quedan${a === ok.length ? '. ¡Todas!' : '.'}` : 'Probadas todas. Así acierta cualquiera.'; };
+    const azar = (a: number, b: number) => a + Math.random() * (b - a), nueva = () => { fin = false; const a = azar(.2, .35), b = azar(.1, .3); R = [a, b, a + azar(.4, .55), b + azar(.45, .6)]; L = Array.from({ length: N }, (_, i) => { const x = ((i % C) + .5 + azar(-.36, .36)) / C, y = (Math.floor(i / C) + .5 + azar(-.16, .16)) / C; return { x, y, v: false, m: x > R[0] && x < R[2] && y > R[1] && y < R[3] }; }); pinta(); };
+    const prueba = (k: number) => { for (let i = 0; i < k; i++) { const q = L.filter((p) => !p.v); if (q.length) q[Math.floor(Math.random() * q.length)].v = true; } pinta(); };
+    $('.pru').addEventListener('click', () => prueba(5)); $('.otr').addEventListener('click', nueva); $('.caja .ver').addEventListener('click', () => { fin = !fin; pinta(); $('.caja .ver').textContent = fin ? 'Tapar la verdad' : 'Ver la verdad'; }); s.addEventListener('click', (e) => { const g = (e.target as Element).closest<SVGGElement>('[data-i]'); if (g) { L[+g.dataset.i!].v = true; pinta(); } }); $('.otr').addEventListener('click', () => ($('.caja .ver').textContent = 'Ver la verdad'));
+    nueva(); if (quieto) prueba(15); else [900, 1700, 2500].forEach((d) => setTimeout(() => { if (!fin && L.filter((p) => p.v).length < 15) prueba(5); }, d)); }
+
+  // La botella: el volumen crece con la temperatura
+  { const i = $<HTMLInputElement>('#cal'), g = $('.go'), t = $('.ter p'), a = $('.ai'); a.innerHTML = Array.from({ length: 22 }, (_, k) => `<circle cx="${42 + (k * 53) % 190}" cy="${108 + (k * 37) % 116}" r="6"/>`).join(''); const v = () => { g.setAttribute('x', String(287 + +i.value * 8.4)); a.style.setProperty('--v', String(1.6 - +i.value / 34)); t.textContent = +i.value < 8 ? 'El aire se encoge y la gota vuelve.' : +i.value < 26 ? `${i.value} grados. La gota marca la temperatura.` : 'El aire caliente ocupa más y empuja la gota.'; }; i.addEventListener('input', v); v(); }
+
+  // Contar repartos: se cuentan de verdad, sumando por conjuntos de puestos
+  { const s = $<SVGSVGElement>('.par svg'), i = $<HTMLInputElement>('#cuantos'), t = $('.par .cu > p'), az = (a: number, b: number) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return v - Math.floor(v); }, nf = new Intl.NumberFormat('es');
+    const pinta = () => { const n = +i.value, Q = Array.from({ length: n }, (_, a) => Array.from({ length: n }, (_, b) => b).filter((b) => a === b || az(a + 1, b + 1) < .62)), D = new Float64Array(1 << n); D[0] = 1; for (let m = 0; m < 1 << n; m++) { if (!D[m]) continue; let k = 0; for (let q = m; q; q &= q - 1) k++; if (k < n) for (const b of Q[k]) if (!(m >> b & 1)) D[m | 1 << b] += D[m]; }
+      const tot = D[(1 << n) - 1], P = Array(n).fill(-1), busca = (a: number, v: Set<number>): boolean => { for (const b of [...Q[a]].reverse()) { if (v.has(b)) continue; v.add(b); if (P[b] < 0 || busca(P[b], v)) { P[b] = a; return true; } } return false; }; for (let a = 0; a < n; a++) busca(a, new Set()); const X = (k: number) => 500 + (k - (n - 1) / 2) * Math.min(150, 940 / n), r = Math.min(26, 400 / n);
+      s.innerHTML = Q.flatMap((q, a) => q.map((b) => ({ a, b, si: P[b] === a }))).sort((a, b) => +a.si - +b.si).map(({ a, b, si }) => `<path class="${si ? 'si' : ''}" d="M${X(a)} 60L${X(b)} 270"/>`).join('') + Q.map((_, k) => `<circle cx="${X(k)}" cy="46" r="${r}"/><rect x="${X(k) - r}" y="${284 - r}" width="${2 * r}" height="${2 * r}" rx="6"/>`).join('');
+      $('.par label b').textContent = String(n); $('.par .uno').textContent = 'Al momento'; $('.par .tod').textContent = nf.format(tot); const seg = tot, tx = seg < 120 ? `${Math.round(seg)} segundos` : seg < 7200 ? `${Math.round(seg / 60)} minutos` : seg < 172800 ? `${Math.round(seg / 3600)} horas` : seg < 63072000 ? `${Math.round(seg / 86400)} días` : `${nf.format(Math.round(seg / 31536000))} años`; t.textContent = `Si miraras uno por segundo, tardarías ${tx}.`; }; i.addEventListener('input', pinta); pinta(); }
+
+  // Los puentes: gana el que reparte
+  { const c = $('.fil'), t = $('.pue .mando p'), va = (z: boolean) => { const B = Array(8).fill(0); for (let k = 0; k < 40; k++) B[z ? Math.floor(Math.random() * 8) : k < 31 ? 3 : k < 36 ? 4 : 2]++; c.innerHTML = B.map((n, j) => `<div><span>${Array.from({ length: n }, (_, k) => `<i style="--d:${quieto ? 0 : k * 25}ms"></i>`).join('')}</span><b>${j + 1}</b></div>`).join(''); const u = z ? Math.max(...B.map((n, j) => (n ? n + (j === 3 ? 0 : 4) : 0))) : Math.max(...B); t.textContent = z ? `El último cruza en el minuto ${u}, contando el rodeo.` : `El último cruza en el minuto ${u}. Casi todos esperan en el puente 4.`; }; $('.rec').addEventListener('click', () => va(false)); $('.aza').addEventListener('click', () => va(true)); va(false); }
+</script>

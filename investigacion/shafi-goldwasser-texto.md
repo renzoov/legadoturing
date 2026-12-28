@@ -94,4 +94,4 @@ Shafi nunca se ha quedado quieta en un solo tema.
 - **Su consejo:** al final del día tienes que caerte bien a ti misma. Todo el mundo parece mejor que tú cuando empiezas.
 - **Otros premios:** dos Premios Gödel (1993 y 2001), el Fronteras del Conocimiento de la Fundación BBVA (2017) y el L'Oréal-UNESCO para Mujeres en la Ciencia (2021).
 - **Para leerlo:** «Probabilistic Encryption», con Silvio Micali, el artículo que empezó con una partida de póker.
-- **También en Legado Turing:** Silvio Micali, su compañero; Manuel Blum, el profesor de la pregunta; Ron Rivest y Adi Shamir; y David Patterson, con quien trabajó en su primer año en Berkeley.
+- **También en Legado Turing:** <a href="/silvio-micali">Silvio Micali</a>, su compañero; <a href="/manuel-blum">Manuel Blum</a>, el profesor de la pregunta; <a href="/ron-rivest">Ron Rivest</a>; y <a href="/david-patterson">David Patterson</a>, con quien trabajó en su primer año en Berkeley.

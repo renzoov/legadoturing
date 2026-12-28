@@ -1,32 +1,58 @@
 ---
-// El templo de Agrigento de su infancia: cada columna es una parte de su vida.
-import Perfil from '../perfiles/comun/Perfil.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/mic/Marca.astro'; import Templo from '../perfiles/mic/Templo.astro'; import Sies from '../perfiles/mic/Sies.astro';
-import fotos from '../perfiles/mic/fotos.json'; import credito from '../perfiles/mic/credito.json'; import retrato from '../assets/mic/retrato.webp';
-const slug = 'silvio-micali', cortos = ['El templo', 'Euclides', 'El póker', 'El Turing', 'El general', 'Creer', 'Sicilia', 'Algorand', 'Hoy', 'Más'], { lema, secciones } = leer(slug, cortos);
+// El limonero de Sicilia: cada «sí» y cada «no» cae como un número distinto. Mar, limón, terracota, crema y tinta.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Refs from '../perfiles/comun/Refs.astro'; import { por } from '../data/ganadores'; import { leer, lista, imagenes } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/mic/mic.css'; import creditos from '../perfiles/mic/fotos.json'; import retrato from '../perfiles/mic/credito.json';
+const { cara, f } = imagenes(import.meta.glob<{ default: ImageMetadata }>('../assets/mic/fotos/*.webp', { eager: true }), creditos);
+const { lema, secciones: S, fuentes } = leer('silvio-micali', ['Los templos', 'Geometría', 'El póker', 'El Turing', 'El general', 'Creer', 'Sicilia', 'La calle', 'Hoy', 'Seguir']);
+const hoy = lista(S[8].bloques[0]), mas = lista(S[9].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const HOJAS = Array.from({ length: 64 }, (_, i) => ({ x: i * 16.5 - 20, y: -14 + (i * 23) % 40, r: (i * 47) % 110 + 35, c: i % 3 }));
 ---
-<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Silvio Micali" dir="mic" clase="mic" color="#f5e9d2" Marca={Marca} piezas={[{ i: 3, j: 4, C: Sies }]}
-  reparto={['ancha', 'per', 'dos', 'dos vuelta', 'dos', 'ancha', 'per', 'per', 'dos vuelta', 'dos']}
-  descripcion="Silvio Micali, Premio Turing 2012: convirtió la criptografía en una ciencia con Shafi Goldwasser, a partir de una partida de póker.">
-  <section class="m0" id="entrada">
-    <div class="ti"><h1>Silvio Micali</h1><p class="an">Premio Turing 2012, junto a Shafi Goldwasser</p></div>
-    <div class="ce"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Silvio Micali, sonriente, con gafas y los brazos cruzados" /><p class="lema" set:html={lema} /></div>
-    <div class="te"><svg viewBox="-16 0 832 390" preserveAspectRatio="none" aria-hidden="true"><Templo n={secciones.length} /></svg><nav class="indice" aria-label="Partes">{secciones.map((s) => <a href={`#${s.id}`}>{s.corto}</a>)}</nav></div>
-    <svg class="mar" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V22Q50 6 100 22T200 22T300 22T400 22T500 22T600 22T700 22T800 22T900 22T1000 22T1100 22T1200 22V60Z" /></svg>
-  </section>
-</Perfil>
+<Base titulo="Silvio Micali" descripcion="Silvio Micali, Premio Turing 2012: demostró con Shafi Goldwasser que un código puede ser seguro de verdad, con un poco de azar." imagen="/og/silvio-micali.jpg" color="#0c7f7a">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={cara.src} fetchpriority="high" /><Font cssVariable="--letra-mic-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-mic-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf mic"><Marco g={por('Silvio Micali')}>
+  <section id="entrada" class="mi-ini"><svg class="hoj" viewBox="0 0 1000 110" preserveAspectRatio="xMidYMin slice" aria-hidden="true">{HOJAS.map((h) => <path class={`h${h.c}`} transform={`translate(${h.x} ${h.y}) rotate(${h.r})`} d="M0 0Q30-24 66 0Q30 24 0 0Z" />)}</svg>
+    <div class="tx"><p class="pr">Premio Turing 2012, junto a Shafi Goldwasser</p><h1>Silvio Micali</h1><p class="lema" set:html={lema} /></div>
+    <div class="arco"><img {...cara} alt="Silvio Micali sonríe de brazos cruzados, con gafas" fetchpriority="high" /></div>
+    <div class="lim"><div class="ces" role="img" aria-label="Limones con números"></div><div class="mando"><button type="button" data-b="1">Decir sí</button><button type="button" data-b="0">Decir no</button><button type="button" class="va cla" aria-pressed="false">Usar la clave</button><p aria-live="polite"></p></div></div></section>
+
+  <section class="mi-tem" id="p1"><figure class="co"><img {...f.concordia} /><figcaption>El templo de la Concordia, en Agrigento, donde creció.</figcaption></figure><h2 set:html={S[0].titulo} /><div class="mi-tem-a may" set:html={junta(0, 0, 2)} /><div class="mi-tem-b" set:html={junta(0, 2)} /><figure class="qu"><img {...f.quimica} /></figure></section>
+
+  <section class="mi-geo" id="p2"><h2 set:html={S[1].titulo} /><div class="mi-geo-a" set:html={junta(1)} /><svg class="euc" viewBox="0 0 400 400" role="img" aria-label="Un triángulo con un cuadrado sobre cada lado"><path class="q3" d="M150 210L270 210L270 330L150 330Z" /><path class="q2" d="M150 210V120H60V210Z" /><path class="q1" d="M150 120L270 210L360 90L240 0Z" /><path class="tr" d="M150 120L270 210H150Z" /></svg><figure class="sa"><img {...f.sapienza} /><figcaption>La Universidad de Roma, en los años treinta.</figcaption></figure></section>
+
+  <section class="mi-pok" id="p3"><figure class="pk"><img {...f.poker} /></figure><h2 set:html={S[2].titulo} /><div class="mi-pok-a may" set:html={junta(2, 0, 2)} /><div class="mi-pok-b" set:html={junta(2, 2)} /><figure class="go"><img {...f.goldwasser} /><figcaption>Shafi Goldwasser, «siciliana honoraria».</figcaption></figure><figure class="be"><img {...f.berkeley} /><figcaption>La torre de Berkeley.</figcaption></figure></section>
+
+  <section class="mi-mil" id="p4"><h2 set:html={S[3].titulo} /><div class="mi-mil-a may" set:html={junta(3, 0, 1)} /><div class="mi-mil-b" set:html={junta(3, 1, 3)} /><div class="mi-mil-c" set:html={junta(3, 3, 4)} /><figure class="mn"><img {...f.moneda} /></figure><div class="mi-mil-d may" set:html={junta(3, 4)} /></section>
+
+  <section class="mi-gen" id="p5"><h2 set:html={S[4].titulo} /><div class="mi-gen-a" set:html={junta(4, 0, 2)} /><figure class="en"><img {...f.enigma} /><figcaption>Una Enigma, otra máquina de cifrar, de verdad.</figcaption></figure>
+    <div class="maq"><div class="pan"><p class="dia">Día 0</p><p class="sal">?</p></div><div><p class="ti2">El mensaje dice, en secreto</p><div class="mando"><button type="button" data-o="atacar" aria-pressed="true">Atacar</button><button type="button" class="va" data-o="retirarse" aria-pressed="false">Retirarse</button></div><div class="mando"><button type="button" class="enc">Encender la máquina</button><p aria-live="polite">Tarda un mes.</p></div></div></div><div class="mi-gen-b may" set:html={junta(4, 2)} /></section>
+
+  <section class="mi-cre" id="p6"><figure class="ci"><img {...f.cielo} /></figure><h2 set:html={S[5].titulo} /><div class="mi-cre-a may" set:html={junta(5, 0, 1)} /><div class="mi-cre-b" set:html={junta(5, 1, 2)} /><div class="mi-cre-c" set:html={junta(5, 2, 3)} /><div class="mi-cre-d" set:html={junta(5, 3)} /><figure class="wi"><img {...f.wigderson} /><figcaption>Avi Wigderson, Premio Turing 2023.</figcaption></figure></section>
+
+  <section class="mi-sic" id="p7"><h2 set:html={S[6].titulo} /><div class="mi-sic-a" set:html={junta(6, 0, 2)} /><div class="sie"><div class="tre">{[0, 1, 2].map((g) => <div>{Array.from({ length: 7 }, (_, i) => <svg viewBox="0 0 60 80" class={`p${i} g${g}`} style={`--i:${i}`} aria-hidden="true"><circle cx="30" cy="22" r="17" /><path d="M2 80Q2 44 30 44Q58 44 58 80Z" /></svg>)}</div>)}</div><div class="mando"><button type="button">Que empiecen a hablar</button><p aria-live="polite">Tres personas en un café de Palermo.</p></div></div><div class="mi-sic-b" set:html={junta(6, 2)} /><figure class="pl"><img {...f.palermo} /><figcaption>La fuente Pretoria, en Palermo, su ciudad natal.</figcaption></figure></section>
+
+  <section class="mi-cal" id="p8"><h2 set:html={S[7].titulo} /><div class="mi-cal-a may" set:html={junta(7, 0, 1)} /><figure class="mg"><img {...f['moneda-griega']} /><figcaption>El dinero de su ciudad, hace 2.400 años: un águila y un cangrejo.</figcaption></figure><div class="mi-cal-b" set:html={junta(7, 1)} /><figure class="mt"><img {...f.mit} /><figcaption>El MIT, donde da clases.</figcaption></figure></section>
+
+  <section class="mi-hoy" id="p9"><h2 set:html={S[8].titulo} /><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="mi-seg" id="p10"><figure class="va2"><img {...f.valle} /><figcaption>Agrigento, detrás de sus ruinas.</figcaption></figure><h2 set:html={S[9].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <Refs slot="fuentes" nombre="Silvio Micali" {...{ fuentes, retrato, creditos }} />
+  </Marco></div>
+</Base>
 <script>
-  import { gsap, quieto } from '../lib/movimiento';
-  // Las columnas se levantan al entrar; al pasar por un nombre, se ilumina la suya
-  const C = [...document.querySelectorAll('.te .col')]; if (!quieto) { gsap.from(C, { scaleY: 0, transformOrigin: '50% 100%', duration: 0.8, stagger: 0.06, ease: 'power2.out' }); gsap.from('.te .fro, .te .tim, .te .arq, .te .tri', { y: -26, opacity: 0, duration: 0.6, delay: 0.9 }); }
-  document.querySelectorAll('.te .indice a').forEach((a, k) => ['pointerenter', 'focus', 'pointerleave', 'blur'].forEach((e, j) => a.addEventListener(e, () => C[k].classList.toggle('aq', j < 2))));
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+
+  // El cifrado de Goldwasser y Micali, de verdad pero con números pequeños: 103 y 107 son la clave
+  { const p = 103, q = 107, n = p * q, c = $('.ces'), t = $('.lim .mando p'), k = $('.cla'); let L: { v: number; b: number }[] = []; const pot = (a: number, e: number, m: number) => { let r = 1; a %= m; for (; e; e >>= 1) { if (e & 1) r = (r * a) % m; a = (a * a) % m; } return r; }, cifra = (b: number) => { let y = 0; do y = 2 + Math.floor(Math.random() * (n - 3)); while (y % p === 0 || y % q === 0); const s = (y * y) % n; return b ? n - s : s; }, abre = (v: number) => (pot(v, (p - 1) / 2, p) === 1 ? 0 : 1);
+    const pinta = (nuevo = false) => { const cl = k.getAttribute('aria-pressed') === 'true'; c.innerHTML = L.map((l, i) => `<div class="${cl ? (abre(l.v) ? 'si' : 'no') : ''}${nuevo && i === L.length - 1 ? ' nue' : ''}"><svg viewBox="0 0 120 92"><path d="M4 46Q14 40 22 26Q40 2 66 4Q94 8 102 32Q108 42 118 46Q108 52 102 62Q92 86 64 88Q36 88 22 64Q14 52 4 46Z"/></svg><b>${cl ? (abre(l.v) ? 'sí' : 'no') : l.v}</b></div>`).join(''); };
+    const di = (b: number, an = true) => { L.push({ v: cifra(b), b }); if (L.length > 8) L.shift(); pinta(an); const s = L.filter((l) => l.b === b).length; t.textContent = s > 1 ? `Has dicho «${b ? 'sí' : 'no'}» ${s} veces, y cada una sale con otro número.` : `Tu «${b ? 'sí' : 'no'}» viaja como ${L.at(-1)!.v}.`; };
+    $$('.lim [data-b]').forEach((b) => b.addEventListener('click', () => di(+b.dataset.b!))); k.addEventListener('click', () => { const v = k.getAttribute('aria-pressed') !== 'true'; k.setAttribute('aria-pressed', String(v)); k.textContent = v ? 'Quitar la clave' : 'Usar la clave'; pinta(); t.textContent = v ? 'Con la clave se leen al momento.' : 'Sin la clave, adivinar es como lanzar una moneda.'; }); [1, 1, 0, 1, 0].forEach((b) => di(b, false)); t.textContent = 'Hay síes y noes. ¿Sabes cuáles son? Yo tampoco.'; }
+
+  // La máquina del general: un mes para decir siempre cero
+  { const d = $('.dia'), s = $('.sal'), b = $<HTMLButtonElement>('.enc'), t = $('.maq .enc + p'), O = $$('.maq [data-o]'); let o = 'atacar', v = new Set<string>(), r = 0; O.forEach((x) => x.addEventListener('click', () => { o = x.dataset.o!; clearInterval(r); b.disabled = false; O.forEach((y) => { y.classList.toggle('va', y !== x); y.setAttribute('aria-pressed', String(y === x)); }); d.textContent = 'Día 0'; s.textContent = '?'; t.textContent = 'Tarda un mes.'; }));
+    b.addEventListener('click', () => { b.disabled = true; let k = 0; const fin = () => { clearInterval(r); b.disabled = false; d.textContent = 'Día 30'; s.textContent = '0'; v.add(o); t.textContent = v.size > 1 ? 'Cero otra vez. Dice lo mismo en los dos casos: no sirve para nada.' : `Cero. ¿Y eso qué significa? Prueba con «${o === 'atacar' ? 'Retirarse' : 'Atacar'}».`; }; if (quieto) return fin(); s.textContent = '…'; t.textContent = 'Pensando mucho.'; r = window.setInterval(() => { if (++k >= 30) fin(); else d.textContent = `Día ${k}`; }, 70); }); }
+
+  // Siete personas en cada siciliano
+  { const s = $('.sie'), b = $('.sie button'), t = $('.sie p'); b.addEventListener('click', () => { const v = s.classList.toggle('ab'); b.textContent = v ? 'Que se callen' : 'Que empiecen a hablar'; t.textContent = v ? 'Tres por siete: ahora conversan veintiuna.' : 'Tres personas en un café de Palermo.'; }); }
 </script>
-<style is:global>
-  .mic { --p-fondo: #f5e9d2; --p-texto: #3a2a1c; --p-acento: #1f5f7a; --p-sobre-acento: #fff; --p-suave: #e6d3ae; --b0: #f5e9d2; --b1: #dbe6e6; --b2: #f0d9bf; --b3: #e7e4cd; } .mic main { font-size: clamp(17px, 1.05vw, 20.5px); }
-  .m0 { min-height: calc(100vh - 60px); display: grid; grid-template: auto 1fr 34px / .8fr 1.2fr; gap: 0 clamp(20px, 4vw, 80px); padding: 0 clamp(16px, 4vw, 76px); position: relative; align-items: end; } .m0 > * { min-width: 0; } .ti { grid-column: 1; align-self: center; } .m0 h1 { font-size: clamp(52px, min(6.6vw, 14vh), 140px); line-height: .92; margin: 0; } .m0 .an { margin-top: 10px; }
-  .ce { grid-column: 1; align-self: center; display: grid; gap: 14px; padding-bottom: 14px; } .ce img { width: auto; height: clamp(150px, 29vh, 320px); } .te { grid-column: 2; grid-row: 1 / 3; } .te > svg { display: block; width: 100%; height: clamp(300px, 66vh, 760px); overflow: visible; }
-  .te .indice { display: grid; grid-template-columns: repeat(10, 1fr); gap: 0; margin: 6px 0 8px; } .te .indice a { justify-content: center; text-align: center; line-height: 1.1; font-size: 16px; padding: 0 2px; } .mar { position: absolute; inset: auto 0 0; width: 100%; height: 34px; } .mar path { fill: #7fb0bf; } .m0 { padding-bottom: 30px; }
-  .tem path { stroke: #3a2a1c; stroke-width: 1.8; vector-effect: non-scaling-stroke; } .fro, .arq, .gra, .cap { fill: #e3b672; } .tim { fill: #d49a58; } .fus { fill: #efcd92; transition: fill .25s; } .est, .tri { fill: none; stroke: #a9783f !important; stroke-width: 1.2; } .aq .fus, .aq .cap { fill: #1f5f7a; } .aq .est { stroke: #8fc0d0 !important; }
-  .mic .mrc { width: clamp(200px, 17vw, 330px); } .mic .mrc .col:not(.si):not(.aq) .fus { fill: none; } .mic .mrc .est, .mic .mrc .tri { display: none; }
-  @media (max-width: 1280px) { .te .indice { grid-template-columns: repeat(5, 1fr); } .te > svg { height: 56vh; } }
-  @media (max-width: 860px) { .m0 { grid-template: none; grid-template-columns: minmax(0, 1fr); gap: 16px; } .te { grid-column: 1; grid-row: auto; } .te > svg { height: 200px; } .te .indice { grid-template-columns: 1fr 1fr; } .te .indice a { justify-content: start; } .ce img { height: 230px; } .mic .mrc { width: 210px; } }
-</style>

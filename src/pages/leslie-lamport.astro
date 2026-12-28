@@ -1,0 +1,67 @@
+---
+// La panadería: coger número sin que nadie los reparta. Mantequilla, tinta, toldo coral y mar de Paxos.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Refs from '../perfiles/comun/Refs.astro'; import { por } from '../data/ganadores'; import { leer, lista, imagenes } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/lpt/lpt.css'; import creditos from '../perfiles/lpt/fotos.json'; import retrato from '../perfiles/lpt/credito.json';
+const { cara, f } = imagenes(import.meta.glob<{ default: ImageMetadata }>('../assets/lpt/fotos/*.webp', { eager: true }), creditos);
+const { lema, secciones: S, fuentes } = leer('leslie-lamport', ['Las válvulas', 'La panadería', 'El antes', 'Los generales', 'El Turing', 'Paxos', 'El asno', 'LaTeX', 'Hoy', 'Seguir']);
+const hoy = lista(S[8].bloques[0]), mas = lista(S[9].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const E = '2,71828182845904523536028747135266249775724709369995957496696762772407663035354759457138217852516642742746639193200305992181741';
+const G = [['Ana', '#e4572e', '#f2c79b', '#3a2218'], ['Beto', '#1b7f79', '#8d5a3b', '#1d1310'], ['Cleo', '#7a4fc0', '#f4d3b4', '#c4662b'], ['Dani', '#2467b3', '#c98f64', '#2a1a12'], ['Eva', '#c42f6d', '#f2c79b', '#d9a441']];
+---
+<Base titulo="Leslie Lamport" descripcion="Leslie Lamport, Premio Turing 2013: puso orden entre muchos ordenadores que trabajan a la vez, con la idea de una panadería." imagen="/og/leslie-lamport.jpg" color="#ffd668">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={cara.src} fetchpriority="high" /><Font cssVariable="--letra-lpt-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-lpt-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf lpt"><Marco g={por('Leslie Lamport')}>
+  <section id="entrada" class="lp-ini"><div class="toldo" aria-hidden="true"></div>
+    <div class="tx"><p class="pr">Premio Turing 2013</p><h1>Leslie Lamport</h1><p class="lema" set:html={lema} /></div>
+    <img class="cara" {...cara} alt="Leslie Lamport, de pelo blanco y barba, con gafas y camiseta azul" fetchpriority="high" />
+    <div class="tienda"><div class="cola">{G.map(([n, c, p, h]) => <div class="cli" style={`--c:${c};--pi:${p};--pe:${h}`}><b class="num"></b><svg viewBox="0 0 120 190" aria-hidden="true"><path class="ro" d="M14 190V126Q14 88 60 88T106 126V190Z" /><circle class="cr" cx="60" cy="52" r="34" /><path class="pl" d="M24 54Q18 10 60 10T96 54Q84 30 60 32T24 54Z" /><circle cx="48" cy="56" r="4" /><circle cx="72" cy="56" r="4" /><path class="so" d="M50 68Q60 76 70 68" /></svg><span>{n}</span></div>)}</div>
+      <div class="mostra"><div class="mando"><button type="button" data-a="uno">Entra uno</button><button type="button" data-a="dos">Entran dos a la vez</button><button type="button" class="va" data-a="sig">¡Siguiente!</button></div><p aria-live="polite">Nadie reparte los números: cada cliente mira los demás y se pone uno más.</p></div></div></section>
+
+  <section class="lp-val" id="p1"><p class="e" aria-hidden="true">{E}</p><h2 set:html={S[0].titulo} /><figure class="va1"><img {...f.valvulas} /></figure><div class="lp-val-a" set:html={junta(0, 0, 2)} /><figure class="bx"><img {...f.bronx} /><figcaption>Su instituto, el de ciencias del Bronx.</figcaption></figure><figure class="cl"><img {...f.clase} /><figcaption>Una clase de programación allí, en 1960.</figcaption></figure><div class="lp-val-b" set:html={junta(0, 2)} /></section>
+
+  <section class="lp-pan" id="p2"><figure class="pn"><img {...f.pan} /></figure><h2 set:html={S[1].titulo} /><div class="lp-pan-a" set:html={junta(1, 0, 2)} /><div class="lp-pan-b" set:html={junta(1, 2, 3)} /><div class="lp-pan-c" set:html={junta(1, 3)} /></section>
+
+  <section class="lp-ant" id="p3"><h2 set:html={S[2].titulo} /><div class="lp-ant-a" set:html={junta(2, 0, 2)} /><figure class="re"><img {...f.reloj} /></figure>
+    <div class="rel"><div class="maq">{['Madrid', 'Lima', 'Tokio'].map((n) => <button type="button" aria-label={`Enviar un mensaje desde ${n}`}><span>{n}</span><b>0</b></button>)}</div><p aria-live="polite">Toca una máquina para que mande un mensaje a la siguiente.</p></div>
+    <div class="lp-ant-b" set:html={junta(2, 2, 3)} /><div class="lp-ant-c" set:html={junta(2, 3)} /></section>
+
+  <section class="lp-gen" id="p4"><figure class="ge"><img {...f.generales} /></figure><h2 set:html={S[3].titulo} /><div class="lp-gen-a" set:html={junta(3, 0, 2)} />
+    <div class="bat"><svg viewBox="0 0 600 420" role="img" aria-label="Generales alrededor de una ciudad que se mandan mensajes"><g class="lin"></g><path class="ciu" d="M240 270V190H258V206H272V176H290V206H310V176H328V206H342V190H360V270ZM290 270V238Q300 226 310 238V270Z" /><g class="gs"></g></svg><div class="ord"><div class="mando"><button type="button" data-n="3">Con tres</button><button type="button" class="va" data-n="4">Con cuatro</button></div><p aria-live="polite"></p></div></div>
+    <div class="lp-gen-b" set:html={junta(3, 2)} /></section>
+
+  <section class="lp-tur" id="p5"><h2 set:html={S[4].titulo} /><div class="lp-tur-a may" set:html={junta(4, 0, 1)} /><figure class="le"><img {...f.lamport} /></figure><div class="lp-tur-b" set:html={junta(4, 1)} /></section>
+
+  <section class="lp-pax" id="p6"><figure class="px"><img {...f.paxos} /></figure><h2 set:html={S[5].titulo} /><div class="lp-pax-a" set:html={junta(5, 0, 2)} /><figure class="cu"><img {...f.cueva} /></figure><div class="lp-pax-b" set:html={junta(5, 2)} /></section>
+
+  <section class="lp-asn" id="p7"><h2 set:html={S[6].titulo} /><div class="lp-asn-a" set:html={junta(6, 0, 1)} /><figure class="as"><img {...f.asno} /><figcaption>Un asno indeciso, en un dibujo francés del siglo XIX.</figcaption></figure><div class="lp-asn-b" set:html={junta(6, 1, 2)} /><div class="lp-asn-c" set:html={junta(6, 2)} /></section>
+
+  <section class="lp-tex" id="p8"><h2 set:html={S[7].titulo} /><div class="hojas"><div class="cod"><p>Lo que escribes</p><pre>{'e = \\sum_{n=0}^{\\infty}\n      \\frac{1}{n!}'}</pre></div><div class="imp"><p>Lo que sale</p><math display="block" set:html={'<mi>e</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mi>∞</mi></munderover><mfrac><mn>1</mn><mrow><mi>n</mi><mo>!</mo></mrow></mfrac>'} /></div></div><div class="lp-tex-a" set:html={junta(7, 0, 2)} /><div class="lp-tex-b may" set:html={junta(7, 2)} /></section>
+
+  <section class="lp-hoy" id="p9"><h2 set:html={S[8].titulo} /><ul>{hoy.map((h, i) => <li><i aria-hidden="true">{i + 1}</i><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="lp-seg" id="p10"><figure class="ve"><img {...f.veleros} /></figure><h2 set:html={S[9].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <Refs slot="fuentes" nombre="Leslie Lamport" {...{ fuentes, retrato, creditos }} />
+  </Marco></div>
+</Base>
+<script>
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+
+  // El algoritmo de la panadería: número = el mayor que veo + 1; si hay empate, manda el nombre
+  { const C = $$('.cli').map((e) => ({ e, n: 0, nom: $('span', e).textContent! })), t = $('.mostra > p'), B = Object.fromEntries($$<HTMLButtonElement>('.mostra button').map((b) => [b.dataset.a, b]));
+    const pinta = () => { C.forEach((c) => { $('.num', c.e).textContent = c.n ? String(c.n) : ''; c.e.classList.toggle('con', !!c.n); }); const l = C.filter((c) => !c.n).length; B.uno.disabled = l < 1; B.dos.disabled = l < 2; B.sig.disabled = l === C.length; };
+    const entra = (k: number) => { const m = Math.max(0, ...C.map((c) => c.n)), L = C.filter((c) => !c.n).slice(0, k); L.forEach((c) => (c.n = m + 1)); $$('.cli.ya').forEach((e) => e.classList.remove('ya')); t.textContent = k === 1 ? `${L[0].nom} ve ${m ? `que el mayor es el ${m}` : 'que no hay nadie'} y se pone el ${m + 1}.` : `${L[0].nom} y ${L[1].nom} miran a la vez y se ponen el mismo: el ${m + 1}. ¿Y ahora?`; pinta(); };
+    B.uno.onclick = () => entra(1); B.dos.onclick = () => entra(2);
+    B.sig.onclick = () => { const L = C.filter((c) => c.n).sort((a, b) => a.n - b.n || a.nom.localeCompare(b.nom)), g = L[0], e = L[1]?.n === g.n; t.textContent = e ? `${g.nom} y ${L[1].nom} empatan con el ${g.n}. Por orden alfabético, pasa ${g.nom}.` : `Pasa ${g.nom}, con el ${g.n}. Nunca hay dos en el mostrador.`; $$('.cli.ya').forEach((x) => x.classList.remove('ya')); g.n = 0; g.e.classList.add('ya'); pinta(); }; pinta(); }
+
+  // Relojes de Lamport: quien recibe se pone uno más que el mayor de los dos
+  { const M = $$<HTMLButtonElement>('.maq button'), N = [4, 0, 9], t = $('.rel > p'), nom = M.map((m) => $('span', m).textContent!); const pon = () => M.forEach((m, i) => ($('b', m).textContent = String(N[i]))); pon();
+    M.forEach((m, i) => m.addEventListener('click', () => { const j = (i + 1) % 3, a = N[j]; N[i]++; const salta = N[i] >= a; N[j] = Math.max(a, N[i]) + 1; pon(); M.forEach((x, k) => x.classList.toggle('va2', k === j)); t.textContent = `${nom[i]} manda un mensaje con el ${N[i]}. ${nom[j]} iba por el ${a}: ${salta ? `lo adelanta y se pone el ${N[j]}` : `ya iba por delante y sigue con el ${N[j]}`}. Recibir va siempre después de enviar.`; })); }
+
+  // Generales: el jefe manda «atacar»; un traidor cambia el mensaje al repetirlo
+  { const L = $('.lin'), GS = $('.gs'), t = $('.ord > p'), B = $$<HTMLButtonElement>('.ord button'); const P: Record<string, number[][]> = { 3: [[300, 60], [90, 330], [510, 330]], 4: [[300, 60], [75, 225], [525, 225], [300, 360]] };
+    const pon = (n: string) => { const p = P[n], tr = p.length - 1; L.innerHTML = p.slice(1).map(([x, y]) => `<path class="si" d="M${p[0]}L${x} ${y}"/>`).join('') + p.slice(1).flatMap((a, i) => p.slice(i + 2).map((b, k) => `<path class="${i + 1 === tr || i + 2 + k === tr ? 'no' : 'si'}" d="M${a}L${b}"/>`)).join('');
+      GS.innerHTML = p.map(([x, y], i) => `<g transform="translate(${x} ${y})" class="${i === tr ? 'tr' : ''}"><circle r="40"/><path d="M-22 4Q-22 -26 0 -26T22 4L14 8V-4H-14V8Z"/><path d="M0 -26V-40" class="pen"/><text y="28">${i === tr ? 'Traidor' : i ? 'Leal' : 'Jefe'}</text></g>`).join('');
+      t.textContent = n === '3' ? 'El jefe ordena atacar. El traidor le dice al leal: «A mí me ha dicho retirada». Uno contra uno: el leal no puede saber quién miente.' : 'El jefe ordena atacar. El traidor miente, pero cada leal oye dos veces «ataque» y una «retirada». Gana la mayoría: atacan juntos.'; B.forEach((b) => b.classList.toggle('va', b.dataset.n !== n)); }; B.forEach((b) => (b.onclick = () => pon(b.dataset.n!))); pon('3'); }
+</script>

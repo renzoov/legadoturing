@@ -14,3 +14,12 @@ export function leer(slug: string, cortos: string[]) {
   const fuentes = est.replace(/\r/g, '').split(/^## /m).find((x) => x.startsWith('Fuentes'))!.split('\n').filter((l) => /^\| \w+ \| .*\]\(/.test(l)).map((l) => { const c = l.split('|').map((x) => x.trim()); return { que: c[2].replace(/\[(.+?)\]\((\S+?)\)(?=[^)]|$)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>'), para: c[4] }; });
   return { lema: todas[0].bloques.at(-1)!.replace(/<\/?p>/g, ''), secciones: todas.slice(1).map((s, i) => ({ ...s, id: `p${i + 1}`, corto: cortos[i] })), fuentes };
 }
+
+// Las listas «**Título.** texto» de «Hoy» y «Para seguir», separadas en título y texto
+export const lista = (h: string) => [...h.matchAll(/<li><b>(.*?)<\/b>\s*(.*?)<\/li>/g)].map((m) => ({ t: m[1].replace(/[.:]$/, ''), d: m[2][0] === '<' ? m[2] : m[2][0].toUpperCase() + m[2].slice(1) }));
+
+// Las fotos de una carpeta con su texto alternativo, listas para poner en <img>
+export const imagenes = (glob: Record<string, { default: ImageMetadata }>, creditos: { archivo: string; alt: string }[]) => {
+  const F = Object.fromEntries(Object.entries(glob).map(([k, v]) => [k.split('/').pop()!.slice(0, -5), v.default])), de = (n: string) => ({ src: F[n].src, width: F[n].width, height: F[n].height });
+  return { cara: de('cara'), f: Object.fromEntries(creditos.map((c) => [c.archivo, { ...de(c.archivo), alt: c.alt, loading: 'lazy' as const }])) };
+};

@@ -1,33 +1,60 @@
 ---
-// Demostrar sin contar: la carta tapada es roja, y se prueba enseñando las 26 negras.
-import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/gol/Marca.astro'; import Carta from '../perfiles/gol/Carta.astro'; import Perro from '../perfiles/gol/Perro.astro';
-import fotos from '../perfiles/gol/fotos.json'; import credito from '../perfiles/gol/credito.json'; import retrato from '../assets/gol/retrato.webp';
-const slug = 'shafi-goldwasser', cortos = ['La playa', 'El coche azul', 'El perro', 'El Turing', 'Sin contar', 'Dos países', 'Las ballenas', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
-const V = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+// ¿Quién se queda el perro? Una moneda lanzada por teléfono, sin fiarse de nadie. Lila, berenjena, perro dorado y teléfono rojo.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Refs from '../perfiles/comun/Refs.astro'; import { por } from '../data/ganadores'; import { leer, lista, imagenes } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/gol/gol.css'; import creditos from '../perfiles/gol/fotos.json'; import retrato from '../perfiles/gol/credito.json';
+const { cara, f } = imagenes(import.meta.glob<{ default: ImageMetadata }>('../assets/gol/fotos/*.webp', { eager: true }), creditos);
+const { lema, secciones: S, fuentes } = leer('shafi-goldwasser', ['La playa', 'El coche azul', 'El perro', 'El Turing', 'Sin contar', 'Dos países', 'Las ballenas', 'Hoy', 'Seguir']);
+const hoy = lista(S[7].bloques[0]), mas = lista(S[8].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join(''), V = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 ---
-<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Shafi Goldwasser" dir="gol" clase="gol" color="#e6edf2" Marca={Marca} piezas={[{ i: 2, j: 1, C: Perro }]}
-  reparto={['dos', 'per', 'dos vuelta', 'dos', 'dos vuelta', 'ancha', 'ancha', 'dos', 'dos vuelta']}
-  descripcion="Shafi Goldwasser, Premio Turing 2012: convirtió la criptografía en una ciencia e inventó cómo demostrar que sabes algo sin contarlo.">
-  <section class="ent g0" id="entrada">
-    <div class="lam"><svg viewBox="0 0 800 430" role="img" aria-label="Una carta boca abajo y, al lado, las cartas negras de una baraja">
-      <rect class="tap" x="6" y="6" width="788" height="418" rx="22" /><rect class="tap2" x="18" y="18" width="764" height="394" rx="14" />
-      <g class="neg">{[2, 3].map((p) => V.map((v, i) => <g class="una"><Carta v={v} p={p} x={262 + i * 38} y={p === 2 ? 118 : 296} /></g>))}</g>
-      <g class="maz">{[0, 1, 2, 3].map((k) => <Carta dorso x={476 + k * 5} y={214 - k * 5} g={0} />)}</g>
-      <g class="mia"><Carta dorso x={122} y={196} g={-7} /></g><g class="inc"><text x="122" y="204">?</text></g><text class="rot" x="122" y="330">Mi carta</text></svg>
-      <div class="ju"><p role="status">He guardado una carta roja. ¿Te lo creerías sin verla?</p><button class="acc" type="button">Demuéstralo</button></div></div>
-    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Shafi Goldwasser, de melena oscura, con flores detrás" /><div><p class="an">Premio Turing 2012, junto a Silvio Micali</p><h1>Shafi Goldwasser</h1></div><p class="lema" set:html={lema} /></div>
-    <Indice {...{ slug, cortos }}><svg viewBox="0 0 20 26" aria-hidden="true"><rect x="2" y="2" width="16" height="22" rx="2.5" /><path d="M10 18C3 12 7 7 10 11C13 7 17 12 10 18Z" /></svg></Indice>
-  </section>
-</Perfil>
+<Base titulo="Shafi Goldwasser" descripcion="Shafi Goldwasser, Premio Turing 2012: convirtió la criptografía en una ciencia e inventó cómo demostrar que sabes algo sin contarlo." imagen="/og/shafi-goldwasser.jpg" color="#b9a4ff">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={cara.src} fetchpriority="high" /><Font cssVariable="--letra-gol-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-gol-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf gol"><Marco g={por('Shafi Goldwasser')}>
+  <section id="entrada" class="go-ini">
+    <div class="tx"><p class="pr">Premio Turing 2012, junto a Silvio Micali</p><h1>Shafi Goldwasser</h1><p class="lema" set:html={lema} /></div>
+    <img class="cara" {...cara} alt="Shafi Goldwasser, de melena oscura, sonríe con flores detrás" fetchpriority="high" />
+    <div class="esc" data-g=""><svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Dos teléfonos unidos por un cable y un perro en medio"><path class="sue" d="M-600 214H1800V400H-600Z" /><path class="cab" d="M226 190C300 120 330 280 400 200S520 120 600 190S740 270 800 190S920 130 974 190" />
+      {[[130, 'Alice'], [1070, 'Tú']].map(([x, n]) => <g transform={`translate(${x} 0)`}><path class="tel" d="M-84 226L-66 150Q-60 128-38 128H38Q60 128 66 150L84 226Q84 240 70 240H-70Q-84 240-84 226Z" /><path class="aur" d="M-88 118Q-88 84-50 82H50Q88 84 88 118Q88 130 74 130H54Q42 130 42 116H-42Q-42 130-54 130H-74Q-88 130-88 118Z" /><circle cy="184" r="31" class="dis" /><circle cy="184" r="12" class="tel" /><text y="276">{n}</text></g>)}
+      <g class="per"><g class="dog"><path class="col" d="M-70 150Q-122 136-116 92Q-96 122-62 124Z" /><path d="M-60 168V236H-38V176M44 168V236H66V168" class="pat" /><rect x="-78" y="116" width="150" height="70" rx="35" /><circle cx="84" cy="96" r="38" /><path d="M96 92H136Q148 94 146 108Q142 124 118 124H92Z" /><circle cx="141" cy="98" r="8" class="ne" /><circle cx="98" cy="86" r="5" class="ne" /><path class="ore" d="M70 66Q46 70 52 112Q58 130 72 116Q82 100 80 74Z" /><path class="cor" d="M58 118Q74 138 94 132" /></g></g></svg>
+      <div class="llam"><p aria-live="polite">Alice y tú queréis el perro. Ella lanza una moneda, muy lejos. ¿Te fías?</p><div class="mando"><button type="button" data-v="cara">Digo cara</button><button type="button" data-v="cruz">Digo cruz</button></div></div></div></section>
+
+  <section class="go-pla" id="p1"><figure class="ta"><img {...f.telaviv} /><figcaption>El paseo junto al mar de Tel Aviv, hoy.</figcaption></figure><h2 set:html={S[0].titulo} /><div class="go-pla-a" set:html={junta(0, 0, 2)} /><figure class="dt"><img {...f.dart} /><figcaption>Un Dodge Dart: pequeño en Nueva York, enorme en Tel Aviv.</figcaption></figure><div class="go-pla-b" set:html={junta(0, 2, 3)} /><div class="pap"><p class="ti2">Lo que quedó por escrito</p><Fragment set:html={junta(0, 3)} /></div></section>
+
+  <section class="go-coc" id="p2"><h2 set:html={S[1].titulo} /><figure class="ve"><img {...f.venice} /></figure><div class="go-coc-a" set:html={junta(1, 0, 3)} /><figure class="be"><img {...f.berkeley} /><figcaption>Berkeley, donde se quedó.</figcaption></figure><div class="go-coc-b may" set:html={junta(1, 3)} /></section>
+
+  <section class="go-per" id="p3"><figure class="pe"><img {...f.perro} /></figure><h2 set:html={S[2].titulo} /><div class="go-per-a" set:html={junta(2, 0, 2)} /><figure class="te"><img {...f.telefono} /></figure><div class="go-per-b" set:html={junta(2, 2)} /><figure class="bl"><img {...f.blum} /><figcaption>Manuel Blum, el profesor, con su familia.</figcaption></figure></section>
+
+  <section class="go-pis" id="p4"><h2 set:html={S[3].titulo} /><div class="go-pis-a may" set:html={junta(3, 0, 1)} /><figure class="jg"><img {...f.jugadores} /></figure><div class="go-pis-b" set:html={junta(3, 1, 2)} />
+    <div class="tra"><div class="ca2"><p class="ti2">Haz trampas</p><p>Tu rival te manda su carta cifrada. Tú cifras las 13 que hay y comparas.</p><p class="cod">Su carta: <b></b></p><div class="mando"><button type="button" data-m="0">Cifrar siempre igual</button><button type="button" class="va" data-m="1">Añadir azar</button></div><p class="res" aria-live="polite"></p></div><div class="lis2">{V.map((v) => <div><b>{v}</b><span></span></div>)}</div></div>
+    <div class="go-pis-c" set:html={junta(3, 2, 4)} /><div class="go-pis-d may" set:html={junta(3, 4)} /></section>
+
+  <section class="go-dem" id="p5"><h2 set:html={S[4].titulo} /><div class="go-dem-a may" set:html={junta(4, 0, 1)} /><div class="go-dem-b" set:html={junta(4, 1, 2)} />
+    <div class="tap"><div class="mia"><div class="nai do"></div><p>Mi carta</p></div><div class="neg" role="img" aria-label="Las cartas negras de la baraja">{['♠', '♣'].flatMap((p) => V.map((v) => <div class="nai"><b>{v}</b><span>{p}</span></div>))}</div><div class="mando"><button type="button">Demuéstralo</button><p aria-live="polite">He guardado una carta roja. ¿Me crees?</p></div></div>
+    <div class="go-dem-c" set:html={junta(4, 2, 3)} /><div class="go-dem-d" set:html={junta(4, 3)} /></section>
+
+  <section class="go-pai" id="p6"><figure class="we"><img {...f.weizmann} /><figcaption>El Instituto Weizmann, en Israel.</figcaption></figure><h2 set:html={S[5].titulo} /><div class="go-pai-a" set:html={junta(5)} /><figure class="mt"><img {...f.mit} /><figcaption>El MIT, en Estados Unidos.</figcaption></figure><figure class="ri"><img {...f.rivest} /><figcaption>Ron Rivest.</figcaption></figure></section>
+
+  <section class="go-bal" id="p7"><figure class="cc"><img {...f.cachalote} /></figure><h2 set:html={S[6].titulo} /><div class="go-bal-a may" set:html={junta(6, 0, 1) + junta(6, 2, 3)} /><div class="go-bal-b" set:html={junta(6, 1, 2)} /><div class="go-bal-c" set:html={junta(6, 3)} /></section>
+
+  <section class="go-hoy" id="p8"><h2 set:html={S[7].titulo} /><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="go-seg" id="p9"><figure class="mi"><img {...f.micali} /><figcaption>Silvio Micali, el del póker.</figcaption></figure><h2 set:html={S[8].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <Refs slot="fuentes" nombre="Shafi Goldwasser" {...{ fuentes, retrato, creditos }} />
+  </Marco></div>
+</Base>
 <script>
-  import { gsap, quieto } from '../lib/movimiento';
-  const U = [...document.querySelectorAll('.una')], b = document.querySelector<HTMLButtonElement>('.ju button')!, s = document.querySelector('.ju p')!; let ya = false; gsap.set(U, { opacity: 0, x: -140 });
-  b.addEventListener('click', () => { if (ya) { ya = false; gsap.set(U, { opacity: 0, x: -140 }); gsap.set('.maz', { opacity: 1 }); s.textContent = 'He guardado una carta roja. ¿Te lo creerías sin verla?'; b.textContent = 'Demuéstralo'; return; } b.disabled = true; gsap.to('.maz', { opacity: 0, duration: quieto ? 0 : 0.4 }); s.textContent = 'Pongo sobre la mesa las cartas negras que quedan en la baraja. Cuéntalas.'; gsap.to(U, { opacity: 1, x: 0, duration: quieto ? 0 : 0.35, stagger: quieto ? 0 : 0.07, onComplete: () => { b.disabled = false; ya = true; b.textContent = 'Otra vez'; s.textContent = 'Están las 26 negras, así que la mía es roja. Y sigues sin saber cuál.'; } }); });
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+  const esp = (m: number) => new Promise((r) => setTimeout(r, quieto ? 0 : m)), sella = async (t: string) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 12);
+
+  // La moneda por teléfono: Alice se compromete con un número antes de oír tu respuesta
+  { const e = $('.esc'), t = $('.llam p'), B = $$<HTMLButtonElement>('.llam button'); let dicho = '', sello = ''; const lanza = async () => { dicho = `${Math.random() < .5 ? 'cara' : 'cruz'}-${10000 + Math.floor(Math.random() * 90000)}`; sello = await sella(dicho); };
+    const listo = lanza(); let fin = false; B.forEach((b) => b.addEventListener('click', async () => { if (fin) { if (b !== B[0]) return; fin = false; e.dataset.g = ''; await lanza(); B[0].textContent = 'Digo cara'; B[1].hidden = false; t.textContent = `Alice ha lanzado otra vez. Su resultado, sellado: ${sello}.`; return; }
+      await listo; B.forEach((o) => (o.disabled = true)); t.textContent = `Antes de oírte, Alice selló su resultado: ${sello}. Ya no puede cambiarlo.`; await esp(2600); const s = dicho.split('-')[0], g = s === b.dataset.v; e.dataset.g = g ? 'tu' : 'ella'; t.textContent = `Abre el sello: «${dicho}». Haces la cuenta y sale el mismo número. ${g ? '¡El perro es tuyo!' : 'El perro se va con Alice.'}`; fin = true; B.forEach((o) => (o.disabled = false)); B[0].textContent = 'Otra moneda'; B[1].hidden = true; })); }
+
+  // La trampa de las cartas: con el cifrado fijo, comparar basta; con azar, no
+  { const L = $$('.lis2 div'), c = $('.cod b'), r = $('.res'), B = $$('.tra .mando button'), n = (x: string) => String(parseInt(x.slice(0, 6), 16) % 900000 + 100000), suya = Math.floor(Math.random() * 13); const pon = async (az: boolean) => { const k = () => (az ? String(Math.random()) : ''), C = await Promise.all(L.map((_, i) => sella(`carta ${i} ${k()}`))); const s = az ? await sella(`carta ${suya} ${k()}`) : C[suya]; c.textContent = n(s); L.forEach((d, i) => { $('span', d).textContent = n(C[i]); d.classList.toggle('pi', C[i] === s); }); r.textContent = az ? 'Ninguno coincide. La misma carta sale distinta cada vez, y comparar no sirve.' : `Coincide con una: tu rival tiene ${suya === 0 ? 'un as' : suya === 10 ? 'una jota' : suya === 11 ? 'una reina' : suya === 12 ? 'un rey' : `un ${suya + 1}`}. Trampa hecha.`; B.forEach((b, i) => b.classList.toggle('va', i !== +az)); }; B.forEach((b) => b.addEventListener('click', () => pon(b.dataset.m === '1'))); pon(false); }
+
+  // La carta roja: se enseñan las 26 negras y la tapada sigue tapada
+  { const n = $('.neg'), b = $<HTMLButtonElement>('.tap button'), t = $('.tap .mando p'), N = $$('.nai', n); N.forEach((c, i) => c.style.setProperty('--i', String(i))); b.addEventListener('click', async () => { const ve = n.classList.toggle('ve'); if (!ve) { b.textContent = 'Demuéstralo'; t.textContent = 'He guardado una carta roja. ¿Me crees?'; return; } b.disabled = true; t.textContent = 'Pongo en la mesa las negras que quedan en la baraja. Cuéntalas.'; await esp(2200); b.disabled = false; b.textContent = 'Recoger'; t.textContent = 'Están las 26. La mía tiene que ser roja, y sigues sin saber cuál es.'; }); }
 </script>
-<style is:global>
-  .gol { --p-fondo: #e6edf2; --p-texto: #1d2b45; --p-acento: #a92536; --p-sobre-acento: #fff; --p-suave: #cfdbe6; --b0: #e6edf2; --b1: #f6e9dc; --b2: #dfe8dd; --b3: #f2dcdc; --ent: 1.24fr .76fr; } .gol main { font-size: clamp(16.5px, 1.02vw, 20px); line-height: 1.62; } .gol .ent h1 { font-size: clamp(46px, min(5vw, 11vh), 112px); line-height: .96; }
-  .tap { fill: #31595a; } .tap2 { fill: none; stroke: #86a7a0; stroke-width: 1.5; } .car rect { fill: #fffdf6; stroke: #1d2b45; stroke-width: 1.4; } .car .dor { fill: #a92536; stroke: none; } .car .rom { stroke: #f3d9cf; stroke-width: 1.4; fill: none; } .roja path, .roja text { fill: #a92536; } .roja .rom { fill: none; } .negra path, .negra text { fill: #1d2b45; } .car text { font: 25px var(--p-titulo); text-anchor: middle; } .inc text { font: 62px var(--p-titulo); fill: #fffdf6; text-anchor: middle; paint-order: stroke; stroke: #a92536; stroke-width: 10px; } .rot { font: italic 23px var(--texto-p); fill: #f4eee0; text-anchor: middle; }
-  .gol .indice svg { width: 17px; } .gol .indice rect { fill: #fffdf6; stroke: #1d2b45; stroke-width: 1.5; } .gol .indice path { fill: #a92536; } .gol .ju p { flex: 1; } .gol .ju button { flex: none; }
-  .gol .mrc rect { fill: #fffdf6; stroke: #1d2b45; stroke-width: 1.4; } .gol .mrc .si rect { fill: #dcd9d0; } .gol .mrc text { font: 23px var(--p-titulo); fill: #1d2b45; } .gol .mrc .ro { fill: #a92536; } .gol .mrc .aq rect { stroke: #a92536; stroke-width: 3; }
-  @media (max-width: 860px) { .gol .ent .lam { order: 2; } .gol .ent .indice { order: 3; } .rot { font-size: 29px; } .gol .ju { min-height: 120px; align-content: start; } }
-</style>

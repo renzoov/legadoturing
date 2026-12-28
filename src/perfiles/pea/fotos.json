@@ -1,122 +1,122 @@
 [
  {
-  "parte": 0,
-  "orden": 0,
-  "tras": 1,
-  "archivo": "telaviv",
-  "alt": "La cubierta roja de un libro antiguo en hebreo",
-  "pie": "«Tel Aviv», la novela que dio nombre a su ciudad.",
-  "autor": "Theodor Herzl, Nahum Sokolow, HaZfira Press",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:Tel_Aviv,_first_Hebrew_translation_of_Altneuland_01.jpg"
- },
- {
-  "parte": 1,
-  "orden": 0,
-  "tras": 1,
   "archivo": "kibutz",
   "alt": "Un camino entre palmeras",
-  "pie": "Un kibutz.",
   "autor": "Hynek Moravec",
   "licencia": "CC BY 3.0",
   "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Kfar_Masaryk_6699.JPG"
  },
  {
-  "parte": 1,
-  "orden": 1,
-  "tras": 2,
   "archivo": "ucla",
   "alt": "Un edificio de ladrillo con dos torres",
-  "pie": "La Universidad de California en Los Ángeles, un día de lluvia.",
   "autor": "Alton",
   "licencia": "CC BY-SA 3.0",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Royce_Hall_post_rain.jpg"
  },
  {
-  "parte": 2,
-  "orden": 0,
-  "tras": 0,
   "archivo": "maxwell",
   "alt": "Un hombre de barba larga",
-  "pie": "James Clerk Maxwell. Tenía razón.",
   "autor": "Autor desconocido",
   "licencia": "Dominio público",
   "urlLicencia": "",
   "url": "https://commons.wikimedia.org/wiki/File:James-Clerk-Maxwell-1831-1879.jpg"
  },
  {
-  "parte": 3,
-  "orden": 0,
-  "tras": 1,
   "archivo": "aspersor",
   "alt": "Un aspersor ante un cielo azul",
-  "pie": "¿Lluvia o aspersor?",
   "autor": "Longhair",
   "licencia": "CC BY 2.5",
   "urlLicencia": "https://creativecommons.org/licenses/by/2.5",
   "url": "https://commons.wikimedia.org/wiki/File:Irrigation_sprinkler_-_20070928.jpg"
  },
  {
-  "parte": 4,
-  "orden": 0,
-  "tras": 1,
-  "archivo": "barometro",
-  "alt": "Un barómetro redondo",
-  "pie": "Un barómetro. Mover la aguja no cambia el cielo.",
-  "autor": "Autor desconocido",
-  "licencia": "CC BY-SA 3.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "url": "https://commons.wikimedia.org/wiki/File:Dosen-barometer.jpg"
- },
- {
-  "parte": 4,
-  "orden": 1,
-  "tras": 2,
   "archivo": "leche",
   "alt": "Un vaso de leche",
-  "pie": "El vaso, antes de caerse.",
   "autor": "NIAID",
   "licencia": "CC BY 2.0",
   "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Glass_of_Milk_(33657535532).jpg"
  },
  {
-  "parte": 5,
-  "orden": 0,
-  "tras": 0,
   "archivo": "daniel",
   "alt": "Una placa con los nombres de cuatro periodistas",
-  "pie": "Una placa recuerda a Daniel junto a otros periodistas, en Maryland.",
   "autor": "lcm1863",
   "licencia": "CC BY-SA 2.0",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
   "url": "https://commons.wikimedia.org/wiki/File:10553_War_Correspondent%27s_Arch_-_Crampton%27s_Gap_-_Gathland_State_Park_-15_-_28551196760.jpg"
  },
  {
-  "parte": 6,
-  "orden": 0,
-  "tras": 0,
   "archivo": "chip",
   "alt": "Un marcapasos junto a una regla",
-  "pie": "En medicina importa saber qué cura de verdad.",
   "autor": "Steven Fruitsmaak",
   "licencia": "CC BY 3.0",
   "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
   "url": "https://commons.wikimedia.org/wiki/File:St_Jude_Medical_pacemaker_with_ruler.jpg"
  },
  {
-  "parte": 7,
-  "orden": 0,
-  "tras": 0,
   "archivo": "galileo",
   "alt": "Un cuadro de un hombre ante un tribunal",
-  "pie": "Galileo, su invitado a cenar.",
   "autor": "Cristiano Banti",
   "licencia": "Dominio público",
   "urlLicencia": "",
   "url": "https://commons.wikimedia.org/wiki/File:Galileo_facing_the_Roman_Inquisition.jpg"
+ },
+ {
+  "archivo": "bnei",
+  "alt": "Bnei Brak en 1928: casas bajas y una calle de arena",
+  "autor": "Autor desconocido",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:A_settlement_for_Haredi_Jews_in_Bnei_Brak._1928_(id.15610996).jpg"
+ },
+ {
+  "archivo": "coro",
+  "alt": "Un coro de colegio, en una foto antigua",
+  "autor": "Nick Michael",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:School_choir.jpg"
+ },
+ {
+  "archivo": "tormenta",
+  "alt": "Nubes de tormenta sobre un prado",
+  "autor": "Geo Lightspeed7",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Interesting_storm_cloud_in_Oklahoma.jpg"
+ },
+ {
+  "archivo": "aguja",
+  "alt": "Un barómetro redondo en una pared de ladrillo",
+  "autor": "Autor desconocido",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Modern_Aneroid_Barometer.jpg"
+ },
+ {
+  "archivo": "robots",
+  "alt": "Dos robots humanoides pelean por un balón de fútbol",
+  "autor": "Ayleen Lührsen",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Diagonal_Shot.jpg"
+ },
+ {
+  "archivo": "nao",
+  "alt": "Dos robots pequeños y blancos en un campo de fútbol",
+  "autor": "Bradhall71",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:RUNSWift_Naos_2010.jpg"
+ },
+ {
+  "archivo": "congreso",
+  "alt": "Judea Pearl explica un cartel a un grupo, en 2013",
+  "autor": "Better Than Bacon",
+  "licencia": "CC BY 2.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Judea_Pearl_at_NIPS_2013_(11781981594).jpg"
  }
 ]

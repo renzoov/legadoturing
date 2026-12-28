@@ -1,0 +1,73 @@
+---
+// Un tándem del Pacífico al Atlántico. Rojo chaqueta, trigo, asfalto y cielo de pradera.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Refs from '../perfiles/comun/Refs.astro'; import { por } from '../data/ganadores'; import { leer, lista, imagenes } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/sto/sto.css'; import creditos from '../perfiles/sto/fotos.json'; import retrato from '../perfiles/sto/credito.json';
+const { cara, f } = imagenes(import.meta.glob<{ default: ImageMetadata }>('../assets/sto/fotos/*.webp', { eager: true }), creditos);
+const { lema, secciones: S, fuentes } = leer('michael-stonebraker', ['El pueblo', 'Ingres', 'El Turing', 'Postgres', 'El viaje', 'Los tiburones', 'La tabla girada', 'Hoy', 'Seguir']);
+const hoy = lista(S[7].bloques[0]), mas = lista(S[8].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const GENTE = [['Bill', 'Zapatos'], ['Ana', 'Dulces'], ['Sam', 'Zapatos'], ['Tom', 'Dulces'], ['Eva', 'Juguetes']], DEP = [['Zapatos', 3], ['Dulces', 2], ['Juguetes', 1]];
+const VIAJE = [['anacortes', 'Día 1', 'Anacortes, en el Pacífico'], ['paso', 'Día 3', 'Washington Pass, tres puertos de montaña'], ['tren', 'Día 15', 'Marias Pass, en Montana'], ['drake', 'Día 26', 'Drake, en Dakota del Norte'], ['playa', 'Día 59', 'Wollaston Beach, en el Atlántico']];
+---
+<Base titulo="Michael Stonebraker" descripcion="Michael Stonebraker, Premio Turing 2014: construyó Ingres y Postgres, las ideas que mueven casi todas las bases de datos, y cruzó su país en tándem." imagen="/og/michael-stonebraker.jpg" color="#d92b2f">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={cara.src} fetchpriority="high" /><Font cssVariable="--letra-sto-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-sto-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf sto"><Marco g={por('Michael Stonebraker')}>
+  <section id="entrada" class="st-ini">
+    <img class="cara" {...cara} alt="Michael Stonebraker, con gafas y chaqueta roja" fetchpriority="high" />
+    <div class="tx"><p class="pr">Premio Turing 2014</p><h1>Michael Stonebraker</h1><p class="lema" set:html={lema} /></div>
+    <div class="ruta"><svg viewBox="0 0 1400 300" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Perfil de Estados Unidos de costa a costa, con un tándem en la carretera"><path class="lej" d="M0 300V190L120 90L190 150L270 50L360 150L440 80L560 190L760 200L1000 190L1120 140L1220 170L1400 200V300Z" /><path class="tie" d="M-300 300V262H40C90 262 110 110 170 104S240 190 290 186S360 84 420 92S520 214 640 222S880 226 960 222S1080 150 1130 158S1180 204 1220 196S1250 170 1280 180S1310 262 1360 262H1700V300Z" /><path class="mar" d="M-300 262H44V300H-300ZM1356 262H1700V300H1356Z" />
+      <path class="via" id="via" d="M40 262C90 262 110 110 170 104S240 190 290 186S360 84 420 92S520 214 640 222S880 226 960 222S1080 150 1130 158S1180 204 1220 196S1250 170 1280 180S1310 262 1360 262" /><g class="pun"></g>
+      <g class="bici"><g transform="translate(0 -4)"><circle cx="-30" cy="-13" r="13" /><circle cx="30" cy="-13" r="13" /><path d="M-30 -13L-18 -34L0 -13L18 -34L30 -13M-18 -34H22M-18 -34L-6 -13H0L10 -13L18 -34" /><path class="cic" d="M-18 -40L-10 -62L6 -46M14 -40L22 -62L36 -46" /><circle class="cas" cx="-7" cy="-70" r="8" /><circle class="cas" cx="25" cy="-70" r="8" /></g></g></svg></div>
+    <div class="ped"><button type="button">Pedalear al este</button><p aria-live="polite"></p></div></section>
+
+  <section class="st-pue" id="p1"><h2 set:html={S[0].titulo} /><figure class="es"><img {...f.escuela} /><figcaption>La escuela de Milton Mills, hace un siglo.</figcaption></figure><figure class="bi"><img {...f.biblioteca} /><figcaption>El mismo edificio, hoy: la biblioteca.</figcaption></figure><div class="st-pue-a" set:html={junta(0, 0, 2)} /><figure class="pr2"><img {...f.princeton} /></figure><div class="st-pue-b may" set:html={junta(0, 2)} /></section>
+
+  <section class="st-ing" id="p2"><h2 set:html={S[1].titulo} /><div class="st-ing-a" set:html={junta(1, 0, 2)} /><figure class="be"><img {...f.berkeley} /><figcaption>Berkeley, en California.</figcaption></figure>
+    <div class="tab"><div class="t1"><p>Empleados</p><table><tbody>{GENTE.map(([n, d]) => <tr data-d={d}><td>{n}</td><td>{d}</td></tr>)}</tbody></table></div><div class="t2"><p>Departamentos</p><table><tbody>{DEP.map(([d, p]) => <tr data-d={d} data-p={p}><td>{d}</td><td>Planta {p}</td></tr>)}</tbody></table></div><div class="pre"><p class="ti">¿Quién trabaja en la planta…?</p><div class="mando">{[1, 2, 3].map((p) => <button type="button" data-p={p}>{p}</button>)}</div><p class="res" aria-live="polite">Tú dices qué quieres. La base de datos decide cómo buscarlo.</p></div></div>
+    <div class="st-ing-b" set:html={junta(1, 2)} /></section>
+
+  <section class="st-tur" id="p3"><figure class="ch"><img {...f.charla} /></figure><h2 set:html={S[2].titulo} /><div class="st-tur-a may" set:html={junta(2, 0, 1)} /><div class="st-tur-b" set:html={junta(2, 1)} /></section>
+
+  <section class="st-pos" id="p4"><h2 set:html={S[3].titulo} /><div class="st-pos-a" set:html={junta(3, 0, 1)} /><div class="st-pos-b" set:html={junta(3, 1, 2)} /><div class="st-pos-c" set:html={junta(3, 2)} />
+    <div class="map"><svg viewBox="0 0 600 400" role="img" aria-label="Plano con casas y una zona inundada que se puede mover"><path class="ca" d="M0 130H600M0 270H600M200 0V400M400 0V400" /><g class="cs"></g><rect class="zo" width="190" height="120" rx="8" /></svg><label>Mueve el agua<input type="range" min="0" max="100" value="20" /></label><p aria-live="polite"></p></div>
+    <div class="tie2"><div class="pz"><span class="di"></span><b></b><span>el kilo de papaya</span></div><label>Viaja en el tiempo<input type="range" min="0" max="6" value="6" /></label><ol class="ver"></ol></div></section>
+
+  <section class="st-via" id="p5"><h2 set:html={S[4].titulo} /><div class="st-via-a" set:html={junta(4, 0, 2)} /><figure class="ta"><img {...f.tandem} /><figcaption>Un tándem parecido al suyo.</figcaption></figure><div class="car">{VIAJE.map(([k, d, t]) => <figure><img {...f[k]} /><figcaption><b>{d}</b>{t}</figcaption></figure>)}</div><div class="st-via-b" set:html={junta(4, 2, 3)} /><div class="st-via-c" set:html={junta(4, 3)} /></section>
+
+  <section class="st-tib" id="p6"><h2 set:html={S[5].titulo} /><div class="alt" aria-hidden="true"><svg viewBox="0 0 1200 330"><g class="ale">{[[240, .8], [520, 1.15], [860, .95], [1060, .6]].map(([x, k], i) => <path style={`--i:${i}`} transform={`translate(${x} 250) scale(${k})`} d="M-70 0C-30 -30 10 -90 50 -130C44 -80 56 -30 84 0Z" />)}</g><path class="ol" d="M0 250Q50 226 100 250T200 250T300 250T400 250T500 250T600 250T700 250T800 250T900 250T1000 250T1100 250T1200 250V330H0Z" /></svg></div><div class="st-tib-a" set:html={junta(5, 0, 2)} /><div class="st-tib-b" set:html={junta(5, 2)} /></section>
+
+  <section class="st-gir" id="p7"><h2 set:html={S[6].titulo} /><div class="st-gir-a" set:html={junta(6, 0, 1)} /><div class="st-gir-b" set:html={junta(6, 1, 2)} />
+    <div class="gir"><div class="cel" role="img" aria-label="Datos de diez clientes guardados en fila"></div><div class="mando"><button type="button" data-g="f">Leer por filas</button><button type="button" class="va" data-g="c">Leer por columnas</button><p aria-live="polite">Busca la edad media. Solo cuentan las casillas rojas.</p></div></div><div class="st-gir-c" set:html={junta(6, 2)} /></section>
+
+  <section class="st-hoy" id="p8"><h2 set:html={S[7].titulo} /><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="st-seg" id="p9"><figure class="pl"><img {...f.playa} /><figcaption>La playa de Wollaston: el final del viaje.</figcaption></figure><h2 set:html={S[8].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <Refs slot="fuentes" nombre="Michael Stonebraker" {...{ fuentes, retrato, creditos }} />
+  </Marco></div>
+</Base>
+<script>
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+
+  // El viaje: el tándem avanza por la carretera de parada en parada
+  { const v = $<SVGPathElement>('#via'), b = $<SVGGElement>('.bici'), pu = $('.pun'), t = $('.ped p'), bt = $<HTMLButtonElement>('.ped button'), L = v.getTotalLength();
+    const P: [number, string][] = [[62, 'Día 1. Anacortes, en el Pacífico. Nunca han pedaleado más de cinco días seguidos.'], [170, 'Día 3. Washington Pass. El tercer puerto de montaña en un día.'], [420, 'Día 15. Marias Pass, en las Rocosas.'], [700, 'Día 26. Drake, Dakota del Norte. Las cosas no van bien.'], [760, 'Al día siguiente, Carrington. La suerte cambia.'], [960, 'Día 38. Ludington, junto al lago Míchigan.'], [1130, 'Día 49. Ellicottville, Nueva York. Otro mal momento.'], [1280, 'Día 56. Troy. ¡La última cuesta!'], [1360, 'Día 59. El Atlántico. Han cruzado el país.']];
+    const enX = (x: number) => { let a = 0, z = L; for (let i = 0; i < 24; i++) { const m = (a + z) / 2; if (v.getPointAtLength(m).x < x) a = m; else z = m; } return a; }, D = P.map(([x]) => enX(x));
+    const pon = (d: number) => { const p = v.getPointAtLength(d), q = v.getPointAtLength(Math.min(L, d + 6)), o = v.getPointAtLength(Math.max(0, d - 6)); b.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${(Math.atan2(q.y - o.y, q.x - o.x) * 180) / Math.PI})`); };
+    pu.innerHTML = D.map((d) => { const p = v.getPointAtLength(d); return `<circle cx="${p.x}" cy="${p.y}" r="7"/>`; }).join(''); const PU = $$('circle', pu); let n = 0; const di = () => { t.textContent = P[n][1]; bt.textContent = n === P.length - 1 ? 'Volver a empezar' : 'Pedalear al este'; PU.forEach((c, i) => c.classList.toggle('he', i <= n)); }; pon(0); di();
+    bt.onclick = () => { const de = D[n]; n = (n + 1) % P.length; const a = D[n]; di(); if (quieto || !n) return pon(a); bt.disabled = true; const t0 = performance.now(), s = Math.max(500, (a - de) * 5); const f = (now: number) => { const k = Math.min(1, (now - t0) / s); pon(de + (a - de) * (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2)); if (k < 1) requestAnimationFrame(f); else bt.disabled = false; }; requestAnimationFrame(f); }; }
+
+  // Dos tablas: de la planta al departamento y del departamento a la gente
+  { const E = $$('.t1 tr'), D = $$('.t2 tr'), r = $('.pre .res'), B = $$<HTMLButtonElement>('.pre button'); B.forEach((b) => (b.onclick = () => { const d = D.find((x) => x.dataset.p === b.dataset.p)!; D.forEach((x) => x.classList.toggle('si', x === d)); const g = E.filter((x) => { const s = x.dataset.d === d.dataset.d; x.classList.toggle('si', s); return s; }).map((x) => x.cells[0].textContent); r.textContent = `En la planta ${b.dataset.p} está ${d.dataset.d}. Allí ${g.length > 1 ? 'trabajan' : 'trabaja'} ${g.join(' y ')}.`; B.forEach((o) => o.classList.toggle('va', o !== b)); })); }
+
+  // Postgres sabe qué es un rectángulo y cuándo dos se tocan
+  { const C = [[40, 30, 90, 70], [240, 40, 110, 60], [450, 30, 100, 70], [50, 165, 100, 70], [240, 160, 80, 80], [440, 165, 120, 70], [40, 305, 80, 65], [250, 300, 110, 70], [460, 305, 80, 65]], g = $('.cs'), z = $<SVGRectElement>('.zo'), i = $<HTMLInputElement>('.map input'), t = $('.map > p'); g.innerHTML = C.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>`).join(''); const R = $$('rect', g);
+    const pon = () => { const k = +i.value / 100, x = k * 410, y = 140 + Math.sin(k * 6.3) * 120; z.setAttribute('x', String(x)); z.setAttribute('y', String(y)); const n = C.filter(([a, b, w, h], j) => { const s = a < x + 190 && a + w > x && b < y + 120 && b + h > y; R[j].classList.toggle('si', s); return s; }).length; t.textContent = `«¿Qué casas toca el agua?» ${['Ninguna', 'Una', 'Dos', 'Tres', 'Cuatro'][n]}.`; }; i.oninput = pon; pon(); }
+
+  // Nada se borra: cada precio viejo sigue guardado
+  { const D = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'hoy'], P = [2.1, 2.1, 2.4, 2.4, 1.9, 1.9, 2.6], i = $<HTMLInputElement>('.tie2 input'), eu = (x: number) => x.toFixed(2).replace('.', ',') + ' €', V = P.map((p, k) => [k, p]).filter(([k, p]) => !k || P[k - 1] !== p), o = $('.ver'); o.innerHTML = V.map(([k, p]) => `<li>${eu(p)}<span>desde el ${D[k] === 'hoy' ? 'domingo' : D[k]}</span></li>`).join(''); const L = $$('li', o); const pon = () => { const k = +i.value; $('.tie2 .di').textContent = k === 6 ? 'Hoy, domingo' : `El ${D[k]}`; $('.tie2 b').textContent = eu(P[k]); const a = V.findLastIndex(([d]) => d <= k); L.forEach((l, j) => l.classList.toggle('si', j === a)); }; i.oninput = pon; pon(); }
+
+  // Filas o columnas: cuántas casillas hay que leer para saber la edad media
+  { const N = 10, K = 6, c = $('.cel'), t = $('.gir p'), B = $$<HTMLButtonElement>('.gir button'); c.innerHTML = Array.from({ length: N * K }, (_, i) => `<i class="${i % K === 2 ? 'ed' : ''}">${i % K === 2 ? 23 + ((i * 7) % 41) : ''}</i>`).join(''); const I = $$('i', c); let id = 0;
+    B.forEach((b) => (b.onclick = () => { const col = b.dataset.g === 'c', O = col ? I.filter((_, i) => i % K === 2) : I, y = ++id; I.forEach((x) => x.classList.remove('le')); B.forEach((o) => o.classList.toggle('va', o !== b)); let n = 0; const fin = () => (t.textContent = col ? 'Listo: 10 casillas leídas, y todas servían.' : 'Listo: 60 casillas leídas para usar 10.'); if (quieto) { O.forEach((x) => x.classList.add('le')); fin(); return; } t.textContent = 'Leyendo…'; const f = () => { if (y !== id) return; O[n++].classList.add('le'); if (n < O.length) setTimeout(f, 55); else fin(); }; f(); })); }
+</script>

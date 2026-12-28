@@ -105,4 +105,4 @@ Da clases en el MIT desde 1983. Le costó años, reconoce, entender que la cienc
 - **Su consejo:** abraza tus limitaciones y conviértelas en tu fuerza.
 - **Otros premios:** el Premio Gödel (1993) y el Fronteras del Conocimiento de la Fundación BBVA (2017), los dos compartidos con Shafi Goldwasser.
 - **Para leerlo:** «Probabilistic Encryption», con Shafi Goldwasser, el artículo que empezó con una partida de póker.
-- **También en Legado Turing:** Shafi Goldwasser, su compañera; Manuel Blum, el profesor de los dos; Ron Rivest y Adi Shamir; y Avi Wigderson, con quien siguió el camino del conocimiento cero.
+- **También en Legado Turing:** <a href="/shafi-goldwasser">Shafi Goldwasser</a>, su compañera; <a href="/manuel-blum">Manuel Blum</a>, el profesor de los dos; <a href="/ron-rivest">Ron Rivest</a>; y Avi Wigderson, con quien siguió el camino del conocimiento cero.
