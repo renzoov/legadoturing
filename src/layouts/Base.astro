@@ -1,11 +1,17 @@
 ---
 import '../estilos/global.css';
 import { Font } from 'astro:assets'; import Transicion from '../components/Transicion.astro';
-import { NOMBRE, QUE_ES } from '../data/sitio';
+import { NOMBRE, PERFIL, QUE_ES, VERIFICA_GOOGLE } from '../data/sitio'; import { ganadores } from '../data/ganadores';
 interface Props { titulo?: string; descripcion?: string; imagen?: string; noindex?: boolean; color?: string }
 const { titulo, descripcion = QUE_ES, imagen = '/og/portada.jpg', noindex, color = '#1f2a9c' } = Astro.props;
-const t = titulo ? `${titulo} · ${NOMBRE}` : `${NOMBRE}: las personas detrás de la tecnología que usas`;
-const ruta = Astro.url.pathname.replace(/(index)?\.html$/, ''), url = new URL(ruta, Astro.site).href;
+const ruta = Astro.url.pathname.replace(/(index)?\.html$/, ''), abs = (r: string) => new URL(r, Astro.site).href, url = abs(ruta);
+const g = ganadores.find((x) => x.url === ruta);
+const t = g ? `${g.nombre}, Premio Turing ${g.ano} · ${NOMBRE}` : titulo ? `${titulo} · ${NOMBRE}` : `${NOMBRE}: las personas detrás de la tecnología que usas`;
+// Datos para los buscadores: qué es la web y, en cada perfil, de quién habla
+const sitio = { '@type': 'WebSite', '@id': abs('/#sitio'), name: NOMBRE, url: abs('/'), description: QUE_ES, inLanguage: 'es', publisher: { '@type': 'Person', name: 'renzoov', url: PERFIL } };
+const migas = titulo && { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: NOMBRE, item: abs('/') }, { '@type': 'ListItem', position: 2, name: titulo, item: url }] };
+const pagina = titulo && { '@type': 'WebPage', '@id': url, url, name: t, description: descripcion, inLanguage: 'es', isPartOf: { '@id': sitio['@id'] }, primaryImageOfPage: abs(imagen), ...(g && { mainEntity: { '@type': 'Person', name: g.nombre, url, image: abs(imagen), description: g.aporte, award: `Premio Turing ${g.ano}` } }) };
+const datos = JSON.stringify({ '@context': 'https://schema.org', '@graph': [sitio, pagina, migas].filter(Boolean) }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="es">
@@ -15,7 +21,8 @@ const ruta = Astro.url.pathname.replace(/(index)?\.html$/, ''), url = new URL(ru
     <title>{t}</title>
     <meta name="description" content={descripcion} />
     <meta name="theme-color" content={color} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <><link rel="canonical" href={url} /><meta name="robots" content="max-image-preview:large" /><script type="application/ld+json" is:inline set:html={datos} /></>}
+    {VERIFICA_GOOGLE && <meta name="google-site-verification" content={VERIFICA_GOOGLE} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <meta property="og:type" content="website" /><meta property="og:locale" content="es" /><meta property="og:site_name" content={NOMBRE} />

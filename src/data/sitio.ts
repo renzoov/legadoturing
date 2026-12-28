@@ -4,6 +4,8 @@ export const SITIO = 'https://legadoturing.pages.dev';
 export const REPO = 'https://github.com/renzoov/legadoturing';
 export const PERFIL = 'https://github.com/renzoov';
 export const NOMBRE = 'Legado Turing';
+/** Código que da Google Search Console al elegir «Etiqueta HTML»: solo lo que va dentro de content="…". Vacío, no se pone nada. */
+export const VERIFICA_GOOGLE = '';
 export const QUE_ES = 'El Premio Turing es el «Nobel de la informática». Desde 1966 reconoce a las personas cuyas ideas hicieron posible la tecnología que usas cada día.';
 
 export const NAV = [

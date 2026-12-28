@@ -1,0 +1,3 @@
+import type { APIRoute } from 'astro';
+// Deja pasar a todos los buscadores y les dice dónde está el mapa del sitio
+export const GET: APIRoute = ({ site }) => new Response(`User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', site)}\n`, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
