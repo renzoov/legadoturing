@@ -21,7 +21,7 @@
   "tema": "Hardware",
   "foto": {
    "archivo": "Maurice_Vincent_Wilkes_1980_(3,_cropped).jpg",
-   "autor": "Unknown authorUnknown author",
+   "autor": "Autor desconocido",
    "licencia": "CC BY 2.0 uk",
    "enlace": "https://commons.wikimedia.org/wiki/File:Maurice_Vincent_Wilkes_1980_(3,_cropped).jpg",
    "local": "maurice-wilkes.jpg"
@@ -49,7 +49,7 @@
   "tema": "IA",
   "foto": {
    "archivo": "Marvin_Minsky_at_OLPCb_(3x4_cropped).jpg",
-   "autor": "The original uploader was Sethwoodworth at English Wikipedia.",
+   "autor": "Sethwoodworth",
    "licencia": "CC BY 3.0",
    "enlace": "https://commons.wikimedia.org/wiki/File:Marvin_Minsky_at_OLPCb_(3x4_cropped).jpg",
    "local": "marvin-minsky.jpg"
@@ -105,7 +105,7 @@
   "tema": "Bases de datos",
   "foto": {
    "archivo": "Charles_Bachman_2012.jpg",
-   "autor": "Hamilton_and_Bachman_at_ACM_Turing_Centenary_Celebration.jpg: Dennis Hamilton derivative work: YMS",
+   "autor": "Dennis Hamilton; recorte de YMS",
    "licencia": "CC BY 2.0",
    "enlace": "https://commons.wikimedia.org/wiki/File:Charles_Bachman_2012.jpg",
    "local": "charles-bachman.jpg"
@@ -553,7 +553,7 @@
   "tema": "Sistemas",
   "foto": {
    "archivo": "Fred_Brooks_(cropped_square).jpg",
-   "autor": "Copyright owned by SD&amp;M (www.sdm.de)",
+   "autor": "SD&M",
    "licencia": "CC BY-SA 3.0",
    "enlace": "https://commons.wikimedia.org/wiki/File:Fred_Brooks_(cropped_square).jpg",
    "local": "fred-brooks.jpg"
@@ -693,7 +693,7 @@
   "tema": "Lenguajes",
   "foto": {
    "archivo": "Peternaur.JPG",
-   "autor": "The original uploader was Eriktj at English Wikipedia.",
+   "autor": "Eriktj",
    "licencia": "CC BY-SA 3.0",
    "enlace": "https://commons.wikimedia.org/wiki/File:Peternaur.JPG",
    "local": "peter-naur.jpg"
@@ -735,7 +735,7 @@
   "tema": "Verificación",
   "foto": {
    "archivo": "E-allen-emerson_(3x4_cropped).jpg",
-   "autor": "Copyright E. Allen Emerson (the subject)",
+   "autor": "E. Allen Emerson",
    "licencia": "CC BY-SA 4.0",
    "enlace": "https://commons.wikimedia.org/wiki/File:E-allen-emerson_(3x4_cropped).jpg",
    "local": "e-allen-emerson.jpg"
@@ -889,7 +889,7 @@
   "tema": "Criptografía",
   "foto": {
    "archivo": "Martin-Hellman.jpg",
-   "autor": "User .:Ajvol:. on en.wikipedia",
+   "autor": "Ajvol",
    "licencia": "CC BY-SA 3.0",
    "enlace": "https://commons.wikimedia.org/wiki/File:Martin-Hellman.jpg",
    "local": "martin-hellman.jpg"

@@ -1,0 +1,67 @@
+---
+// Temas. Los 81 sellos en una sola hoja sin cortar, ordenados por tema. Abajo, cada tema con su color, su dibujo y su gente.
+import Base from '../layouts/Base.astro'; import Menu from '../components/Menu.astro'; import Pie from '../components/Pie.astro'; import Dibujos from '../components/Dibujos.astro'; import Cara from '../components/Cara.astro'; import Fotos from '../components/Fotos.astro';
+import { temas, color, total } from '../data/ganadores'; import { EXPLICA } from '../data/temas';
+const F = import.meta.glob<{ default: ImageMetadata }>('../assets/{knuth,lec,mic,gib,bro,pat,gra,cat,cla,met,don}/fotos/{tipos,gato,moneda,candados,consola,risc,cajero,diccionario,naranja,panel,enganche,frontier,piscina}.webp', { eager: true });
+const C = import.meta.glob<{ default: { archivo: string; alt: string; autor: string; licencia: string; urlLicencia: string; url: string }[] }>('../perfiles/{knuth,lec,mic,gib,bro,pat,gra,cat,cla,met,don}/fotos.json', { eager: true });
+const FOTO: Record<string, string> = { 'Lenguajes': 'knuth/tipos', 'IA': 'lec/gato', 'Teoría': 'mic/moneda', 'Criptografía': 'gib/candados', 'Sistemas': 'bro/consola', 'Hardware': 'pat/risc', 'Bases de datos': 'gra/cajero', 'Algoritmos': 'knuth/diccionario', 'Gráficos e interacción': 'cat/naranja', 'Verificación': 'cla/panel', 'Redes': 'met/enganche', 'Cálculo numérico': 'don/frontier', 'Cuántica': 'gib/piscina' };
+const id = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]+/g, '-');
+const FORMA = ['a', 'b', 'c', 'd'];
+const T = temas.map(({ tema, gente }, i) => { const [c, n] = FOTO[tema].split('/'), img = F[`../assets/${c}/fotos/${n}.webp`].default, cr = C[`../perfiles/${c}/fotos.json`].default.find((x) => x.archivo === n)!; return { tema, gente: [...gente].sort((a, b) => a.ano - b.ano), id: id(tema), k: color(tema), ...EXPLICA[tema], img, cr, forma: gente.length > 9 ? 'g' : FORMA[i % 4] }; });
+---
+<Base titulo="Temas" descripcion={`Los ${total} ganadores del Premio Turing, en ${T.length} temas: qué es cada uno y dónde lo usas cada día.`} imagen="/og/temas.jpg">
+  <Dibujos /><Menu />
+  <main id="contenido">
+    <section class="ini"><div class="tx"><h1>Una hoja,<br />{T.length} colores</h1><p>Cada color es un tema. Cuantos más sellos, más premios. Toca uno.</p>
+      <ul class="chs">{T.map((t) => <li><a href={`#${t.id}`} data-k={t.k} style={`--k:var(--c${t.k})`}><b>{t.gente.length}</b>{t.tema}</a></li>)}</ul></div>
+      <div class="pliego" aria-hidden="true">{T.flatMap((t) => t.gente.map((g) => <a href={`#${t.id}`} tabindex="-1" data-k={t.k} title={`${g.nombre} · ${t.tema}`} style={`--k:var(--c${t.k})`}><Cara g={g} pronto /></a>))}</div></section>
+    {T.map((t) => <section id={t.id} class:list={['tema', t.forma, `t${t.k}`]} style={`--k:var(--c${t.k})`}>
+      <svg class="dib" aria-hidden="true"><rect width="100%" height="100%" fill={`url(#p${t.k})`} /></svg>
+      <h2>{t.tema}</h2><p class="que">{t.que}</p>
+      <figure><img src={t.img.src} width={t.img.width} height={t.img.height} alt={t.cr.alt} loading="lazy" /><figcaption><b>Lo usas</b> {t.donde[0].toLowerCase() + t.donde.slice(1)}</figcaption></figure>
+      <ul class="gen">{t.gente.map((g) => <li><a href={g.url}><Cara g={g} /><span><i>{g.ano}</i><b>{g.nombre}</b><small>{g.aporte}</small></span></a></li>)}</ul></section>)}
+  </main>
+  <Fotos fotos={T.map((t) => t.cr)} />
+  <Pie />
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento';
+  const S = [...document.querySelectorAll<HTMLElement>('.pliego a')], C = [...document.querySelectorAll<HTMLElement>('.chs a')];
+  const marca = (k?: string) => { [...S, ...C].forEach((x) => { x.classList.toggle('si', !!k && x.dataset.k === k); x.classList.toggle('no', !!k && x.dataset.k !== k); }); };
+  for (const x of [...S, ...C]) { x.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') marca(x.dataset.k); }); x.addEventListener('pointerleave', () => marca()); x.addEventListener('focus', () => marca(x.dataset.k)); x.addEventListener('blur', () => marca()); }
+  if (!quieto) {
+    gsap.from(S, { opacity: 0, scale: .4, duration: .4, stagger: { each: .008 }, ease: 'back.out(1.6)', clearProps: 'transform,opacity' });
+    for (const s of document.querySelectorAll('.tema')) gsap.from(s.querySelectorAll('.gen li'), { opacity: 0, y: 40, rotation: () => gsap.utils.random(-8, 8), duration: .45, stagger: { amount: .4 }, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: s.querySelector('.gen'), start: 'top 85%', once: true } });
+  }
+</script>
+<style>
+  .ini { min-height: calc(100svh - var(--menu)); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 4vw, 80px); align-items: center; padding: 0 var(--borde) 30px; }
+  h1 { font-size: clamp(44px, min(5.6vw, 11svh), 112px); line-height: .96; } .tx > p { font-size: clamp(18px, 1.4vw, 26px); margin: 16px 0 22px; max-width: 34ch; }
+  .chs { display: flex; flex-wrap: wrap; gap: 8px; } .chs a { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 4px 14px 4px 5px; background: var(--k); color: var(--tinta); font-weight: 600; transition: opacity .2s, transform .2s; } .chs b { font: 700 19px/1 var(--titulo); background: var(--tinta); color: var(--k); min-width: 34px; height: 34px; display: grid; place-items: center; }
+  .pliego { --l: min(calc((100svh - var(--menu) - 60px) / 9), 5.6vw); display: grid; grid-template-columns: repeat(9, var(--l)); background: #fff; padding: 12px; rotate: 1.5deg; } .pliego a { width: var(--l); height: var(--l); border: 2px dotted #b9bdd8; padding: 3px; background: #fff; transition: transform .2s, opacity .2s; } .pliego a :global(.cara) { height: 100%; background: var(--k); }
+  .pliego a { position: relative; } .pliego a::after { content: ''; position: absolute; inset: 3px; background: var(--k); mix-blend-mode: multiply; } .pliego :global(.cara) { filter: grayscale(1) contrast(1.15) brightness(1.15); }
+  .no { opacity: .28; } .si { transform: scale(1.1); z-index: 2; } .chs .si { transform: translateY(-3px); }
+
+  .tema { position: relative; background: var(--k); color: var(--tinta); padding: clamp(46px, 6vw, 120px) var(--borde); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(22px, 2.6vw, 52px) clamp(16px, 1.8vw, 36px); align-items: center; scroll-margin-top: 0; overflow: hidden; } .tema > * { position: relative; }
+  .dib { position: absolute !important; width: 100%; height: 100%; inset: 0; opacity: .13; }
+  h2 { font-size: clamp(44px, 7.4vw, 150px); line-height: .9; hyphens: manual; } .que { font-size: clamp(20px, 1.9vw, 36px); line-height: 1.34; text-wrap: pretty; }
+  figure { background: #fff; padding: 12px 12px 16px; } figure img { width: 100%; height: auto; aspect-ratio: 1.4; object-fit: cover; } figcaption { font-size: clamp(17px, 1.25vw, 23px); line-height: 1.36; padding: 12px 6px 0; } figcaption b { font-family: var(--titulo); }
+  .gen { grid-column: 1 / -1; display: grid; gap: 16px; } .gen a { display: block; height: 100%; } .gen :global(.cara) { filter: grayscale(1) contrast(1.2); transition: filter .25s; } .gen a:hover :global(.cara), .gen a:focus-visible :global(.cara) { filter: none; } .gen a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+  .gen span { display: block; } .gen i { font: 700 17px/1 var(--titulo); } .gen b { display: block; font-size: clamp(18px, 1.25vw, 26px); line-height: 1.14; font-weight: 600; } .gen small { display: block; font-size: clamp(15px, 1.02vw, 20px); line-height: 1.3; margin-top: 3px; }
+  :focus-visible { outline-color: var(--tinta); }
+  /* g: los grandes, con la foto pisando la esquina y la gente en una rejilla apretada */
+  .g { grid-template-rows: auto 1fr; } .g h2 { grid-column: 1 / 8; align-self: start; } .g .que { grid-column: 1 / 7; align-self: start; } .g figure { grid-column: 8 / -1; grid-row: 1 / 3; rotate: 2deg; } .g .gen { grid-template-columns: repeat(auto-fill, minmax(clamp(140px, 11.5vw, 230px), 1fr)); gap: 22px 14px; } .g .gen :global(.cara) { border-radius: 50% 50% 0 0; background: #fff; } .g .gen span { background: #fff; padding: 9px 11px 12px; } .g .gen a { display: flex; flex-direction: column; } .g .gen span { flex: 1; }
+  .t1 .gen :global(.cara) { border-radius: 0; } .t2 .gen :global(.cara) { border-radius: 50%; } .t2 .gen span { background: none; text-align: center; padding: 10px 0; }
+  /* a: la foto entera a la izquierda, de arriba abajo */
+  .a figure { grid-column: 1 / 6; grid-row: 1 / 4; margin: calc(clamp(46px, 6vw, 120px) * -1) 0 calc(clamp(46px, 6vw, 120px) * -1) calc(var(--borde) * -1); padding: 0; align-self: stretch; display: flex; flex-direction: column; } .a figure img { flex: 1; min-height: 300px; aspect-ratio: auto; contain: size; } .a figcaption { padding: 18px var(--borde) 22px; } .a h2, .a .que, .a .gen { grid-column: 6 / -1; } .a h2 { font-size: clamp(40px, 5.8vw, 116px); } .a .gen { grid-template-columns: repeat(auto-fit, minmax(clamp(210px, 19vw, 360px), 1fr)); } .a .gen a { display: grid; grid-template-columns: clamp(96px, 7vw, 150px) 1fr; gap: 14px; align-items: center; } .a .gen :global(.cara) { border-radius: 50%; }
+  /* b: título a todo lo ancho y retratos en óvalo, colgados a distinta altura */
+  .b h2 { grid-column: 1 / -1; text-align: right; } .b figure { grid-column: 1 / 6; grid-row: 2; rotate: -2deg; } .b .que { grid-column: 7 / -1; } .b .gen { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px clamp(16px, 2.4vw, 48px); } .b .gen li { width: clamp(150px, 15vw, 290px); text-align: center; } .b .gen li:nth-child(even) { margin-top: 44px; } .b .gen :global(.cara) { aspect-ratio: .78; border-radius: 50%; margin-bottom: 12px; border: 7px solid #fff; }
+  /* c: la gente primero, a la derecha, en tarjetas anchas */
+  .c h2 { grid-column: 1 / 7; font-size: clamp(42px, 5.6vw, 112px); } .c .que { grid-column: 1 / 6; } .c figure { grid-column: 1 / 6; border-radius: 0 160px 0 0; overflow: hidden; } .c .gen { grid-column: 7 / -1; grid-row: 1 / 4; grid-template-columns: 1fr; gap: 0; } .c .gen a { display: grid; grid-template-columns: clamp(96px, 10vw, 190px) 1fr; gap: 20px; align-items: center; border-bottom: 3px dashed var(--tinta); padding: 12px 0; } .c .gen b { font-size: clamp(21px, 1.8vw, 34px); } .c .gen li:last-child a { border: 0; }
+  /* d: foto redonda en el centro */
+  .d h2 { grid-column: 1 / -1; text-align: center; } .d figure { grid-column: 5 / 9; background: none; padding: 0; text-align: center; grid-row: 2; } .d figure img { aspect-ratio: 1; border-radius: 50%; border: 10px solid #fff; } .d .que { grid-column: 1 / 5; grid-row: 2; } .d .gen { grid-column: 9 / -1; grid-row: 2; grid-template-columns: 1fr; gap: 14px; } .d .gen a { display: grid; grid-template-columns: clamp(88px, 6.4vw, 130px) 1fr; gap: 14px; align-items: center; background: #fff; padding: 8px; }
+  @media (max-width: 860px) {
+    .ini { grid-template-columns: minmax(0, 1fr); padding-top: 6px; } .pliego { --l: calc((100vw - var(--borde) * 2 - 14px) / 9); padding: 7px; order: -1; justify-self: center; } .chs a { font-size: 15.5px; } h1 { font-size: 13vw; }
+    .tema.tema { grid-template-columns: minmax(0, 1fr); align-items: start; } .tema.tema > *:not(.dib) { grid-column: 1; grid-row: auto; } .tema.tema h2 { font-size: min(14vw, 64px); text-align: left; overflow-wrap: anywhere; } .a figure { margin: calc(clamp(46px, 6vw, 120px) * -1) calc(var(--borde) * -1) 0; order: -1; } .a figure img { contain: none; aspect-ratio: 1.3; min-height: 0; } .tema.tema:is(.g, .b, .d, .c) .gen { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; } .b .gen li { width: auto; } .b .gen li:nth-child(even) { margin-top: 26px; } .d figure img { max-width: 78%; margin-inline: auto; } .tema.d .gen, .tema.c .gen { grid-template-columns: 1fr !important; } .t4 h2, .t8 h2 { font-size: min(11.5vw, 56px) !important; }
+  }
+</style>

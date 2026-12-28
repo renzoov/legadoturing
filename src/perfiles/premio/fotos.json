@@ -1,0 +1,74 @@
+[
+ {
+  "archivo": "turing",
+  "alt": "Alan Turing en 1951, con chaqueta y corbata",
+  "autor": "Elliott & Fry",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951).jpg"
+ },
+ {
+  "archivo": "oso",
+  "alt": "El osito de peluche de Turing, sentado en una vitrina",
+  "autor": "Antoine Taveneaux",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Turing%27s_teddy_bear.jpg"
+ },
+ {
+  "archivo": "bombe",
+  "alt": "La máquina bombe reconstruida, con filas de ruedas de colores",
+  "autor": "TedColes",
+  "licencia": "CC0",
+  "urlLicencia": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "url": "https://commons.wikimedia.org/wiki/File:RebuiltBombeFrontView.jpg"
+ },
+ {
+  "archivo": "enigma",
+  "alt": "Las cuatro ruedas de letras de una máquina Enigma",
+  "autor": "Matt Crypto",
+  "licencia": "Dominio público",
+  "urlLicencia": "",
+  "url": "https://commons.wikimedia.org/wiki/File:Enigma-rotor-windows.jpg"
+ },
+ {
+  "archivo": "mansion",
+  "alt": "La mansión de ladrillo de Bletchley Park",
+  "autor": "DeFacto",
+  "licencia": "CC BY-SA 4.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bletchley_Park_Mansion.jpg"
+ },
+ {
+  "archivo": "estatua",
+  "alt": "Una estatua de Turing hecha de láminas de pizarra",
+  "autor": "Antoine Taveneaux",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Turing-statue-Bletchley_14.jpg"
+ },
+ {
+  "archivo": "ace",
+  "alt": "El Pilot ACE, un ordenador de los años cincuenta con miles de cables",
+  "autor": "Antoine Taveneaux",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pilot_ACE3.jpg"
+ },
+ {
+  "archivo": "maquina",
+  "alt": "Una máquina de Turing de verdad, con su cinta de papel",
+  "autor": "Rocky Acosta",
+  "licencia": "CC BY 3.0",
+  "urlLicencia": "https://creativecommons.org/licenses/by/3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Turing_Machine_Model_Davey_2012.jpg"
+ },
+ {
+  "archivo": "memorial",
+  "alt": "Estatua de Turing sentado en un banco, con una manzana en la mano",
+  "autor": "Lmno",
+  "licencia": "CC BY-SA 3.0",
+  "urlLicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "url": "https://commons.wikimedia.org/wiki/File:Alan_Turing_Memorial_Closer.jpg"
+ }
+]

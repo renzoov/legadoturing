@@ -1,0 +1,9 @@
+---
+// Créditos de las fotos y fuentes de las páginas generales, plegados sobre el pie
+interface C { alt: string; autor: string; licencia: string; urlLicencia: string; url: string }
+interface Props { fotos: C[]; fuentes?: { t: string; u: string }[] }
+const { fotos, fuentes = [] } = Astro.props;
+---
+<aside class="fts">{fuentes.length > 0 && <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><a href={f.u} target="_blank" rel="noopener">{f.t}</a></li>)}</ul></details>}
+  <details><summary>Fotos: autores y licencias</summary><ul>{fotos.map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.alt}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details></aside>
+<style>.fts { padding: 30px var(--borde) 0; font-size: 16px; display: grid; gap: 8px; } summary { cursor: pointer; font-weight: 600; padding: 8px 0; width: fit-content; } ul { columns: 2 380px; column-gap: 40px; padding: 8px 0 16px; } li { break-inside: avoid; padding: 4px 0; overflow-wrap: anywhere; } a { text-decoration: underline; text-underline-offset: 3px; }</style>
