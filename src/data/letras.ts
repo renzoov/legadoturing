@@ -10,7 +10,7 @@ export const LETRAS: [string, string, string, string[]?, (string | number)[]?, n
   ['hen', 'Cantata One', 'Sura', ['normal'], [400, 700]],
   ['sut', 'Josefin Slab', 'Zilla Slab', ['normal', 'italic'], [400, 700]],
   ['cat', 'Belleza', 'Kreon', ['normal'], [400, 700]],
-  ['lis', 'Headland One', 'Volkhov', ['normal', 'italic'], [400, 700]],
+  ['lis', 'Corben', 'Rethink Sans', ['normal'], ['400 800'], 700],
   ['rit', 'Dela Gothic One', 'Source Serif 4', ['normal', 'italic'], ['400 700']],
   ['tho', 'Bungee', 'Lexend', ['normal'], ['400 700']],
   ['nik', 'Archivo Black', 'Archivo', ['normal', 'italic'], ['400 700']],
@@ -66,4 +66,5 @@ export const LETRAS: [string, string, string, string[]?, (string | number)[]?, n
   ['cla', 'Saira Extra Condensed', 'Encode Sans', ['normal'], ['400 700'], 800],
   ['eme', 'Fredoka', 'Sofia Sans', ['normal'], ['400 700'], 600],
   ['sif', 'Marcellus', 'Ysabeau', ['normal'], ['400 700'], 400],
+  ['thk', 'Titan One', 'Urbanist', ['normal'], ['400 800']],
 ];

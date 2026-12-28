@@ -22,16 +22,15 @@ Todas de Wikimedia Commons.
 
 | Archivo | Autor | Licencia |
 |---|---|---|
-| [retrato](https://commons.wikimedia.org/wiki/File:Barbara_Liskov_MIT_computer_scientist_2010.jpg) | Kenneth C. Zirkel | CC BY-SA 3.0 |
-| [berkeley](https://commons.wikimedia.org/wiki/File:Wheeler_Hall,_University_of_California,_Berkeley.jpg) | Bob Collowan | CC BY-SA 3.0 |
+| [cara](https://commons.wikimedia.org/wiki/File:Barbara_Liskov_computer_scientist_2010.jpg) | Kenneth C. Zirkel | CC BY-SA 3.0 |
 | [maquina](https://commons.wikimedia.org/wiki/File:Underwood_1_typewriter,_1896.jpg) | Martin Howard | CC BY-SA 4.0 |
+| [berkeley](https://commons.wikimedia.org/wiki/File:Wheeler_Hall,_University_of_California,_Berkeley.jpg) | Bob Collowan | CC BY-SA 3.0 |
 | [princeton](https://commons.wikimedia.org/wiki/File:Pyne_Hall,_Princeton_University.jpg) | cultivar413 | CC BY 2.0 |
 | [ajedrez](https://commons.wikimedia.org/wiki/File:Chess_piece_-_White_king.jpg) | MichaelMaggs | CC BY-SA 2.5 |
-| [mccarthy](https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg) | "null0" | CC BY-SA 2.0 |
+| [mccarthy](https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg) | null0 | CC BY-SA 2.0 |
 | [cocina](https://commons.wikimedia.org/wiki/File:Petrus_(London)_Kitchen.jpg) | Nick Webb | CC BY 2.0 |
+| [cocineros](https://commons.wikimedia.org/wiki/File:The_Kitchen_at_Delmonico%27s,_1902.JPG) | Autor desconocido | Dominio público |
 | [stata](https://commons.wikimedia.org/wiki/File:Ray_and_Maria_Stata_Center_(MIT).JPG) | Lucy Li | CC BY-SA 3.0 |
-| [platos](https://commons.wikimedia.org/wiki/File:KPM_Weihnachtsteller_1937.jpg) | Exspectabo at German Wikipedia | CC BY-SA 2.0 de |
 | [cola](https://commons.wikimedia.org/wiki/File:Waiting_in_line_at_a_food_store.JPG) | David Shankbone | CC BY-SA 3.0 |
 | [servidores](https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_35.jpg) | Victor Grigas | CC BY-SA 3.0 |
-| [teclado](https://commons.wikimedia.org/wiki/File:QWERTY_keyboard.jpg) | MichaelMaggs | CC BY-SA 3.0 |
-| [hoare](https://commons.wikimedia.org/wiki/File:Sir_Tony_Hoare_IMG_5125.jpg) | Rama | CC BY-SA 2.0 fr |
+| [charla](https://commons.wikimedia.org/wiki/File:2012-06-16_Turing_100_Programming_Languages_Panel_-_Barbara_Liskov.jpg) | orcmid | CC BY 2.0 |
