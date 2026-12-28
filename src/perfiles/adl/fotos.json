@@ -12,30 +12,6 @@
   "url": "https://commons.wikimedia.org/wiki/File:RCA_630-TS_Television.jpg"
  },
  {
-  "parte": 0,
-  "orden": 1,
-  "tras": 1,
-  "archivo": "parque",
-  "alt": "Una avenida ancha entre árboles y palmeras",
-  "pie": "El parque Golden Gate de San Francisco. Vivía al lado, y de niño se perdió allí.",
-  "autor": "Vaishakh1234",
-  "licencia": "CC BY-SA 4.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Park_2.jpg"
- },
- {
-  "parte": 1,
-  "orden": 0,
-  "tras": 0,
-  "archivo": "berkeley",
-  "alt": "Un prado con árboles y una torre al fondo",
-  "pie": "El campus de Berkeley.",
-  "autor": "Gku",
-  "licencia": "CC BY-SA 3.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "url": "https://commons.wikimedia.org/wiki/File:Berkeley_glade_afternoon.jpg"
- },
- {
   "parte": 1,
   "orden": 1,
   "tras": 2,
@@ -46,18 +22,6 @@
   "licencia": "CC BY-SA 2.0 de",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
   "url": "https://commons.wikimedia.org/wiki/File:Martin_Gardner.jpeg"
- },
- {
-  "parte": 1,
-  "orden": 2,
-  "tras": 3,
-  "archivo": "godel",
-  "alt": "Un hombre joven con gafas redondas, en blanco y negro",
-  "pie": "Kurt Gödel, el del teorema que lo maravilló.",
-  "autor": "Autor desconocido",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:Kurt_g%C3%B6del.jpg"
  },
  {
   "parte": 2,
@@ -130,18 +94,6 @@
   "licencia": "Dominio público",
   "urlLicencia": "",
   "url": "https://commons.wikimedia.org/wiki/File:VAX_11-780_intero.jpg"
- },
- {
-  "parte": 5,
-  "orden": 1,
-  "tras": 2,
-  "archivo": "cerebro",
-  "alt": "Una pantalla negra con números y texto en inglés",
-  "pie": "El virus Brain, de 1986, escondido en un disquete.",
-  "autor": "Avinash Meetoo - avinash@noulakaz.net - http://www.noulakaz.net/ - Avinashm at en.wikipedia",
-  "licencia": "CC BY 2.5",
-  "urlLicencia": "https://creativecommons.org/licenses/by/2.5",
-  "url": "https://commons.wikimedia.org/wiki/File:Brain-virus.jpg"
  },
  {
   "parte": 6,

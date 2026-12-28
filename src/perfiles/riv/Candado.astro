@@ -1,6 +1,0 @@
----
-// Uno de los candados pequeños: redondo cada tres, cuadrado los demás.
-const { i, oro = false } = Astro.props as { i: number; oro?: boolean };
-const col = ['#c9964f', '#8fa9a0', '#b9826b', '#a7a06a', '#8d9db5'];
----
-<g class:list={['ca', { oro }]}><path class="ar" d="M10 30V18A13 13 0 0 1 36 18V30" /><path class="cu" fill={oro ? '#d3a04f' : col[(i * 3) % 5]} d={i % 3 || oro ? 'M2 29H44V60H2Z' : 'M23 27A19 17 0 1 1 22.9 27Z'} /><path class="oj" d="M23 40a3.6 3.6 0 1 1 .1 0ZM23 44V52" /></g>

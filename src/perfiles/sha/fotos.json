@@ -37,18 +37,6 @@
  },
  {
   "parte": 1,
-  "orden": 1,
-  "tras": 0,
-  "archivo": "warwick",
-  "alt": "Un vestíbulo moderno de paredes claras",
-  "pie": "Matemáticas en la Universidad de Warwick, en una foto actual.",
-  "autor": "Rwendland",
-  "licencia": "CC BY-SA 3.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Maths_foyer,_Warwick_University.jpg"
- },
- {
-  "parte": 1,
   "orden": 2,
   "tras": 0,
   "archivo": "rivest",
@@ -97,18 +85,6 @@
  },
  {
   "parte": 3,
-  "orden": 0,
-  "tras": 1,
-  "archivo": "archivador",
-  "alt": "Dos archivadores metálicos, uno negro y otro gris",
-  "pie": "Archivadores de oficina. Con 462 candados no se vería.",
-  "autor": "No machine-readable author provided. Verloren Hoop~commonswiki assumed (based on copyright claims).",
-  "licencia": "CC BY 2.5",
-  "urlLicencia": "https://creativecommons.org/licenses/by/2.5",
-  "url": "https://commons.wikimedia.org/wiki/File:Metal_File_Cabinet.jpg"
- },
- {
-  "parte": 3,
   "orden": 1,
   "tras": 2,
   "archivo": "plantillas",
@@ -118,18 +94,6 @@
   "licencia": "CC BY-SA 3.0",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
   "url": "https://commons.wikimedia.org/wiki/File:Krzywiki.jpg"
- },
- {
-  "parte": 4,
-  "orden": 0,
-  "tras": 2,
-  "archivo": "des",
-  "alt": "Una placa verde llena de chips iguales",
-  "pie": "Una placa de la máquina que en 1998 rompió el DES probando claves, sin trucos.",
-  "autor": "The original uploader was Matt Crypto",
-  "licencia": "CC BY 3.0 us",
-  "urlLicencia": "https://creativecommons.org/licenses/by/3.0/us/deed.en",
-  "url": "https://commons.wikimedia.org/wiki/File:Board300.jpg"
  },
  {
   "parte": 4,
@@ -216,30 +180,6 @@
   "url": "https://commons.wikimedia.org/wiki/File:Philips_Hue_(gold)_with_white_light_2021.jpg"
  },
  {
-  "parte": 6,
-  "orden": 2,
-  "tras": 3,
-  "archivo": "leds",
-  "alt": "Lucecitas azules sobre una placa",
-  "pie": "TWINKLE iba a calcular con lucecitas como estas.",
-  "autor": "Gussisaurio",
-  "licencia": "CC BY-SA 3.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Blue_light_emitting_diodes_over_a_proto-board.jpg"
- },
- {
-  "parte": 6,
-  "orden": 3,
-  "tras": 4,
-  "archivo": "cola",
-  "alt": "Una puerta acorazada con ruedas y palancas, iluminada en rojo",
-  "pie": "La cámara donde dicen guardar la fórmula, en Atlanta.",
-  "autor": "Mx. Granger",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:Vault_of_the_Secret_Formula_at_the_World_of_Coca-Cola.jpg"
- },
- {
   "parte": 7,
   "orden": 0,
   "tras": 1,
@@ -262,18 +202,6 @@
   "licencia": "CC BY-SA 4.0",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
   "url": "https://commons.wikimedia.org/wiki/File:1979_erste_G%26D-Chipkarte_(8_Kontakte).jpg"
- },
- {
-  "parte": 9,
-  "orden": 0,
-  "tras": 0,
-  "archivo": "rejovot",
-  "alt": "Una ciudad entre árboles desde el aire",
-  "pie": "Rejovot, la ciudad del Instituto Weizmann.",
-  "autor": "Amos Meron",
-  "licencia": "CC BY-SA 3.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Rehovot_Aerial_View.jpg"
  },
  {
   "parte": 9,

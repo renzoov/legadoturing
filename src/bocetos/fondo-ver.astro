@@ -1,8 +1,0 @@
----
-// La portada real con el fondo elegido en ?f=
-import Portada from '../pages/index.astro'; import { FINALISTAS } from './comun/fondos-azules';
-const css = FINALISTAS.map((f, i) => `html[data-f="${i + 1}"] { ${f.css} }`).join('\n');
----
-<Portada />
-<style is:inline set:html={css}></style>
-<script is:inline>document.documentElement.dataset.f = new URLSearchParams(location.search).get('f') || '1';</script>

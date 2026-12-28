@@ -1,6 +1,0 @@
----
-// El índice de la entrada: un rótulo por parte, con el dibujo que ponga cada perfil en el slot.
-import { leer } from './leer';
-const { slug, cortos } = Astro.props as { slug: string; cortos: string[] };
----
-<nav class="indice" aria-label="Partes">{leer(slug, cortos).secciones.map((s) => <a href={`#${s.id}`}><slot />{s.corto}</a>)}</nav>

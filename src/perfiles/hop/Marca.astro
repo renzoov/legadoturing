@@ -1,5 +1,0 @@
----
-// Un sendero por el bosque: una señal por parte.
-const { i, n } = Astro.props as { i: number; n: number }; const x = (k: number) => 22 + k * (386 / (n - 1)), y = (k: number) => 58 + (k % 2 ? 16 : -10);
----
-<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 430 100" aria-hidden="true"><path d={`M${Array.from({ length: n }, (_, k) => `${x(k)} ${y(k)}`).join('L')}`} />{Array.from({ length: n }, (_, k) => <circle class:list={{ si: k < i, aq: k === i }} cx={x(k)} cy={y(k)} r={k === i ? 14 : 9} />)}{[60, 124, 190, 252, 318, 380].map((a, k) => <path class="ar" d={`M${a} ${k % 2 ? 18 : 94}l9 -16l9 16Z`} />)}</svg></a>

@@ -1,5 +1,0 @@
----
-// Una red de puntos y flechas que se va mojando.
-const { i, n } = Astro.props as { i: number; n: number }; const X = (k: number) => 16 + k * (298 / (n - 1)), Y = (k: number) => (k % 2 ? 74 : 20);
----
-<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 330 94" aria-hidden="true">{Array.from({ length: n - 1 }, (_, k) => <path d={`M${X(k)} ${Y(k)}L${X(k + 1)} ${Y(k + 1)}`} />)}{Array.from({ length: n }, (_, k) => <circle class:list={{ si: k < i, aq: k === i }} cx={X(k)} cy={Y(k)} r="12" />)}</svg></a>

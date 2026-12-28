@@ -1,8 +1,0 @@
----
-// El ordenador imaginario: cuánto trabajo cuesta llevar Pascal a muchos ordenadores.
----
-<div class="tru"><p><b>El truco, en trabajo.</b> ¿A cuántos ordenadores distintos quieres llevar Pascal?</p><label><input type="range" min="1" max="10" value="4" aria-label="Ordenadores distintos" /><output></output></label><div><span>Uno entero para cada ordenador</span><p class="a"></p></div><div><span>Uno entero y un imitador pequeño para cada ordenador</span><p class="c"></p></div></div>
-<script>
-  document.querySelectorAll('.tru').forEach((c) => { const r = c.querySelector('input')!, pon = () => { const n = +r.value; r.nextElementSibling!.textContent = String(n); c.querySelector('.a')!.innerHTML = '<i></i>'.repeat(n); c.querySelector('.c')!.innerHTML = '<i></i>' + '<u></u>'.repeat(n); }; r.addEventListener('input', pon); pon(); });
-</script>
-<style is:global>.tru { border-block: 1.5px solid; padding: 18px 0; display: grid; gap: 12px; } .tru label { display: grid; grid-template-columns: 1fr 2em; gap: 14px; align-items: center; min-height: 44px; font-weight: 700; } .tru input { width: 100%; accent-color: var(--p-acento); } .tru div p { display: flex; gap: 6px; align-items: end; height: 48px; margin-top: 4px; } .tru i { flex: 0 1 40px; height: 44px; background: #c65a35; border: 1.5px solid #1f3a4a; } .tru u { flex: 0 1 14px; height: 14px; background: #f0cf6b; border: 1.5px solid #1f3a4a; }</style>

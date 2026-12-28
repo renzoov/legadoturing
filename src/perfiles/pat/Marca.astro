@@ -1,4 +1,0 @@
----
-import Prenda from './Prenda.astro'; const { i, n } = Astro.props as { i: number; n: number }; const C = ['#d9694a', '#e9c46a', '#5b8fa8', '#8fae7a'], y = (x: number) => 14 + 34 * (1 - ((x - 225) / 225) ** 2);
----
-<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 450 104" aria-hidden="true"><path class="cor" d="M0 14Q225 82 450 14" />{Array.from({ length: n }, (_, k) => { const x = 24 + k * (402 / (n - 1)); return <g class:list={{ no: k > i }} transform={`translate(${x} ${y(x)}) scale(.5)`}><Prenda t={k} c={k > i ? 'none' : C[k % 4]} /></g>; })}</svg></a>

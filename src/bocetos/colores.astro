@@ -1,4 +1,0 @@
----
-import Visor from './comun/Visor.astro'; import { PALETAS } from './comun/paletas';
----
-<Visor titulo="Tanda 4: colores" nota="Baja en cada boceto para ver los 13 colores, uno por tema." items={PALETAS.map((l, i) => ({ nombre: l.nombre, idea: l.idea, url: `/bocetos/portada/09-sellos?color=${i + 1}` }))} />

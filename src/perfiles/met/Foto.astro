@@ -1,8 +1,0 @@
----
-// Una foto de la historia. La principal de cada parte es la de orden 0.
-import fotos from './fotos.json';
-const { i, n = 0 } = Astro.props as { i: number; n?: number };
-const archivos = import.meta.glob<{ default: ImageMetadata }>('../../assets/met/fotos/*.webp', { eager: true });
-const f = fotos.find((x) => x.parte === i && x.orden === n)!, img = archivos[`../../assets/met/fotos/${f.archivo}.webp`].default;
----
-<figure class:list={['fk', `f-${f.archivo}`, n ? 'otra-f' : 'prin']} style={`--r:${(img.width / img.height).toFixed(4)}`}><div class="marco-f"><img src={img.src} width={img.width} height={img.height} alt={f.alt} loading="lazy" /></div><figcaption>{f.pie}</figcaption></figure>

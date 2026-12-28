@@ -1,8 +1,0 @@
----
-// Lo común a los diez bocetos: cabeza, marco y pie. Cada diseño pone lo demás.
-import Base from '../../layouts/Base.astro'; import Marco from '../../components/Marco.astro'; import Creditos from '../../perfiles/knuth/Creditos.astro'; import { por } from '../../data/ganadores';
-interface Props { clase: string; letra: string }
-const { clase, letra } = Astro.props;
----
-<Base titulo="Donald Knuth" noindex><link slot="cabeza" rel="stylesheet" href={`https://fonts.googleapis.com/css2?${letra}&display=swap`} /><div class={clase}><Marco g={por('Donald Knuth')}><slot /><Creditos slot="fuentes" /></Marco></div></Base>
-<style is:global>.zona-pie { background: var(--fondo); color: #fff; overflow: hidden; } main .b + .b { margin-top: .9em; } main .b ul { margin-top: .5em; display: grid; gap: .5em; } main .b a { text-decoration: underline; } main .pieza, main .fk { margin: 1.4em 0; } .fk img { display: block; width: 100%; height: auto; } .fk .marco-f { position: relative; overflow: hidden; } .fk figcaption { font-size: .86em; line-height: 1.35; margin-top: .6em; }</style>

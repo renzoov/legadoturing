@@ -1,4 +1,0 @@
----
-import Visor from './comun/Visor.astro'; import { FINALISTAS } from './comun/fondos-azules';
----
-<Visor titulo="Fondo de la web" nota="Es la portada real con cada fondo. Baja por la página para verlo también entre las tarjetas." items={FINALISTAS.map((l, i) => ({ nombre: l.nombre, idea: l.idea, url: `/bocetos/fondo/ver?f=${i + 1}` }))} />

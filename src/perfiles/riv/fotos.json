@@ -1,18 +1,6 @@
 [
  {
   "parte": 0,
-  "orden": 0,
-  "tras": 1,
-  "archivo": "ge",
-  "alt": "Un edificio de ladrillo con el letrero General Electric, tras un parque",
-  "pie": "General Electric en Schenectady, la empresa de su padre.",
-  "autor": "UpstateNYer",
-  "licencia": "CC BY-SA 3.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:GE_Schenectady.JPG"
- },
- {
-  "parte": 0,
   "orden": 1,
   "tras": 1,
   "archivo": "quimica",
@@ -34,30 +22,6 @@
   "licencia": "CC BY-SA 4.0",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Electromagnet-with-9V-battery.jpg"
- },
- {
-  "parte": 0,
-  "orden": 3,
-  "tras": 3,
-  "archivo": "casa",
-  "alt": "Una casa de madera entre las ramas de un árbol",
-  "pie": "Una casa en un árbol, la especialidad de su hermano.",
-  "autor": "emdot",
-  "licencia": "CC BY 2.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by/2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Tree_house.jpg"
- },
- {
-  "parte": 1,
-  "orden": 0,
-  "tras": 0,
-  "archivo": "yale",
-  "alt": "Un edificio de piedra con columnas y cúpula, en una foto antigua",
-  "pie": "La Universidad de Yale, en una foto antigua.",
-  "autor": "Autor desconocido",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:Woolsey_Hall_Memorial_Hall_University_Dining_Hall_Yale_University.jpg"
  },
  {
   "parte": 1,
@@ -145,18 +109,6 @@
  },
  {
   "parte": 3,
-  "orden": 0,
-  "tras": 0,
-  "archivo": "cena",
-  "alt": "Una mesa con un plato de alimentos, vino y pan ácimo",
-  "pie": "La mesa de una cena de Pascua, con el vino y el pan ácimo.",
-  "autor": "Mikael Häggström",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:Passover_Seder_plate_with_wine_and_matzot.jpg"
- },
- {
-  "parte": 3,
   "orden": 1,
   "tras": 1,
   "archivo": "vino",
@@ -205,18 +157,6 @@
  },
  {
   "parte": 4,
-  "orden": 1,
-  "tras": 0,
-  "archivo": "sobre",
-  "alt": "Un sobre antiguo con sello rojo y dirección a mano",
-  "pie": "Con un sobre y un sello bastaba para pedir los detalles.",
-  "autor": "Autor desconocido",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:Envelope_-_Boonville_Address-000.jpg"
- },
- {
-  "parte": 4,
   "orden": 2,
   "tras": 2,
   "archivo": "ave",
@@ -226,18 +166,6 @@
   "licencia": "CC BY-SA 2.0",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/2.0",
   "url": "https://commons.wikimedia.org/wiki/File:Bearded_Vulture_-_Catalan_Pyrenees_-_Spain_(25098398432).jpg"
- },
- {
-  "parte": 5,
-  "orden": 0,
-  "tras": 3,
-  "archivo": "servidor",
-  "alt": "Un ordenador negro en una vitrina",
-  "pie": "El primer servidor web de la historia, en el CERN.",
-  "autor": "Peter Arnold",
-  "licencia": "CC BY-SA 4.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:The_world%E2%80%99s_first_web_server,_exhibited_at_CERN_in_Geneva._DSC03299.jpg"
  },
  {
   "parte": 5,
@@ -253,18 +181,6 @@
  },
  {
   "parte": 5,
-  "orden": 2,
-  "tras": 2,
-  "archivo": "ciudad",
-  "alt": "Una fachada de cristal tras un árbol inclinado",
-  "pie": "Redwood City, en California, donde estaba la oficina.",
-  "autor": "King of Hearts",
-  "licencia": "CC BY-SA 4.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:City_Hall_Redwood_City_May_2011.jpg"
- },
- {
-  "parte": 5,
   "orden": 3,
   "tras": 4,
   "archivo": "cocks",
@@ -274,30 +190,6 @@
   "licencia": "CC BY-SA 4.0",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
   "url": "https://commons.wikimedia.org/wiki/File:Clifford-Cocks-FRS.jpg"
- },
- {
-  "parte": 6,
-  "orden": 0,
-  "tras": 1,
-  "archivo": "papeleta",
-  "alt": "Una papeleta con nombres a los dos lados y agujeros en el centro",
-  "pie": "La papeleta de Palm Beach, en Florida, que confundió a muchos votantes en 2000.",
-  "autor": "Anthony",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:Butterfly_Ballot,_Florida_2000_(large).jpg"
- },
- {
-  "parte": 6,
-  "orden": 1,
-  "tras": 0,
-  "archivo": "maquina",
-  "alt": "Un aparato para perforar tarjetas de voto",
-  "pie": "Una máquina de votar con tarjetas perforadas.",
-  "autor": "National Museum of American History",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:Votomatic.jpg"
  },
  {
   "parte": 6,
@@ -334,30 +226,6 @@
   "licencia": "CC BY-SA 3.0",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
   "url": "https://commons.wikimedia.org/wiki/File:Ray_and_Maria_Stata_Center_(MIT).JPG"
- },
- {
-  "parte": 8,
-  "orden": 1,
-  "tras": 1,
-  "archivo": "gehry",
-  "alt": "Un hombre de pelo blanco, gafas y chaqueta negra",
-  "pie": "Frank Gehry, en 2010.",
-  "autor": "City of Toronto / Jose San Juan",
-  "licencia": "Uso libre con atribución",
-  "urlLicencia": "https://commons.wikimedia.org/wiki/File:Frank_Gehry,_Viljo_Revell_Centenary_reception,_2010_(S2311_fl2969_it0089)_(cropped).jpg",
-  "url": "https://commons.wikimedia.org/wiki/File:Frank_Gehry,_Viljo_Revell_Centenary_reception,_2010_(S2311_fl2969_it0089)_(cropped).jpg"
- },
- {
-  "parte": 8,
-  "orden": 2,
-  "tras": 1,
-  "archivo": "altair",
-  "alt": "Una caja azul con interruptores, abierta por arriba",
-  "pie": "Un Altair 8800. Bill Gates donó a la cápsula el programa que escribió para él.",
-  "autor": "Michael Holley",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:Altair_8800_Computer.jpg"
  },
  {
   "parte": 8,

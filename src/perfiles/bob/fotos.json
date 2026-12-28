@@ -25,18 +25,6 @@
  },
  {
   "parte": 1,
-  "orden": 0,
-  "tras": 0,
-  "archivo": "princeton",
-  "alt": "Edificios de piedra con una torre alta, entre árboles y césped",
-  "pie": "La residencia de Princeton. El campo de golf estaba justo al lado.",
-  "autor": "Zeete",
-  "licencia": "CC BY-SA 4.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Princeton_University_Graduate_College,_NJ_-_looking_north.jpg"
- },
- {
-  "parte": 1,
   "orden": 1,
   "tras": 1,
   "archivo": "mit",
@@ -97,18 +85,6 @@
  },
  {
   "parte": 3,
-  "orden": 0,
-  "tras": 1,
-  "archivo": "medalla",
-  "alt": "Vint Cerf, Bob Kahn y el presidente Bush, de pie y sonrientes",
-  "pie": "Vint, Bob y el presidente Bush, al recibir la Medalla de la Libertad en 2005.",
-  "autor": "Paul Morse",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:CerfKahnMedalOfFreedom.jpg"
- },
- {
-  "parte": 3,
   "orden": 1,
   "tras": 1,
   "archivo": "satelite",
@@ -154,18 +130,6 @@
   "licencia": "CC BY-SA 3.0",
   "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0",
   "url": "https://commons.wikimedia.org/wiki/File:PICT0628_Stovelfossen_laks.jpg"
- },
- {
-  "parte": 4,
-  "orden": 2,
-  "tras": 2,
-  "archivo": "internet",
-  "alt": "Un esquema con cuatro redes grandes y decenas de cajas unidas",
-  "pie": "Internet entero hacia 1985. Las cajas pequeñas son las puertas entre redes.",
-  "autor": "Bob Hinden, BBN",
-  "licencia": "Dominio público",
-  "urlLicencia": "",
-  "url": "https://commons.wikimedia.org/wiki/File:InetCirca85.jpg"
  },
  {
   "parte": 5,
@@ -214,17 +178,5 @@
   "licencia": "Dominio público",
   "urlLicencia": "",
   "url": "https://commons.wikimedia.org/wiki/File:Moe_Berg_-_White_Sox.jpg"
- },
- {
-  "parte": 7,
-  "orden": 0,
-  "tras": 0,
-  "archivo": "antena",
-  "alt": "Una antena enorme sobre un cielo con nubes",
-  "pie": "La estación de Goonhilly, en Inglaterra, que formó parte de la red por satélite.",
-  "autor": "Carcharoth",
-  "licencia": "CC BY-SA 3.0",
-  "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
-  "url": "https://commons.wikimedia.org/wiki/File:Antenna_One_(Arthur)_at_Goonhilly_(front_view).jpg"
  }
 ]

@@ -1,5 +1,0 @@
----
-// Un tres en raya con una casilla por parte.
-const { i, n } = Astro.props as { i: number; n: number };
----
-<a class="mrc" href="#entrada" aria-label={`Volver a la entrada. Vas por la parte ${i + 1} de ${n}`}><svg viewBox="0 0 200 200" aria-hidden="true"><path class="re" d="M70 10V190M130 10V190M10 70H190M10 130H190" />{Array.from({ length: 9 }, (_, k) => { const x = 40 + (k % 3) * 60, y = 40 + Math.floor(k / 3) * 60; return k < i ? <path class="eq" d={`M${x - 17} ${y - 17}L${x + 17} ${y + 17}M${x + 17} ${y - 17}L${x - 17} ${y + 17}`} /> : k === i ? <circle class="ce" cx={x} cy={y} r="19" /> : null; })}</svg></a>

@@ -1,4 +1,0 @@
----
-import Visor from './comun/Visor.astro'; import { PASOS } from './comun/pasos';
----
-<Visor titulo="Paso de la portada al perfil" nota="Se reproduce sola una vez. Pulsa «Volver» y prueba con otras tarjetas. El perfil es provisional: cada uno tendrá su propio diseño." items={PASOS.map((l, i) => ({ nombre: l.nombre, idea: l.idea, url: `/bocetos/paso/ver?p=${i + 1}` }))} />

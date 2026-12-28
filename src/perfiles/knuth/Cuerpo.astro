@@ -1,7 +1,0 @@
----
-// El texto aprobado de una parte, con sus fotos y su pieza interactiva. Con «una», la foto principal la coloca el diseño aparte.
-import LetraS from './LetraS.astro'; import Busqueda from './Busqueda.astro'; import Foto from './Foto.astro'; import fotos from './fotos.json'; import { SECCIONES } from './texto';
-const { i, una = false } = Astro.props as { i: number; una?: boolean };
-const tras = (j: number) => fotos.filter((f) => f.parte === i && f.tras === j && !(una && f.orden === 0)).sort((a, b) => a.orden - b.orden);
----
-{SECCIONES[i].bloques.map((b, j) => <Fragment><div class="b" set:html={b} />{tras(j).map((f) => <Foto i={i} n={f.orden} />)}{i === 3 && j === 0 && <div class="pieza"><Busqueda /></div>}{i === 4 && j === 2 && <div class="pieza"><LetraS /></div>}</Fragment>)}

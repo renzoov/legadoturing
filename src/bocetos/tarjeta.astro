@@ -1,4 +1,0 @@
----
-import Visor from './comun/Visor.astro'; import { TARJETAS } from './comun/tarjetas';
----
-<Visor titulo="Tarjeta del ganador" nota="Pasa el ratón por las tarjetas y prueba también en móvil. Se ven tres décadas, con personas sin foto y con premios compartidos." items={TARJETAS.map((l, i) => ({ nombre: l.nombre, idea: l.idea, url: `/bocetos/tarjeta/ver?t=${i + 1}` }))} />

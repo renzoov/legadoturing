@@ -1,4 +1,0 @@
----
-import Visor from './comun/Visor.astro'; import { LETRAS } from './comun/letras';
----
-<Visor titulo="Tanda 3: tipografías" nota="Los colores son provisionales: se eligen en la tanda 4. Baja en cada boceto para ver los sellos con texto pequeño." items={LETRAS.map((l, i) => ({ nombre: l.nombre, idea: l.idea, url: `/bocetos/portada/09-sellos?letra=${i + 1}` }))} />

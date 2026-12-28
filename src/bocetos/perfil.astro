@@ -1,4 +1,0 @@
----
-import Visor from './comun/Visor.astro'; import { MARCOS } from './comun/marcos';
----
-<Visor titulo="Perfil base" nota="Mira solo el marco: el menú, volver, las partes y el final de la página. El contenido es de relleno. Con «Aspecto de prueba» ves el mismo marco en tres perfiles muy distintos." items={MARCOS.map((l, i) => ({ nombre: l.nombre, idea: l.idea, url: `/bocetos/perfil/ver?m=${i + 1}` }))} />

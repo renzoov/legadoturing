@@ -1,4 +1,0 @@
----
-import Visor from './comun/Visor.astro'; import { ERRORES } from './comun/errores';
----
-<Visor titulo="Página 404" nota="Es la página que sale cuando alguien abre un enlace que no existe. Todas llevan a la portada o a un ganador al azar. Las 3, 4, 5, 6, 7 y 8 se pueden tocar." items={ERRORES.map((l, i) => ({ nombre: l.nombre, idea: l.idea, url: `/bocetos/404/ver?e=${i + 1}` }))} />

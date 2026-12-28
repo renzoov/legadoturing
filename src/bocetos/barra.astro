@@ -1,4 +1,0 @@
----
-import Visor from './comun/Visor.astro'; import { BARRAS } from './barra';
----
-<Visor titulo="Barra de arriba en los perfiles" nota="Baja por la página en cada una: varias cambian al bajar o al subir. Aquí Volver no sale del boceto." items={BARRAS.map((b, i) => ({ nombre: b.nombre, idea: b.idea, url: `/bocetos/barra/${i + 1}` }))} />

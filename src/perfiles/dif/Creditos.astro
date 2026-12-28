@@ -1,5 +1,0 @@
----
-import fotos from './fotos.json';
----
-<details class="cred"><summary>Fotos: autores y licencias</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Whitfield_Diffie_Royal_Society.jpg" target="_blank" rel="noopener">Retrato de la entrada</a>: Duncan.Hull, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</li>{fotos.map((f) => <li><a href={f.url} target="_blank" rel="noopener">{f.pie.split('. ')[0].replace(/\.$/, '')}</a>: {f.autor}, {f.urlLicencia ? <a href={f.urlLicencia} target="_blank" rel="noopener">{f.licencia}</a> : 'dominio público'}.</li>)}</ul></details>
-<style>.cred { max-width: 60em; } summary { min-height: 44px; font-weight: 700; cursor: pointer; } ul { display: grid; gap: 6px; font-size: .9em; } a { text-decoration: underline; }</style>

@@ -1,9 +1,0 @@
----
-// Un torno de metro: la máquina más simple, con dos estados.
----
-<div class="tor"><p><b>Prueba un torno.</b> Solo recuerda una cosa: si está abierto o cerrado.</p><svg viewBox="0 0 420 170" role="img" aria-label="Dos estados, cerrado y abierto, unidos por flechas"><path class="f a" d="M152 62Q210 26 268 62M268 62l-15 -1M268 62l-7 -13" /><path class="f b" d="M268 108Q210 144 152 108M152 108l15 1M152 108l7 13" /><text x="210" y="28">moneda</text><text x="210" y="156">empujar</text><g class="e c"><circle cx="100" cy="85" r="60" /><text x="100" y="92">Cerrado</text></g><g class="e d"><circle cx="320" cy="85" r="60" /><text x="320" y="92">Abierto</text></g></svg><div><button type="button" class="acc">Echar una moneda</button><button type="button" class="acc">Empujar</button></div><p role="status"></p></div>
-<script>
-  document.querySelectorAll('.tor').forEach((c) => { const [m, e] = c.querySelectorAll('button'), st = c.querySelector('[role=status]')!; let ab = false; const pon = (t: string) => { st.textContent = t; c.classList.toggle('ab', ab); };
-    m.addEventListener('click', () => { const y = ab; ab = true; pon(y ? 'Ya estaba abierto. Has perdido la moneda.' : 'Se abre. Puedes pasar.'); }); e.addEventListener('click', () => { const y = ab; ab = false; pon(y ? 'Pasas, y se cierra detrás de ti.' : 'Está cerrado: no se mueve.'); }); pon('Ahora está cerrado.'); });
-</script>
-<style is:global>.tor { border-block: 1.5px solid; padding: 18px 0; display: grid; gap: 12px; } .tor svg { width: 100%; max-width: 520px; } .tor div { display: flex; flex-wrap: wrap; gap: 10px; } .tor .f { fill: none; stroke: #2c3f34; stroke-width: 2.2; } .tor text { font: 19px var(--texto-p); fill: #2c3f34; text-anchor: middle; } .tor .e circle { fill: #fffcf2; stroke: #2c3f34; stroke-width: 2; } .tor:not(.ab) .c circle { fill: #e2885c; } .tor.ab .d circle { fill: #9cc089; }</style>

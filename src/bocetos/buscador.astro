@@ -1,4 +1,0 @@
----
-import Visor from './comun/Visor.astro'; import { BUSCADORES } from './comun/buscadores';
----
-<Visor titulo="Buscador y filtros" nota="Todos filtran de verdad con los 81 ganadores. Prueba «redes», «compiladores», «1974» o «Noruega». El país es el de nacimiento, según Wikidata, y se comprobará al hacer cada perfil." items={BUSCADORES.map((l, i) => ({ nombre: l.nombre, idea: l.idea, url: `/bocetos/buscador/ver?b=${i + 1}` }))} />
