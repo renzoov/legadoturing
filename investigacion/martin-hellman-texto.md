@@ -108,4 +108,4 @@ Si se podía hacer las paces en casa, ¿por qué no entre países? Desde los añ
 - **Otros premios:** el Premio Marconi (2000) y la Medalla Hamming (2010). Está en el Salón de la Fama de los Inventores de Estados Unidos desde 2011.
 - **Para leerlo:** «New Directions in Cryptography» (1976), con Whitfield Diffie, y «A New Map for Relationships» (2016), con Dorothie Hellman.
 - **Su consejo:** no esperes a saberlo todo para empezar. Cuando hizo su mejor trabajo, sabía una pequeña parte de las matemáticas que aprendió después.
-- **También en Legado Turing:** Whitfield Diffie, su compañero; Ron Rivest, Adi Shamir y Leonard Adleman, los tres de RSA; y Vint Cerf, con quien ha debatido sobre el riesgo nuclear.
+- **También en Legado Turing:** <a href="/whitfield-diffie">Whitfield Diffie</a>, su compañero; <a href="/ron-rivest">Ron Rivest</a>, <a href="/adi-shamir">Adi Shamir</a> y <a href="/leonard-adleman">Leonard Adleman</a>, los tres de RSA; y <a href="/vint-cerf">Vint Cerf</a>, con quien ha debatido sobre el riesgo nuclear.

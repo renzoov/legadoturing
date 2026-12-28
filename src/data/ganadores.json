@@ -1013,7 +1013,13 @@
   "ano": 2020,
   "aporte": "Teoría de los lenguajes y sus libros",
   "tema": "Lenguajes",
-  "foto": null
+  "foto": {
+   "archivo": "2B7A3595.jpg",
+   "autor": "Roberta Baker, Universidad de Toronto",
+   "licencia": "con derechos, uso por confirmar",
+   "enlace": "https://www.utoronto.ca/news/nobel-prize-computing-u-t-engineering-alumnus-alfred-aho-receives-am-turing-award",
+   "local": "alfred-aho.jpg"
+  }
  },
  {
   "slug": "jeffrey-ullman",
@@ -1021,7 +1027,13 @@
   "ano": 2020,
   "aporte": "Teoría de los lenguajes y sus libros",
   "tema": "Lenguajes",
-  "foto": null
+  "foto": {
+   "archivo": "350x350.1540919203479.jpg",
+   "autor": "Universidad de Stanford",
+   "licencia": "con derechos, uso por confirmar",
+   "enlace": "https://profiles.stanford.edu/jeffrey-ullman",
+   "local": "jeffrey-ullman.jpg"
+  }
  },
  {
   "slug": "jack-dongarra",
@@ -1071,7 +1083,13 @@
   "ano": 2024,
   "aporte": "Aprendizaje por refuerzo",
   "tema": "IA",
-  "foto": null
+  "foto": {
+   "archivo": "2025_Andrew_Barto_4985_John_Solem_ copy.jpg",
+   "autor": "John Solem, UMass Amherst",
+   "licencia": "con derechos, uso por confirmar",
+   "enlace": "https://www.cics.umass.edu/stories/pioneering-ai-research",
+   "local": "andrew-barto.jpg"
+  }
  },
  {
   "slug": "richard-s-sutton",

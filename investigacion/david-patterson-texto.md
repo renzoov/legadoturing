@@ -101,4 +101,4 @@ Dice que lo aprendió luchando. Aunque en la lucha se compite solo, él siempre 
 - **Su consejo:** haz algo que te apasione. Si no te importa mucho, es difícil que salga bien.
 - **Otros premios:** el Fronteras del Conocimiento de la Fundación BBVA (2020) y el Premio Charles Stark Draper (2022), los dos con John Hennessy.
 - **Para leerlo:** «Computer Organization and Design», con John Hennessy, donde está el ejemplo de la colada.
-- **También en Legado Turing:** John Hennessy, su compañero; Shafi Goldwasser, que trabajó en su proyecto; y John Cocke, que tuvo antes una idea parecida en IBM.
+- **También en Legado Turing:** <a href="/john-l-hennessy">John Hennessy</a>, su compañero; <a href="/shafi-goldwasser">Shafi Goldwasser</a>, que trabajó en su proyecto; y <a href="/john-cocke">John Cocke</a>, que tuvo antes una idea parecida en IBM.

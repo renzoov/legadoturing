@@ -85,4 +85,4 @@ Lo fue durante dieciséis años. Los pasó juntando gente de mundos distintos, c
 - **Su consejo:** no seas tímido. Quien no se arriesga rara vez consigue gran cosa.
 - **Otros premios:** la Medalla de Honor del IEEE (2012), el Fronteras del Conocimiento de la Fundación BBVA (2020) y el Premio Charles Stark Draper (2022).
 - **Para leerlo:** «Leading Matters» (2018), sobre lo que aprendió dirigiendo Stanford.
-- **También en Legado Turing:** David Patterson, su compañero; Donald Knuth, que le dio el mejor consejo de aquella entrevista; y John Cocke, que tuvo antes una idea parecida en IBM.
+- **También en Legado Turing:** <a href="/david-patterson">David Patterson</a>, su compañero; <a href="/donald-knuth">Donald Knuth</a>, que le dio el mejor consejo de aquella entrevista; y <a href="/john-cocke">John Cocke</a>, que tuvo antes una idea parecida en IBM.

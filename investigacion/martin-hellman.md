@@ -44,10 +44,11 @@ Hecha el 2026-12-24. Texto en `martin-hellman-texto.md`.
 
 ## Fotos
 
-Todas de Wikimedia Commons. Retrato de la entrada: [Martin-Hellman](https://commons.wikimedia.org/wiki/File:Martin-Hellman.jpg), usuario Ajvol de Wikipedia en inglés, CC BY-SA 3.0. El original mide 240 × 280.
+Todas de Wikimedia Commons.
 
 | Archivo | Autor | Licencia |
 |---|---|---|
+| [cara](https://commons.wikimedia.org/wiki/File:Martin-Hellman.jpg) | usuario Ajvol de Wikipedia en inglés | CC BY-SA 3.0 |
 | [iglesia](https://commons.wikimedia.org/wiki/File:St._Nicholas_of_Tolentine_Church,_The_Bronx.jpg) | Cathedralbronx | CC BY-SA 4.0 |
 | [arbol](https://commons.wikimedia.org/wiki/File:A1_Christmas_Tree_photo.jpg) | William Warby | CC BY 2.0 |
 | [instituto](https://commons.wikimedia.org/wiki/File:BronxScienceDedication1957.agr.jpg) | Arnold Reinhold | CC BY-SA 3.0 |
@@ -73,10 +74,7 @@ Todas de Wikimedia Commons. Retrato de la entrada: [Martin-Hellman](https://comm
 | [stemme](https://commons.wikimedia.org/wiki/File:Stemme_S10_(8736172304).jpg) | bomberpilot | CC BY-SA 2.0 |
 | [yosemite](https://commons.wikimedia.org/wiki/File:Half_Dome_with_Eastern_Yosemite_Valley_(Zuschnitt).jpg) | Thomas Wolf, www.foto-tw.de | CC BY-SA 3.0 |
 | [halcon](https://commons.wikimedia.org/wiki/File:Red-tailed_Hawk_(45812546121).jpg) | Becky Matsubara | CC BY 2.0 |
-| [nube](https://commons.wikimedia.org/wiki/File:Lenticular4.jpeg) | Lupinelawyer | CC BY-SA 3.0 |
 | [canon](https://commons.wikimedia.org/wiki/File:Grand_Canyon_from_air.JPG) | Runner1928 | CC BY-SA 3.0 |
 | [rivest](https://commons.wikimedia.org/wiki/File:Ronald_L_Rivest_photo.jpg) | Ronald L. Rivest | CC BY-SA 4.0 |
 | [cerf](https://commons.wikimedia.org/wiki/File:Vint_Cerf_-_2010.jpg) | Veni Markovski | CC BY 3.0 |
 | [diffie](https://commons.wikimedia.org/wiki/File:Whitfield_Diffie_Royal_Society.jpg) | Duncan.Hull | CC BY-SA 4.0 |
-
-Recortadas: campus, panel y ciudad.

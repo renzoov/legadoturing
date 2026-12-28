@@ -1,89 +1,91 @@
 # Bob Metcalfe: texto del perfil
 
-Aprobado por el usuario el 2026-12-24. Las fuentes de cada dato están en `robert-metcalfe.md`.
+Escrito el 2026-12-28, más corto que el del 24 y con los mismos datos. Las fuentes están en `robert-metcalfe.md`.
 
 ## 1. Entrada
 
 **Bob Metcalfe**
 Premio Turing 2022
 
-Ganó el Turing por inventar Ethernet, la forma de conectar con un cable los ordenadores de un mismo edificio. Después consiguió que todas las marcas la usaran, y la vendió por todo el mundo.
+Ganó el Turing por inventar Ethernet, la forma de unir con un cable los ordenadores de un edificio. Todos hablan por el mismo cable. ¿Y si dos hablan a la vez? Toca los ordenadores.
 
-## 2. El libro que no había leído
+## 2. Un libro normal
 
-Robert Metcalfe nació en Nueva York el 7 de abril de 1946 y creció en Bay Shore, en Long Island. Su padre probaba giroscopios para cohetes y submarinos, y tenía un taller en el sótano. Bob desmontaba allí televisores viejos, hasta que un día tocó el cable de alta tensión. Su padre lo encontró inconsciente en el suelo, y ese mismo día se acabaron los televisores.
+Robert Metcalfe nació en Nueva York el 7 de abril de 1946. Su padre tenía un taller en el sótano, y Bob desmontaba allí televisores viejos. Un día tocó el cable de alta tensión. Su padre lo encontró inconsciente en el suelo. Ahí se acabaron los televisores.
 
-Con unos nueve años tenía que entregar un trabajo sobre un libro y no había leído ninguno. La noche anterior cogió del taller un manual de ingeniería escrito por profesores del MIT. Escribió que tenía partes buenas y partes malas, y que en conjunto era un libro normal. Para caerle bien a la maestra, añadió que algún día estudiaría ingeniería en el MIT. Él mismo admite que quizá la historia no fue exactamente así. Pero acabó estudiando ingeniería en el MIT.
+Con unos nueve años tenía que entregar un trabajo sobre un libro, y no había leído ninguno. Cogió del taller un manual del MIT. Escribió que tenía partes buenas y partes malas, y que era un libro normal. Para caerle bien a la maestra, añadió que de mayor estudiaría en el MIT.
 
-En octavo curso hizo una caja que sumaba, con los interruptores y las luces que le sobraron del tren eléctrico. Solo sabía sumar números del uno al tres. Su profesor de ciencias, el señor Gosier, la llamó ordenador y le puso la nota más alta. Décadas después, Bob le dio las gracias en un discurso, sin saber que estaba en la sala. Todo el público miró hacia una esquina: allí estaba el señor Gosier, en su silla de ruedas.
+Lo hizo.
+
+Con las piezas que le sobraron del tren eléctrico montó una caja que sumaba. Solo sabía números del uno al tres. Su profesor de ciencias la llamó ordenador y le puso la nota más alta.
 
 ## 3. Suspenso en Harvard
 
-Fue el primero de su familia en ir a la universidad. En el MIT estudiaba, trabajaba a jornada completa y era capitán del equipo de tenis. Iba a todas las clases, aunque en la mayoría se dormía.
+Después del MIT entró en Harvard, y lo odió desde el primer día. Se ofreció a conectar su ordenador a la red de la que nacería internet. Le dijeron que eso era demasiado importante para un estudiante. Cruzó la ciudad y lo hizo para el MIT.
 
-Después entró en Harvard y lo odió desde el primer día. Se ofreció a conectar su ordenador a ARPANET, la red de la que nacería internet. Le dijeron que era demasiado importante para un estudiante. Cruzó la ciudad, hizo el mismo trabajo para el MIT, y su aparato funcionó trece años.
+En 1972 presentó su tesis y lo suspendieron. Sus padres ya tenían la invitación a la graduación. Él ya tenía trabajo en California, en PARC, el laboratorio de Xerox. Llamó a su jefe para contárselo. «Ven igual», le dijo, «y la terminas aquí».
 
-En 1972 presentó su tesis y lo suspendieron: les parecía poco teórica. Sus padres ya tenían la invitación a la graduación y él ya tenía trabajo en California, en PARC, el laboratorio de la empresa Xerox. Llamó a su futuro jefe, Bob Taylor, para contárselo. Taylor le respondió que fuera igualmente y que la terminara allí.
+## 4. El libro más aburrido
 
-## 4. Una noche sin dormir
+Ese año durmió en Washington, en el sofá de un amigo, Steve Crocker. No podía dormir. Cogió de la estantería el libro más aburrido que vio.
 
-Ese mismo año, de viaje en Washington, dormía en el sofá de su amigo Steve Crocker. No podía conciliar el sueño por el cambio de hora y cogió de la estantería el libro más aburrido que vio: las actas de un congreso.
+Dentro había un artículo sobre una red por radio de Hawái. Todos hablaban por el mismo canal. Si dos mensajes chocaban, cada uno esperaba un rato al azar y volvía a probar.
 
-Dentro había un artículo sobre ALOHAnet, una red por radio de la Universidad de Hawái. Allí todos hablaban por el mismo canal. Si dos mensajes chocaban, cada uno esperaba un rato al azar y volvía a intentarlo.
+Bob rehízo las cuentas y vio lo que faltaba: si hay mucho tráfico, hay que esperar más. Se fue un mes a Hawái. Con ese capítulo, Harvard le aprobó la tesis.
 
-Bob entendió las cuentas, y además no estuvo de acuerdo con ellas. Las rehízo y descubrió que lo importante era cuánto se espera: si hay mucho tráfico, hay que esperar más. Pasó un mes en Hawái con los autores. Con ese capítulo nuevo, Harvard le aprobó la tesis en 1973, y sus padres por fin fueron a la graduación.
-
-## 5. Un solo cable, lo que le dio el Turing
+## 5. Lo que le dio el Turing
 
 Bob Metcalfe ganó el Premio Turing de 2022 **por inventar Ethernet, convertirla en una norma para todos y llevarla al mercado**.
 
-En PARC querían algo que entonces sonaba absurdo: un ordenador en cada mesa. Había que unirlos entre sí y con una de las primeras impresoras láser. Las redes de la época llenaban los sótanos de cables. Bob quería usar los menos posibles, y llegó a uno.
+En PARC querían algo que entonces sonaba absurdo: un ordenador en cada mesa. Había que unirlos, y las redes de la época llenaban los sótanos de cables. Bob quería usar los menos posibles. Llegó a uno.
 
-Así funciona:
-
-- **Un cable para todos.** Recorre el pasillo y cada ordenador se engancha a él.
-- **Primero, escuchar.** Si alguien está hablando, se espera.
-- **Si dos hablan a la vez, los dos se callan.** Cada uno espera un rato al azar y vuelve a probar.
-- **Si hay mucho ruido, más paciencia.** Cuantos más choques, más larga es la espera.
+- **Escucha.** Si alguien habla, espera.
+- **Habla.** Si no se oye a nadie, adelante.
+- **Calla.** Si dos hablan a la vez, los dos paran.
+- **Espera.** Cada uno, un rato al azar. Cuantos más choques, más rato.
 
 Es lo que hace la gente educada en una cena.
 
-El 22 de mayo de 1973 lo explicó en un memorando y le puso nombre. Los físicos del siglo XIX creían que la luz viajaba por una sustancia invisible que estaba en todas partes, el éter. No existía, así que la palabra estaba libre. Los dos primeros ordenadores se llamaron Michelson y Morley, como los científicos que habían demostrado que no había éter.
+El 22 de mayo de 1973 lo explicó en unas hojas y le puso nombre. En el siglo XIX creían que la luz viajaba por una sustancia invisible, el éter. No existía, así que la palabra estaba libre.
 
-Bob contó con David Boggs, un estudiante que lo vio pelearse con un cable en el sótano y le dijo: «Yo sé hacer eso, déjame a mí». La red funcionó por primera vez el 11 de noviembre de 1973. En la patente también están Butler Lampson y Chuck Thacker, los dos ganadores del Turing.
+Un estudiante, David Boggs, lo vio pelearse con un cable en el sótano. «Yo sé hacer eso», le dijo. La montaron juntos.
 
-## 6. El hombre que vendió el cable
+## 6. Tres ordenadores no bastan
 
-**Diez personas de pie.** Al principio, en el laboratorio veían la red como un extra. Un día, alguien quitó la pieza que cerraba el cable y los diez usuarios se levantaron a la vez para ver qué pasaba. Desde entonces ningún ordenador se quedó sin ella.
+En 1979 fundó su empresa, 3Com, y convenció a tres gigantes para que Ethernet fuera igual para todos.
 
-**La norma.** Xerox tardaba en venderla, así que en 1979 Bob se marchó y fundó su propia empresa, 3Com. También convenció a tres gigantes, Digital, Intel y Xerox, para que Ethernet fuera igual para todos. IBM y General Motors defendían las suyas. Ethernet ganó.
+Los clientes compraban redes de prueba de tres ordenadores y se quejaban: funcionaban, pero no servían de mucho. Bob les enseñó un dibujo. Si añades un ordenador, pagas uno más. Pero ese puede hablar con todos los que ya había.
 
-**La ley de Metcalfe.** Los clientes compraban redes de prueba de tres ordenadores y se quejaban: funcionaban, pero no servían de mucho. Bob les enseñó un dibujo. El precio de una red sube poco a poco, pero su valor sube mucho más deprisa, porque cada persona nueva puede hablar con todas las demás. La solución, claro, era comprar más. Años después, el escritor George Gilder llamó a aquello la ley de Metcalfe.
+La solución, claro, era comprar más. Lo llaman la ley de Metcalfe.
 
-**Su casa.** Cuando los ingenieros jóvenes admiraban su casa de seis pisos en Boston, les decía que no la tenía por haber inventado Ethernet, sino por haberse pasado diez años vendiéndola.
+Cuando los ingenieros jóvenes admiraban su casa de seis pisos en Boston, les decía que no la tenía por inventar Ethernet. La tenía por pasarse diez años vendiéndola.
 
-## 7. Dónde lo encuentras hoy
+## 7. Se comió sus palabras
 
-- **Detrás del router.** El cable que llega a tu ordenador, a la tele o a la consola suele ser Ethernet.
-- **En el wifi.** Al principio se llamaba «Ethernet sin cables», y él lo sigue llamando así.
-- **En los centros de datos.** Los ordenadores que guardan tus fotos y tus vídeos se hablan por Ethernet.
-- **En sitios inesperados.** Bob cuenta que la llevan los aviones F-16 y la Estación Espacial Internacional.
+En 1995 escribió en una revista que internet se hundiría al año siguiente. Prometió comerse sus palabras si fallaba.
 
-Cuando le dieron el premio había unos 7.000 millones de conexiones Ethernet en el mundo. Ya no se parecen mucho a la primera, pero conservan el nombre.
+Falló. En 1997 salió a un escenario con una tarta decorada como su artículo, y el público protestó. Entonces sacó una batidora, trituró la página con agua y se la comió con cuchara.
 
-## 8. El que se comió sus palabras
+Bromea con que es más famoso por eso que por Ethernet.
 
-**La columna.** En 1995 escribió en una revista que internet se hundiría en 1996, y prometió comerse sus palabras si fallaba. Falló. En abril de 1997 salió a un escenario con una tarta decorada como su columna, y el público protestó. Entonces sacó una batidora que tenía escondida, trituró la página con agua y se la comió con cuchara. Bromea con que es más famoso por eso que por Ethernet.
+## 8. Otra vez principiante
 
-**Volver a empezar.** Dice que lo divertido es aprender, y por eso cambia de oficio cada diez años, más o menos: inventor, empresario, periodista, inversor y profesor en Texas. Con 76 años volvió al MIT a investigar, otra vez como principiante.
+Cambia de oficio cada diez años, más o menos: inventor, empresario, periodista, inversor, profesor. Con 76 años volvió al MIT a investigar.
 
-**La granja.** Su mujer, Robyn, y él tuvieron una granja en Maine con ovejas, cabras y cerdos de razas raras. Robyn la abría a los niños de los colegios.
+Su mujer, Robyn, y él tuvieron una granja en Maine, con ovejas, cabras y cerdos de razas raras. Ella la abría a los niños de los colegios.
 
-**El amigo.** David Boggs murió en 2022. Contra quienes demostraban sobre el papel que la red no podía funcionar, tenía una frase: «Ethernet no funciona en la teoría, solo en la práctica».
+David Boggs murió en 2022. A quienes demostraban sobre el papel que la red no podía funcionar les decía: «Ethernet no funciona en la teoría, solo en la práctica».
 
-## 9. Para seguir
+## 9. Dónde lo encuentras hoy
 
-- **Otros premios:** la Medalla de Honor del IEEE (1996), la Medalla Nacional de Tecnología de Estados Unidos (2003), el Premio Marconi (2003) y la Medalla Benjamin Franklin (2024).
-- **Para leerlo:** «Ethernet: conmutación distribuida de paquetes para redes locales» (1976), escrito con David Boggs.
-- **Su consejo:** aprende a escribir, a hablar y a vender tus ideas. Nada ocurre hasta que alguien vende algo.
-- **También en Legado Turing:** Bob Kahn, que organizó la presentación de ARPANET en la que a Bob Metcalfe se le colgó la red delante de diez directivos de la telefónica AT&T. Ellos sonrieron, y él no lo ha olvidado.
+- **Detrás del router.** El cable que llega a la tele o a la consola suele ser Ethernet.
+- **En el wifi.** Al principio se llamaba «Ethernet sin cables».
+- **En los centros de datos.** Los ordenadores que guardan tus fotos se hablan así.
+- **En el espacio.** Bob cuenta que la lleva la Estación Espacial Internacional.
+
+## 10. Para seguir
+
+- **Su consejo:** aprende a escribir, a hablar y a vender tus ideas.
+- **Para leerlo:** «Ethernet: conmutación distribuida de paquetes para redes locales» (1976), con David Boggs, en inglés.
+- **Otros premios:** la Medalla de Honor del IEEE (1996) y la Medalla Nacional de Tecnología (2003).
+- **También en Legado Turing:** <a href="/butler-lampson">Butler Lampson</a> y <a href="/charles-p-thacker">Charles Thacker</a>, que firman la patente con él, y <a href="/robert-kahn">Bob Kahn</a>, en cuya gran presentación se le colgó la red.

@@ -83,18 +83,6 @@ export default defineConfig({
     // Perfil de Dennis Ritchie (el código usa la misma letra que Ken)
     { provider: fontProviders.google(), name: 'Gloock', cssVariable: '--letra-ritchie-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
     { provider: fontProviders.google(), name: 'Literata', cssVariable: '--letra-ritchie-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
-    // Perfil de Tim Berners-Lee (el código usa la misma letra que Ken)
-    { provider: fontProviders.google(), name: 'IM Fell Double Pica', cssVariable: '--letra-tim-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
-    { provider: fontProviders.google(), name: 'Sorts Mill Goudy', cssVariable: '--letra-tim-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
-    // Perfil de Bob Metcalfe
-    { provider: fontProviders.google(), name: 'Ibarra Real Nova', cssVariable: '--letra-met-titulo', weights: ['400 700'], styles: ['normal'], subsets: ['latin'], display: 'block' },
-    { provider: fontProviders.google(), name: 'Castoro', cssVariable: '--letra-met-texto', weights: [400], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
-    // Perfil de Whitfield Diffie
-    { provider: fontProviders.google(), name: 'Bona Nova', cssVariable: '--letra-dif-titulo', weights: [400], styles: ['normal'], subsets: ['latin'], display: 'block' },
-    { provider: fontProviders.google(), name: 'Gelasio', cssVariable: '--letra-dif-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
-    // Perfil de Martin Hellman
-    { provider: fontProviders.google(), name: 'Abhaya Libre', cssVariable: '--letra-hel-titulo', weights: [700], styles: ['normal'], subsets: ['latin'], display: 'block' },
-    { provider: fontProviders.google(), name: 'STIX Two Text', cssVariable: '--letra-hel-texto', weights: ['400 700'], styles: ['normal', 'italic'], subsets: ['latin'], display: 'block' },
     // Los demás perfiles salen de src/data/letras.ts
     ...LETRAS.flatMap(([dir, titulo, texto, estilos = ['normal', 'italic'], pesos = ['400 700'], pesoTitulo = 400]) => [
       { provider: fontProviders.google(), name: titulo, cssVariable: `--letra-${dir}-titulo`, weights: [pesoTitulo], styles: ['normal'], subsets: ['latin'], display: 'block' },

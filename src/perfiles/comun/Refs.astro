@@ -1,10 +1,10 @@
 ---
 // Las fuentes y los créditos de las fotos, plegados al final de cada perfil
 interface Credito { alt?: string; autor: string; licencia: string; urlLicencia: string; url: string }
-interface Props { nombre: string; fuentes: { que: string; para: string }[]; retrato: Credito; creditos: Credito[] }
+interface Props { nombre: string; fuentes: { que: string; para: string }[]; retrato?: Credito; creditos: Credito[] }
 const { nombre, fuentes, retrato, creditos } = Astro.props;
 ---
 <div class="refs">
   <details><summary>Fuentes: de dónde sale cada dato</summary><ul>{fuentes.map((f) => <li><Fragment set:html={f.que} />{f.para && `: ${f.para}`}.</li>)}</ul></details>
-  <details><summary>Fotos: autores y licencias</summary><ul>{[{ ...retrato, alt: `Retrato de ${nombre}` }, ...creditos].map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.alt}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
+  <details><summary>Fotos: autores y licencias</summary><ul>{[...(retrato ? [{ ...retrato, alt: `Retrato de ${nombre}` }] : []), ...creditos].map((c) => <li><a href={c.url} target="_blank" rel="noopener">{c.alt}</a>: {c.autor}, {c.urlLicencia ? <a href={c.urlLicencia} target="_blank" rel="noopener">{c.licencia}</a> : c.licencia}. Recortada.</li>)}</ul></details>
 </div>

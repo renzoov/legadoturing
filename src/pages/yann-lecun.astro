@@ -1,0 +1,58 @@
+---
+// El cheque: su red leía los números escritos a mano. Papel de cheque verde menta, tinta azul, el rojo de HAL y el amarillo de una avioneta.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Refs from '../perfiles/comun/Refs.astro'; import { por } from '../data/ganadores'; import { leer, lista, imagenes } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/lec/lec.css'; import creditos from '../perfiles/lec/fotos.json'; import retrato from '../perfiles/lec/credito.json';
+const { cara, f } = imagenes(import.meta.glob<{ default: ImageMetadata }>('../assets/lec/fotos/*.webp', { eager: true }), creditos);
+const { lema, secciones: S, fuentes } = leer('yann-lecun', ['HAL y aviones', 'El libro', 'La palabra', 'La ventanita', 'El Turing', 'Los cheques', 'Señor Cun', 'Como un bebé', 'Hoy', 'Seguir']);
+const hoy = lista(S[8].bloques[0]), mas = lista(S[9].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+---
+<Base titulo="Yann LeCun" descripcion="Yann LeCun, Premio Turing 2018: enseñó a las máquinas a ver con redes que miran por una ventanita. Leían los cheques de medio Estados Unidos." imagen="/og/yann-lecun.jpg" color="#d5ecd8">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={cara.src} fetchpriority="high" /><Font cssVariable="--letra-lec-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-lec-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf lec"><Marco g={por('Yann LeCun')}>
+  <section id="entrada" class="le-ini"><div class="ck"><img class="cara" {...cara} alt="Yann LeCun, con gafas negras, sonríe" fetchpriority="high" /><div class="tx"><p class="pr">Premio Turing 2018</p><h1>Yann LeCun</h1><p class="lema" set:html={lema} /></div>
+    <div class="caja"><p class="ro">Escribe aquí un número, del 0 al 9</p><canvas width="280" height="280" aria-label="Cuadro para escribir un número con el dedo o el ratón"></canvas><button type="button" class="borra">Borrar</button></div><div class="res"><p class="ro">La red lee</p><p class="gr" aria-live="polite">?</p><p class="di">Aún no has escrito nada.</p><button type="button" class="va prueba">Que escriba ella</button></div><p class="micr" aria-hidden="true">⑆ 2018 ⑆ 0123456789 ⑈ 60000</p></div></section>
+
+  <section class="le-hal" id="p1"><figure class="ha"><img {...f.hal} /></figure><h2 set:html={S[0].titulo} /><div class="le-hal-a" set:html={junta(0, 0, 1)} /><div class="le-hal-b may" set:html={junta(0, 1, 2)} /><figure class="av"><img {...f.avion} /></figure><figure class="cr"><img {...f.cromorno} /><figcaption>Dos cromornos.</figcaption></figure><div class="le-hal-c" set:html={junta(0, 2)} /></section>
+
+  <section class="le-lib" id="p2"><h2 set:html={S[1].titulo} /><div class="le-lib-a" set:html={junta(1, 0, 1)} /><figure class="pe"><img {...f.perceptron} /><figcaption>El perceptrón: una cámara y un armario lleno de cables.</figcaption></figure><div class="le-lib-b may" set:html={junta(1, 1, 2)} /><div class="le-lib-c" set:html={junta(1, 2)} /></section>
+
+  <section class="le-pal" id="p3"><h2 set:html={S[2].titulo} /><div class="hoja" aria-hidden="true"><p>Presentamos una <s>red neuronal</s> que aprende sola.</p><p>Nuestra <s>red neuronal</s> tiene tres capas.</p><b>Rechazado</b></div><div class="le-pal-a may" set:html={junta(2, 0, 1)} /><div class="le-pal-b" set:html={junta(2, 1)} /></section>
+
+  <section class="le-ven" id="p4"><figure class="ga"><img {...f.gato} /><i aria-hidden="true"></i></figure><h2 set:html={S[3].titulo} /><div class="le-ven-a may" set:html={junta(3, 0, 1)} /><div class="le-ven-b" set:html={junta(3, 1, 2)} />
+    <div class="ojos"><div class="uno"><canvas width="28" height="28" role="img" aria-label="Tu número, en 28 por 28 cuadros"></canvas><p>Tu número</p></div><div class="ocho">{Array.from({ length: 8 }, () => <canvas width="14" height="14"></canvas>)}</div><p class="nota">Lo que ve cada una de sus ocho ventanitas. Vuelve arriba, escribe otro y cambiará.</p></div><div class="le-ven-c" set:html={junta(3, 2)} /></section>
+
+  <section class="le-pre" id="p5"><figure class="ch"><img {...f.charla} /></figure><h2 set:html={S[4].titulo} /><div class="le-pre-a may" set:html={junta(4, 0, 1)} /><div class="le-pre-b" set:html={junta(4, 1)} /></section>
+
+  <section class="le-che" id="p6"><h2 set:html={S[5].titulo} /><figure class="cq"><img {...f.cheque} /><figcaption>Un cheque de 1958, rellenado a mano.</figcaption></figure><div class="le-che-a" set:html={junta(5, 0, 1)} /><div class="monton" role="img" aria-label="Diez cheques: la red lee uno, o hasta dos">{Array.from({ length: 10 }, (_, i) => <i class={i ? (i === 1 ? 'casi' : '') : 'si'}></i>)}</div><div class="le-che-b may" set:html={junta(5, 1, 2)} /><figure class="cj"><img {...f.cajero} /></figure><div class="le-che-c" set:html={junta(5, 2)} /></section>
+
+  <section class="le-cun" id="p7"><figure class="gu"><img {...f.guingamp} /><figcaption>Guingamp, en Bretaña, la tierra de su apellido.</figcaption></figure><h2 set:html={S[6].titulo} /><div class="le-cun-a" set:html={junta(6, 0, 1)} /><div class="etiq" aria-hidden="true"><span>Mr. Cun</span><span>Y. L. Cun</span><span>Yawn Lee Koon</span><span>Yen Leh Kahn</span></div><div class="le-cun-b may" set:html={junta(6, 1, 2)} /><div class="le-cun-c" set:html={junta(6, 2)} /></section>
+
+  <section class="le-beb" id="p8"><h2 set:html={S[7].titulo} /><div class="le-beb-a" set:html={junta(7, 0, 1)} /><button type="button" class="cuna" aria-label="Soltar la pelota"><svg viewBox="0 0 700 330"><path class="me" d="M0 268H700V330H0Z" /><circle class="pe" cx="130" cy="60" r="38" /><rect class="ta" x="330" y="118" width="170" height="150" rx="8" /></svg><span aria-live="polite">Toca la pelota.</span></button><div class="le-beb-b may" set:html={junta(7, 1, 2)} /><figure class="si"><img {...f.sillon} /></figure><div class="le-beb-c" set:html={junta(7, 2)} /></section>
+
+  <section class="le-hoy" id="p9"><h2 set:html={S[8].titulo} /><figure class="pi"><img {...f.pizarra} /><figcaption>LeCun explica cómo su red separa un número.</figcaption></figure><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="le-seg" id="p10"><figure class="ba"><img {...f.balsa} /></figure><h2 set:html={S[9].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <Refs slot="fuentes" nombre="Yann LeCun" {...{ fuentes, retrato, creditos }} />
+  </Marco></div>
+</Base>
+<script>
+  import { gsap, quieto } from '../lib/movimiento'; import { lee, prepara } from '../perfiles/lec/red';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+
+  // El recuadro del cheque: la red de red.ts lee lo que escribes, aquí mismo, sin mandarlo a ningún sitio
+  { const c = $<HTMLCanvasElement>('.caja canvas'), x = c.getContext('2d', { willReadFrequently: true })!, gr = $('.res .gr'), di = $('.res .di'), uno = $<HTMLCanvasElement>('.uno canvas').getContext('2d')!, ocho = $$<HTMLCanvasElement>('.ocho canvas').map((o) => o.getContext('2d')!), EJ = ['M95 80C140 40 190 70 175 115C165 140 140 140 125 140C165 140 195 165 180 205C160 245 105 240 85 210', 'M80 70H195L120 235', 'M180 65C120 70 85 130 85 180C90 240 175 245 185 195C190 150 120 140 90 185', 'M160 230V55L75 170H205', 'M85 95C95 45 180 50 180 105C180 150 100 190 80 230H200']; let p: [number, number] | null = null, k = 0, cola = 0, tuyo = false;
+    x.lineCap = x.lineJoin = 'round'; x.lineWidth = 24; x.strokeStyle = x.fillStyle = '#1d2f8f';
+    const pinta = (t: CanvasRenderingContext2D, v: ArrayLike<number>, n: number, m: number, rgb: number[]) => { const d = t.createImageData(n, n); for (let i = 0; i < n * n; i++) { const a = Math.min(1, v[i] / m); for (let q = 0; q < 3; q++) d.data[i * 4 + q] = 255 + (rgb[q] - 255) * a; d.data[i * 4 + 3] = 255; } t.putImageData(d, 0, 0); };
+    const mira = () => { const e = prepara(x.getImageData(0, 0, 280, 280).data, 280); if (!e) return; const { seguro: s, ve } = lee(e), n = s.indexOf(Math.max(...s)), o = [...s.keys()].sort((a, b) => s[b] - s[a])[1]; gr.textContent = String(n); di.textContent = s[n] > .97 ? `Está segura: es un ${n}.` : s[n] > .6 ? `Diría que es un ${n}, pero se parece a un ${o}.` : `Duda entre un ${n} y un ${o}.`; pinta(uno, e, 28, 1, [29, 47, 143]); const m = Math.max(...ve) * .7; ocho.forEach((t, i) => pinta(t, ve.subarray(i * 196, i * 196 + 196), 14, m, [207, 32, 40])); };
+    const pide = () => { cancelAnimationFrame(cola); cola = requestAnimationFrame(mira); }, limpia = () => { x.clearRect(0, 0, 280, 280); gr.textContent = '?'; di.textContent = 'Escribe un número.'; }, pos = (e: PointerEvent): [number, number] => { const r = c.getBoundingClientRect(); return [(e.clientX - r.x) / r.width * 280, (e.clientY - r.y) / r.height * 280]; };
+    c.onpointerdown = (e) => { if (!tuyo) { limpia(); tuyo = true; } c.setPointerCapture(e.pointerId); p = pos(e); x.beginPath(); x.arc(p[0], p[1], 12, 0, 7); x.fill(); e.preventDefault(); }; c.onpointermove = (e) => { if (!p) return; const q = pos(e); x.beginPath(); x.moveTo(...p); x.lineTo(...q); x.stroke(); p = q; pide(); }; c.onpointerup = c.onpointercancel = () => { if (p) { p = null; mira(); } };
+    const ejemplo = () => { limpia(); tuyo = false; const d = EJ[k++ % EJ.length], s = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('d', d); const l = s.getTotalLength(), o = { v: 0 }; let u = s.getPointAtLength(0); const va = () => { const n = s.getPointAtLength(l * o.v); x.beginPath(); x.moveTo(u.x, u.y); x.lineTo(n.x, n.y); x.stroke(); u = n; }; if (quieto) { x.stroke(new Path2D(d)); mira(); } else gsap.to(o, { v: 1, duration: .9, ease: 'power1.inOut', onUpdate: () => { if (!tuyo) va(); }, onComplete: () => { if (!tuyo) mira(); } }); };
+    $('.borra').onclick = () => { gsap.killTweensOf('*'); tuyo = true; limpia(); }; $('.prueba').onclick = ejemplo; ejemplo(); }
+
+  // La pelota cae, rueda detrás de la caja y vuelve a salir: lo que un bebé aprende mirando
+  { const b = $<HTMLButtonElement>('.cuna'), p = $('.cuna .pe'), t = $('.cuna span'), T = ['Las cosas caen.', 'Se ha escondido. ¿Sigue ahí?', 'Claro. Aunque no la veas, no desaparece.']; let k = 0, va = false; const X = [0, 285, 470], Y = 170; b.onclick = () => { if (va) return; if (k === 3) { gsap.set(p, { x: 0, y: 0 }); k = 0; t.textContent = 'Toca la pelota.'; return; } va = true; const n = k++; t.textContent = T[n]; gsap.to(p, { x: X[n], y: Y, duration: quieto ? 0 : n ? .9 : .6, ease: n ? 'power1.inOut' : 'bounce.out', onComplete: () => { va = false; } }); }; }
+
+  // La ventanita recorre al gato
+  if (!quieto) gsap.to('.ga i', { keyframes: { left: ['4%', '80%', '80%', '4%', '4%', '80%'], top: ['6%', '6%', '38%', '38%', '68%', '68%'] }, duration: 14, ease: 'none', repeat: -1, yoyo: true });
+</script>

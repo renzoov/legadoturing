@@ -25,8 +25,7 @@ Todas de Wikimedia Commons.
 
 | Archivo | Autor | Licencia |
 |---|---|---|
-| [retrato](https://commons.wikimedia.org/wiki/File:John_L._Hennessy_by_Christopher_Michel_in_2024_01.jpg) | Christopher Michel | CC BY-SA 4.0 |
-| [rele](https://commons.wikimedia.org/wiki/File:Relay2.jpg) | Sonett72 | Dominio público |
+| [cara](https://commons.wikimedia.org/wiki/File:John_L._Hennessy_by_Christopher_Michel_in_2024_01.jpg) | Christopher Michel | CC BY-SA 4.0 |
 | [long](https://commons.wikimedia.org/wiki/File:Montauk_01.jpg) | Ronald Diel | CC BY-SA 3.0 |
 | [villanova](https://commons.wikimedia.org/wiki/File:Corr_Hall.jpg) | abbike18 | CC BY-SA 3.0 |
 | [knuth](https://commons.wikimedia.org/wiki/File:KnuthAtOpenContentAlliance.jpg) | Flickr user Jacob Appelbaum, uploaded to en.wikipedia by users BeSherman, Duozmo | CC BY-SA 2.5 |
@@ -40,3 +39,4 @@ Todas de Wikimedia Commons.
 | [rice](https://commons.wikimedia.org/wiki/File:Condoleezza_Rice_cropped.jpg) | Department of State | Dominio público |
 | [placa](https://commons.wikimedia.org/wiki/File:CPU-NUS_01.jpg) | Yaca2671 | CC BY-SA 3.0 |
 | [iglesia](https://commons.wikimedia.org/wiki/File:Hoover_Tower_Stanford_January_2013.jpg) | King of Hearts | CC BY-SA 3.0 |
+| [rele](https://commons.wikimedia.org/wiki/File:AK1_wire_spring_relay.jpeg) | Duncan Smith Slimey.limey | Dominio público |

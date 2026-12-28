@@ -44,10 +44,11 @@ Hecha el 2026-12-24. Texto en `whitfield-diffie-texto.md`.
 
 ## Fotos
 
-Todas de Wikimedia Commons. Retrato de la entrada: [Whitfield Diffie Royal Society](https://commons.wikimedia.org/wiki/File:Whitfield_Diffie_Royal_Society.jpg), Duncan.Hull, CC BY-SA 4.0 (recortada).
+Todas de Wikimedia Commons.
 
 | Archivo | Autor | Licencia |
 |---|---|---|
+| [cara](https://commons.wikimedia.org/wiki/File:Whitfield_Diffie_Royal_Society.jpg) | Duncan.Hull | CC BY-SA 4.0 |
 | [normandia](https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg) | Chief Photographer's Mate (CPHoM) Robert F. Sargent | Dominio público |
 | [sevigne](https://commons.wikimedia.org/wiki/File:Marquise_de_S%C3%A9vign%C3%A9.jpg) | Attributed to Claude Lefèbvre | Dominio público |
 | [rueda](https://commons.wikimedia.org/wiki/File:Confederate_cipher_disk.png) | RadioFan | CC BY-SA 3.0 |
@@ -62,9 +63,8 @@ Todas de Wikimedia Commons. Retrato de la entrada: [Whitfield Diffie Royal Socie
 | [panel](https://commons.wikimedia.org/wiki/File:Cryptographers-2008.jpg) | Dan Spisak | CC BY-SA 2.0 |
 | [ibm](https://commons.wikimedia.org/wiki/File:IBM_Yorktown_Heights.jpg) | Simon Greig | CC BY 2.0 |
 | [candado](https://commons.wikimedia.org/wiki/File:-_Padlock_-.jpg) | Nino Barbieri | CC BY-SA 2.5 |
-| [mccarthy](https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg) | "null0" | CC BY-SA 2.0 |
+| [mccarthy](https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg) | null0 | CC BY-SA 2.0 |
 | [cocacola](https://commons.wikimedia.org/wiki/File:Coca_Cola_Flasche_-_Original_Taste.jpg) | DYVER | CC BY-SA 4.0 |
-| [stanford](https://commons.wikimedia.org/wiki/File:Stanford_University_Arches_with_Memorial_Church_in_the_background.jpg) | Jawed | CC BY-SA 4.0 |
 | [nsa](https://commons.wikimedia.org/wiki/File:National_Security_Agency_headquarters,_Fort_Meade,_Maryland.jpg) | National Security Agency | Dominio público |
 | [merkle](https://commons.wikimedia.org/wiki/File:Ralph_Merkle.png) | david.orban | CC BY 2.0 |
 | [chip](https://commons.wikimedia.org/wiki/File:MYK-78_Clipper_chip_markings.jpg) | Travis Goodspeed | CC BY 2.0 |
@@ -75,4 +75,3 @@ Todas de Wikimedia Commons. Retrato de la entrada: [Whitfield Diffie Royal Socie
 | [zurich](https://commons.wikimedia.org/wiki/File:ETH_Z%C3%BCrich_am_Abend.jpg) | ETH-Bibliothek | CC BY-SA 4.0 |
 | [premio](https://commons.wikimedia.org/wiki/File:Whit_Diffie_at_RSA_2010_(1).jpg) | Kevin Bocek | CC BY 2.0 |
 | [skylab](https://commons.wikimedia.org/wiki/File:Skylab_(SL-4).jpg) | NASA (Crew of Skylab 4) | Dominio público |
-| [lamport](https://commons.wikimedia.org/wiki/File:Leslie_Lamport.jpg) | Leslie Lamport | Uso libre |

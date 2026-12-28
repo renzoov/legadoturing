@@ -1,32 +1,56 @@
 ---
-// La caja del instituto: juega al tres en raya contra ella. No pierde nunca.
-import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/hen/Marca.astro'; import Partir from '../perfiles/hen/Partir.astro';
-import fotos from '../perfiles/hen/fotos.json'; import credito from '../perfiles/hen/credito.json'; import retrato from '../assets/hen/retrato.webp';
-const slug = 'john-l-hennessy', cortos = ['La caja', 'Catorce', 'El Turing', 'MIPS', 'El libro', 'Stanford', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+// La caja que no perdía: la máquina de tres en raya que hizo en el instituto, con relés y contrachapado. Negro, madera, ámbar y cobre.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Refs from '../perfiles/comun/Refs.astro'; import { por } from '../data/ganadores'; import { leer, lista, imagenes } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/hen/hen.css'; import creditos from '../perfiles/hen/fotos.json'; import retrato from '../perfiles/hen/credito.json';
+const { cara, f } = imagenes(import.meta.glob<{ default: ImageMetadata }>('../assets/hen/fotos/*.webp', { eager: true }), creditos);
+const { lema, secciones: S, fuentes } = leer('john-l-hennessy', ['La caja', 'Catorce', 'Hacerlo antes', 'La empresa', 'El libro', 'Presidente', 'Hoy', 'Seguir']);
+const hoy = lista(S[6].bloques[0]), mas = lista(S[7].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const suelto = (h: string) => { const m = h.match(/<p><b>(.*?)<\/b>\s*(.*)<\/p>/s)!; return { t: m[1].replace(/\.$/, ''), d: m[2] }; }, emp = S[3].bloques.slice(1).map(suelto), pre = S[5].bloques.slice(2).map(suelto);
 ---
-<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="John L. Hennessy" dir="hen" clase="hen" color="#f1e3cd" Marca={Marca} piezas={[{ i: 2, j: 4, C: Partir }]}
-  reparto={['dos', 'per', 'dos vuelta', 'per', 'ancha', 'ancha', 'dos vuelta', 'dos']}
-  descripcion="John Hennessy, Premio Turing 2017: demostró que un procesador va más rápido si solo sabe hacer cosas sencillas, y presidió Stanford.">
-  <section class="ent h0" id="entrada">
-    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="John Hennessy, de pelo blanco" /><div><p class="an">Premio Turing 2017, junto a David Patterson</p><h1>John<br />Hennessy</h1></div><p class="lema" set:html={lema} /></div>
-    <div class="lam"><div class="caja"><div class="tab" role="group" aria-label="Tablero de tres en raya">{Array.from({ length: 9 }, (_, k) => <button type="button" data-k={k} aria-label={`Casilla ${k + 1}, vacía`}><svg viewBox="0 0 100 100" aria-hidden="true"><path class="equis" pathLength="1" d="M24 24L76 76M76 24L24 76" /><circle class="cero" pathLength="1" cx="50" cy="50" r="28" /></svg></button>)}</div><div class="lat"><p class="mar">Tres en raya</p><svg class="luz" viewBox="0 0 120 40" aria-hidden="true">{[20, 60, 100].map((x) => <circle cx={x} cy="20" r="13" />)}</svg><p role="status">Empiezas tú, con la X.</p><button class="acc" type="button">Otra partida</button></div></div></div>
-    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 1V23M16 1V23M1 8H23M1 16H23" /></svg></Indice>
-  </section>
-</Perfil>
+<Base titulo="John Hennessy" descripcion="John Hennessy, Premio Turing 2017: demostró con David Patterson que un procesador va más rápido si solo hace cosas sencillas. Después dirigió Stanford." imagen="/og/john-l-hennessy.jpg" color="#0b0b0c">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={cara.src} fetchpriority="high" /><Font cssVariable="--letra-hen-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-hen-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf hen"><Marco g={por('John L. Hennessy')}>
+  <section id="entrada" class="hn-ini"><img class="cara" {...cara} alt="John Hennessy, de pelo blanco y traje oscuro, sonríe" fetchpriority="high" /><div class="tx"><p class="pr">Premio Turing 2017, junto a David Patterson</p><h1>John Hennessy</h1><p class="lema" set:html={lema} /></div>
+    <div class="caja"><div class="tab" role="group" aria-label="Tablero de tres en raya">{Array.from({ length: 9 }, (_, i) => <button type="button" aria-label={`Casilla ${i + 1}, vacía`}></button>)}</div><div class="pie"><p aria-live="polite">Empiezas tú. A ver si le ganas.</p><button type="button" class="otra">Otra partida</button></div></div></section>
+
+  <section class="hn-caj" id="p1"><h2 set:html={S[0].titulo} /><div class="hn-caj-a" set:html={junta(0, 0, 1)} /><figure class="lo"><img {...f.long} /><figcaption>El faro de Montauk, en la punta de Long Island.</figcaption></figure><figure class="re"><img {...f.rele} /><figcaption>Un relé: la electricidad mueve las láminas.</figcaption></figure><div class="hn-caj-b may" set:html={junta(0, 1, 2)} /><div class="hn-caj-c" set:html={junta(0, 2)} /></section>
+
+  <section class="hn-cat" id="p2"><h2 set:html={S[1].titulo} /><ol class="puertas" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <li>{i + 1}</li>)}</ol><div class="hn-cat-a" set:html={junta(1, 0, 1)} /><figure class="vi"><img {...f.villanova} /><figcaption>La Universidad de Villanova.</figcaption></figure><div class="hn-cat-b" set:html={junta(1, 1, 2)} /><figure class="kn"><img {...f.knuth} /></figure><div class="hn-cat-c may" set:html={junta(1, 2)} /></section>
+
+  <section class="hn-ant" id="p3"><figure class="ob"><img {...f.oblea} /></figure><h2 set:html={S[2].titulo} /><div class="hn-ant-a may" set:html={junta(2, 0, 1)} /><div class="hn-ant-b" set:html={junta(2, 1, 3)} /><div class="pasos" set:html={junta(2, 3, 4)} />
+    <div class="partir"><label for="vez">Un programa repite la misma orden complicada <b></b> veces</label><input id="vez" type="range" min="0" max="6" value="0" /><div class="lados"><div><h3>La parte el chip</h3><p class="num a"></p><p>Cada vez que le llega.</p></div><div><h3>La parte el compilador</h3><p class="num b"></p><p>Antes de empezar, y ya está.</p></div></div></div><div class="hn-ant-c" set:html={junta(2, 4)} /></section>
+
+  <section class="hn-emp" id="p4"><h2 set:html={S[3].titulo} /><div class="hn-emp-a may" set:html={junta(3, 0, 1)} /><div class="e1"><h3 set:html={emp[0].t} /><p set:html={emp[0].d} /></div><div class="carrera"><div class="ca1"><b>VAX</b><div>{Array.from({ length: 10 }, () => <i></i>)}</div></div><div class="ca2"><b>MIPS</b><div>{Array.from({ length: 10 }, () => <i></i>)}</div></div><div class="mando"><button type="button">Dar diez pasos</button><p aria-live="polite">Cada lámpara es un paso.</p></div></div><figure class="ind"><img {...f.mipsedificio} /><figcaption>Un Indigo, con un MIPS dentro.</figcaption></figure><div class="e2"><h3 set:html={emp[1].t} /><p set:html={emp[1].d} /></div><figure class="n6"><img {...f.n64} /></figure><div class="e3"><h3 set:html={emp[2].t} /><p set:html={emp[2].d} /></div></section>
+
+  <section class="hn-lib" id="p5"><div class="rival"><img {...cara} alt="" loading="lazy" /><img {...f.patterson} alt="" /></div><h2 set:html={S[4].titulo} /><div class="hn-lib-a" set:html={junta(4, 0, 2)} /><div class="hn-lib-b" set:html={junta(4, 2, 3)} /><div class="fila" aria-hidden="true">{Array.from({ length: 50 }, (_, i) => <i style={`--h:${70 + ((i * 37) % 31)}%;--c:${(i * 3) % 5}`}></i>)}</div><div class="hn-lib-c may" set:html={junta(4, 3)} /></section>
+
+  <section class="hn-pre" id="p6"><figure class="pa"><img {...f.paloalto} /></figure><h2 set:html={S[5].titulo} /><div class="hn-pre-a" set:html={junta(5, 0, 1)} /><figure class="ri"><img {...f.rice} /><figcaption>Condoleezza Rice.</figcaption></figure><div class="hn-pre-b may" set:html={junta(5, 1, 2)} /><figure class="st"><img {...f.stanford} /></figure><div class="u1"><h3 set:html={pre[0].t} /><p set:html={pre[0].d} /></div><div class="u2"><h3 set:html={pre[1].t} /><p set:html={pre[1].d} /></div><figure class="go"><img {...f.google} /><figcaption>Larry Page y Sergey Brin.</figcaption></figure></section>
+
+  <section class="hn-hoy" id="p7"><h2 set:html={S[6].titulo} /><figure class="pl"><img {...f.placa} /><figcaption>El procesador MIPS de una Nintendo 64.</figcaption></figure><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="hn-seg" id="p8"><h2 set:html={S[7].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul><figure class="ig"><img {...f.iglesia} /></figure></section>
+
+  <Refs slot="fuentes" nombre="John Hennessy" {...{ fuentes, retrato, creditos }} />
+  </Marco></div>
+</Base>
 <script>
-  const B = [...document.querySelectorAll<HTMLButtonElement>('.tab button')], s = document.querySelector('.lat [role=status]')!, luz = [...document.querySelectorAll('.luz circle')], R = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]; let t: string[] = [], fin = false, pausa = 0;
-  const gana = (j: string) => R.find((r) => r.every((k) => t[k] === j)), libres = () => t.flatMap((x, k) => (x ? [] : [k]));
-  // El árbol de decisiones entero: la máquina elige la jugada que nunca pierde
-  const valor = (j: string): number => { if (gana('O')) return 1; if (gana('X')) return -1; const L = libres(); if (!L.length) return 0; const v = L.map((k) => { t[k] = j; const r = valor(j === 'O' ? 'X' : 'O'); t[k] = ''; return r; }); return j === 'O' ? Math.max(...v) : Math.min(...v); };
-  const pinta = () => B.forEach((b, k) => { b.dataset.v = t[k]; b.setAttribute('aria-label', `Casilla ${k + 1}, ${t[k] || 'vacía'}`); }), acaba = (r?: number[]) => { fin = true; r?.forEach((k) => B[k].classList.add('raya')); s.textContent = r ? 'Gana la caja. Lo mismo les pasaba a sus compañeros.' : 'Empate. Es lo máximo que se le puede sacar.'; };
-  const nuevo = () => { clearTimeout(pausa); luz.forEach((l) => l.classList.remove('si')); t = Array(9).fill(''); fin = false; B.forEach((b) => b.classList.remove('raya')); pinta(); s.textContent = 'Empiezas tú, con la X.'; };
-  B.forEach((b, k) => b.addEventListener('click', () => { if (fin || t[k] || luz[0].classList.contains('si')) return; t[k] = 'X'; pinta(); if (!libres().length) return acaba(); luz.forEach((l) => l.classList.add('si')); s.textContent = 'Clic, clac… los relés deciden.'; pausa = window.setTimeout(() => { luz.forEach((l) => l.classList.remove('si')); let m = -2, j = -1; libres().forEach((q) => { t[q] = 'O'; const v = valor('X'); t[q] = ''; if (v > m) { m = v; j = q; } }); t[j] = 'O'; pinta(); const r = gana('O'); if (r) acaba(r); else s.textContent = 'Te toca.'; }, 550); })); document.querySelector('.lat .acc')!.addEventListener('click', nuevo); nuevo();
+  import { quieto } from '../lib/movimiento';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+
+  // La caja: mira todas las partidas posibles antes de mover, así que nunca pierde
+  { const B = $$<HTMLButtonElement>('.tab button'), t = $('.pie p'), L = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]; let T: string[] = [], fin = false, espera = 0, ella = false;
+    const gana = (x: string[]) => L.find(([a, b, c]) => x[a] && x[a] === x[b] && x[a] === x[c]), libres = (x: string[]) => x.flatMap((v, i) => (v ? [] : [i]));
+    const vale = (x: string[], q: string): number => { const g = gana(x); if (g) return x[g[0]] === 'O' ? 10 : -10; const v = libres(x); if (!v.length) return 0; const N = v.map((i) => { x[i] = q; const n = vale(x, q === 'O' ? 'X' : 'O'); x[i] = ''; return n - Math.sign(n); }); return q === 'O' ? Math.max(...N) : Math.min(...N); };
+    const pinta = () => B.forEach((b, i) => { b.textContent = T[i]; b.className = T[i]; b.setAttribute('aria-label', `Casilla ${i + 1}, ${T[i] === 'X' ? 'tuya' : T[i] ? 'de la caja' : 'vacía'}`); });
+    const acaba = () => { const g = gana(T); if (g) { g.forEach((i) => B[i].classList.add('tres')); t.textContent = 'Tres en raya. Gana la caja.'; fin = true; } else if (!libres(T).length) { t.textContent = 'Empate. Es lo mejor que le puedes sacar.'; fin = true; } return fin; };
+    const maquina = () => { const v = libres(T); let m = v[0], p = -99; if (v.length === 9) m = [0, 2, 6, 8, 4][Math.floor(Math.random() * 5)]; else for (const i of v) { T[i] = 'O'; const n = vale(T, 'X'); T[i] = ''; if (n > p) { p = n; m = i; } } T[m] = 'O'; espera = 0; pinta(); if (!acaba()) t.textContent = 'Clac. Te toca.'; };
+    const pide = () => { t.textContent = 'La caja mueve sus relés…'; espera = window.setTimeout(maquina, quieto ? 50 : 550); };
+    const nueva = () => { clearTimeout(espera); espera = 0; T = Array(9).fill(''); fin = false; pinta(); if (ella) pide(); else t.textContent = 'Empiezas tú. A ver si le ganas.'; };
+    B.forEach((b, i) => (b.onclick = () => { if (fin || espera || T[i]) return; T[i] = 'X'; pinta(); if (!acaba()) pide(); })); $('.otra').onclick = () => { ella = !ella; nueva(); }; nueva(); }
+
+  // Partir la orden en trocitos: tres cortes cada vez, o tres cortes en total
+  { const i = $<HTMLInputElement>('#vez'), pon = () => { const n = 10 ** +i.value; $('.partir label b').textContent = n.toLocaleString('es'); $('.num.a').textContent = `${n.toLocaleString('es')} ${n === 1 ? 'vez' : 'veces'}`; $('.num.b').textContent = '1 vez'; $('.partir label').lastChild!.textContent = n === 1 ? ' vez' : ' veces'; }; i.value = '3'; i.oninput = pon; pon(); }
+
+  // Diez pasos: una orden en el VAX, casi diez en el suyo
+  { const b = $<HTMLButtonElement>('.carrera button'), t = $('.carrera .mando p'), V = $$('.ca1 i'), M = $$('.ca2 i'); let r = 0; b.onclick = () => { clearInterval(r); [...V, ...M].forEach((x) => (x.className = '')); let n = 0; const paso = () => { V[n].className = n === 9 ? 'fin' : 'on'; M[n].className = 'fin'; n++; t.textContent = n < 10 ? `Paso ${n}. VAX: ninguna orden acabada. MIPS: ${n}.` : 'Paso 10. El VAX ha acabado una orden; el MIPS, casi diez.'; if (n === 10) clearInterval(r); }; if (quieto) while (n < 10) paso(); else { paso(); r = window.setInterval(paso, 420); } b.textContent = 'Otra vez'; }; }
 </script>
-<style is:global>
-  .hen { --p-fondo: #f1e3cd; --p-texto: #2b211c; --p-acento: #8c1f2c; --p-sobre-acento: #fff; --p-suave: #dfcba9; --b0: #f1e3cd; --b1: #dde5e1; --b2: #f0d5cc; --b3: #e6dfc4; --ent: .82fr 1.18fr; } .hen main { font-size: clamp(18px, 1.12vw, 21.5px); } .hen .ent h1 { font-size: clamp(44px, min(5.4vw, 12vh), 116px); letter-spacing: -.03em; }
-  .caja { background: repeating-linear-gradient(178deg, #cfa66c 0 9px, #c89c60 9px 11px, #d3ac74 11px 24px, #c79a5d 24px 25px); color: #2b211c; border: 12px solid #5a3a22; outline: 1.5px solid #2b211c; box-shadow: inset 0 0 0 1.5px #2b211c, 18px 18px 0 #dfcba9; display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 3vw, 56px); padding: clamp(16px, 2.6vw, 48px); align-items: center; margin: 14px 18px 26px 0; }
-  .tab { display: grid; grid-template-columns: repeat(3, 1fr); width: clamp(250px, min(27vw, 52vh), 560px); gap: clamp(8px, .9vw, 16px); } .tab button { aspect-ratio: 1; background: #f6ead4; border: 0; border-radius: 10px; box-shadow: 0 5px 0 #b9986a; padding: 0; cursor: pointer; min-width: 0; } .tab button:hover, .tab button:focus-visible { background: #fffaf0; } .tab .raya { background: #ffc65c; } .tab path, .tab circle { fill: none; stroke: #8c1f2c; stroke-width: 10; stroke-linecap: round; opacity: 0; } .tab .cero { stroke: #2b4a55; } .tab [data-v=X] .equis, .tab [data-v=O] .cero { opacity: 1; }
-  .lat { display: grid; gap: 14px; justify-items: start; min-width: 0; } .lat .mar { font: clamp(26px, 2.3vw, 44px)/1.05 var(--p-titulo); } .luz { width: 120px; } .luz circle { fill: #6b4326; stroke: #2b211c; stroke-width: 2.5; transition: fill .2s; } .luz .si { fill: #ffe08a; } .lat [role=status] { min-height: 4.4em; } .lat .acc { background: #2b211c; }
-  .hen .indice svg { width: 20px; } .hen .indice path, .hen .mrc .re { fill: none; stroke: currentColor; stroke-width: 2; } .hen .mrc { width: clamp(130px, 11vw, 210px); } .hen .mrc .eq, .hen .mrc .ce { fill: none; stroke: #8c1f2c; stroke-width: 6; stroke-linecap: round; }
-  @media (max-width: 860px) { .caja { grid-template-columns: minmax(0, 1fr); margin-right: 10px; } .tab { width: 100%; } .lat [role=status] { min-height: 3em; } .hen .mrc { width: 130px; } }
-</style>

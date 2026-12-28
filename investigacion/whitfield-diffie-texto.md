@@ -97,4 +97,4 @@ Según Dan Boneh, profesor de Stanford, miles de millones de personas usan Diffi
 - **Otros premios:** el Premio Kanellakis (1996), el Premio Marconi (2000) y la Medalla Hamming (2010). Es miembro extranjero de la Royal Society desde 2017.
 - **Para leerlo:** «New Directions in Cryptography» (1976), con Martin Hellman, y «Privacy on the Line» (1998), con Susan Landau.
 - **Su consejo:** no creas nunca que hay algo que no puedes hacer. De adolescente, un amigo lo convenció de que nunca irían al espacio, y él se lo creyó.
-- **También en Legado Turing:** Martin Hellman, su compañero; John McCarthy, el dueño de la casa donde se le ocurrió la idea; y Leslie Lamport, que lo alojaba cuando llamó a Hellman por primera vez.
+- **También en Legado Turing:** <a href="/martin-hellman">Martin Hellman</a>, su compañero; <a href="/john-mccarthy">John McCarthy</a>, el dueño de la casa donde se le ocurrió la idea; y <a href="/leslie-lamport">Leslie Lamport</a>, que lo alojaba cuando llamó a Hellman por primera vez.

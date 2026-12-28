@@ -90,4 +90,4 @@ Vive y sigue trabajando. En 2025 publicó sus memorias con esa misma frase como 
 - **Otros premios:** el título de *sir* (2004), la Orden del Mérito británica (2007) y el primer Premio Reina Isabel de Ingeniería (2013).
 - **Para leerlo:** *This Is for Everyone* (2025), sus memorias, y «Respuestas para jóvenes», la página donde explica la Web a quien tenga entre 6 y 96 años.
 - **Para verla como era:** en info.cern.ch se puede ver una copia de la primera web del mundo.
-- **También en Legado Turing:** Vint Cerf y Bob Kahn, que crearon las reglas de internet sobre las que funciona la Web.
+- **También en Legado Turing:** <a href="/vint-cerf">Vint Cerf</a> y <a href="/robert-kahn">Bob Kahn</a>, que crearon las reglas de internet sobre las que funciona la Web.

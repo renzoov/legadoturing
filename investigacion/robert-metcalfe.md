@@ -42,29 +42,27 @@ Hecha el 2026-12-24. Texto en `robert-metcalfe-texto.md`. En `ganadores.json` fi
 
 ## Fotos
 
-Todas de Wikimedia Commons. Retrato de la entrada: [With Bob Metcalfe (cropped)](https://commons.wikimedia.org/wiki/File:With_Bob_Metcalfe_(cropped).jpg), Andreu Veà, WiWiW.org, CC BY-SA 3.0.
+Todas de Wikimedia Commons.
 
 | Archivo | Autor | Licencia |
 |---|---|---|
-| [bayshore](https://commons.wikimedia.org/wiki/File:Bayshore_Marina.JPG) | Praiseandworship | CC BY 3.0 |
+| [cara](https://commons.wikimedia.org/wiki/File:With_Bob_Metcalfe_(cropped).jpg) | Andreu Veà, WiWiW.org | CC BY-SA 3.0 |
 | [televisor](https://commons.wikimedia.org/wiki/File:RCA_630-TS_Television.jpg) | Fletcher6 | CC BY-SA 3.0 |
 | [tren](https://commons.wikimedia.org/wiki/File:Distler-Zug,_um_1950_(Foto_Sp_b).JPG) | Lothar Spurzem | CC BY-SA 2.0 de |
-| [harvard](https://commons.wikimedia.org/wiki/File:Harvard_yard_winter_2009j.JPG) | chensiyuan | CC BY-SA 4.0 |
 | [mit](https://commons.wikimedia.org/wiki/File:Great_Dome,_Massachusetts_Institute_of_Technology,_Aug_2019.jpg) | Mys 721tx | CC BY-SA 3.0 |
+| [harvard](https://commons.wikimedia.org/wiki/File:Harvard_yard_winter_2009j.JPG) | chensiyuan | CC BY-SA 4.0 |
 | [hawai](https://commons.wikimedia.org/wiki/File:UniversityHawaiiManoaCampusRoundtop.jpg) | Travis.Thurston | CC BY-SA 3.0 |
 | [crocker](https://commons.wikimedia.org/wiki/File:SteveCrockerJI1_(cropped).jpg) | Joi Ito | CC BY 2.0 |
 | [placa](https://commons.wikimedia.org/wiki/File:Holmes_Hall_Manoa_ALOHAnet_IEEE_Milestone.jpg) | Ron Hashiro | Dominio público |
 | [memo](https://commons.wikimedia.org/wiki/File:Metcalfe_Memo_Establishing_Basic_Principles_of_Ethernet_(Cover_%2B_1st_page).jpg) | Robert Metcalfe | Dominio público |
 | [alto](https://commons.wikimedia.org/wiki/File:Xerox_Alto_mit_Rechner.JPG) | Joho345 | Dominio público |
-| [parc](https://commons.wikimedia.org/wiki/File:Xerox_PARC_in_1977.jpg) | Dicklyon | CC BY-SA 4.0 |
 | [enganche](https://commons.wikimedia.org/wiki/File:VampireTap.jpg) | Alistair1978 | CC BY-SA 2.5 |
-| [eter](https://commons.wikimedia.org/wiki/File:Michelson_morley_experiment_1887.jpg) | Case Western Reserve University | Dominio público |
+| [parc](https://commons.wikimedia.org/wiki/File:Xerox_PARC_in_1977.jpg) | Dicklyon | CC BY-SA 4.0 |
 | [tarjeta](https://commons.wikimedia.org/wiki/File:3Com_3C509BC_Ethernet_NIC.jpg) | Dmitry Nosachev | CC BY-SA 4.0 |
 | [boston](https://commons.wikimedia.org/wiki/File:Boston_Back_Bay.jpg) | Sfoskett | CC BY-SA 3.0 |
-| [datos](https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg) | Hugovanmeijeren | CC BY-SA 3.0 |
-| [conexion](https://commons.wikimedia.org/wiki/File:Ethernet_Connection.jpg) | Someone's Moving Castle | CC BY-SA 3.0 |
-| [estacion](https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg) | NASA | Dominio público |
 | [oveja](https://commons.wikimedia.org/wiki/File:Cotswold_Sheep_(cropped).JPG) | Drichards2 | CC BY-SA 3.0 |
 | [cerdo](https://commons.wikimedia.org/wiki/File:Gloucester_Old_Spot_Boar,_England.jpg) | Amanda Slater | CC BY-SA 2.0 |
-| [casa](https://commons.wikimedia.org/wiki/File:With_Bob_Metcalfe.jpg) | Andreu Veà, WiWiW.org | CC BY-SA 3.0 |
+| [conexion](https://commons.wikimedia.org/wiki/File:Ethernet_Connection.jpg) | Someone's Moving Castle | CC BY-SA 3.0 |
+| [datos](https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg) | Hugovanmeijeren | CC BY-SA 3.0 |
+| [estacion](https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg) | NASA | Dominio público |
 | [medalla](https://commons.wikimedia.org/wiki/File:Robert_Metcalfe_National_Medal_of_Technology.jpg) | Autor desconocido | Dominio público |

@@ -1,38 +1,59 @@
 ---
-// La colada de su libro: cuatro amigos, cuatro tareas. De una en una o en cadena.
-import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/pat/Marca.astro'; import Prenda from '../perfiles/pat/Prenda.astro'; import Raid from '../perfiles/pat/Raid.astro';
-import fotos from '../perfiles/pat/fotos.json'; import credito from '../perfiles/pat/credito.json'; import retrato from '../assets/pat/retrato.webp';
-const slug = 'david-patterson', cortos = ['El azar', 'La fábrica', 'Linda', 'El Turing', 'La colada', 'El chip', 'Los discos', 'El equipo', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
-const Q = ['Ana', 'Leo', 'Eva', 'Hugo'], T = ['Lavar', 'Secar', 'Doblar', 'Guardar'], C = ['#d9694a', '#e9c46a', '#5b8fa8', '#8fae7a'], w = 44, x0 = 96;
+// La colada: cuatro amigos y una lavadora explican por qué su procesador es rápido. Chicle, azul Cal, mostaza y esmalte.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Refs from '../perfiles/comun/Refs.astro'; import { por } from '../data/ganadores'; import { leer, lista, imagenes } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/pat/pat.css'; import creditos from '../perfiles/pat/fotos.json'; import retrato from '../perfiles/pat/credito.json';
+const { cara, f } = imagenes(import.meta.glob<{ default: ImageMetadata }>('../assets/pat/fotos/*.webp', { eager: true }), creditos);
+const { lema, secciones: S, fuentes } = leer('david-patterson', ['La clase', 'El doctorado', 'Berkeley', 'Menos es más', 'La colada', 'El chip', 'Los discos', 'El equipo', 'Hoy', 'Seguir']);
+const hoy = lista(S[8].bloques[0]), mas = lista(S[9].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const suelto = (h: string) => { const m = h.match(/<p><b>(.*?)<\/b>\s*(.*)<\/p>/s)!; return { t: m[1].replace(/\.$/, ''), d: m[2] }; }, dis = S[6].bloques.slice(1).map(suelto), equ = S[7].bloques.slice(1).map(suelto);
+const CO = ['#ffc02e', '#12305a', '#fff', '#e4502b', '#2f9e8f'], TX = ['#12305a', '#ffc02e', '#e4502b', '#fff', '#fff'];
+const CAM = 'M30 8L4 26L14 48L26 42V104H78V42L90 48L100 26L74 8Q52 24 30 8Z';
+const AMI = ['Ana', 'Beto', 'Cleo', 'Dani'];
 ---
-<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="David Patterson" dir="pat" clase="pat" color="#dfeaf0" Marca={Marca} piezas={[{ i: 6, j: 2, C: Raid }]}
-  reparto={['dos', 'dos vuelta', 'dos vuelta', 'dos', 'per', 'per', 'dos', 'per', 'dos vuelta', 'dos']}
-  descripcion="David Patterson, Premio Turing 2017: demostró que un procesador va más rápido si solo sabe hacer cosas sencillas.">
-  <section class="p0" id="entrada">
-    <div class="cu" aria-hidden="true"><svg viewBox="0 0 1400 100" preserveAspectRatio="xMidYMin slice"><path class="cor" d="M-10 8Q350 46 700 24T1410 10" />{Array.from({ length: 13 }, (_, k) => { const x = 60 + k * 107, y = x < 700 ? 8 + 32 * Math.sin((x / 700) * Math.PI * .85) : 24 - 6 * Math.sin(((x - 700) / 700) * Math.PI / 2); return <g transform={`translate(${x} ${y}) scale(.72)`}><g class="ond"><Prenda t={k * 3} c={C[k % 4]} /></g></g>; })}</svg></div>
-    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="David Patterson, sonriente" /><div><p class="an">Premio Turing 2017, junto a John Hennessy</p><h1>David<br />Patterson</h1></div><p class="lema" set:html={lema} /></div>
-    <div class="lam"><svg viewBox={`0 0 ${x0 + 16 * w + 14} 300`} role="img" aria-label="Un horario con la colada de cuatro amigos: lavar, secar, doblar y guardar">
-      {Array.from({ length: 17 }, (_, k) => <path class="reg" d={`M${x0 + k * w} 34V262`} />)}{[0, 4, 8, 12, 16].map((h) => <text class="hor" x={x0 + h * w} y="24">{h}</text>)}
-      {Q.map((q, i) => <g><text class="nom" x="0" y={76 + i * 56}>{q}</text>{T.map((t, j) => <g class="tar" data-i={i} data-j={j}><rect x={x0} y={44 + i * 56} width={w} height="46" style={`fill:${C[j]}`} /><text x={x0 + w / 2} y={74 + i * 56}>{t[0]}</text></g>)}</g>)}
-      <path class="rel" d="M0 34V270" /></svg>
-      <ul class="ley">{T.map((t, j) => <li><i style={`background:${C[j]}`}>{t[0]}</i>{t}</li>)}</ul>
-      <div class="ju"><p role="status">Cuatro amigos hacen la colada. Uno espera a que acabe el otro: tardan 16 horas.</p><button class="acc" type="button">Hacerlo en cadena</button></div></div>
-    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3Q12 8 17 3L23 7L20 12L18 11V21H6V11L4 12L1 7Z" /></svg></Indice>
-  </section>
-</Perfil>
+<Base titulo="David Patterson" descripcion="David Patterson, Premio Turing 2017: demostró con John Hennessy que un procesador va más rápido si solo hace cosas sencillas. Casi todos los móviles funcionan así." imagen="/og/david-patterson.jpg" color="#ffa9c6">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={cara.src} fetchpriority="high" /><Font cssVariable="--letra-pat-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-pat-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf pat"><Marco g={por('David Patterson')}>
+  <section id="entrada" class="pt-ini"><h1 aria-label="David Patterson">{['David', 'Patterson'].map((p, j) => <span class={`cuerda q${j}`} aria-hidden="true">{[...p].map((l, i) => { const k = (i * 2 + j * 3) % 5; return <svg viewBox="0 0 104 112" style={`--i:${i + j * 3}`}><path d={CAM} fill={CO[k]} /><path class="pz" d="M34 0V16M70 0V16" /><text x="52" y="86" fill={TX[k]}>{l}</text></svg>; })}</span>)}</h1>
+    <div class="tx"><p class="pr">Premio Turing 2017, junto a John Hennessy</p><p class="lema" set:html={lema} /></div>
+    <div class="lava"><div class="pan" aria-hidden="true"><i></i><i></i><b></b></div><button type="button" class="ojo" aria-label="Centrifugar"><img class="cara" {...cara} alt="David Patterson, con gafas y un polo azul de Berkeley" fetchpriority="high" /></button></div></section>
+
+  <section class="pt-cla" id="p1"><h2 set:html={S[0].titulo} /><div class="pt-cla-a" set:html={junta(0, 0, 2)} /><figure class="uc"><img {...f.ucla} /><figcaption>La universidad de Los Ángeles, donde estudió.</figcaption></figure><figure class="ta"><img {...f.tarjetas} /><figcaption>Un programa entero en tarjetas de cartón.</figcaption></figure><div class="pt-cla-b may" set:html={junta(0, 2)} /></section>
+
+  <section class="pt-doc" id="p2"><figure class="pe"><img {...f.perforadora} /><figcaption>Así se perforaban las tarjetas.</figcaption></figure><h2 set:html={S[1].titulo} /><div class="pt-doc-a" set:html={junta(1, 0, 2)} /><div class="pt-doc-b may" set:html={junta(1, 2)} /></section>
+
+  <section class="pt-pob" id="p3"><figure class="be"><img {...f.berkeley} /></figure><h2 set:html={S[2].titulo} /><div class="pt-pob-a" set:html={junta(2, 0, 2)} /><div class="pt-pob-b" set:html={junta(2, 2)} /></section>
+
+  <section class="pt-men" id="p4"><h2 set:html={S[3].titulo} /><div class="pt-men-a may" set:html={junta(3, 0, 1)} /><figure class="va"><img {...f.vax} /><figcaption>Un VAX, el ordenador de las órdenes complicadas.</figcaption></figure><div class="pt-men-b" set:html={junta(3, 1, 4)} /><div class="pasos" set:html={junta(3, 4, 5)} /><div class="pt-men-c may" set:html={junta(3, 5)} /></section>
+
+  <section class="pt-col" id="p5"><figure class="ro"><img {...f.colada} /></figure><h2 set:html={S[4].titulo} /><div class="pt-col-a" set:html={junta(4, 0, 2)} />
+    <div class="turno" data-m="uno"><div class="mando"><button type="button" data-m="uno">De uno en uno</button><button type="button" class="va" data-m="cad">Encadenados</button></div><div class="tabla" role="img" aria-label="Horario de las cuatro coladas">{AMI.map((n, j) => <div class="fila" style={`--j:${j}`}><b>{n}</b><div>{['Lavar', 'Secar', 'Doblar', 'Guardar'].map((t, k) => <i style={`--k:${k}`} class={`e${k}`}><span>{t}</span></i>)}</div></div>)}<div class="fila eje"><b></b><div>{[18, 20, 22, 24, 2].map((h, i) => <span style={`left:${i * 25}%`}>{h === 24 ? 0 : h}:00</span>)}</div></div></div><div class="ley">{[['Lavar', '#3f8fd6'], ['Secar', '#e4502b'], ['Doblar', '#ffc02e'], ['Guardar', '#2f9e8f']].map(([t, c]) => <span style={`--c:${c}`}>{t}</span>)}</div><p aria-live="polite"></p></div>
+    <figure class="lv"><img {...f.lavadora} /></figure><div class="pt-col-b may" set:html={junta(4, 2)} /></section>
+
+  <section class="pt-chi" id="p6"><figure class="ri"><img {...f.risc} /><figcaption>El RISC-I, el chip que diseñaron sus alumnos.</figcaption></figure><h2 set:html={S[5].titulo} /><div class="pt-chi-a" set:html={junta(5, 0, 2)} /><div class="pt-chi-b" set:html={junta(5, 2, 3)} /><figure class="go"><img {...f.goldwasser} /><figcaption>Shafi Goldwasser.</figcaption></figure><div class="pt-chi-c" set:html={junta(5, 3)} /></section>
+
+  <section class="pt-dis" id="p7"><h2 set:html={S[6].titulo} /><div class="pt-dis-a may" set:html={junta(6, 0, 1)} /><figure class="di"><img {...f.disco} /></figure><div class="d1"><h3 set:html={dis[0].t} /><p set:html={dis[0].d} /></div><div class="d2"><h3 set:html={dis[1].t} /><p set:html={dis[1].d} /></div>
+    <div class="raid"><div class="pila">{[7, 2, 5, 9].map((n, i) => <button type="button" aria-label={`Romper el disco ${i + 1}`}><span>Disco {i + 1}</span><b>{n}</b></button>)}<div class="ext"><span>Disco de más</span><b>23</b><small>La suma de todos</small></div></div><p aria-live="polite">Toca un disco para romperlo.</p></div><div class="d3"><h3 set:html={dis[2].t} /><p set:html={dis[2].d} /></div></section>
+
+  <section class="pt-equ" id="p8"><figure class="lu"><img {...f.lucha} /></figure><h2 set:html={S[7].titulo} /><div class="pt-equ-a may" set:html={junta(7, 0, 1)} /><div class="q1"><svg viewBox="0 0 300 90" aria-hidden="true"><path d="M20 45H280" /><path class="ds" d="M56 12V78M80 22V68M244 12V78M220 22V68" /></svg><h3 set:html={equ[0].t} /><p set:html={equ[0].d} /></div><div class="q2"><svg viewBox="0 0 300 90" aria-hidden="true"><circle cx="100" cy="58" r="26" /><circle cx="196" cy="58" r="26" /><path d="M100 58L124 22H178L148 58ZM178 22L196 58M116 22H132M174 12H190" /></svg><h3 set:html={equ[1].t} /><p set:html={equ[1].d} /></div><figure class="gg"><img {...f.google} /></figure><div class="q3"><h3 set:html={equ[2].t} /><p set:html={equ[2].d} /></div></section>
+
+  <section class="pt-hoy" id="p9"><h2 set:html={S[8].titulo} /><ul>{hoy.map((h, i) => <li>{i === 0 && <img {...f.raspberry} />}{i === 3 && <img {...f.riscv} />}<div><b>{h.t}</b><span set:html={h.d} /></div></li>)}</ul></section>
+
+  <section class="pt-seg" id="p10"><figure class="gd"><img {...f.golden} /></figure><h2 set:html={S[9].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul><figure class="he"><img {...f.hennessy} /><figcaption>John Hennessy, su compañero.</figcaption></figure></section>
+
+  <Refs slot="fuentes" nombre="David Patterson" {...{ fuentes, retrato, creditos }} />
+  </Marco></div>
+</Base>
 <script>
   import { gsap, quieto } from '../lib/movimiento';
-  const w = 44, x0 = 96, T = [...document.querySelectorAll<SVGGElement>('.tar')], rel = document.querySelector('.rel')!, b = document.querySelector<HTMLButtonElement>('.p0 .ju button')!, s = document.querySelector('.p0 .ju p')!; let cad = false;
-  const X = (e: SVGGElement, c: boolean) => (c ? +e.dataset.i! : 4 * +e.dataset.i!) * w + +e.dataset.j! * w, pon = (d: number) => { T.forEach((e) => gsap.to(e, { x: X(e, cad), duration: d, delay: d ? +e.dataset.i! * 0.12 : 0, ease: 'power2.inOut' })); gsap.to(rel, { x: x0 + (cad ? 7 : 16) * w, duration: d * 1.4 }); };
-  pon(0); b.addEventListener('click', () => { cad = !cad; pon(quieto ? 0 : 0.8); s.textContent = cad ? 'En cuanto la lavadora queda libre, entra el siguiente. Nadie va más deprisa y acaban en 7 horas.' : 'Cuatro amigos hacen la colada. Uno espera a que acabe el otro: tardan 16 horas.'; b.textContent = cad ? 'De uno en uno' : 'Hacerlo en cadena'; });
-  if (!quieto) gsap.to('.ond', { rotation: 5, transformOrigin: '50% 0%', duration: 1.9, yoyo: true, repeat: -1, ease: 'sine.inOut', stagger: { each: 0.17, from: 'start' } });
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+
+  // La lavadora centrifuga y la ropa se mueve
+  { const o = $('.ojo'), l = $('.lava'), i = $('.ojo img'); o.onclick = () => { if (quieto || gsap.isTweening(i)) return; gsap.fromTo(i, { rotation: 0 }, { rotation: 720, duration: 1.9, ease: 'power2.inOut' }); gsap.fromTo(l, { x: 0 }, { keyframes: { x: [0, -4, 4, -5, 5, -3, 3, 0] }, duration: 1.9 }); gsap.fromTo('.cuerda svg', { rotation: 0 }, { keyframes: { rotation: [0, 12, -10, 7, -4, 0] }, transformOrigin: '50% 0', duration: 2.2, stagger: .05 }); }; }
+
+  // La colada: 16 medias tareas seguidas, o encadenadas en 7
+  { const c = $('.turno'), B = $$<HTMLButtonElement>('.turno button'), t = $('.turno > p'), pon = (m: string) => { c.dataset.m = m; B.forEach((b) => b.classList.toggle('va', b.dataset.m !== m)); t.textContent = m === 'uno' ? 'Empiezan a las seis de la tarde y acaban a las dos de la madrugada. La lavadora pasa parada casi todo el tiempo.' : 'Acaban a las nueve y media. Cada colada tarda lo mismo que antes, pero ya nadie espera a nadie.'; }; B.forEach((b) => (b.onclick = () => pon(b.dataset.m!))); pon('uno'); }
+
+  // RAID con una suma: lo que falta se calcula con lo que queda
+  { const N = [7, 2, 5, 9], B = $$<HTMLButtonElement>('.pila button'), t = $('.raid > p'); let roto = -1;
+    B.forEach((b, i) => (b.onclick = () => { if (roto === i) { b.classList.remove('ro'); $('b', b).textContent = String(N[i]); const R = N.filter((_, k) => k !== i); t.textContent = `23 − ${R.join(' − ')} = ${N[i]}. El dato ha vuelto sin tener copia.`; roto = -1; return; } if (roto >= 0) { t.textContent = 'Con dos discos rotos no hay manera. Toca antes el que está roto para arreglarlo.'; return; } roto = i; b.classList.add('ro'); $('b', b).textContent = '?'; t.textContent = `El disco ${i + 1} se ha roto. Tócalo otra vez para reconstruirlo con los demás.`; })); }
 </script>
-<style is:global>
-  .pat { --p-fondo: #dfeaf0; --p-texto: #1d2f3f; --p-acento: #a53f22; --p-sobre-acento: #fff; --p-suave: #c5d8e2; --b0: #dfeaf0; --b1: #f8ecd2; --b2: #f3d8cb; --b3: #dde7d2; } .pat main { font-size: clamp(17px, 1.05vw, 20px); } .pat h1, .pat h2 { letter-spacing: -.05em; }
-  .p0 { min-height: calc(100vh - 60px); display: grid; grid-template: auto 1fr auto / .74fr 1.26fr; gap: 4px clamp(24px, 4vw, 80px); padding: 0 clamp(16px, 4vw, 76px) 12px; align-items: center; overflow: hidden; } .p0 > * { min-width: 0; } .cu { grid-column: 1 / -1; margin: 0 calc(-1 * clamp(16px, 4vw, 76px)); } .cu svg { display: block; width: 100%; aspect-ratio: 14; min-height: 78px; } .p0 > .indice { grid-column: 1 / -1; border-top: 1.5px solid; }
-  .p0 .qu { gap: 10px; } .p0 .qu img { height: clamp(120px, 22vh, 290px); } .pat .p0 h1 { font-size: clamp(40px, min(4.4vw, 9.4vh), 100px); line-height: 1; } .p0 .lam > svg { height: clamp(200px, 44vh, 560px); }
-  .cor { fill: none; stroke: #1d2f3f; stroke-width: 2; } .pre { stroke: #1d2f3f; stroke-width: 1.8; stroke-linejoin: round; } .ray, .pin { fill: none; stroke: #1d2f3f; stroke-width: 1.4; } .pin { stroke-width: 5; stroke: #b98a55; } .no .pin { stroke: currentColor; stroke-width: 2; }
-  .reg { stroke: #9db7c5; stroke-width: 1; } .hor { font: 17px var(--texto-p); text-anchor: middle; fill: #1d2f3f; } .nom { font: 23px var(--p-titulo); fill: #1d2f3f; letter-spacing: -.04em; } .tar rect { stroke: #1d2f3f; stroke-width: 1.6; } .tar text { font: 700 22px var(--texto-p); text-anchor: middle; fill: #1d2f3f; } .rel { stroke: #a53f22; stroke-width: 4; }
-  .ley { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 4px 0 0; padding: 0; } .ley li { display: flex; gap: 8px; align-items: center; } .ley i { width: 28px; height: 28px; border: 1.5px solid; display: grid; place-items: center; font-style: normal; font-weight: 700; } .pat .ju p { flex: 1; } .pat .ju button { flex: none; } .pat .indice svg { width: 20px; } .pat .indice path { fill: #e9c46a; stroke: #1d2f3f; stroke-width: 1.4; }
-  @media (max-width: 860px) { .p0 { grid-template: none; grid-template-columns: minmax(0, 1fr); } .p0 .qu img { height: 220px; } .p0 .lam > svg { height: auto; } .hor { font-size: 30px; } .nom { font-size: 32px; letter-spacing: -.08em; } .tar text { font-size: 30px; } .pat .ju { min-height: 170px; align-content: start; } }
-</style>

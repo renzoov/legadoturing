@@ -25,7 +25,7 @@ Todas de Wikimedia Commons.
 
 | Archivo | Autor | Licencia |
 |---|---|---|
-| [retrato](https://commons.wikimedia.org/wiki/File:David_A_Patterson_(cropped).jpg) | Peg Skorpinski | CC BY-SA 3.0 |
+| [cara](https://commons.wikimedia.org/wiki/File:David_A_Patterson_(cropped).jpg) | Peg Skorpinski | CC BY-SA 3.0 |
 | [ucla](https://commons.wikimedia.org/wiki/File:Royce_Hall_post_rain.jpg) | Alton | CC BY-SA 3.0 |
 | [tarjetas](https://commons.wikimedia.org/wiki/File:Punched_card_program_deck.agr.jpg) | ArnoldReinhold | CC BY-SA 3.0 |
 | [perforadora](https://commons.wikimedia.org/wiki/File:Keypunch_operator_1950_census_IBM_016.jpg) | U.S. Census Bureau employees | Dominio público |

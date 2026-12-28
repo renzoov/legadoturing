@@ -88,4 +88,4 @@ Dirigió Pixar durante décadas y, desde 2006, también los estudios de animaci�
 - **Su consejo:** elige un problema que esté un poco más allá de lo que se puede hacer.
 - **Otros premios:** varios de la Academia de Hollywood, entre ellos un Óscar en 2001 por RenderMan.
 - **Para leerlo:** «Creatividad, S. A.» (2014), sobre cómo cuidar las ideas de un equipo.
-- **También en Legado Turing:** Pat Hanrahan, con quien compartió el premio; Ivan Sutherland, el profesor de las chanclas; y Alan Kay, compañero de clase.
+- **También en Legado Turing:** <a href="/pat-hanrahan">Pat Hanrahan</a>, con quien compartió el premio; <a href="/ivan-sutherland">Ivan Sutherland</a>, el profesor de las chanclas; y <a href="/alan-kay">Alan Kay</a>, compañero de clase.

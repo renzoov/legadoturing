@@ -1,37 +1,67 @@
 ---
-// La hoja del animador: dos dibujos y el ordenador pone los de en medio. Cuantos más, más suave.
-import Perfil from '../perfiles/comun/Perfil.astro'; import Indice from '../perfiles/comun/Indice.astro'; import { leer } from '../perfiles/comun/leer'; import Marca from '../perfiles/cat/Marca.astro'; import Delante from '../perfiles/cat/Delante.astro';
-import fotos from '../perfiles/cat/fotos.json'; import credito from '../perfiles/cat/credito.json'; import retrato from '../assets/cat/retrato.webp';
-const slug = 'edwin-catmull', cortos = ['Peter Pan', 'La suerte', 'La mano', 'El Turing', 'Pagar', 'La lámpara', 'Sin imágenes', 'Hoy', 'Más'], { lema } = leer(slug, cortos);
+// La mano: de bloques a piel, con su propia fórmula. Escayola, tomate, tinta azul, cielo y mostaza.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Refs from '../perfiles/comun/Refs.astro'; import { por } from '../data/ganadores'; import { leer, lista, imagenes } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/cat/cat.css'; import creditos from '../perfiles/cat/fotos.json'; import retrato from '../perfiles/cat/credito.json';
+const { cara, f } = imagenes(import.meta.glob<{ default: ImageMetadata }>('../assets/cat/fotos/*.webp', { eager: true }), creditos);
+const { lema, secciones: S, fuentes } = leer('edwin-catmull', ['Peter Pan', 'La suerte', 'La mano', 'El Turing', 'Quién paga', 'Las lámparas', 'Sin imágenes', 'Hoy', 'Seguir']);
+const hoy = lista(S[7].bloques[0]), mas = lista(S[8].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join(''), ideas = lista(S[3].bloques[2]);
 ---
-<Perfil {...{ slug, cortos, fotos, credito, retrato }} nombre="Edwin Catmull" dir="cat" clase="cat" color="#e9e3f0" Marca={Marca} piezas={[{ i: 3, j: 2, C: Delante }]}
-  reparto={['per', 'dos', 'dos vuelta', 'dos', 'per', 'per', 'dos vuelta', 'dos', 'dos vuelta']}
-  descripcion="Edwin Catmull, Premio Turing 2019: enseñó a los ordenadores a dibujar en tres dimensiones y fundó Pixar.">
-  <section class="ent c0a" id="entrada">
-    <div class="qu"><img src={retrato.src} width={retrato.width} height={retrato.height} alt="Edwin Catmull, con barba y gafas" /><div><p class="an">Premio Turing 2019, junto a Pat Hanrahan</p><h1>Edwin<br />Catmull</h1></div><p class="lema" set:html={lema} /></div>
-    <div class="lam"><svg viewBox="0 0 860 430" role="img" aria-label="Una hoja de animación con una pelota que bota">
-      <path class="hoja" d="M30 34H846V424H30ZM16 20H832V34M832 20V34M16 20V410H30" /><rect class="hoja" x="4" y="6" width="816" height="392" /><g class="per">{[330, 412, 494].map((x, k) => k === 1 ? <circle cx={x} cy="28" r="9" /> : <rect x={x - 20} y="20" width="40" height="16" rx="8" />)}</g>
-      <path class="arco" /><path class="piso" d="M44 352H780" /><g class="fan"></g><g class="pel"><ellipse class="som" cx="0" cy="0" rx="44" ry="7" /><g class="bo"><circle r="40" /><path d="M-40 0Q0 18 40 0M0 -40Q18 0 0 40" /></g></g></svg>
-      <div class="ju"><p role="status"></p><div class="ops" role="group" aria-label="Dibujos">{[3, 9, 48].map((n) => <button type="button" data-n={n}>{n}</button>)}<span>dibujos</span></div></div></div>
-    <Indice {...{ slug, cortos }}><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M2 12Q12 17 22 12M12 2Q17 12 12 22" /></svg></Indice>
-  </section>
-</Perfil>
+<Base titulo="Edwin Catmull" descripcion="Edwin Catmull, Premio Turing 2019: enseñó a los ordenadores a dibujar en tres dimensiones y fundó Pixar." imagen="/og/edwin-catmull.jpg" color="#ef5a34">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={cara.src} fetchpriority="high" /><Font cssVariable="--letra-cat-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-cat-texto" preload={[{ subset: 'latin', weight: 400 }]} /></Fragment>
+  <div class="pf cat"><Marco g={por('Edwin Catmull')}>
+  <section id="entrada" class="ca-ini"><div class="tx"><img class="cara" {...cara} alt="Edwin Catmull, con barba y gafas" fetchpriority="high" /><p class="pr">Premio Turing 2019</p><h1>Edwin Catmull</h1><p class="lema" set:html={lema} /></div>
+    <div class="ma"><canvas width="760" height="760" role="img" aria-label="Una mano en tres dimensiones hecha de bloques"></canvas><div class="mando"><button type="button" class="sua">Suavizar</button><label><span>Cerrar la mano</span><input type="range" min="0" max="100" value="0" /></label><p aria-live="polite"></p></div></div></section>
+
+  <section class="ca-pet" id="p1"><h2 set:html={S[0].titulo} /><figure class="ei"><img {...f.einstein} /><figcaption>Albert Einstein</figcaption></figure><figure class="di"><img {...f.disney} /><figcaption>Walt Disney</figcaption></figure><div class="ca-pet-a" set:html={junta(0, 0, 1)} /><div class="ca-pet-b may" set:html={junta(0, 1, 2)} /><figure class="fo"><img {...f.folioscopio} /></figure><div class="ca-pet-c" set:html={junta(0, 2, 3)} /><div class="notas" set:html={junta(0, 3)} /></section>
+
+  <section class="ca-sue" id="p2"><h2 set:html={S[1].titulo} /><div class="mesas" role="img" aria-label="Una sala llena de mesas; casi la mitad ya están vacías">{Array.from({ length: 144 }, (_, i) => <i class={(i * 37 + (i >> 3) * 11) % 9 < 4 ? 'va' : ''}></i>)}</div><div class="ca-sue-a" set:html={junta(1, 0, 1)} /><figure class="ut"><img {...f.utah} /><figcaption>La Universidad de Utah.</figcaption></figure><div class="ca-sue-b" set:html={junta(1, 1, 2)} /><figure class="su"><img {...f.sutherland} /></figure><svg class="chan" viewBox="0 0 220 200" aria-hidden="true">{[0, 112].map((x) => <g transform={`translate(${x} 0)`}><path class="s" d="M50 6C86 6 98 40 94 76C91 108 88 126 88 152C88 182 74 194 52 194C28 194 16 182 16 152C16 122 8 104 8 70C8 32 20 6 50 6Z" /><path class="t" d="M52 48C34 64 22 84 18 106M52 48C68 64 82 84 88 106" /></g>)}</svg><div class="ca-sue-c may" set:html={junta(1, 2)} /></section>
+
+  <section class="ca-man" id="p3"><figure class="es"><img {...f.escayola} /></figure><h2 set:html={S[2].titulo} /><div class="ca-man-a" set:html={junta(2, 0, 1)} /><div class="ca-man-b may" set:html={junta(2, 1, 2)} /><div class="cinta" role="img" aria-label="Seis fotogramas de una mano que se cierra y luego señala">{Array.from({ length: 6 }, () => <canvas width="300" height="300"></canvas>)}</div><p class="nota">Esta mano es nueva: la hemos dibujado para esta página.</p><div class="ca-man-c" set:html={junta(2, 2)} /></section>
+
+  <section class="ca-tur" id="p4"><h2 set:html={S[3].titulo} /><div class="ca-tur-a may" set:html={junta(3, 0, 1)} /><div class="ca-tur-b" set:html={junta(3, 1, 2)} />
+    <div class="esc"><canvas width="600" height="380" role="img" aria-label="Una naranja, una pelota y un cubo sobre un suelo de baldosas"></canvas><ul>{ideas.map((x) => <li><button type="button" aria-pressed="false"><span>{x.t}</span><i>No</i></button><p set:html={x.d} /></li>)}</ul></div><figure class="na"><img {...f.naranja} /></figure><div class="ca-tur-c" set:html={junta(3, 3)} /></section>
+
+  <section class="ca-pag" id="p5"><h2 set:html={S[4].titulo} /><div class="ca-pag-a" set:html={junta(4, 0, 1)} />{[['palacio', 1], ['lucas', 2], ['jobs', 3]].map(([k, i]) => <article class={`pg${i}`}><figure><img {...f[k]} /></figure><div set:html={junta(4, +i, +i + 1)} /></article>)}<p class="pie">A la izquierda, una de las casas del instituto de Schure.</p></section>
+
+  <section class="ca-lam" id="p6"><figure class="lu"><img {...f.luxo} /></figure><h2 set:html={S[5].titulo} /><figure class="pc"><img {...f.pixarpc} /><figcaption>El ordenador que vendía Pixar.</figcaption></figure><div class="ca-lam-a" set:html={junta(5, 0, 1)} /><div class="ca-lam-b may" set:html={junta(5, 1, 3)} /><div class="ca-lam-c" set:html={junta(5, 3)} /></section>
+
+  <section class="ca-sin" id="p7"><h2 set:html={S[6].titulo} /><div class="ca-sin-a" set:html={junta(6, 0, 1)} /><div class="bola"><div class="ve"><i></i></div><p class="pi">Cierra los ojos y piensa en una pelota. ¿Cómo la ves?</p><input type="range" min="0" max="4" value="0" aria-label="Cómo la ves" /><p class="re" aria-live="polite"></p></div><div class="ca-sin-b" set:html={junta(6, 1, 2)} /><figure class="ed"><img {...f.edificio} /><figcaption>El edificio principal de Pixar.</figcaption></figure><div class="ca-sin-c" set:html={junta(6, 2)} /></section>
+
+  <section class="ca-hoy" id="p8"><h2 set:html={S[7].titulo} /><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="ca-seg" id="p9"><figure class="pr"><img {...f.premios} /><figcaption>La vitrina de los Óscar, a la entrada de Pixar.</figcaption></figure><h2 set:html={S[8].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul></section>
+
+  <Refs slot="fuentes" nombre="Edwin Catmull" {...{ fuentes, retrato, creditos }} />
+  </Marco></div>
+</Base>
 <script>
-  import { quieto } from '../lib/movimiento';
-  const S = 'http://www.w3.org/2000/svg', fan = document.querySelector('.fan')!, pel = document.querySelector('.pel')!, bo = document.querySelector('.pel .bo')!, som = document.querySelector<SVGElement>('.som')!, est = document.querySelector('.c0a .ju p')!, B = [...document.querySelectorAll<HTMLButtonElement>('.ops button')]; let n = 9, k = 0, t0 = 0;
-  // Un bote: de izquierda a derecha, con dos rebotes, y se aplasta al tocar el suelo
-  const en = (t: number) => { const q = t * 2, f = q % 1, v = Math.min(1, q - 1), h = q >= 2 ? 0 : 4 * f * (1 - f) * (q < 1 ? 250 : 130), a = Math.max(0, 1 - h / 26); void v; return { x: 92 + t * 640, y: 312 - h, sx: 1 + a * 0.22, sy: 1 - a * 0.24, g: t * 560 }; };
-  document.querySelector('.arco')!.setAttribute('d', 'M' + Array.from({ length: 121 }, (_, i) => { const p = en(i / 120); return `${p.x} ${p.y}`; }).join('L'));
-  const pon = (i: number) => { const p = en(i / (n - 1)); pel.setAttribute('transform', `translate(${p.x} 0)`); bo.setAttribute('transform', `translate(0 ${p.y + 40 * (1 - p.sy)}) scale(${p.sx} ${p.sy}) rotate(${p.g})`); som.setAttribute('transform', `translate(0 353) scale(${0.45 + p.y / 560})`); };
-  const elige = (m: number) => { n = m; k = 0; B.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.n! === m))); fan.innerHTML = ''; for (let i = 0; i < Math.min(n, 17); i++) { const p = en(i / (Math.min(n, 17) - 1)), c = document.createElementNS(S, 'circle'); c.setAttribute('cx', String(p.x)); c.setAttribute('cy', String(p.y)); c.setAttribute('r', '40'); fan.append(c); } est.textContent = m === 3 ? 'Con tres dibujos, la pelota va a saltos.' : m === 9 ? 'Con nueve ya se entiende el bote, pero tiembla.' : 'Con 48 parece viva. Los de en medio los hace el ordenador.'; pon(0); };
-  B.forEach((b) => b.addEventListener('click', () => elige(+b.dataset.n!))); elige(9);
-  const paso = (t: number) => { if (t - t0 > 2000 / n) { t0 = t; k = (k + 1) % (n + Math.ceil(n / 6)); pon(Math.min(k, n - 1)); } requestAnimationFrame(paso); }; if (!quieto) requestAnimationFrame(paso);
+  import { mano, gira, cubo, pinta, bloques, type V, type Malla } from '../perfiles/cat/malla';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)], YESO: V = [1.02, .98, .92];
+
+  // La mano de la entrada: se suaviza, se cierra y se gira arrastrando
+  { const c = $<HTMLCanvasElement>('.ma canvas'), b = $<HTMLButtonElement>('.sua'), r = $<HTMLInputElement>('.ma input'), t = $('.ma .mando p'); let n = 0, gx = -.5, gy = .12, cola = 0, x0 = 0, y0 = 0, tira = false;
+    const va = () => { cola = 0; const m = mano(n, +r.value / 100); pinta(c, [{ m: gira(m, gx, gy), suave: n > 1, color: () => YESO, lineas: n < 3 }], { zoom: 1.94 }); t.textContent = `${m.f.length.toLocaleString('es')} caras. ${['Todo son bloques.', 'Cada cara, partida en cuatro.', 'Ya parece una mano.', 'Lisa, como la piel.'][n]}`; }, pide = () => { cola ||= requestAnimationFrame(va); };
+    b.onclick = () => { n = (n + 1) % 4; b.textContent = n === 3 ? 'Volver a los bloques' : n ? 'Suavizar más' : 'Suavizar'; pide(); }; r.oninput = pide;
+    c.onpointerdown = (e) => { tira = true; x0 = e.clientX; y0 = e.clientY; c.setPointerCapture(e.pointerId); }; c.onpointermove = (e) => { if (!tira) return; gx += (e.clientX - x0) * .01; gy = Math.max(-.9, Math.min(.9, gy + (e.clientY - y0) * .008)); x0 = e.clientX; y0 = e.clientY; pide(); }; c.onpointerup = c.onpointercancel = () => { tira = false; }; va(); }
+
+  // Los fotogramas
+  $$<HTMLCanvasElement>('.cinta canvas').forEach((c, i) => pinta(c, [{ m: gira(mano(2, [0, .3, .62, 1, 1, .45][i], i === 4 ? 0 : -1), -.5 + i * .12, .12), suave: true, color: () => YESO }], { zoom: 1.94, finos: 2 }));
+
+  // Sus cuatro ideas, una por botón, sobre la misma escena
+  { const c = $<HTMLCanvasElement>('.esc canvas'), B = $$<HTMLButtonElement>('.esc button'), si = [false, false, false, false], esfera = [1, 3].map((n) => cubo(n)), dado = cubo(0, false), suelo = bloques(Array.from({ length: 13 }, (_, i) => i - 6), [-.06, 0], Array.from({ length: 11 }, (_, i) => i - 5.5), () => true);
+    const ruido = (x: number, y: number, z: number) => Math.sin(x * 47 + Math.sin(y * 31) * 2) * Math.sin(y * 53 + z * 19) * Math.sin(z * 43 + x * 13), pon = (m: Malla, d: V, e: number): Malla => ({ f: m.f, v: m.v.map((p): V => [p[0] * e + d[0], p[1] * e + d[1], p[2] * e + d[2]]) });
+    // En cada cosa, la forma gira con la cámara y la textura mira el punto original, así que se pega a ella
+    const cam = (p: V): V => { const a = -.32, b = .36, X = p[0] * Math.cos(a) + p[2] * Math.sin(a), Z = -p[0] * Math.sin(a) + p[2] * Math.cos(a), y = p[1] - 1; return [X, y * Math.cos(b) - Z * Math.sin(b), y * Math.sin(b) + Z * Math.cos(b)]; }, atras = (q: V): V => { const a = -.32, b = .36, y = q[1] * Math.cos(b) + q[2] * Math.sin(b), Z = -q[1] * Math.sin(b) + q[2] * Math.cos(b); return [q[0] * Math.cos(a) - Z * Math.sin(a), y + 1, q[0] * Math.sin(a) + Z * Math.cos(a)]; };
+    const va = () => { const [cu, te, ta, bo] = si, e = esfera[+cu], O: V = [-1.75, 1.25, 1.6], P: V = [.35, 1.6, -1.3], D: V = [2.1, .85, 1.5], loc = (q: V, d: V, k: number): V => { const p = atras(q); return [(p[0] - d[0]) / k, (p[1] - d[1]) / k, (p[2] - d[2]) / k]; };
+      const cosas = [
+        { m: pon(suelo, [0, 0, 0], 1), color: (q: V): V => { if (!te) return [.62, .72, .78]; const p = atras(q); return (Math.floor(p[0]) + Math.floor(p[2] + .5)) & 1 ? [.96, .93, .86] : [.25, .5, .62]; }, suave: false },
+        { m: pon(e, O, 1.25), color: (q: V): V => { if (!te) return [1, .55, .12]; const p = loc(q, O, 1.25), u = Math.hypot(p[0] - .18, p[2] - .3); if (p[1] > 0 && u < .13) return [.33, .5, .16]; const k = 1 + ruido(p[0], p[1], p[2]) * .16; return [1.02 * k, .5 * k, .06]; }, suave: cu },
+        { m: pon(e, P, 1.5), color: (q: V): V => { if (!te) return [.9, .28, .3]; const p = loc(q, P, 1.5), a = Math.atan2(p[2], p[0]) / Math.PI * 3; if (Math.abs(p[1]) > .93) return [1, 1, 1]; return ([[.93, .2, .22], [1, .97, .9], [1, .78, .15], [1, .97, .9], [.12, .42, .75], [1, .97, .9]] as V[])[((Math.floor(a) % 6) + 6) % 6]; }, suave: cu },
+        { m: pon(dado, D, .85), color: (q: V): V => { if (!te) return [.36, .72, .5]; const p = loc(q, D, .85), k = Math.abs(p[0]) > .985 ? [p[2], p[1]] : Math.abs(p[1]) > .985 ? [p[0], p[2]] : [p[0], p[1]], pt = ([[-.5, -.5], [.5, .5], [0, 0]]).some(([x, y]) => Math.hypot(k[0] - x, k[1] - y) < .19); return pt ? [.12, .2, .16] : [.42, .82, .58]; }, suave: false },
+      ].map((x) => ({ ...x, m: { f: x.m.f, v: x.m.v.map(cam) } })); if (!ta) cosas.push(cosas.splice(2, 1)[0]);
+      c.style.imageRendering = bo ? 'auto' : 'pixelated'; const q = bo ? 1 : .36; c.width = 900 * q; c.height = 570 * q; pinta(c, cosas, { tapa: ta, finos: bo ? 2 : 1, lejos: 17, zoom: 2.35, luz: [-.5, .75, .5], fondo: [.7, .87, .95] }); };
+    B.forEach((b, i) => (b.onclick = () => { si[i] = !si[i]; b.setAttribute('aria-pressed', String(si[i])); $('i', b).textContent = si[i] ? 'Sí' : 'No'; va(); })); va(); }
+
+  // La pelota que Ed no ve
+  { const b = $('.bola'), r = $<HTMLInputElement>('input', b), t = $('.re', b), T = ['Como si la tuviera delante.', 'Clara, pero no tanto.', 'Borrosa.', 'Apenas una sombra.', 'No veo nada, pero sé que pienso en una pelota. Así es para Ed.'], pon = () => { b.dataset.n = r.value; t.textContent = T[+r.value]; r.setAttribute('aria-valuetext', T[+r.value]); }; r.oninput = pon; pon(); }
 </script>
-<style is:global>
-  .cat { --p-fondo: #e9e3f0; --p-texto: #332a45; --p-acento: #b03c22; --p-sobre-acento: #fff; --p-suave: #d3c9e0; --b0: #e9e3f0; --b1: #f7ecd0; --b2: #dbe7ea; --b3: #f5dcd0; } .cat main { font-size: clamp(18px, 1.15vw, 22px); line-height: 1.5; } .cat .ent h1 { line-height: .88; }
-  .hoja { fill: #fffdf6; stroke: #332a45; stroke-width: 1.5; } .per * { fill: #e9e3f0; stroke: #332a45; stroke-width: 1.3; } .arco { fill: none; stroke: #7fa8c4; stroke-width: 2; stroke-dasharray: 3 7; } .piso { stroke: #332a45; stroke-width: 2; } .fan circle { fill: none; stroke: #7fa8c4; stroke-width: 1.4; opacity: .75; } .bo circle { fill: #e4694a; stroke: #332a45; stroke-width: 2.4; } .bo path { fill: none; stroke: #332a45; stroke-width: 2; } .som { fill: #332a45; opacity: .22; }
-  .cat .ju p { flex: 1; } .ops { display: flex; gap: 8px; align-items: center; flex: none; } .ops button { font: 700 1em var(--texto-p); color: inherit; min-width: 50px; min-height: 46px; background: #fffdf6; border: 1.5px solid; cursor: pointer; } .ops [aria-pressed=true] { background: #332a45; color: #fffdf6; }
-  .cat .indice svg { width: 20px; } .cat .indice circle { fill: #e4694a; stroke: #332a45; stroke-width: 1.3; } .cat .indice path { fill: none; stroke: #332a45; stroke-width: 1.2; }
-  .cat .mrc path { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-dasharray: 3 5; } .cat .mrc .su { stroke-dasharray: none; } .cat .mrc circle { fill: none; stroke: currentColor; stroke-width: 1.4; } .cat .mrc .si { fill: #7fa8c4; fill-opacity: .55; } .cat .mrc .aq { fill: #e4694a; stroke-width: 2.4; }
-  @media (max-width: 860px) { .cat .ju { min-height: 130px; align-content: start; } .cat .ju p { flex-basis: 100%; } }
-</style>

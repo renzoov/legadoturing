@@ -1,0 +1,58 @@
+---
+// Un peón y muchos materiales: el color de cada punto es un programa. Jade, crema, rosa piel y tinta.
+import { Font } from 'astro:assets'; import Base from '../layouts/Base.astro'; import Marco from '../components/Marco.astro'; import Refs from '../perfiles/comun/Refs.astro'; import { por } from '../data/ganadores'; import { leer, lista, imagenes } from '../perfiles/comun/leer';
+import '../perfiles/comun/base.css'; import '../perfiles/han/han.css'; import creditos from '../perfiles/han/fotos.json'; import retrato from '../perfiles/han/credito.json'; import { MATERIALES } from '../perfiles/han/peon';
+const { cara, f } = imagenes(import.meta.glob<{ default: ImageMetadata }>('../assets/han/fotos/*.webp', { eager: true }), creditos);
+const { lema, secciones: S, fuentes } = leer('pat-hanrahan', ['El tío', 'Ajedrez', 'Gusanos', 'El Turing', 'RenderMan', 'La piel', 'Los juegos', 'Tableau', 'Hoy', 'Seguir']);
+const hoy = lista(S[8].bloques[0]), mas = lista(S[9].bloques[0]), junta = (i: number, a = 0, b = 9) => S[i].bloques.slice(a, b).join('');
+const piezas = [['♚', 'Король', 'el rey'], ['♛', 'Ферзь', 'la dama; antes, un visir'], ['♜', 'Ладья', 'la torre: un barco'], ['♝', 'Слон', 'el alfil: un elefante'], ['♞', 'Конь', 'el caballo'], ['♟', 'Пешка', 'el peón: uno de a pie']];
+---
+<Base titulo="Pat Hanrahan" descripcion="Pat Hanrahan, Premio Turing 2019: enseñó a los ordenadores de qué está hecha cada cosa. Con su RenderMan se hizo Toy Story." imagen="/og/pat-hanrahan.jpg" color="#0f4637">
+  <Fragment slot="cabeza"><link rel="preload" as="image" href={cara.src} fetchpriority="high" /><Font cssVariable="--letra-han-titulo" preload={[{ subset: 'latin' }]} /><Font cssVariable="--letra-han-texto" preload={[{ subset: 'latin' }]} /></Fragment>
+  <div class="pf han"><Marco g={por('Pat Hanrahan')}>
+  <section id="entrada" class="ha-ini"><div class="tx"><p class="pr">Premio Turing 2019</p><h1>Pat Hanrahan</h1><p class="lema" set:html={lema} /><img class="cara" {...cara} alt="Pat Hanrahan da una charla, de perfil, con camisa clara" fetchpriority="high" /></div>
+    <div class="pe"><canvas width="900" height="900" role="img" aria-label="Un peón de ajedrez en tres dimensiones"></canvas><img class="plan" {...f.ajedrez} loading="lazy" hidden /><div class="ops" role="group" aria-label="Material del peón">{Object.keys(MATERIALES).map((m, i) => <button type="button" aria-pressed={String(i === 2)} style={`--c:rgb(${MATERIALES[m].color.join(' ')})`}>{m}</button>)}</div><p class="ay">Mueve la luz por encima del peón.</p></div></section>
+
+  <section class="ha-tio" id="p1"><figure class="pl"><img {...f.planaria} /><figcaption>Una planaria.</figcaption></figure><h2 set:html={S[0].titulo} /><div class="ha-tio-a" set:html={junta(0, 0, 1)} /><div class="ha-tio-b may" set:html={junta(0, 1, 2)} /><div class="ha-tio-c" set:html={junta(0, 2)} /></section>
+
+  <section class="ha-aje" id="p2"><h2 set:html={S[1].titulo} /><figure class="es"><img {...f.estadio} /><figcaption>El estadio de Green Bay.</figcaption></figure><div class="ha-aje-a" set:html={junta(1, 0, 1)} /><div class="ha-aje-b may" set:html={junta(1, 1, 2)} /><ul class="pz" aria-label="Las piezas en ruso">{piezas.map(([g, r, e]) => <li><i aria-hidden="true">{g}&#xFE0E;</i><b lang="ru">{r}</b><span>{e}</span></li>)}</ul><figure class="fa"><img {...f.papelera} /><figcaption>Una fábrica de papel de Green Bay.</figcaption></figure><div class="ha-aje-c" set:html={junta(1, 2, 3)} /><p class="ha-aje-d" set:html={S[1].bloques[3].replace(/<\/?p>/g, '')} /></section>
+
+  <section class="ha-gus" id="p3"><h2 set:html={S[2].titulo} /><div class="ha-gus-a" set:html={junta(2, 0, 1)} /><div class="pan"><svg viewBox="0 0 1200 420" role="img" aria-label="Un gusano dibujado con anillos que avanza en ondas"><g></g></svg><label>Fuerza de la onda<input type="range" min="0" max="100" value="55" /></label></div><div class="ha-gus-b" set:html={junta(2, 1, 2)} /><div class="ha-gus-c may" set:html={junta(2, 2)} /><figure class="un"><img {...f.madison} /><figcaption>La Universidad de Wisconsin.</figcaption></figure></section>
+
+  <section class="ha-tur" id="p4"><h2 set:html={S[3].titulo} /><div class="ha-tur-a may" set:html={junta(3, 0, 1)} /><div class="ha-tur-b" set:html={junta(3, 1, 2)} /><div class="ha-tur-c" set:html={junta(3, 2)} />
+    <div class="tall"><canvas width="640" height="640" role="img" aria-label="El peón con el material que has inventado"></canvas><div class="mm">{[['tono', 'Color', 22], ['brillo', 'Brillo', 80], ['aspereza', 'Aspereza', 30], ['luz', 'Luz que entra', 60], ['metal', 'Metal', 0]].map(([k, n, v]) => <label>{n}<input type="range" min="0" max="100" value={v} data-k={k} /></label>)}</div><pre><code></code></pre></div></section>
+
+  <section class="ha-ren" id="p5"><figure class="wa"><img {...f.walkman} /></figure><h2 set:html={S[4].titulo} /><div class="ha-ren-a" set:html={junta(4, 0, 1)} /><div class="ha-ren-b may" set:html={junta(4, 1, 2)} /><figure class="la"><img {...f.lanier} /><figcaption>Jaron Lanier.</figcaption></figure><div class="pelis" role="img" aria-label="47 películas; 44 usaron RenderMan">{Array.from({ length: 47 }, (_, i) => <i class={i > 43 ? 'no' : ''}></i>)}</div><div class="ha-ren-c" set:html={junta(4, 2)} /></section>
+
+  <section class="ha-pie" id="p6"><figure class="de"><img {...f.dedos} /></figure><h2 set:html={S[5].titulo} /><div class="ha-pie-a may" set:html={junta(5, 0, 1)} /><div class="ha-pie-b" set:html={junta(5, 1, 2)} /><figure class="le"><img {...f.leche} /></figure><figure class="ja"><img {...f.jade} /></figure><div class="ha-pie-c" set:html={junta(5, 2)} /></section>
+
+  <section class="ha-gpu" id="p7"><h2 set:html={S[6].titulo} /><div class="ha-gpu-a" set:html={junta(6, 0, 1)} /><figure class="ch"><img {...f.chip} /><figcaption>Un chip gráfico por dentro.</figcaption></figure><button type="button" class="nuc"><span class="rej">{Array.from({ length: 192 }, () => <i></i>)}</span><b>Dibujar de uno en uno</b></button><div class="ha-gpu-b may" set:html={junta(6, 1)} /></section>
+
+  <section class="ha-tab" id="p8"><h2 set:html={S[7].titulo} /><div class="ha-tab-a" set:html={junta(7, 0, 1)} /><figure class="ta"><img {...f.tablero} /><figcaption>Un tablero hecho con Tableau.</figcaption></figure><div class="ha-tab-b may" set:html={junta(7, 1, 2)} /><figure class="st"><img {...f.stanford} /><figcaption>Stanford, donde da clase desde los años noventa.</figcaption></figure><div class="ha-tab-c" set:html={junta(7, 2)} /></section>
+
+  <section class="ha-hoy" id="p9"><h2 set:html={S[8].titulo} /><ul>{hoy.map((h) => <li><b>{h.t}</b><span set:html={h.d} /></li>)}</ul></section>
+
+  <section class="ha-seg" id="p10"><h2 set:html={S[9].titulo} /><ul>{mas.map((m) => <li><b>{m.t}</b><span set:html={m.d} /></li>)}</ul><figure class="aj"><img {...f.ajedrez} /></figure></section>
+
+  <Refs slot="fuentes" nombre="Pat Hanrahan" {...{ fuentes, retrato, creditos }} />
+  </Marco></div>
+</Base>
+<script>
+  import { quieto } from '../lib/movimiento'; import { peon, MATERIALES, type Material } from '../perfiles/han/peon';
+  const $ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => e.querySelector<T>(q)!, $$ = <T extends Element = HTMLElement>(q: string, e: ParentNode = document) => [...e.querySelectorAll<T>(q)];
+
+  // El peón de la entrada: el botón cambia el material y el ratón mueve la luz
+  { const c = $<HTMLCanvasElement>('.pe canvas'), d = peon(c), B = $$('.ops button'); if (!d) { c.hidden = true; $<HTMLImageElement>('.pe .plan').hidden = false; $('.pe .ops').hidden = $('.pe .ay').hidden = true; } else { B.forEach((b) => (b.onclick = () => { B.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); d(MATERIALES[b.textContent!]); })); c.onpointermove = (e) => { const r = c.getBoundingClientRect(); d(undefined, [(e.clientX - r.x) / r.width * 2 - 1, (e.clientY - r.y) / r.height * 2 - 1]); }; d(MATERIALES.Jade); } }
+
+  // El taller: los mandos escriben el programa del material
+  { const t = $('.tall'), d = peon($<HTMLCanvasElement>('canvas', t)), I = $$<HTMLInputElement>('input', t), o = $('code', t); if (!d) $('canvas', t).hidden = true;
+    const pon = () => { const v = Object.fromEntries(I.map((i) => [i.dataset.k, +i.value / 100])), h = v.tono * 6, x = (n: number) => { const k = (n + h * 2) % 12; return Math.round(255 * (.56 - .36 * Math.max(-1, Math.min(k - 3, 9 - k, 1)))); }, m: Material = { color: [x(0), x(8), x(4)], brillo: v.brillo, aspereza: .08 + v.aspereza * .8, luz: v.luz, metal: v.metal, veta: 0 }, n = (q: number) => q.toFixed(2).replace('.', ','); d?.(m); t.style.setProperty('--c', `rgb(${m.color.join(' ')})`); o.textContent = `material inventado\n  color = ${m.color.join(', ')}\n  luz que rebota = color × ${n((1 - v.metal) * (1 - v.luz * .6))}\n  luz por dentro = color × ${n(v.luz * (1 - v.metal))}\n  reflejo = ${v.aspereza < .25 ? 'nítido' : v.aspereza < .6 ? 'borroso' : 'muy borroso'} × ${n(v.brillo)}\n  punto = suma de todo`; }; I.forEach((i) => (i.oninput = pon)); pon(); }
+
+  // El gusano: anillos que siguen una onda
+  { const s = $('.pan svg'), g = $('g', s), r = $<HTMLInputElement>('.pan input'), N = 46, E = Array.from({ length: N }, () => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse'); g.append(e); return e; }); let t = 0, x = 0, ve = false;
+    const va = () => { const a = +r.value / 100, y = (u: number) => 210 + Math.sin(u * .0125 + t) * a * 125 * Math.min(1, .5 + (u % 1200) / 1600); E.forEach((e, i) => { const k = i / (N - 1), u = 170 + k * 860, an = Math.atan2(y(u + 4) - y(u - 4), 8) * 180 / Math.PI, h = 36 * Math.sin(Math.PI * Math.min(1, .1 + k * .86)) ** .5; e.setAttribute('transform', `translate(${u + x} ${y(u)}) rotate(${an})`); e.setAttribute('rx', '9'); e.setAttribute('ry', String(h)); }); };
+    const paso = () => { if (!ve) return; const a = +r.value / 100; t -= .055; x = Math.sin(t * .11) * 90 * a; va(); requestAnimationFrame(paso); }; r.oninput = va; va(); if (!quieto) new IntersectionObserver(([e]) => { const y = ve; ve = e.isIntersecting; if (ve && !y) paso(); }).observe(s); }
+
+  // Uno a uno o todos a la vez
+  { const b = $<HTMLButtonElement>('.nuc'), I = $$('i', b), t = $('b', b); let r = 0, k = 0; I.forEach((c, i) => { const x = i % 16 - 7.5, y = Math.floor(i / 16) - 5.5, d = Math.hypot(x * .8, y); c.style.setProperty('--k', d < 5 ? `hsl(${345 - d * 6} 90% ${78 - d * 9 + (x + y) * -1.6}%)` : '#174f40'); }); b.onclick = () => { clearInterval(r); I.forEach((i) => i.classList.remove('si')); if (k++ % 2) { requestAnimationFrame(() => requestAnimationFrame(() => I.forEach((i) => i.classList.add('si')))); t.textContent = 'Todos a la vez, como una tarjeta gráfica. Repetir de uno en uno'; } else { let n = 0; t.textContent = 'De uno en uno… Ahora, todos a la vez'; r = window.setInterval(() => { I[n++].classList.add('si'); if (n === I.length) clearInterval(r); }, quieto ? 0 : 45); } }; }
+</script>
